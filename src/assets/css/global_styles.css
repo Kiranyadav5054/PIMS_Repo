@@ -1,0 +1,9 @@
+.text-red {
+    color: red;
+}
+
+.input-error {
+    font-size: 12px;
+    color: #c6103e;
+    font-weight: 500;
+}
