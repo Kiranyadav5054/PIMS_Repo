@@ -8,6 +8,9 @@ $gutter: 1rem; //for primeflex grid system
 @import "../node_modules/primeflex/primeflex.scss";
 @import "../node_modules/primeicons/primeicons.css";
 
+@import 'src/assets/css/bootstrap/custom.min.css';
+
+
 
 html,
 body {
@@ -19,6 +22,21 @@ body {
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
+
+// -------------------Login CSS Start---------------------
+.login_bg {
+    background: url("./assets/images/loginBg.png") no-repeat;
+}
+
+.login_logo {
+    width: auto;
+    height: 50px;
+    padding: 5px;
+    margin: 10px;
+}
+
+// -------------------Login CSS END---------------------
+
 .field {
     margin-bottom: -1.0rem !important;
 }
@@ -26,6 +44,8 @@ body {
 .full-width-container {
     display: flex;
     max-width: 82vw;
-    height: 90vh; /* 100% of viewport height */
-    overflow-x: auto; /* Enable horizontal scrolling if needed */
+    height: 90vh;
+    /* 100% of viewport height */
+    overflow-x: auto;
+    /* Enable horizontal scrolling if needed */
 }
