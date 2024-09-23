@@ -64,6 +64,11 @@ export class LoginComponent implements OnInit {
        
     }
 
+    redirect()
+    {
+        this.router.navigate(['/home/superadmin/dashboard'])
+    }
+
     showClearCacheBox() {
         this.confirmationService.confirm({
             header: 'Close Brower',
