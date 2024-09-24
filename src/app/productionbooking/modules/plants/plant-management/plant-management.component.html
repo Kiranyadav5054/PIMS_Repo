@@ -1,0 +1,204 @@
+<div class="grid">
+    <p-toast></p-toast>
+    <div class="col-12 pt-0 mt-3">
+        <div class="card">
+            <h3>Add Plant</h3>
+
+            <form [formGroup]="registartionForm">
+
+                <div class="p-fluid p-formgrid grid">
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="plantCode">Plant Code<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="plantCode" id="plantCode" placeholder="Enter Plant Code"
+                            type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('plantCode').hasError('required') && registartionForm.get('plantCode').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantCode'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantCode'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantCode'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="plantName">Plant Name<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="plantName" id="plantName"
+                            placeholder="Enter Plant Name" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('plantName').hasError('required') && registartionForm.get('plantName').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="plantLocation">Plant Location<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="plantLocation" id="plantLocation"
+                            placeholder="Enter Plant Location" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('plantLocation').hasError('required') && registartionForm.get('plantLocation').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantLocation'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantLocation'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantLocation'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="latitude">Latitude<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="latitude" id="latitude"
+                            placeholder="Enter Latitude" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('latitude').hasError('required') && registartionForm.get('latitude').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['latitude'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['latitude'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['latitude'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="longitude">Longitude<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="longitude" id="longitude"
+                            placeholder="Enter Longitude" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('longitude').hasError('required') && registartionForm.get('longitude').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['longitude'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['longitude'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['longitude'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    
+                    <div class="field col-4 md:col-2">
+                        <button pButton pRipple type="button" label="Save" icon="pi pi-save"
+                            (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                        </button>
+                    </div>
+
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="col-12 pt-0">
+        <div class="card">
+
+            <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true"
+                [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
+                [paginator]="true" [globalFilterFields]="['id','orgname','displayname','isActive']"
+                responsiveLayout="scroll" [showCurrentPageReport]="true"
+                [rowsPerPageOptions]="[10, 15, 25]">
+                <ng-template pTemplate="caption">
+                    <div class="flex justify-content-between flex-column sm:flex-row">
+                        <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
+                            (click)="clear(dt1)"></button>
+                        <span class="p-input-icon-left mb-2">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)"
+                                placeholder="Search Keyword" class="w-full" />
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th *ngFor="let header of displayedColumns">
+                            <div class="flex justify-content-center align-items-center">
+                                {{header.label}}
+                                <p-columnFilter type="text" field="updatedate" display="menu"
+                                    placeholder="Search by {{header}}"></p-columnFilter>
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data let-i="rowIndex">
+                    <tr>
+                        <td>
+                            {{i+1}}
+                        </td>
+                        <td>
+                            {{data.orgname}}
+                        </td>
+
+                        <td>
+                            {{data.displayname}}
+                        </td>
+
+                        <td>
+                            <p-tag severity="success" value="Active" *ngIf="data.isActive == true"></p-tag>
+                            <p-tag severity="danger" value="In Active" *ngIf="data.isActive != true"></p-tag>
+                        </td>
+
+                        <td class="align-items-center">
+                            <i class="pi pi-ellipsis-v" style="font-size: 1rem"></i>
+                        </td>
+                    </tr>
+
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="8">No data found.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="8">Loading data. Please wait.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+        </div>
+    </div>
+</div>
