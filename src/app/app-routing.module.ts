@@ -8,11 +8,12 @@ import { Role } from './core/constants/role.constant';
     imports: [
         RouterModule.forRoot([
             { path: '', redirectTo: 'auth', pathMatch: "full" },
-            { path: 'auth', loadChildren: () => import('./productionbooking/components/auth/auth.module').then(m => m.AuthModule) },
+            { path: 'auth', loadChildren: () => import('./productionbooking/modules/auth/auth.module').then(m => m.AuthModule) },
             {
                 path: 'home', component: AppLayoutComponent,
                 children: [
-                    { path: 'superadmin', loadChildren: () => import('./productionbooking/components/dashboard/dashboard.module').then(m => m.DashboardModule) }
+                    { path: 'dashboard', loadChildren: () => import('./productionbooking/modules/dashboard/dashboard.module').then(m => m.DashboardModule) },
+                    { path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule) }
                 ]
             },
             { path: '**', redirectTo: '/notfound' },

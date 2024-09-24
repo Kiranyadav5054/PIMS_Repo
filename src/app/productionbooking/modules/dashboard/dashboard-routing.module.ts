@@ -3,8 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { SuperadmindashboardComponent } from './superadmindashboard/superadmindashboard.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'dashboard', pathMatch: "full" },
-  { path: 'dashboard', component: SuperadmindashboardComponent },
+  { path: '', redirectTo: 'superadmin', pathMatch: "full" },
+  { path: 'superadmin', component: SuperadmindashboardComponent },
 ];
 
 @NgModule({

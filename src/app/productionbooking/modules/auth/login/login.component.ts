@@ -66,7 +66,7 @@ export class LoginComponent implements OnInit {
 
     redirect()
     {
-        this.router.navigate(['/home/superadmin/dashboard'])
+        this.router.navigate(['/home/dashboard/superadmin'])
     }
 
     showClearCacheBox() {
