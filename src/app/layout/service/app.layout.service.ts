@@ -29,12 +29,12 @@ export class LayoutService {
         // inputStyle: 'outlined',
         menuMode: 'static',
         // menuMode: 'overlay',
-        colorScheme: 'dark',
+        colorScheme: 'light',
         // theme: 'bootstrap4-dark-blue',
-        theme: 'mdc-dark-indigo',
+        theme: 'mdc-light-indigo',
         // colorScheme: 'light',
         // theme: 'lara-light-indigo',
-        scale: 14,
+        scale: 10,
     };
 
     config = signal<AppConfig>(this._config);
