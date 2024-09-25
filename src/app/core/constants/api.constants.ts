@@ -12,5 +12,11 @@ export class APIConstant {
   public static login = 'auth-api/v1/login';
   public static logout = 'auth-api/v1/logout';
 
+  //Roles
+  public static getRole = 'api/v1/user/getAllRoles';
+  public static addRole = 'api/v1/user/addRole';
+  public static updateRole = 'api/v1/user/updateRole';
+
+
   
 } //end of 'api' block
