@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { DatePipe, HashLocationStrategy, LocationStrategy, PathLocationStrategy } from '@angular/common';
+import { CommonModule, DatePipe, HashLocationStrategy, LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { AppLayoutModule } from './layout/app.layout.module';
@@ -11,12 +11,15 @@ import { CookieModule } from 'ngx-cookie';
 import { GlobalSharedService } from './core/services/globalShared.service';
 import { MessageService } from 'primeng/api';
 import { ConnectionService } from 'ng-connection-service';
+import { LoaderComponentComponent } from './productionbooking/components/loader-component/loader-component.component';
+import { LoaderInterceptor } from './core/services/network-service/loader.interceptor';
 
 
 
 @NgModule({
-    declarations: [AppComponent],
+    declarations: [AppComponent, LoaderComponentComponent],
     imports: [
+        CommonModule,
         AppRoutingModule,
         AppLayoutModule,
         NgxPermissionsModule.forRoot(),
@@ -36,6 +39,7 @@ import { ConnectionService } from 'ng-connection-service';
         TranslateService,
         MessageService,
         ConnectionService,
+        { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true }
     ],
     bootstrap: [AppComponent],
 })
