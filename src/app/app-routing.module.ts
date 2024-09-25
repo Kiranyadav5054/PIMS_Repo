@@ -13,7 +13,10 @@ import { Role } from './core/constants/role.constant';
                 path: 'home', component: AppLayoutComponent,
                 children: [
                     { path: 'dashboard', loadChildren: () => import('./productionbooking/modules/dashboard/dashboard.module').then(m => m.DashboardModule) },
-                    { path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule) }
+                    { path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule) },
+                    { path: 'user', loadChildren: () => import('./productionbooking/modules/user/user.module').then(m => m.UserModule) },
+                    { path: 'location', loadChildren: () => import('./productionbooking/modules/location/location.module').then(m => m.LocationModule) },
+                    { path: 'plant', loadChildren: () => import('./productionbooking/modules/plants/plants.module').then(m => m.PlantsModule) }
                 ]
             },
             { path: '**', redirectTo: '/notfound' },

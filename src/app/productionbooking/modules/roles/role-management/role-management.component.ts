@@ -121,12 +121,44 @@ export class RoleManagementComponent implements OnInit{
 
   addRole()
   {
+    try
+    {
+      let payload = {
+        // Add Data
+      }
 
+      this.httpService.postMethod(APIConstant,payload).subscribe(response=>{
+
+      },err=>{
+        console.log("Add role API error " , err);
+        
+      })
+    }
+    catch(err){
+      console.log("Add Role Error " , err);
+      
+    }
   }
 
   editRole()
   {
+    try
+    {
+      let payload = {
+        // Add Data
+      }
 
+      this.httpService.postMethod(APIConstant,payload).subscribe(response=>{
+
+      },err=>{
+        console.log("edit role API error " , err);
+        
+      })
+    }
+    catch(err){
+      console.log("edit Role Error " , err);
+      
+    }
   }
 
 }

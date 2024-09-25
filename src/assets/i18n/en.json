@@ -92,5 +92,20 @@
         "UpdateProfile": {
             "UpdateProfile": "Update Profile"
         }
+    },
+    "validation": {
+        "errormessage": {
+            "mandatory": "Mandatory field - required !",
+            "minmaxlength1": "Alphabets of length Min = 2, Max = 32 are allowed !",
+            "minlength2characters": "Should be at least 2 characters.",
+            "minmaxlengthPhone": "Numericals of length Min = 10 & Max = 16 characters are allowed !",
+            "pattern1": "Invalid input - Ensure there are no special characters or space in the input !",
+            "pattern2": "Invalid input - Ensure there are no space in the input !",
+            "pattern3": "Invalid input - Ensure there are no white space in the input !",
+            "emailpattern": "Invalid email format - Please enter a valid email address !",
+            "pattern4": "Invalid input - Ensure there are no special characters, Number or space in the input !",
+            "pattern5": "Invalid input - Ensure there are no special characters, chracters or space in the input !",
+            "password": "Password needs to include at least One Upper Case Alphabet, One Lower Case Alphabet, One special character and One Number, also have a minimum of 8 characters !"
+        }
     }
 }
