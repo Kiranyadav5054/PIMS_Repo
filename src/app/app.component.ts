@@ -35,8 +35,6 @@ export class AppComponent implements OnInit {
         this.primengConfig.ripple = true;
 
         this.getUserDetails();
-        // this.router.navigate(["auth"]);
-
 
         this.router.events.subscribe(event => {
             if (event instanceof NavigationEnd) {

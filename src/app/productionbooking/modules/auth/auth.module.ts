@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { AuthRoutingModule } from './auth-routing.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
+
 
 @NgModule({
     imports: [
@@ -10,7 +13,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
         AuthRoutingModule,
         TranslateModule,
         FormsModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        InputTextModule,
+        ButtonModule
+
     ],
     declarations: [
     ]
