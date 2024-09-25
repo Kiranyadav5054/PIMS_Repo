@@ -35,10 +35,10 @@ export class AppMenuComponent implements OnInit {
                 label: 'Master',
                 items: [
                     { label: 'Role', icon: 'pi pi-fw pi-id-card', routerLink: ['/home/role/manage'] },
-                    { label: 'Manage User', icon: 'pi pi-fw pi-id-card', routerLink: ['/home/user/manage'] },
-                    { label: 'Location Master', icon: 'pi pi-fw pi-id-card', routerLink: ['/home/location/manage'] },
-                    { label: 'Plants', icon: 'pi pi-fw pi-id-card', routerLink: ['/home/plant/manage'] },
-                    { label: 'Unit', icon: 'pi pi-fw pi-id-card', routerLink: ['/uikit/formlayout'] },
+                    { label: 'Manage User', icon: 'pi pi-users', routerLink: ['/home/user/manage'] },
+                    { label: 'Location Master', icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
+                    { label: 'Plants', icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
+                    { label: 'Unit', icon: 'pi pi-discord', routerLink: ['/uikit/formlayout'] },
                    
                 ]
             },

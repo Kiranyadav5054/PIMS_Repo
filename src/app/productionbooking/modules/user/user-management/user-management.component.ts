@@ -18,6 +18,8 @@ export class UserManagementComponent implements OnInit {
   isLoading = false;
   buttonDisable = false;
 
+  roleList:any;
+
 
   // ---------Table Content---------------
   displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: '' }, { label: 'Email', def: '' }, { label: 'Role', def: '' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];

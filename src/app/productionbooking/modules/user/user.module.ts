@@ -11,6 +11,7 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { RolesRoutingModule } from '../roles/roles-routing.module';
+import { DropdownModule } from 'primeng/dropdown';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { RolesRoutingModule } from '../roles/roles-routing.module';
     TableModule,
     TagModule,
     ButtonModule,
-    InputTextModule
+    InputTextModule,
+    DropdownModule
   ]
 })
 export class UserModule { }

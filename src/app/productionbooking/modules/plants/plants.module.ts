@@ -11,12 +11,15 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
+import { TabComponent } from './tab/tab.component';
+import { TabViewModule } from 'primeng/tabview';
 
 
 @NgModule({
   declarations: [
     PlantManagementComponent,
-    PlantMappingComponent
+    PlantMappingComponent,
+    TabComponent
   ],
   imports: [
     CommonModule,
@@ -28,7 +31,8 @@ import { ToastModule } from 'primeng/toast';
     TableModule,
     TagModule,
     ButtonModule,
-    InputTextModule
+    InputTextModule,
+    TabViewModule
   ]
 })
 export class PlantsModule { }
