@@ -20,6 +20,8 @@ export class APIConstant {
 
   //Users
   public static getUsers = 'api/v1/user/getAllUsers';
+  public static addUsers = 'api/v1/user/createUser';
+  public static updateUsers = 'api/v1/user/updateUser';
 
 
 

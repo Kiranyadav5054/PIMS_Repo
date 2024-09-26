@@ -12,6 +12,7 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { RolesRoutingModule } from '../roles/roles-routing.module';
 import { DropdownModule } from 'primeng/dropdown';
+import { CheckboxModule } from 'primeng/checkbox';
 
 
 @NgModule({
@@ -29,7 +30,9 @@ import { DropdownModule } from 'primeng/dropdown';
     TagModule,
     ButtonModule,
     InputTextModule,
-    DropdownModule
+    DropdownModule,
+    CheckboxModule,
+    ToastModule
   ]
 })
 export class UserModule { }
