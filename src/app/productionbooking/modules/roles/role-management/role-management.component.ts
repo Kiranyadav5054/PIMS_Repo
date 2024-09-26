@@ -24,12 +24,14 @@ export class RoleManagementComponent implements OnInit {
 
   // ---------Table Content---------------
   displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Role Name', def: 'role_name' }, { label: 'Role Description', def: 'description' }, { label: 'Status', def: 'is_active' }, { label: 'Action', def: 'action' }];
-
+  filterColumn: any;
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
   actionMenu !: MenuItem[];
+
+  addFormVisible = true;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -40,6 +42,13 @@ export class RoleManagementComponent implements OnInit {
   ngOnInit(): void {
     this.getRoles();
     this.initForm();
+
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
+
+    console.log("Filter Column", this.filterColumn);
+
   }
 
   initForm() {
@@ -76,7 +85,10 @@ export class RoleManagementComponent implements OnInit {
 
   getMenu(itemData) {
     this.actionMenu = [{ label: 'Edit', icon: 'fa-plus', command: e => this.prepareFormEdit(itemData) }];
+  }
 
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
   }
 
 
@@ -113,7 +125,8 @@ export class RoleManagementComponent implements OnInit {
 
     this.registartionForm.setValue({
       roleName: editRow.role_name,
-      roleDescription: editRow.description
+      roleDescription: editRow.description,
+      isActive: editRow.is_active == 1 ? true : false
     })
 
   }
@@ -140,6 +153,7 @@ export class RoleManagementComponent implements OnInit {
         this.httpService.postMethod(APIConstant.addRole, payload).subscribe(response => {
           this.registartionForm.reset();
           this.getRoles();
+          this.dialog.successDialog("Role Added Successfully.")
         }, err => {
           console.log("Add role API error ", err);
 
@@ -163,8 +177,10 @@ export class RoleManagementComponent implements OnInit {
       }
 
       this.httpService.putMethod(APIConstant.updateRole, payload).subscribe(response => {
-
+        this.editableId = null;
+        this.registartionForm.reset();
         this.getRoles();
+        this.dialog.successDialog("Role Updated Successfully.")
 
       }, err => {
         console.log("edit role API error ", err);

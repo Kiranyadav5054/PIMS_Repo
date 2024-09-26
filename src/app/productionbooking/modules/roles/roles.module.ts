@@ -30,7 +30,8 @@ import { CheckboxModule } from 'primeng/checkbox';
     ButtonModule,
     InputTextModule,
     MenuModule,
-    CheckboxModule
+    CheckboxModule,
+    ToastModule
   ]
 })
 export class RolesModule { }

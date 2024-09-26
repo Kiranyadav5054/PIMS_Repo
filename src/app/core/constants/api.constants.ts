@@ -18,5 +18,10 @@ export class APIConstant {
   public static updateRole = 'api/v1/user/updateRole';
 
 
+  //Users
+  public static getUsers = 'api/v1/user/getAllUsers';
+
+
+
   
 } //end of 'api' block
