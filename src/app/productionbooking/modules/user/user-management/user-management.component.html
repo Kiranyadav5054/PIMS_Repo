@@ -109,8 +109,8 @@
 
                     <div class="field col-2 md:col-2">
                         <label htmlFor="isActive">Active</label><br>
-                        <p-checkbox class="mt-2" formControlName="isActive" variant="filled" [binary]="true" inputId="binary"
-                            id="isActive" />
+                        <p-checkbox class="mt-2" formControlName="isActive" variant="filled" [binary]="true"
+                            inputId="binary" id="isActive" />
                     </div>
 
                     <div class="field col-4 md:col-2">
@@ -124,78 +124,78 @@
 
             </form>
         </div>
+    </div>
 
-        <div class="col-12 pt-0">
-            <div class="card">
+    <div class="col-12 pt-0">
+        <div class="card">
 
-                <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true"
-                    [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
-                    [paginator]="true" [globalFilterFields]="filterColumn" responsiveLayout="scroll"
-                    [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 15, 25]">
-                    <ng-template pTemplate="caption">
-                        <div class="flex justify-content-between flex-column sm:flex-row">
-                            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
-                                (click)="clear(dt1)"></button>
-                            <span class="p-input-icon-left mb-2">
-                                <i class="pi pi-search"></i>
-                                <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)"
-                                    placeholder="Search Keyword" class="w-full" />
-                            </span>
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th *ngFor="let header of displayedColumns">
-                                <div class="flex justify-content-center align-items-center">
-                                    {{header.label}}
-                                    <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
-                                        display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
-                                </div>
-                            </th>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="body" let-data let-i="rowIndex">
-                        <tr>
-                            <td>
-                                {{i+1}}
-                            </td>
-                            <td>
-                                {{data.first_name}} {{data.last_name}}
-                            </td>
+            <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="5" [resizableColumns]="true"
+                [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
+                [paginator]="true" [globalFilterFields]="filterColumn" responsiveLayout="scroll"
+                [showCurrentPageReport]="true" [rowsPerPageOptions]="[5, 15, 25]">
+                <ng-template pTemplate="caption">
+                    <div class="flex justify-content-between flex-column sm:flex-row">
+                        <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
+                            (click)="clear(dt1)"></button>
+                        <span class="p-input-icon-left mb-2">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)"
+                                placeholder="Search Keyword" class="w-full" />
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th *ngFor="let header of displayedColumns">
+                            <div class="flex justify-content-center align-items-center">
+                                {{header.label}}
+                                <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                                    display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data let-i="rowIndex">
+                    <tr>
+                        <td>
+                            {{i+1}}
+                        </td>
+                        <td>
+                            {{data.first_name}} {{data.last_name}}
+                        </td>
 
-                            <td>
-                                {{data.email_id}}
-                            </td>
+                        <td>
+                            {{data.email_id}}
+                        </td>
 
-                            <td>
-                                {{data.role_name}}
-                            </td>
+                        <td>
+                            {{data.role_name}}
+                        </td>
 
-                            <td>
-                                <p-tag severity="success" value="Active" *ngIf="data.is_active == 1"></p-tag>
-                                <p-tag severity="danger" value="In Active" *ngIf="data.is_active != 1"></p-tag>
-                            </td>
+                        <td>
+                            <p-tag severity="success" value="Active" *ngIf="data.is_active == 1"></p-tag>
+                            <p-tag severity="danger" value="In Active" *ngIf="data.is_active != 1"></p-tag>
+                        </td>
 
-                            <td class="align-items-center">
-                                <i class="pi pi-pencil" style="font-size: 1rem" (click)="prepareFormEdit(data)"></i>
-                                <i class="pi pi-trash" style="font-size: 1rem;margin-left:4px;"
-                                    (click)="prepareFormEdit(data)"></i>
-                            </td>
-                        </tr>
+                        <td class="align-items-center">
+                            <i class="pi pi-pencil" style="font-size: 1rem" (click)="prepareFormEdit(data)"></i>
+                            <i class="pi pi-trash" style="font-size: 1rem;margin-left:4px;"
+                                (click)="prepareFormEdit(data)"></i>
+                        </td>
+                    </tr>
 
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <tr>
-                            <td colspan="8">No data found.</td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="loadingbody">
-                        <tr>
-                            <td colspan="8">Loading data. Please wait.</td>
-                        </tr>
-                    </ng-template>
-                </p-table>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="8">No data found.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="8">Loading data. Please wait.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
 
-            </div>
         </div>
     </div>
