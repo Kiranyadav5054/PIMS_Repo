@@ -52,6 +52,14 @@
                         <!-- Error Code END -->
                     </div>
 
+                    <div class="field col-2 md:col-2">
+                        <label htmlFor="isActive">Active</label><br>
+                        <p-checkbox formControlName="isActive" variant="filled" [binary]="true" inputId="binary"
+                            id="isActive" />
+
+
+                    </div>
+
 
                     <div class="field col-4 md:col-2">
                         <button pButton pRipple type="button" label="Save" icon="pi pi-save"
@@ -70,11 +78,10 @@
     <div class="col-12 pt-0">
         <div class="card">
 
-            <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true"
+            <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="5" [resizableColumns]="true"
                 [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
                 [paginator]="true" [globalFilterFields]="['id','orgname','displayname','isActive']"
-                responsiveLayout="scroll" [showCurrentPageReport]="true"
-                [rowsPerPageOptions]="[10, 15, 25]">
+                responsiveLayout="scroll" [showCurrentPageReport]="true" [rowsPerPageOptions]="[5, 25, 50]">
                 <ng-template pTemplate="caption">
                     <div class="flex justify-content-between flex-column sm:flex-row">
                         <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
@@ -91,8 +98,8 @@
                         <th *ngFor="let header of displayedColumns">
                             <div class="flex justify-content-center align-items-center">
                                 {{header.label}}
-                                <p-columnFilter type="text" field="updatedate" display="menu"
-                                    placeholder="Search by {{header}}"></p-columnFilter>
+                                <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def" display="menu"
+                                    placeholder="Search by {{header.label}}"></p-columnFilter>
                             </div>
                         </th>
                     </tr>
@@ -116,16 +123,10 @@
                         </td>
 
                         <td class="align-items-center">
-                            <i class="pi pi-ellipsis-v" style="font-size: 1rem" (click)="menu.toggle($event)"></i>
-
-                            <p-menu #menu popup="popup" (onClick)="getMenu(data)" [model]="actionMenu"></p-menu>
-                            <!-- <mat-menu #menu="matMenu">
-                                <button class="menu-button-hover" mat-menu-item
-                                    (click)="prepareFormEdit(data)">Edit</button>
-                                <button class="menu-button-hover" mat-menu-item>
-                                    {{data.is_active == 1 ? 'In Active': 'Active'}}
-                                </button>
-                            </mat-menu> -->
+                            <i class="pi pi-pencil" style="font-size: 1rem"
+                                (click)="prepareFormEdit(data)"></i>
+                            <i class="pi pi-trash" style="font-size: 1rem;margin-left:4px;"
+                                (click)="prepareFormEdit(data)"></i>
                         </td>
                     </tr>
 

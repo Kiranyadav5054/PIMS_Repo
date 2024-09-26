@@ -56,6 +56,7 @@ export class RoleManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
+      isActive: [false, [Validators.nullValidator]]
 
     });
   }
@@ -75,7 +76,7 @@ export class RoleManagementComponent implements OnInit {
 
   getMenu(itemData) {
     this.actionMenu = [{ label: 'Edit', icon: 'fa-plus', command: e => this.prepareFormEdit(itemData) }];
-    
+
   }
 
 
@@ -128,19 +129,23 @@ export class RoleManagementComponent implements OnInit {
 
   addRole() {
     try {
-      let payload = {
-        "roleName": this.registartionForm.value.roleName,
-        "description": this.registartionForm.value.roleDescription,
-        "isActive": true
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload = {
+          "roleName": this.registartionForm.value.roleName,
+          "description": this.registartionForm.value.roleDescription,
+          "isActive": this.registartionForm.value.isActive
+        }
+
+        this.httpService.postMethod(APIConstant.addRole, payload).subscribe(response => {
+          this.registartionForm.reset();
+          this.getRoles();
+        }, err => {
+          console.log("Add role API error ", err);
+
+        })
       }
 
-      this.httpService.postMethod(APIConstant.addRole, payload).subscribe(response => {
-        this.registartionForm.reset();
-        this.getRoles();
-      }, err => {
-        console.log("Add role API error ", err);
-
-      })
     }
     catch (err) {
       console.log("Add Role Error ", err);
@@ -154,7 +159,7 @@ export class RoleManagementComponent implements OnInit {
         "roleId": this.editableId,
         "roleName": this.registartionForm.value.roleName,
         "description": this.registartionForm.value.roleDescription,
-        "isActive": true
+        "isActive": this.registartionForm.value.isActive
       }
 
       this.httpService.putMethod(APIConstant.updateRole, payload).subscribe(response => {

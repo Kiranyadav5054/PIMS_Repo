@@ -11,6 +11,7 @@ import { TagModule } from 'primeng/tag';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { MenuModule } from 'primeng/menu';
+import { CheckboxModule } from 'primeng/checkbox';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { MenuModule } from 'primeng/menu';
     TagModule,
     ButtonModule,
     InputTextModule,
-    MenuModule
+    MenuModule,
+    CheckboxModule
   ]
 })
 export class RolesModule { }
