@@ -31,7 +31,7 @@ export class RoleManagementComponent implements OnInit {
 
   actionMenu !: MenuItem[];
 
-  addFormVisible = true;
+  addFormVisible = false;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -99,7 +99,7 @@ export class RoleManagementComponent implements OnInit {
       this.loading = true;
       this.httpService.getCall(APIConstant.getRole).subscribe(res => {
 
-        let resultData = res['result'];
+        let resultData = res['result']['rows'];
         this.loading = false;
 
         resultData.map((item) => {
@@ -119,8 +119,6 @@ export class RoleManagementComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.editableId = editRow.role_id;
-
-    console.log(editRow);
 
 
     this.registartionForm.setValue({

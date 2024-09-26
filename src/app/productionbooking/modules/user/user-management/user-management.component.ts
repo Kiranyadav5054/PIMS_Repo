@@ -23,14 +23,14 @@ export class UserManagementComponent implements OnInit {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: '' }, { label: 'Email', def: '' }, { label: 'Role', def: '' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' }, { label: 'Role', def: 'role' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
   filterColumn: any;
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
 
-  addFormVisible = true;
+  addFormVisible = false; 
 
 
   constructor(private fb: FormBuilder,
@@ -41,18 +41,23 @@ export class UserManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.getUsers();
+    this.getRoles();
     this.initForm();
+
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
   }
 
   initForm() {
     this.registartionForm = this.fb.group({
-      firstname: ['', [
+      firstName: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      lastname: ['', [
+      lastName: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
@@ -65,11 +70,9 @@ export class UserManagementComponent implements OnInit {
         UsernameValidator.noWhitespaceValidator
       ]],
       role: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.required
       ]],
+      isActive: [false, [Validators.nullValidator]]
 
     });
   }
@@ -87,16 +90,32 @@ export class UserManagementComponent implements OnInit {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
 
   // ----------------------------NetworkCall------------------------
 
+  getRoles() {
+    try {
+      this.httpService.getCall(APIConstant.getRole).subscribe(res => {
+
+        let resultData = res['result']['rows'];
+        this.roleList = resultData;
+
+      }, err => {
+      });
+    }
+    catch (err) {
+
+    }
+  }
+
   getUsers() {
     try {
-      this.loading = true;
       this.httpService.getCall(APIConstant.getUsers).subscribe(res => {
 
-        let resultData = res['result'];
-        this.loading = false;
+        let resultData = res['result']['rows'];
 
         resultData.map((item) => {
           item.status = item.isActive == true ? 'Active' : 'In Active';
@@ -105,7 +124,6 @@ export class UserManagementComponent implements OnInit {
         this.dataSource = resultData;
 
       }, err => {
-        this.loading = false;
       });
     }
     catch (err) {
@@ -114,14 +132,16 @@ export class UserManagementComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
-    this.editableId = editRow.id;
+    this.addFormVisible = true;
+    this.editableId = editRow.user_id;
+
 
     this.registartionForm.setValue({
-      // firstName: editRow.firstname,
-      // lastName: editRow.lastname,
-      // phoneNumber: editRow.contact,
-      //email: editRow.emailid,
-      // password: ""
+      firstName: editRow.first_name,
+      lastName: editRow.last_name,
+      email: editRow.email_id,
+      role: editRow.role_id,
+      isActive: editRow.is_active == 1 ? true : false
     })
 
   }
@@ -134,12 +154,65 @@ export class UserManagementComponent implements OnInit {
     }
   }
 
-  addUser() {
+  addUser() 
+  {
+    try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload = {
+          "firstName": this.registartionForm.value.firstName,
+          "lastName": this.registartionForm.value.lastName,
+          "userName": this.registartionForm.value.firstName,
+          "emailId": this.registartionForm.value.email,
+          "contactNo": this.registartionForm.value.roleDescription,
+          "address": this.registartionForm.value.roleDescription,
+          "isActive": this.registartionForm.value.isActive,
+          "roleId": this.registartionForm.value.role,
 
+        }
+
+        this.httpService.postMethod(APIConstant.addUsers, payload).subscribe(response => {
+          this.registartionForm.reset();
+          this.getUsers();
+          this.dialog.successDialog("User Added Successfully.")
+        }, err => {
+          console.log("Add User API error ", err);
+          this.dialog.warningDialog("Oops! Something went wrong.")
+        });
+      }
+
+    }
+    catch (err) {
+      console.log("Add User Error ", err);
+    }
   }
 
-  editUser() {
+  editUser() 
+  {
+    let payload = {
+      "userId":this.editableId,
+      "firstName": this.registartionForm.value.firstName,
+      "lastName": this.registartionForm.value.lastName,
+      "userName": this.registartionForm.value.firstName,
+      "emailId": this.registartionForm.value.email,
+      "contactNo": this.registartionForm.value.roleDescription,
+      "address": this.registartionForm.value.roleDescription,
+      "isActive": this.registartionForm.value.isActive,
+      "roleId": this.registartionForm.value.role,
 
+    }
+
+    this.httpService.putMethod(APIConstant.updateUsers, payload).subscribe(response => {
+      this.editableId = null;
+      this.registartionForm.reset();
+      this.getUsers();
+      this.dialog.successDialog("User Edited Successfully.")
+    }, err => {
+      this.dialog.warningDialog("Oops! Something went wrong.")
+
+      console.log("Add User API error ", err);
+
+    })
   }
 
 }
