@@ -2,9 +2,14 @@
     <p-toast></p-toast>
     <div class="col-12 pt-0 mt-3">
         <div class="card">
-            <h3>Add Roles</h3>
+            <div class="flex justify-content-between flex-column sm:flex-row">
+                <h3>Add Role</h3>
+                <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']" style="font-size:2rem;cursor: pointer;" (click)="formVisibleState()"></i>
+                
+            </div>
+            
 
-            <form [formGroup]="registartionForm">
+            <form [formGroup]="registartionForm" *ngIf="addFormVisible">
 
                 <div class="p-fluid p-formgrid grid">
 
@@ -80,17 +85,19 @@
 
             <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="5" [resizableColumns]="true"
                 [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
-                [paginator]="true" [globalFilterFields]="['id','orgname','displayname','isActive']"
+                [paginator]="true" [globalFilterFields]=filterColumn
                 responsiveLayout="scroll" [showCurrentPageReport]="true" [rowsPerPageOptions]="[5, 25, 50]">
                 <ng-template pTemplate="caption">
                     <div class="flex justify-content-between flex-column sm:flex-row">
-                        <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
-                            (click)="clear(dt1)"></button>
                         <span class="p-input-icon-left mb-2">
                             <i class="pi pi-search"></i>
                             <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)"
                                 placeholder="Search Keyword" class="w-full" />
                         </span>
+
+                        <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
+                            (click)="clear(dt1)"></button>
+                        
                     </div>
                 </ng-template>
                 <ng-template pTemplate="header">

@@ -1,6 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
+import { APIConstant } from 'src/app/core/constants/api.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
@@ -23,9 +24,13 @@ export class UserManagementComponent implements OnInit {
 
   // ---------Table Content---------------
   displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: '' }, { label: 'Email', def: '' }, { label: 'Role', def: '' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  filterColumn: any;
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+
+
+  addFormVisible = true;
 
 
   constructor(private fb: FormBuilder,
@@ -35,7 +40,7 @@ export class UserManagementComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.getRoles();
+    this.getUsers();
     this.initForm();
   }
 
@@ -85,10 +90,10 @@ export class UserManagementComponent implements OnInit {
 
   // ----------------------------NetworkCall------------------------
 
-  getRoles() {
+  getUsers() {
     try {
       this.loading = true;
-      this.httpService.getCall("").subscribe(res => {
+      this.httpService.getCall(APIConstant.getUsers).subscribe(res => {
 
         let resultData = res['result'];
         this.loading = false;
