@@ -9,7 +9,7 @@ export class APIConstant {
   public static baseUrlAuth = environment.authApiUrl;
 
   //Auth
-  public static login = 'auth-api/v1/login';
+  public static login = 'api/v1/auth/authJWT';
   public static logout = 'auth-api/v1/logout';
 
   //Roles

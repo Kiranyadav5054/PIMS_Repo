@@ -9,7 +9,7 @@ import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-transla
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CookieModule } from 'ngx-cookie';
 import { GlobalSharedService } from './core/services/globalShared.service';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { ConnectionService } from 'ng-connection-service';
 import { LoaderComponentComponent } from './productionbooking/components/loader-component/loader-component.component';
 import { LoaderInterceptor } from './core/services/network-service/loader.interceptor';
@@ -39,6 +39,7 @@ import { LoaderInterceptor } from './core/services/network-service/loader.interc
         TranslateService,
         MessageService,
         ConnectionService,
+        ConfirmationService,
         { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true }
     ],
     bootstrap: [AppComponent],

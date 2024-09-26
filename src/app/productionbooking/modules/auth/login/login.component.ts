@@ -64,11 +64,6 @@ export class LoginComponent implements OnInit {
        
     }
 
-    redirect()
-    {
-        this.router.navigate(['/home/dashboard/superadmin'])
-    }
-
     showClearCacheBox() {
         this.confirmationService.confirm({
             header: 'Close Brower',
@@ -92,13 +87,14 @@ export class LoginComponent implements OnInit {
         if (this.globalService.getLoggedInUser() && this.globalService.getJwtToken()) {
 
             const user = this.globalService.getLoggedInUser();
-            if (user['accesscontrol'] == Role.SuperAdmin) {
-                this.router.navigate(["home/superadmin/dashboard"]);
-            }
-            else if (user['accesscontrol'] == Role.Administrator) {
-                this.router.navigate(["home/admin"]);
 
-            }
+            this.navigate("home/dashboard/superadmin");
+            // if (user['accesscontrol'] == Role.SuperAdmin) {
+            //     this.router.navigate(["home/superadmin/dashboard"]);
+            // }
+            // else if (user['accesscontrol'] == Role.Administrator) {
+            //     this.router.navigate(["home/admin"]);
+            // }
         }
         else {
             this.globalService.clearUser();
@@ -143,7 +139,7 @@ export class LoginComponent implements OnInit {
                 this.logginDisable = true;
                 this.isLoading = true;
                 let login_data = {
-                    authType: Role.AuthType,
+                    // authType: Role.AuthType,
                     username: this.loginForm.value.username,
                     password: this.loginForm.value.password
                 };
@@ -156,21 +152,18 @@ export class LoginComponent implements OnInit {
                         if (res['result']) {
                             let User = res['result'];
 
+                            this.globalService.storeUserDataCookie(User);
                             this.globalService.setLoggedInUser(User);
                             this.globalService.setJwtToken(User['token']);
 
-                            if (User['accesscontrol'] == Role.SuperAdmin) {
-                                this.navigate("home/superadmin/dashboard");
-                            }
-                            else if (User['accesscontrol'] == Role.Administrator) {
-                                this.navigate("home/admin/dashboard");
-                            }
-
+                            this.navigate("home/dashboard/superadmin");
                         }
+
+                        this.dialog.warningDialog(res.result)
                     }, error: (err) => {
                         this.logginDisable = false;
                         this.isLoading = false;
-                        // this.dialog.toastAlert(err['error']['message'])
+                        this.dialog.warningDialog(err['error']['message'])
                     }
                 })
 

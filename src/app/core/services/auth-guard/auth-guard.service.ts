@@ -27,13 +27,13 @@ export class AuthGuardService {
       }
 
       // Check if user's role matches the required role for the route
-      const requiredRole = route.data.role;
-      const userRole = user['accesscontrol'];
-      if (userRole !== requiredRole) {
-        // If roles don't match, redirect to unauthorized page or show an error message
-        this.router.navigate(['/session-loading']);
-        return false;
-      }
+      // const requiredRole = route.data.role;
+      // const userRole = user['accesscontrol'];
+      // if (userRole !== requiredRole) {
+      //   // If roles don't match, redirect to unauthorized page or show an error message
+      //   this.router.navigate(['/session-loading']);
+      //   return false;
+      // }
 
       return true;
     }

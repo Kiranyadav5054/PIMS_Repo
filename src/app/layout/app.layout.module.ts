@@ -31,6 +31,7 @@ import { DialogModule } from 'primeng/dialog';
 import { ToastModule } from 'primeng/toast';
 import { SharedModule } from '../core/modules/shared/shared.module';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ConfirmationService } from 'primeng/api';
 
 
 @NgModule({
@@ -70,6 +71,6 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
         ProgressSpinnerModule
 
     ],
- 
+    // providers:[ConfirmationService],
 })
 export class AppLayoutModule { }
