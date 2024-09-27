@@ -1,6 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
+import { APIConstant } from 'src/app/core/constants/api.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
@@ -21,7 +22,7 @@ export class LocationManagementComponent implements OnInit{
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Location Name',def:''}, {label:'Location Description',def:''}, {label:'Status',def:'isActive'},{label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Location Name',def:''}, {label:'Location Description',def:''}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
 
   dataSource: any
   loading = false;
@@ -53,7 +54,7 @@ export class LocationManagementComponent implements OnInit{
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-     
+      isActive: [false, [Validators.nullValidator]]
     });
   }
 
@@ -76,9 +77,9 @@ export class LocationManagementComponent implements OnInit{
   getLocation() {
     try {
       this.loading = true;
-      this.httpService.getCall("").subscribe(res => {
+      this.httpService.getCall(APIConstant.getLocations).subscribe(res => {
 
-        let resultData = res['result'];
+        let resultData = res['result']['rows'];
         this.loading = false;
 
         resultData.map((item) => {
@@ -97,14 +98,13 @@ export class LocationManagementComponent implements OnInit{
   }
 
   prepareFormEdit(editRow) {
-    this.editableId = editRow.id;
+    // console.log('editRow',editRow)
+    this.editableId = editRow.location_id;
 
     this.registartionForm.setValue({
-      // firstName: editRow.firstname,
-      // lastName: editRow.lastname,
-      // phoneNumber: editRow.contact,
-      //email: editRow.emailid,
-      // password: ""
+      locationName: editRow.location_name,
+      locationDescription: editRow.description,
+      isActive: editRow.is_active == 1 ? true : false
     })
 
   }
@@ -120,12 +120,58 @@ export class LocationManagementComponent implements OnInit{
 
   addLocation()
   {
+    console.log('add location called')
+    try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload = {
+          "locationName": this.registartionForm.value.locationName,
+          "description": this.registartionForm.value.locationDescription,
+          "isActive": this.registartionForm.value.isActive
+        }
+
+        this.httpService.postMethod(APIConstant.addLocation, payload).subscribe(response => {
+          this.registartionForm.reset();
+          this.getLocation();
+          this.dialog.successDialog("Location Added Successfully.")
+        }, err => {
+          console.log("Add Location API error ", err);
+
+        })
+      }
+
+    }
+    catch (err) {
+      console.log("Add Location Error ", err);
+    }
 
   }
 
   editLocation()
   {
+    try {
+      let payload = {
+        "locationId": this.editableId,
+        "locationName": this.registartionForm.value.locationName,
+        "description": this.registartionForm.value.locationDescription,
+        "isActive": this.registartionForm.value.isActive
+      }
 
+      this.httpService.putMethod(APIConstant.updateLocation, payload).subscribe(response => {
+        this.editableId = null;
+        this.registartionForm.reset();
+        this.getLocation();
+        this.dialog.successDialog("Location Updated Successfully.")
+
+      }, err => {
+        console.log("edit Location API error ", err);
+
+      })
+    }
+    catch (err) {
+      console.log("edit Location Error ", err);
+
+    }
   }
 
 }

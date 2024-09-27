@@ -23,7 +23,10 @@ export class APIConstant {
   public static addUsers = 'api/v1/user/createUser';
   public static updateUsers = 'api/v1/user/updateUser';
 
-
+  //Locations
+  public static getLocations = 'api/v1/location/getAllLocations';
+  public static addLocation = 'api/v1/location/addLocation';
+  public static updateLocation = 'api/v1/location/updateLocation';
 
   
 } //end of 'api' block
