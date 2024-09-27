@@ -16,12 +16,28 @@ export class APIConstant {
   public static getRole = 'api/v1/user/getAllRoles';
   public static addRole = 'api/v1/user/addRole';
   public static updateRole = 'api/v1/user/updateRole';
+  public static deleteRole = 'api/v1/user/deleteRole';
 
 
   //Users
   public static getUsers = 'api/v1/user/getAllUsers';
   public static addUsers = 'api/v1/user/createUser';
   public static updateUsers = 'api/v1/user/updateUser';
+  public static deleteUser = 'api/v1/user/deleteUser';
+
+  //Plant
+  public static getPlants = 'api/v1/plant/getAllPlants';
+  public static addPlant = 'api/v1/plant/createPlant';
+  public static updatePlant = 'api/v1/plant/updatePlant';
+  public static deletePlant = 'api/v1/plant/deletePlant';
+
+  public static getPlantsMapping = 'api/v1/plantUserMapping/getAllPlantUserMapping';
+  public static addPlantMapping = 'api/v1/plantUserMapping/createPlantUserMapping';
+  public static updatePlantMapping = 'api/v1/plantUserMapping/updatePlantUserMapping';
+  public static deletePlantMapping= 'api/v1/plantUserMapping/deletePlantUserMapping';
+
+  //Location
+  public static getLocation = 'api/v1/location/getAllLocations';
 
   //Locations
   public static getLocations = 'api/v1/location/getAllLocations';

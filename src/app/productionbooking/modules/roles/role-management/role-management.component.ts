@@ -65,7 +65,7 @@ export class RoleManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      isActive: [false, [Validators.nullValidator]]
+      isActive: [true , [Validators.nullValidator]]
 
     });
   }
@@ -118,6 +118,7 @@ export class RoleManagementComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
+    this.addFormVisible = true;
     this.editableId = editRow.role_id;
 
 
@@ -187,6 +188,34 @@ export class RoleManagementComponent implements OnInit {
     }
     catch (err) {
       console.log("edit Role Error ", err);
+
+    }
+  }
+
+
+  deleteConfirm(item) {
+    this.dialog.confirmDialog("Confirm", "You want to delete this role", () => {
+      this.delete(item);
+    });
+  }
+
+  delete(item) {
+    try {
+      let payload = {
+        "roleId": item.role_id,
+      }
+
+      this.httpService.deleteMethod(APIConstant.deleteRole, payload).subscribe(response => {
+        this.getRoles();
+        this.dialog.successDialog("Role Deleted Successfully.")
+
+      }, err => {
+        console.log("delete API error ", err);
+
+      })
+    }
+    catch (err) {
+      console.log("delete Error ", err);
 
     }
   }
