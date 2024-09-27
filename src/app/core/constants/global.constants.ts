@@ -3,5 +3,11 @@ export enum GlobalConstants {
     appVersion = "v1",
     formFieldMissing = "Please check required parameters are missing",
     
+    somethingWentWrong = "Oops, Something went wrong.",
+    apiError = "API Error",
+    functionError = "Function Error",
+    addSuccess = "Data added successfully!",
+    editSuccess = "Data edited successfully!",
+    deleteSuccess = "Data deleted successfully!",
 
 } //end of 'GlobalConstants' class
