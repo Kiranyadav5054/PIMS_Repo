@@ -52,24 +52,19 @@
                         <!-- Error Code END -->
                     </div>
 
-
                     <div class="field col-4 md:col-2">
                         <button pButton pRipple type="button" label="Save" icon="pi pi-save"
                             (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
                             <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                         </button>
                     </div>
-
-
                 </div>
-
             </form>
         </div>
     </div>
 
     <div class="col-12 pt-0">
         <div class="card">
-
             <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true"
                 [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
                 [paginator]="true" [globalFilterFields]="['id','orgname','displayname','isActive']"
@@ -103,20 +98,23 @@
                             {{i+1}}
                         </td>
                         <td>
-                            {{data.orgname}}
+                            {{data.location_name}}
                         </td>
 
                         <td>
-                            {{data.displayname}}
+                            {{data.description}}
                         </td>
 
                         <td>
-                            <p-tag severity="success" value="Active" *ngIf="data.isActive == true"></p-tag>
-                            <p-tag severity="danger" value="In Active" *ngIf="data.isActive != true"></p-tag>
+                            <p-tag severity="success" value="Active" *ngIf="data.is_active == true"></p-tag>
+                            <p-tag severity="danger" value="In Active" *ngIf="data.is_active != true"></p-tag>
                         </td>
 
                         <td class="align-items-center">
-                            <i class="pi pi-ellipsis-v" style="font-size: 1rem"></i>
+                            <!-- <i class="pi pi-ellipsis-v" style="font-size: 1rem"></i> -->
+                            <i class="pi pi-pencil" style="font-size: 1rem" (click)="prepareFormEdit(data)"></i>
+                            <i class="pi pi-trash" style="font-size: 1rem;margin-left:4px;"
+                                (click)="prepareFormEdit(data)"></i>
                         </td>
                     </tr>
 

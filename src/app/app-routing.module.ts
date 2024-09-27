@@ -16,7 +16,8 @@ import { Role } from './core/constants/role.constant';
                     { path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule),canActivate: [AuthGuardService] },
                     { path: 'user', loadChildren: () => import('./productionbooking/modules/user/user.module').then(m => m.UserModule),canActivate: [AuthGuardService] },
                     { path: 'location', loadChildren: () => import('./productionbooking/modules/location/location.module').then(m => m.LocationModule),canActivate: [AuthGuardService] },
-                    { path: 'plant', loadChildren: () => import('./productionbooking/modules/plants/plants.module').then(m => m.PlantsModule),canActivate: [AuthGuardService] }
+                    { path: 'plant', loadChildren: () => import('./productionbooking/modules/plants/plants.module').then(m => m.PlantsModule),canActivate: [AuthGuardService] },
+                    { path: 'unit', loadChildren: () => import('./productionbooking/modules/unit/unit.module').then(m => m.UnitModule),canActivate: [AuthGuardService] }
                 ]
             },
             { path: '**', redirectTo: '/notfound' },
