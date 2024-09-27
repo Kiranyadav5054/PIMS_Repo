@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
 import { APIConstant } from 'src/app/core/constants/api.constants';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
@@ -174,16 +175,16 @@ export class UserManagementComponent implements OnInit {
         this.httpService.postMethod(APIConstant.addUsers, payload).subscribe(response => {
           this.registartionForm.reset();
           this.getUsers();
-          this.dialog.successDialog("User Added Successfully.")
+          this.dialog.successDialog(GlobalConstants.addSuccess);
         }, err => {
-          console.log("Add User API error ", err);
-          this.dialog.warningDialog("Oops! Something went wrong.")
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         });
       }
 
     }
     catch (err) {
-      console.log("Add User Error ", err);
+      console.log(GlobalConstants.functionError, err);
     }
   }
 
@@ -206,13 +207,40 @@ export class UserManagementComponent implements OnInit {
       this.editableId = null;
       this.registartionForm.reset();
       this.getUsers();
-      this.dialog.successDialog("User Edited Successfully.")
+      this.dialog.successDialog(GlobalConstants.editSuccess)
     }, err => {
       this.dialog.warningDialog("Oops! Something went wrong.")
-
-      console.log("Add User API error ", err);
+      console.log(GlobalConstants.apiError, err);
 
     })
+  }
+
+  deleteConfirm(item) {
+    this.dialog.confirmDialog("Confirm", "You want to delete this user", () => {
+      this.delete(item);
+    });
+  }
+
+  delete(item) {
+    try {
+      let payload = {
+        "userId": item.user_id,
+      }
+
+      this.httpService.deleteMethod(APIConstant.deleteUser, payload).subscribe(response => {
+        this.getUsers();
+        this.dialog.successDialog(GlobalConstants.deleteSuccess);
+
+      }, err => {
+        this.dialog.successDialog(GlobalConstants.somethingWentWrong);
+        console.log(GlobalConstants.apiError, err);
+
+      })
+    }
+    catch (err) {
+      console.log(GlobalConstants.functionError, err);
+
+    }
   }
 
 }

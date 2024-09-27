@@ -13,6 +13,8 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TabComponent } from './tab/tab.component';
 import { TabViewModule } from 'primeng/tabview';
+import { CheckboxModule } from 'primeng/checkbox';
+import { DropdownModule } from 'primeng/dropdown';
 
 
 @NgModule({
@@ -32,7 +34,9 @@ import { TabViewModule } from 'primeng/tabview';
     TagModule,
     ButtonModule,
     InputTextModule,
-    TabViewModule
+    TabViewModule,
+    CheckboxModule,
+    DropdownModule
   ]
 })
 export class PlantsModule { }

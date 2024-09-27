@@ -1,6 +1,8 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
+import { APIConstant } from 'src/app/core/constants/api.constants';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
@@ -18,15 +20,30 @@ export class PlantManagementComponent implements OnInit {
   isLoading = false;
   buttonDisable = false;
 
+  filterColumn: any;
+
+  locationList: any;
+
 
   // ---------Table Content---------------
   displayedColumns = [
-    { label: 'No', def: 'no' }, { label: 'Plant Code', def: '' }, 
-    { label: 'Plant Name', def: '' }, { label: 'Location', def: '' }, { label: 'Latitude', def: '' }, 
-    { label: 'Longitude', def: '' },{ label: 'Action', def: 'action' }];
+    { label: 'No', def: 'no' },
+    { label: 'Plant Name', def: 'plant_name' },
+    { label: 'Plant Code', def: 'plant_code' },
+    { label: 'Display Name', def: 'display_name' },
+    { label: 'Business Unit Code', def: 'business_unit_code' },
+    { label: 'Location', def: 'location_id' },
+    { label: 'Latitude', def: 'latitude' },
+    { label: 'Longitude', def: 'longitude' },
+    { label: 'Status', def: 'status' },
+    { label: 'Action', def: 'action' }
+  ];
+
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+
+  addFormVisible = false;
 
 
   constructor(private fb: FormBuilder,
@@ -36,42 +53,50 @@ export class PlantManagementComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.getRoles();
+    this.getData();
+    this.getLocations();
     this.initForm();
+
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
   }
 
   initForm() {
     this.registartionForm = this.fb.group({
-      plantCode: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
-      ]],
       plantName: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      plantLocation: ['', [
+      plantCode: ['', [
+        Validators.required,
+        Validators.maxLength(32),
+        Validators.minLength(2),
+      ]],
+      displayName: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
+      ]],
+      businessUnitCode: ['', [
+        Validators.required,
+        Validators.maxLength(32),
+        Validators.minLength(2),
+        UsernameValidator.noWhitespaceValidator
+      ]],
+      locationId: ['', [
+        Validators.required
       ]],
       latitude: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.required
       ]],
       longitude: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.required
       ]],
+      isActive: [true, [Validators.nullValidator]]
 
     });
   }
@@ -89,25 +114,36 @@ export class PlantManagementComponent implements OnInit {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
 
   // ----------------------------NetworkCall------------------------
 
-  getRoles() {
+  getLocations() {
     try {
-      this.loading = true;
-      this.httpService.getCall("").subscribe(res => {
+      this.httpService.getCall(APIConstant.getLocation).subscribe(res => {
 
-        let resultData = res['result'];
-        this.loading = false;
+        let resultData = res['result']['rows'];
+        this.locationList = resultData;
 
-        resultData.map((item) => {
-          item.status = item.isActive == true ? 'Active' : 'In Active';
-        });
+      }, err => {
+      });
+    }
+    catch (err) {
+
+    }
+  }
+
+  getData() {
+    try {
+      this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
+
+        let resultData = res['result']['rows'];
 
         this.dataSource = resultData;
 
       }, err => {
-        this.loading = false;
       });
     }
     catch (err) {
@@ -116,28 +152,115 @@ export class PlantManagementComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
-    this.editableId = editRow.id;
+    this.addFormVisible = true;
+    this.editableId = editRow.plant_id;
+
 
     this.registartionForm.setValue({
-     
+      plantName: editRow.plant_name,
+      plantCode: editRow.plant_code,
+      displayName: editRow.display_name,
+      businessUnitCode: editRow.business_unit_code,
+      locationId: editRow.location_id,
+      latitude: editRow.latitude,
+      longitude: editRow.longitude,
+      isActive: editRow.is_active == 1 ? true : false
     })
 
   }
   addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
-      this.addUser();
+      this.addData();
     }
     else {
-      this.editUser();
+      this.editData();
     }
   }
 
-  addUser() {
+  addData() {
+    try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload = {
+          "plantName": this.registartionForm.value.plantName,
+          "plantCode": this.registartionForm.value.plantCode,
+          "displayName": this.registartionForm.value.displayName,
+          "businessUnitCode": this.registartionForm.value.businessUnitCode,
+          "locationId": this.registartionForm.value.locationId,
+          "latitude": this.registartionForm.value.latitude,
+          "longitude": this.registartionForm.value.longitude,
+          "isActive": this.registartionForm.value.isActive,
 
+        }
+
+        this.httpService.postMethod(APIConstant.addPlant, payload).subscribe(response => {
+          this.registartionForm.reset();
+          this.getData();
+          this.dialog.successDialog(GlobalConstants.addSuccess);
+        }, err => {
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        });
+      }
+
+    }
+    catch (err) {
+      console.log(GlobalConstants.functionError, err);
+    }
   }
 
-  editUser() {
+  editData() {
+    let payload = {
+      "plantId": this.editableId,
+      "plantName": this.registartionForm.value.plantName,
+      "plantCode": this.registartionForm.value.plantCode,
+      "displayName": this.registartionForm.value.displayName,
+      "businessUnitCode": this.registartionForm.value.businessUnitCode,
+      "locationId": this.registartionForm.value.locationId,
+      "latitude": this.registartionForm.value.latitude,
+      "longitude": this.registartionForm.value.longitude,
+      "isActive": this.registartionForm.value.isActive,
 
+    }
+
+    this.httpService.putMethod(APIConstant.updatePlant, payload).subscribe(response => {
+      this.editableId = null;
+      this.registartionForm.reset();
+      this.getData();
+      this.dialog.successDialog(GlobalConstants.editSuccess)
+    }, err => {
+      this.dialog.warningDialog("Oops! Something went wrong.")
+      console.log(GlobalConstants.apiError, err);
+
+    })
+  }
+
+  deleteConfirm(item) {
+    this.dialog.confirmDialog("Confirm", "You want to delete this plant", () => {
+      this.delete(item);
+    });
+  }
+
+  delete(item) {
+    try {
+      let payload = {
+        "plantId": item.plant_id,
+      }
+
+      this.httpService.deleteMethod(APIConstant.deletePlant, payload).subscribe(response => {
+        this.getData();
+        this.dialog.successDialog(GlobalConstants.deleteSuccess);
+
+      }, err => {
+        this.dialog.successDialog(GlobalConstants.somethingWentWrong);
+        console.log(GlobalConstants.apiError, err);
+
+      })
+    }
+    catch (err) {
+      console.log(GlobalConstants.functionError, err);
+
+    }
   }
 
 }

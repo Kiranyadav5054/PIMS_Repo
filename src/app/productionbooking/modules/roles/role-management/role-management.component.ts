@@ -191,4 +191,32 @@ export class RoleManagementComponent implements OnInit {
     }
   }
 
+
+  deleteConfirm(item) {
+    this.dialog.confirmDialog("Confirm", "You want to delete this role", () => {
+      this.delete(item);
+    });
+  }
+
+  delete(item) {
+    try {
+      let payload = {
+        "roleId": item.role_id,
+      }
+
+      this.httpService.deleteMethod(APIConstant.deleteRole, payload).subscribe(response => {
+        this.getRoles();
+        this.dialog.successDialog("Role Deleted Successfully.")
+
+      }, err => {
+        console.log("delete API error ", err);
+
+      })
+    }
+    catch (err) {
+      console.log("delete Error ", err);
+
+    }
+  }
+
 }
