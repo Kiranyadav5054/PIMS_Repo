@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MenuItem } from 'primeng/api';
 import { Table } from 'primeng/table';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
@@ -11,7 +12,7 @@ import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
   templateUrl: './role-management.component.html',
   styleUrl: './role-management.component.scss'
 })
-export class RoleManagementComponent implements OnInit{
+export class RoleManagementComponent implements OnInit {
 
   registartionForm: FormGroup;
 
@@ -22,12 +23,15 @@ export class RoleManagementComponent implements OnInit{
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Role Name',def:''}, {label:'Role Description',def:''}, {label:'Status',def:'isActive'},{label:'Action',def:'action'} ];
-
+  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Role Name', def: 'role_name' }, { label: 'Role Description', def: 'description' }, { label: 'Status', def: 'is_active' }, { label: 'Action', def: 'action' }];
+  filterColumn: any;
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
+  actionMenu !: MenuItem[];
+
+  addFormVisible = false;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -38,6 +42,13 @@ export class RoleManagementComponent implements OnInit{
   ngOnInit(): void {
     this.getRoles();
     this.initForm();
+
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
+
+    console.log("Filter Column", this.filterColumn);
+
   }
 
   initForm() {
@@ -54,7 +65,8 @@ export class RoleManagementComponent implements OnInit{
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-     
+      isActive: [false, [Validators.nullValidator]]
+
     });
   }
 
@@ -62,7 +74,7 @@ export class RoleManagementComponent implements OnInit{
     return this.registartionForm.controls;
   }
 
-  clear(table: Table){
+  clear(table: Table) {
     table.clear();
     this.filter.nativeElement.value = '';
   }
@@ -71,25 +83,33 @@ export class RoleManagementComponent implements OnInit{
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
+  getMenu(itemData) {
+    this.actionMenu = [{ label: 'Edit', icon: 'fa-plus', command: e => this.prepareFormEdit(itemData) }];
+  }
+
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
+
 
   // ----------------------------NetworkCall------------------------
 
   getRoles() {
     try {
       this.loading = true;
-      this.httpService.getCall("").subscribe(res => {
+      this.httpService.getCall(APIConstant.getRole).subscribe(res => {
 
-        let resultData = res['result'];
+        let resultData = res['result']['rows'];
         this.loading = false;
 
         resultData.map((item) => {
-          item.status = item.isActive == true ? 'Active' : 'In Active';
+          item.status = item.is_active == 1 ? 'Active' : 'In Active';
         });
 
         this.dataSource = resultData;
 
       }, err => {
-        this.loading=false;
+        this.loading = false;
       });
     }
     catch (err) {
@@ -98,19 +118,18 @@ export class RoleManagementComponent implements OnInit{
   }
 
   prepareFormEdit(editRow) {
-    this.editableId = editRow.id;
+    this.editableId = editRow.role_id;
+
 
     this.registartionForm.setValue({
-      // firstName: editRow.firstname,
-      // lastName: editRow.lastname,
-      // phoneNumber: editRow.contact,
-      //email: editRow.emailid,
-      // password: ""
+      roleName: editRow.role_name,
+      roleDescription: editRow.description,
+      isActive: editRow.is_active == 1 ? true : false
     })
 
   }
-  addEditOperation()
-  {
+
+  addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
       this.addRole();
     }
@@ -119,45 +138,56 @@ export class RoleManagementComponent implements OnInit{
     }
   }
 
-  addRole()
-  {
-    try
-    {
-      let payload = {
-        // Add Data
+  addRole() {
+    try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload = {
+          "roleName": this.registartionForm.value.roleName,
+          "description": this.registartionForm.value.roleDescription,
+          "isActive": this.registartionForm.value.isActive
+        }
+
+        this.httpService.postMethod(APIConstant.addRole, payload).subscribe(response => {
+          this.registartionForm.reset();
+          this.getRoles();
+          this.dialog.successDialog("Role Added Successfully.")
+        }, err => {
+          console.log("Add role API error ", err);
+
+        })
       }
 
-      this.httpService.postMethod(APIConstant,payload).subscribe(response=>{
-
-      },err=>{
-        console.log("Add role API error " , err);
-        
-      })
     }
-    catch(err){
-      console.log("Add Role Error " , err);
-      
+    catch (err) {
+      console.log("Add Role Error ", err);
+
     }
   }
 
-  editRole()
-  {
-    try
-    {
+  editRole() {
+    try {
       let payload = {
-        // Add Data
+        "roleId": this.editableId,
+        "roleName": this.registartionForm.value.roleName,
+        "description": this.registartionForm.value.roleDescription,
+        "isActive": this.registartionForm.value.isActive
       }
 
-      this.httpService.postMethod(APIConstant,payload).subscribe(response=>{
+      this.httpService.putMethod(APIConstant.updateRole, payload).subscribe(response => {
+        this.editableId = null;
+        this.registartionForm.reset();
+        this.getRoles();
+        this.dialog.successDialog("Role Updated Successfully.")
 
-      },err=>{
-        console.log("edit role API error " , err);
-        
+      }, err => {
+        console.log("edit role API error ", err);
+
       })
     }
-    catch(err){
-      console.log("edit Role Error " , err);
-      
+    catch (err) {
+      console.log("edit Role Error ", err);
+
     }
   }
 

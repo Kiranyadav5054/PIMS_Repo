@@ -56,6 +56,8 @@ export class AppComponent implements OnInit {
         if (this.globalService.getLoggedInUser() && this.globalService.getJwtToken()) {
 
             const user = this.globalService.getLoggedInUser();
+
+            this.router.navigate(["home/dashboard/superadmin"]);
         }
         else {
             this.globalService.removeJwtToken();

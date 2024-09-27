@@ -34,7 +34,7 @@ export class LayoutService {
         theme: 'mdc-light-indigo',
         // colorScheme: 'light',
         // theme: 'lara-light-indigo',
-        scale: 10,
+        scale: 12,
     };
 
     config = signal<AppConfig>(this._config);

@@ -8,6 +8,7 @@ import { ConfirmationService } from 'primeng/api';
 import { first } from 'rxjs';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { Role } from 'src/app/core/constants/role.constant';
+import { Routes } from 'src/app/core/constants/routes.constant';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
@@ -64,11 +65,6 @@ export class LoginComponent implements OnInit {
        
     }
 
-    redirect()
-    {
-        this.router.navigate(['/home/dashboard/superadmin'])
-    }
-
     showClearCacheBox() {
         this.confirmationService.confirm({
             header: 'Close Brower',
@@ -92,19 +88,20 @@ export class LoginComponent implements OnInit {
         if (this.globalService.getLoggedInUser() && this.globalService.getJwtToken()) {
 
             const user = this.globalService.getLoggedInUser();
-            if (user['accesscontrol'] == Role.SuperAdmin) {
-                this.router.navigate(["home/superadmin/dashboard"]);
-            }
-            else if (user['accesscontrol'] == Role.Administrator) {
-                this.router.navigate(["home/admin"]);
 
-            }
+            this.navigate(Routes.dashboard);
+            // if (user['accesscontrol'] == Role.SuperAdmin) {
+            //     this.router.navigate(["home/superadmin/dashboard"]);
+            // }
+            // else if (user['accesscontrol'] == Role.Administrator) {
+            //     this.router.navigate(["home/admin"]);
+            // }
         }
         else {
             this.globalService.clearUser();
             this.globalService.removeJwtToken();
             this.globalService.removeUser();
-            this.router.navigate(["auth"]);
+            this.router.navigate([Routes.auth]);
         }
     }
 
@@ -143,7 +140,7 @@ export class LoginComponent implements OnInit {
                 this.logginDisable = true;
                 this.isLoading = true;
                 let login_data = {
-                    authType: Role.AuthType,
+                    // authType: Role.AuthType,
                     username: this.loginForm.value.username,
                     password: this.loginForm.value.password
                 };
@@ -156,21 +153,18 @@ export class LoginComponent implements OnInit {
                         if (res['result']) {
                             let User = res['result'];
 
+                            this.globalService.storeUserDataCookie(User);
                             this.globalService.setLoggedInUser(User);
                             this.globalService.setJwtToken(User['token']);
 
-                            if (User['accesscontrol'] == Role.SuperAdmin) {
-                                this.navigate("home/superadmin/dashboard");
-                            }
-                            else if (User['accesscontrol'] == Role.Administrator) {
-                                this.navigate("home/admin/dashboard");
-                            }
-
+                            this.navigate(Routes.dashboard);
                         }
+
+                        this.dialog.warningDialog(res.result)
                     }, error: (err) => {
                         this.logginDisable = false;
                         this.isLoading = false;
-                        // this.dialog.toastAlert(err['error']['message'])
+                        this.dialog.warningDialog(err['error']['message'])
                     }
                 })
 

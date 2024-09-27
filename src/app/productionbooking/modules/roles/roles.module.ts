@@ -10,6 +10,8 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { MenuModule } from 'primeng/menu';
+import { CheckboxModule } from 'primeng/checkbox';
 
 
 @NgModule({
@@ -26,7 +28,10 @@ import { InputTextModule } from 'primeng/inputtext';
     TableModule,
     TagModule,
     ButtonModule,
-    InputTextModule
+    InputTextModule,
+    MenuModule,
+    CheckboxModule,
+    ToastModule
   ]
 })
 export class RolesModule { }

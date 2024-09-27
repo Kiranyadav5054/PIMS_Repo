@@ -9,8 +9,21 @@ export class APIConstant {
   public static baseUrlAuth = environment.authApiUrl;
 
   //Auth
-  public static login = 'auth-api/v1/login';
+  public static login = 'api/v1/auth/authJWT';
   public static logout = 'auth-api/v1/logout';
+
+  //Roles
+  public static getRole = 'api/v1/user/getAllRoles';
+  public static addRole = 'api/v1/user/addRole';
+  public static updateRole = 'api/v1/user/updateRole';
+
+
+  //Users
+  public static getUsers = 'api/v1/user/getAllUsers';
+  public static addUsers = 'api/v1/user/createUser';
+  public static updateUsers = 'api/v1/user/updateUser';
+
+
 
   
 } //end of 'api' block
