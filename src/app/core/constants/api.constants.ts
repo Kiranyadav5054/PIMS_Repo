@@ -28,5 +28,11 @@ export class APIConstant {
   public static addLocation = 'api/v1/location/addLocation';
   public static updateLocation = 'api/v1/location/updateLocation';
 
+  //Units
+  public static getUnits = 'api/v1/unit/getAllUnits';
+  public static addUnit = 'api/v1/unit/addUnit';
+  public static updateUnit = 'api/v1/unit/updateUnit';
+  public static deleteUnit = 'api/v1/unit/deleteUnit';
+
   
 } //end of 'api' block
