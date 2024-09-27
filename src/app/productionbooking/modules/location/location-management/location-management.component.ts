@@ -174,4 +174,31 @@ export class LocationManagementComponent implements OnInit{
     }
   }
 
+  deleteConfirm(item) {
+    this.dialog.confirmDialog("Confirm", "You want to delete this location", () => {
+      this.delete(item);
+    });
+  }
+
+  delete(item) {
+    try {
+      let payload = {
+        "locationId": item.location_id,
+      }
+
+      this.httpService.deleteMethod(APIConstant.deleteLocation, payload).subscribe(response => {
+        this.getLocation();
+        this.dialog.successDialog("Location Deleted Successfully.")
+
+      }, err => {
+        console.log("delete API error ", err);
+
+      })
+    }
+    catch (err) {
+      console.log("delete Error ", err);
+
+    }
+  }
+
 }
