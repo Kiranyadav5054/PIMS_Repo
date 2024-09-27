@@ -158,4 +158,30 @@ export class UnitManagementComponent {
 
     }
   }
+  deleteConfirm(item) {
+    this.dialog.confirmDialog("Confirm", "You want to delete this unit", () => {
+      this.delete(item);
+    });
+  }
+
+  delete(item) {
+    try {
+      let payload = {
+        "unitId": item.unit_id,
+      }
+
+      this.httpService.deleteMethod(APIConstant.deleteUnit, payload).subscribe(response => {
+        this.getUnits();
+        this.dialog.successDialog("Unit Deleted Successfully.")
+
+      }, err => {
+        console.log("delete API error ", err);
+
+      })
+    }
+    catch (err) {
+      console.log("delete Error ", err);
+
+    }
+  }
 }
