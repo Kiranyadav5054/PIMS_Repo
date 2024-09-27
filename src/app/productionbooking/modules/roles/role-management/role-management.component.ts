@@ -65,7 +65,7 @@ export class RoleManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      isActive: [false, [Validators.nullValidator]]
+      isActive: [true , [Validators.nullValidator]]
 
     });
   }
@@ -118,6 +118,7 @@ export class RoleManagementComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
+    this.addFormVisible = true;
     this.editableId = editRow.role_id;
 
 

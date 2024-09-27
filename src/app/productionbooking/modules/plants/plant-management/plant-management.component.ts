@@ -161,7 +161,7 @@ export class PlantManagementComponent implements OnInit {
       plantCode: editRow.plant_code,
       displayName: editRow.display_name,
       businessUnitCode: editRow.business_unit_code,
-      locationId: editRow.location_id,
+      locationId: editRow.fk_location_id,
       latitude: editRow.latitude,
       longitude: editRow.longitude,
       isActive: editRow.is_active == 1 ? true : false

@@ -1,3 +1,4 @@
+import { HttpParams } from '@angular/common/http';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
@@ -36,9 +37,8 @@ export class PlantMappingComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Name', def: 'plant_name' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'User Name', def: 'display_name' },
-    { label: 'User Email', def: 'business_unit_code' },
-    { label: 'User Plant Role', def: 'location_id' },
+    { label: 'User Email', def: 'email_id' },
+    { label: 'User Plant Role', def: 'role_name' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
   ];
@@ -126,7 +126,8 @@ export class PlantMappingComponent implements OnInit {
 
   getData() {
     try {
-      this.httpService.getCall(APIConstant.getPlantsMapping).subscribe(res => {
+
+      this.httpService.getCallByParams(APIConstant.getPlantsMapping, { plantId: this.plantIdForMappingList }).subscribe(res => {
         let resultData = res['result']['rows'];
         this.dataSource = resultData;
       }, err => {
@@ -139,13 +140,13 @@ export class PlantMappingComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
-    this.editableId = editRow.plant_id;
+    this.editableId = editRow.plant_user_mapping_id;
 
 
     this.registartionForm.setValue({
-      userId: editRow.plant_name,
-      plantId: editRow.plant_code,
-      roleId: editRow.display_name,
+      userId: editRow.fk_user_id,
+      plantId: editRow.fk_plant_id,
+      roleId: editRow.fk_role_id,
     })
 
   }
@@ -170,9 +171,18 @@ export class PlantMappingComponent implements OnInit {
         }
 
         this.httpService.postMethod(APIConstant.addPlantMapping, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getData();
-          this.dialog.successDialog(GlobalConstants.addSuccess);
+          if (response.result.message) {
+            this.dialog.warningDialog(response.result.message);
+          }
+          else {
+            this.registartionForm.reset();
+            this.dialog.successDialog(GlobalConstants.addSuccess);
+
+            if (this.plantIdForMappingList != undefined || this.plantIdForMappingList != '' || this.plantIdForMappingList != null) {
+              this.getData();
+            }
+          }
+
         }, err => {
           console.log(GlobalConstants.apiError, err);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
@@ -216,12 +226,15 @@ export class PlantMappingComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "plantUserMappingId": item.plant_id,
+        "plantUserMappingId": item.plant_user_mapping_id,
       }
 
       this.httpService.deleteMethod(APIConstant.deletePlantMapping, payload).subscribe(response => {
-        this.getData();
         this.dialog.successDialog(GlobalConstants.deleteSuccess);
+
+        if (this.plantIdForMappingList != undefined || this.plantIdForMappingList != '' || this.plantIdForMappingList != null) {
+          this.getData();
+        }
 
       }, err => {
         this.dialog.successDialog(GlobalConstants.somethingWentWrong);

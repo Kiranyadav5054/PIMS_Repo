@@ -73,7 +73,7 @@ export class UserManagementComponent implements OnInit {
       role: ['', [
         Validators.required
       ]],
-      isActive: [false, [Validators.nullValidator]]
+      isActive: [true, [Validators.nullValidator]]
 
     });
   }
@@ -136,7 +136,7 @@ export class UserManagementComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.user_id;
 
-
+    this.registartionForm.get('role')?.disable(); //This restrict Role to be updated
     this.registartionForm.setValue({
       firstName: editRow.first_name,
       lastName: editRow.last_name,
@@ -199,7 +199,7 @@ export class UserManagementComponent implements OnInit {
       "contactNo": this.registartionForm.value.roleDescription,
       "address": this.registartionForm.value.roleDescription,
       "isActive": this.registartionForm.value.isActive,
-      "roleId": this.registartionForm.value.role,
+      // "roleId": this.registartionForm.value.role,
 
     }
 
@@ -207,7 +207,8 @@ export class UserManagementComponent implements OnInit {
       this.editableId = null;
       this.registartionForm.reset();
       this.getUsers();
-      this.dialog.successDialog(GlobalConstants.editSuccess)
+      this.dialog.successDialog(GlobalConstants.editSuccess);
+      this.registartionForm.get('role')?.enable();  //This Enable the Role Filed
     }, err => {
       this.dialog.warningDialog("Oops! Something went wrong.")
       console.log(GlobalConstants.apiError, err);
