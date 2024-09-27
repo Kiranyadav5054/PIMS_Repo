@@ -109,8 +109,53 @@ export class UnitManagementComponent {
 
   addUnit(){
     console.log('Addunit called')
+    try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload = {
+          "unitName": this.registartionForm.value.unitName,
+          "isActive": this.registartionForm.value.isActive
+        }
+
+        this.httpService.postMethod(APIConstant.addUnit, payload).subscribe(response => {
+          this.registartionForm.reset();
+          this.getUnits();
+          this.dialog.successDialog("Unit Added Successfully.")
+        }, err => {
+          console.log("Add Unit API error ", err);
+
+        })
+      }
+
+    }
+    catch (err) {
+      console.log("Add Unit Error ", err);
+    }
+
   }
   editUnit(){
     console.log('editunit called')
+    try {
+      let payload = {
+        "unitId": this.editableId,
+        "unitName": this.registartionForm.value.unitName,
+        "isActive": this.registartionForm.value.isActive
+      }
+
+      this.httpService.putMethod(APIConstant.updateUnit, payload).subscribe(response => {
+        this.editableId = null;
+        this.registartionForm.reset();
+        this.getUnits();
+        this.dialog.successDialog("Unit Updated Successfully.")
+
+      }, err => {
+        console.log("edit Unit API error ", err);
+
+      })
+    }
+    catch (err) {
+      console.log("edit Unit Error ", err);
+
+    }
   }
 }
