@@ -77,7 +77,7 @@ export class LocationManagementComponent implements OnInit{
   getLocation() {
     try {
       this.loading = true;
-      this.httpService.getCall(APIConstant.getLocations).subscribe(res => {
+      this.httpService.getCall(APIConstant.getLocation).subscribe(res => {
 
         let resultData = res['result']['rows'];
         this.loading = false;
