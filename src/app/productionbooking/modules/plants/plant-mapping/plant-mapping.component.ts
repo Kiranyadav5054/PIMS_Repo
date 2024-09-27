@@ -47,7 +47,7 @@ export class PlantMappingComponent implements OnInit {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
-  addFormVisible = true;
+  addFormVisible = false;
 
 
   constructor(private fb: FormBuilder,
