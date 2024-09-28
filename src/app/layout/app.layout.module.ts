@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { InputTextModule } from 'primeng/inputtext';
 import { SidebarModule } from 'primeng/sidebar';
@@ -17,7 +16,6 @@ import { AppFooterComponent } from './app.footer.component';
 import { AppConfigModule } from './config/config.module';
 import { AppSidebarComponent } from "./app.sidebar.component";
 import { AppLayoutComponent } from "./app.layout.component";
-import { PrimengModule } from '../core/modules/primeng/primeng.module';
 import { TooltipModule } from 'primeng/tooltip';
 import { PickListModule } from 'primeng/picklist';
 import { MenuModule } from 'primeng/menu';
@@ -29,9 +27,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { DropdownModule } from 'primeng/dropdown';
 import { DialogModule } from 'primeng/dialog';
 import { ToastModule } from 'primeng/toast';
-import { SharedModule } from '../core/modules/shared/shared.module';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { ConfirmationService } from 'primeng/api';
 
 
 @NgModule({
@@ -67,10 +63,8 @@ import { ConfirmationService } from 'primeng/api';
         DialogModule,
         ToastModule,
         ButtonModule,
-        SharedModule,
         ProgressSpinnerModule
 
     ],
-    // providers:[ConfirmationService],
 })
 export class AppLayoutModule { }

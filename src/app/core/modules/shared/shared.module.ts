@@ -16,7 +16,6 @@ import { PrimengModule } from '../primeng/primeng.module';
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    PrimengModule,
     TranslateModule
   ],
   exports:[],
