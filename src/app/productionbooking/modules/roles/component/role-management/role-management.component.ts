@@ -4,8 +4,9 @@ import { MenuItem } from 'primeng/api';
 import { Table } from 'primeng/table';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
-import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
+import { RoleApiService } from '../../service/role-api.service';
+import { AddRole, DeleteRole, UpdateRole } from '../../model/role.model';
 
 @Component({
   selector: 'app-role-management',
@@ -34,8 +35,9 @@ export class RoleManagementComponent implements OnInit {
   addFormVisible = false;
 
   constructor(private fb: FormBuilder,
-    private httpService: HttpServiceService,
-    private dialog: DialogService
+    // private httpService: HttpServiceService,
+    private dialog: DialogService,
+    private roleAPI: RoleApiService
   ) { }
 
 
@@ -65,7 +67,7 @@ export class RoleManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      isActive: [true , [Validators.nullValidator]]
+      isActive: [true, [Validators.nullValidator]]
 
     });
   }
@@ -97,20 +99,22 @@ export class RoleManagementComponent implements OnInit {
   getRoles() {
     try {
       this.loading = true;
-      this.httpService.getCall(APIConstant.getRole).subscribe(res => {
 
-        let resultData = res['result']['rows'];
-        this.loading = false;
+      this.roleAPI.getAll().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.loading = false;
 
-        resultData.map((item) => {
-          item.status = item.is_active == 1 ? 'Active' : 'In Active';
-        });
+          resultData.map((item) => {
+            item.status = item.is_active == 1 ? 'Active' : 'In Active';
+          });
 
-        this.dataSource = resultData;
-
-      }, err => {
-        this.loading = false;
-      });
+          this.dataSource = resultData;
+        },
+        error: (error) => {
+          console.log('Failed to load API : ', error);
+        }
+      })
     }
     catch (err) {
 
@@ -143,19 +147,27 @@ export class RoleManagementComponent implements OnInit {
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
-        let payload = {
+        let payload: AddRole = {
           "roleName": this.registartionForm.value.roleName,
           "description": this.registartionForm.value.roleDescription,
           "isActive": this.registartionForm.value.isActive
         }
 
-        this.httpService.postMethod(APIConstant.addRole, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getRoles();
-          this.dialog.successDialog("Role Added Successfully.")
-        }, err => {
-          console.log("Add role API error ", err);
-
+        this.roleAPI.add(payload).subscribe({
+          next: (res: any) => {
+            this.registartionForm.reset();
+            this.getRoles();
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res?.result?.message)
+            }
+            else {
+              this.dialog.successDialog("Role Added Successfully.")
+            }
+          },
+          error: (err) => {
+            this.dialog.warningDialog("Role Added Successfully.")
+            console.log("Add role API error ", err);
+          },
         })
       }
 
@@ -168,22 +180,30 @@ export class RoleManagementComponent implements OnInit {
 
   editRole() {
     try {
-      let payload = {
+      let payload: UpdateRole = {
         "roleId": this.editableId,
         "roleName": this.registartionForm.value.roleName,
         "description": this.registartionForm.value.roleDescription,
         "isActive": this.registartionForm.value.isActive
       }
 
-      this.httpService.putMethod(APIConstant.updateRole, payload).subscribe(response => {
-        this.editableId = null;
-        this.registartionForm.reset();
-        this.getRoles();
-        this.dialog.successDialog("Role Updated Successfully.")
+      this.roleAPI.update(payload).subscribe({
+        next: (res: any) => {
 
-      }, err => {
-        console.log("edit role API error ", err);
+          this.editableId = null;
+          this.registartionForm.reset();
+          this.getRoles();
 
+          if (res?.result?.message) {
+            this.dialog.warningDialog(res?.result?.message)
+          }
+          else {
+            this.dialog.successDialog("Role Added Successfully.")
+          }
+        },
+        error: (err) => {
+
+        },
       })
     }
     catch (err) {
@@ -201,18 +221,19 @@ export class RoleManagementComponent implements OnInit {
 
   delete(item) {
     try {
-      let payload = {
+      let payload: DeleteRole = {
         "roleId": item.role_id,
       }
 
-      this.httpService.deleteMethod(APIConstant.deleteRole, payload).subscribe(response => {
-        this.getRoles();
-        this.dialog.successDialog("Role Deleted Successfully.")
-
-      }, err => {
-        console.log("delete API error ", err);
-
-      })
+      this.roleAPI.delete(payload).subscribe({
+        next: (res: any) => {
+          this.getRoles();
+          this.dialog.successDialog("Role Deleted Successfully.")
+        },
+        error: (err) => {
+          console.log("delete API error ", err);
+        },
+      });
     }
     catch (err) {
       console.log("delete Error ", err);
