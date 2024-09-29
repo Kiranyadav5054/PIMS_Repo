@@ -7,6 +7,7 @@ import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
 import { RoleApiService } from '../../service/role-api.service';
 import { AddRole, DeleteRole, UpdateRole } from '../../model/role.model';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 
 @Component({
   selector: 'app-role-management',
@@ -112,7 +113,8 @@ export class RoleManagementComponent implements OnInit {
           this.dataSource = resultData;
         },
         error: (error) => {
-          console.log('Failed to load API : ', error);
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         }
       })
     }
@@ -161,12 +163,12 @@ export class RoleManagementComponent implements OnInit {
               this.dialog.warningDialog(res?.result?.message)
             }
             else {
-              this.dialog.successDialog("Role Added Successfully.")
+              this.dialog.successDialog(GlobalConstants.addSuccess);
             }
           },
           error: (err) => {
-            this.dialog.warningDialog("Role Added Successfully.")
-            console.log("Add role API error ", err);
+            console.log(GlobalConstants.apiError, err);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
           },
         })
       }
@@ -198,11 +200,12 @@ export class RoleManagementComponent implements OnInit {
             this.dialog.warningDialog(res?.result?.message)
           }
           else {
-            this.dialog.successDialog("Role Added Successfully.")
+            this.dialog.successDialog(GlobalConstants.editSuccess)
           }
         },
         error: (err) => {
-
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         },
       })
     }
@@ -228,10 +231,11 @@ export class RoleManagementComponent implements OnInit {
       this.roleAPI.delete(payload).subscribe({
         next: (res: any) => {
           this.getRoles();
-          this.dialog.successDialog("Role Deleted Successfully.")
+          this.dialog.successDialog(GlobalConstants.deleteSuccess)
         },
         error: (err) => {
-          console.log("delete API error ", err);
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         },
       });
     }
