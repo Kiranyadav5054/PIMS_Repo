@@ -5,9 +5,9 @@
             <div class="flex justify-content-between flex-column sm:flex-row">
                 <h3>Role Configuration</h3>
                 <div>
-                    <div class="d-flex align-items-center">
+                    <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
                         <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
-                            style="font-size:16px;cursor: pointer;" (click)="formVisibleState()"></i>
+                            pTooltip="Add New Role" style="font-size:16px;cursor: pointer;"></i>
                         <span class="ml-2">Add New Role</span>
                     </div>
                 </div>
@@ -16,72 +16,76 @@
             </div>
 
 
-            <form [formGroup]="registartionForm" *ngIf="addFormVisible">
+            <p-dialog header="Add/Edit Role" [modal]="true" [(visible)]="addFormVisible"
+                (visibleChange)="handleClose()">
+                <form [formGroup]="registartionForm" *ngIf="addFormVisible">
 
-                <div class="p-fluid p-formgrid grid">
+                    <div class="p-fluid p-formgrid grid">
 
-                    <div class="field col-4 md:col-4">
-                        <label htmlFor="roleName">Role Name<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="roleName" id="roleName" placeholder="Enter Role Name"
-                            type="text" />
+                        <div class="field col-4 md:col-4">
+                            <label htmlFor="roleName">Role Name<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="roleName" id="roleName" placeholder="Enter Role Name"
+                                type="text" />
 
-                        <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('roleName').hasError('required') && registartionForm.get('roleName').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['roleName'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['roleName'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['roleName'].errors?.['pattern']">
-                            {{"validation.errormessage.pattern1" | translate}}
-                        </span>
-                        <!-- Error Code END -->
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('roleName').hasError('required') && registartionForm.get('roleName').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleName'].errors?.['minlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleName'].errors?.['maxlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleName'].errors?.['pattern']">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <!-- Error Code END -->
+                        </div>
+
+                        <div class="field col-4 md:col-4">
+                            <label htmlFor="roleDescription">Role Description<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="roleDescription" id="roleDescription"
+                                placeholder="Enter Display Name" type="text" />
+
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('roleDescription').hasError('required') && registartionForm.get('roleDescription').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['minlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['maxlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['pattern']">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <!-- Error Code END -->
+                        </div>
+
+                        <div class="field col-2 md:col-2">
+                            <label htmlFor="isActive">Active</label><br>
+                            <p-checkbox formControlName="isActive" variant="filled" [binary]="true" inputId="binary"
+                                id="isActive" />
+                        </div>
+
+
+                        <div class="field col-4 md:col-2">
+                            <button pButton pRipple type="button" label="Save" icon="pi pi-save"
+                                (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                                <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                            </button>
+                        </div>
+
+
                     </div>
 
-                    <div class="field col-4 md:col-4">
-                        <label htmlFor="roleDescription">Role Description<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="roleDescription" id="roleDescription"
-                            placeholder="Enter Display Name" type="text" />
+                </form>
+            </p-dialog>
 
-                        <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('roleDescription').hasError('required') && registartionForm.get('roleDescription').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['roleDescription'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['roleDescription'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['roleDescription'].errors?.['pattern']">
-                            {{"validation.errormessage.pattern1" | translate}}
-                        </span>
-                        <!-- Error Code END -->
-                    </div>
-
-                    <div class="field col-2 md:col-2">
-                        <label htmlFor="isActive">Active</label><br>
-                        <p-checkbox formControlName="isActive" variant="filled" [binary]="true" inputId="binary"
-                            id="isActive" />
-                    </div>
-
-
-                    <div class="field col-4 md:col-2">
-                        <button pButton pRipple type="button" label="Save" icon="pi pi-save"
-                            (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
-                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
-                        </button>
-                    </div>
-
-
-                </div>
-
-            </form>
         </div>
     </div>
 
@@ -108,7 +112,7 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th *ngFor="let header of displayedColumns">
-                            <div class="flex justify-content-center align-items-center">
+                            <div class="flex align-items-center">
                                 {{header.label}}
                                 <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
                                     display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
@@ -135,9 +139,9 @@
                         </td>
 
                         <td class="align-items-center">
-                            <i class="pi pi-pencil" style="font-size: 1rem" (click)="prepareFormEdit(data)"></i>
-                            <i class="pi pi-trash" style="font-size: 1rem;margin-left:4px;"
-                                (click)="deleteConfirm(data)"></i>
+                            <i class="pi pi-pencil table-icon-css"  pTooltip="Edit" (click)="prepareFormEdit(data)"></i>
+                            <i class="pi pi-trash table-icon-css table-icon-css-left-margin"
+                            pTooltip="Delete" (click)="deleteConfirm(data)"></i>
                         </td>
                     </tr>
 
