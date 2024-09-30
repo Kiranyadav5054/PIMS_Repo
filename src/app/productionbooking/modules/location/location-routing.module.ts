@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { LocationManagementComponent } from './location-management/location-management.component';
+import { LocationManagementComponent } from './component/location-management/location-management.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'manage', pathMatch: "full" },

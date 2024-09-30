@@ -36,13 +36,11 @@ export class APIConstant {
   public static updatePlantMapping = 'api/v1/plantUserMapping/updatePlantUserMapping';
   public static deletePlantMapping= 'api/v1/plantUserMapping/deletePlantUserMapping';
 
-  //Location
-  public static getLocation = 'api/v1/location/getAllLocations';
-
   //Locations
-  public static getLocations = 'api/v1/location/getAllLocations';
+  public static getLocation = 'api/v1/location/getAllLocations';
   public static addLocation = 'api/v1/location/addLocation';
   public static updateLocation = 'api/v1/location/updateLocation';
+  public static deleteLocation = 'api/v1/location/deleteLocation';
 
   //Units
   public static getUnits = 'api/v1/unit/getAllUnits';
