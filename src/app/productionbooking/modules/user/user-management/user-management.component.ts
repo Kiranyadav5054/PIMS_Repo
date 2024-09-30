@@ -179,9 +179,15 @@ export class UserManagementComponent implements OnInit {
         }
 
         this.httpService.postMethod(APIConstant.addUsers, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getUsers();
-          this.dialog.successDialog(GlobalConstants.addSuccess);
+          if (response?.result?.message) {
+            this.dialog.warningDialog(response?.result?.message)
+          }
+          else {
+            this.registartionForm.reset();
+            this.getUsers();
+            this.dialog.successDialog(GlobalConstants.addSuccess);
+          }
+          
         }, err => {
           console.log(GlobalConstants.apiError, err);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);

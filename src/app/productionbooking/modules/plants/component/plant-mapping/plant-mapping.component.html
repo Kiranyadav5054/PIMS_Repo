@@ -13,8 +13,7 @@
             </div>
         </div>
 
-        <p-dialog header="Add/Edit User" [modal]="true" [(visible)]="addFormVisible"
-            (visibleChange)="handleClose()">
+        <p-dialog header="Add/Edit User" [modal]="true" [(visible)]="addFormVisible" (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
 
                 <div class="p-fluid p-formgrid grid">
@@ -61,7 +60,7 @@
                         <!-- Error Code END -->
                     </div>
 
-                   
+
 
                     <div class="field col-4 md:col-2">
                         <button pButton pRipple type="button" label="Save" icon="pi pi-save"
