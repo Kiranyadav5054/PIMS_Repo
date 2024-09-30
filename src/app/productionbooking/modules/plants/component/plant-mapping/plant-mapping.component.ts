@@ -30,7 +30,7 @@ export class PlantMappingComponent implements OnInit {
   userList: any;
   plantList: any;
   roleList: any;
-  userRoleList:any
+  userRoleList: any
 
   plantIdForMappingList: any;
 
@@ -103,10 +103,10 @@ export class PlantMappingComponent implements OnInit {
     this.addFormVisible = this.addFormVisible == true ? false : true;
   }
 
-  handleRole(userId){
-    let selectedUser = this.userList.find(user=>user.user_id == userId);
-    
-    this.userRoleList = this.roleList.filter(item=>{
+  handleRole(userId) {
+    let selectedUser = this.userList.find(user => user.user_id == userId);
+
+    this.userRoleList = this.roleList.filter(item => {
       return item.role_id == selectedUser.fk_role_id
     })
   }
@@ -181,14 +181,16 @@ export class PlantMappingComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.plant_user_mapping_id;
 
+    this.handleRole(editRow.fk_user_id);
 
     this.registartionForm.setValue({
       userId: editRow.fk_user_id,
       plantId: editRow.fk_plant_id,
       roleId: editRow.fk_role_id,
-    })
-
+    });
+    
   }
+
   addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
       this.addData();
