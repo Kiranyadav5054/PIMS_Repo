@@ -2,7 +2,6 @@ import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { AppLayoutComponent } from "./layout/app.layout.component";
 import { AuthGuardService } from './core/services/auth-guard/auth-guard.service';
-import { Role } from './core/constants/role.constant';
 
 @NgModule({
     imports: [
