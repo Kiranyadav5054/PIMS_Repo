@@ -97,6 +97,11 @@ export class RoleManagementComponent implements OnInit {
 
   // ----------------------------NetworkCall------------------------
 
+  handleClose() {
+    this.editableId = null;
+    this.registartionForm.reset();
+  }
+
   getRoles() {
     try {
       this.loading = true;

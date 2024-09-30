@@ -120,6 +120,11 @@ export class PlantManagementComponent implements OnInit {
 
   // ----------------------------NetworkCall------------------------
 
+  handleClose() {
+    this.editableId = null;
+    this.registartionForm.reset();
+  }
+
   getLocations() {
     try {
       this.httpService.getCall(APIConstant.getLocation).subscribe(res => {

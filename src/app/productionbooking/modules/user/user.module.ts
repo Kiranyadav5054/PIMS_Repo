@@ -13,6 +13,8 @@ import { ToastModule } from 'primeng/toast';
 import { RolesRoutingModule } from '../roles/roles-routing.module';
 import { DropdownModule } from 'primeng/dropdown';
 import { CheckboxModule } from 'primeng/checkbox';
+import { TooltipModule } from 'primeng/tooltip';
+import { DialogModule } from 'primeng/dialog';
 
 
 @NgModule({
@@ -32,7 +34,9 @@ import { CheckboxModule } from 'primeng/checkbox';
     InputTextModule,
     DropdownModule,
     CheckboxModule,
-    ToastModule
+    ToastModule,
+    TooltipModule,
+    DialogModule
   ]
 })
 export class UserModule { }
