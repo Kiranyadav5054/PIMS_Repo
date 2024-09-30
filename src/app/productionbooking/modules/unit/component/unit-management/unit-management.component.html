@@ -75,7 +75,7 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th *ngFor="let header of displayedColumns">
-                            <div class="flex justify-content-center align-items-center">
+                            <div class="flex align-items-center">
                                 {{header.label}}
                                 <p-columnFilter type="text" field="updatedate" display="menu"
                                     placeholder="Search by {{header}}"></p-columnFilter>
