@@ -29,6 +29,7 @@ export class LocationManagementComponent implements OnInit{
 
   dataSource: any
   loading = false;
+  addFormVisible = false;
   @ViewChild('filter') filter!: ElementRef;
 
 
@@ -75,9 +76,16 @@ export class LocationManagementComponent implements OnInit{
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
 
   // ----------------------------NetworkCall------------------------
 
+  handleClose() {
+    this.editableId = null;
+    this.registartionForm.reset();
+  }
   getLocation() {
     try {
       this.loading = true;
@@ -104,6 +112,7 @@ export class LocationManagementComponent implements OnInit{
 
   prepareFormEdit(editRow) {
     // console.log('editRow',editRow)
+    this.addFormVisible = true;
     this.editableId = editRow.location_id;
 
     this.registartionForm.setValue({

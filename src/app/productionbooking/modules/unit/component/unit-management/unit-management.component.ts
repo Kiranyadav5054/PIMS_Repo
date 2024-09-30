@@ -26,6 +26,7 @@ export class UnitManagementComponent {
 
   dataSource: any
   loading = false;
+  addFormVisible = false;
   @ViewChild('filter') filter!: ElementRef;
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
@@ -62,9 +63,16 @@ export class UnitManagementComponent {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
 
   // ----------------------------NetworkCall------------------------
 
+  handleClose() {
+    this.editableId = null;
+    this.registartionForm.reset();
+  }
   getUnits() {
     try {
       this.loading = true;
@@ -90,6 +98,7 @@ export class UnitManagementComponent {
 
   prepareFormEdit(editRow) {
     // console.log('editRow',editRow)
+    this.addFormVisible = true;
     this.editableId = editRow.unit_id;
 
     this.registartionForm.setValue({
