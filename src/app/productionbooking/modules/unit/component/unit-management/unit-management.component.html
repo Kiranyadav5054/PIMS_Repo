@@ -2,12 +2,18 @@
     <p-toast></p-toast>
     <div class="col-12 pt-0 mt-3">
         <div class="card">
-            <h3>Add Unit</h3>
-
-            <form [formGroup]="registartionForm">
-
+            <div class="flex justify-content-between flex-column sm:flex-row">
+                <h3>Add Unit</h3>
+                <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
+                    <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
+                    pTooltip="Add New Unit" style="font-size:16px;cursor: pointer;"></i>
+                    <span class="ml-2">Add New Unit</span>
+                </div>
+            </div>
+            <p-dialog header="Add/Edit Unit" [modal]="true" [(visible)]="addFormVisible"
+            (visibleChange)="handleClose()">
+            <form [formGroup]="registartionForm" *ngIf="addFormVisible">
                 <div class="p-fluid p-formgrid grid">
-
                     <div class="field col-4 md:col-4">
                         <label htmlFor="unitName">Unit Name<span class="text-red"> *</span></label>
                         <input pInputText formControlName="unitName" id="unitName" placeholder="Enter Unit Name"
@@ -30,8 +36,12 @@
                         <!-- Error Code END -->
                     </div>
 
-                  
-                    <div class="field col-4 md:col-2">
+                    <div class="field col-2 md:col-2">
+                        <label htmlFor="isActive">Active</label><br>
+                        <p-checkbox formControlName="isActive" variant="filled" [binary]="true" inputId="binary"
+                            id="isActive" />
+                    </div>
+                    <div class="field col-4 md:col-3">
                         <button pButton pRipple type="button" label="Save" icon="pi pi-save"
                             (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
                             <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
@@ -39,6 +49,8 @@
                     </div>
                 </div>
             </form>
+            </p-dialog>
+          
         </div>
     </div>
 
@@ -86,9 +98,9 @@
 
                         <td class="align-items-center">
                             <!-- <i class="pi pi-ellipsis-v" style="font-size: 1rem"></i> -->
-                            <i class="pi pi-pencil" style="font-size: 1rem" (click)="prepareFormEdit(data)"></i>
-                            <i class="pi pi-trash" style="font-size: 1rem;margin-left:4px;"
-                                (click)="prepareFormEdit(data)"></i>
+                            <i class="pi pi-pencil table-icon-css" pTooltip="Edit" (click)="prepareFormEdit(data)"></i>
+                            <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
+                                (click)="deleteConfirm(data)"></i>
                         </td>
                     </tr>
 

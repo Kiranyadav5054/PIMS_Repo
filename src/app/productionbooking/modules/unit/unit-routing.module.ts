@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { UnitManagementComponent } from './unit-management/unit-management.component';
+import { UnitManagementComponent } from './component/unit-management/unit-management.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'manage', pathMatch: "full" },
