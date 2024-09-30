@@ -12,6 +12,7 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { DialogModule } from 'primeng/dialog';
 import { CheckboxModule } from 'primeng/checkbox';
+import { TooltipModule } from 'primeng/tooltip';
 
 
 @NgModule({
@@ -30,7 +31,8 @@ import { CheckboxModule } from 'primeng/checkbox';
     InputTextModule,
     TagModule,
     DialogModule,
-    CheckboxModule
+    CheckboxModule,
+    TooltipModule
   ]
 })
 export class UnitModule { }
