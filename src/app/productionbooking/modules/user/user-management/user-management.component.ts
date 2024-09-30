@@ -142,7 +142,7 @@ export class UserManagementComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.user_id;
 
-    this.registartionForm.get('role')?.disable(); //This restrict Role to be updated
+    // this.registartionForm.get('role')?.disable(); //This restrict Role to be updated
     this.registartionForm.setValue({
       firstName: editRow.first_name,
       lastName: editRow.last_name,
@@ -216,7 +216,7 @@ export class UserManagementComponent implements OnInit {
         "contactNo": this.registartionForm.value.roleDescription,
         "address": this.registartionForm.value.roleDescription,
         "isActive": this.registartionForm.value.isActive,
-        // "roleId": this.registartionForm.value.role,
+        "roleId": this.registartionForm.value.role,
 
       }
 

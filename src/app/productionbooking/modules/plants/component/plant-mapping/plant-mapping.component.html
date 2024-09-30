@@ -22,7 +22,7 @@
                         <label htmlFor="userId">Select User<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="userId" [options]="userList" optionLabel="email_id"
                             placeholder="Click to view" [filter]="true" filterBy="email_id" filterPlaceholder="Search"
-                            optionValue="user_id" appendTo="body"></p-dropdown>
+                            optionValue="user_id" appendTo="body" (onChange)="handleRole($event.value)"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -34,7 +34,7 @@
 
                     <div class="field col-4 md:col-4">
                         <label htmlFor="roleId">Select User Role<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="roleId" [options]="roleList" optionLabel="role_name"
+                        <p-dropdown formControlName="roleId" [options]="userRoleList" optionLabel="role_name"
                             placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
                             optionValue="role_id" appendTo="body"></p-dropdown>
 
