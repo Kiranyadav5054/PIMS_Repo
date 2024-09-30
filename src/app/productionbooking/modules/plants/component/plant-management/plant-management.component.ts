@@ -214,6 +214,9 @@ export class PlantManagementComponent implements OnInit {
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         });
       }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+      }
 
     }
     catch (err) {
@@ -222,29 +225,36 @@ export class PlantManagementComponent implements OnInit {
   }
 
   editData() {
-    let payload = {
-      "plantId": this.editableId,
-      "plantName": this.registartionForm.value.plantName,
-      "plantCode": this.registartionForm.value.plantCode,
-      "displayName": this.registartionForm.value.displayName,
-      // "businessUnitCode": this.registartionForm.value.businessUnitCode,
-      "locationId": this.registartionForm.value.locationId,
-      "latitude": this.registartionForm.value.latitude,
-      "longitude": this.registartionForm.value.longitude,
-      "isActive": this.registartionForm.value.isActive,
+    this.registartionForm.markAllAsTouched();
+    if (this.registartionForm.valid) {
+      let payload = {
+        "plantId": this.editableId,
+        "plantName": this.registartionForm.value.plantName,
+        "plantCode": this.registartionForm.value.plantCode,
+        "displayName": this.registartionForm.value.displayName,
+        // "businessUnitCode": this.registartionForm.value.businessUnitCode,
+        "locationId": this.registartionForm.value.locationId,
+        "latitude": this.registartionForm.value.latitude,
+        "longitude": this.registartionForm.value.longitude,
+        "isActive": this.registartionForm.value.isActive,
 
+      }
+
+      this.httpService.putMethod(APIConstant.updatePlant, payload).subscribe(response => {
+        this.editableId = null;
+        this.registartionForm.reset();
+        this.getData();
+        this.dialog.successDialog(GlobalConstants.editSuccess)
+      }, err => {
+        this.dialog.warningDialog("Oops! Something went wrong.")
+        console.log(GlobalConstants.apiError, err);
+
+      })
+    }
+    else {
+      this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
-    this.httpService.putMethod(APIConstant.updatePlant, payload).subscribe(response => {
-      this.editableId = null;
-      this.registartionForm.reset();
-      this.getData();
-      this.dialog.successDialog(GlobalConstants.editSuccess)
-    }, err => {
-      this.dialog.warningDialog("Oops! Something went wrong.")
-      console.log(GlobalConstants.apiError, err);
-
-    })
   }
 
   deleteConfirm(item) {

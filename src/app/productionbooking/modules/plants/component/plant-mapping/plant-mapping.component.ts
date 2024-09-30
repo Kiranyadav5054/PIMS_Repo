@@ -158,8 +158,8 @@ export class PlantMappingComponent implements OnInit {
           this.dataSource = resultData;
         },
         error: (error) => {
-         console.log(GlobalConstants.apiError, error);
-         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         }
       });
 
@@ -221,6 +221,9 @@ export class PlantMappingComponent implements OnInit {
           }
         });
       }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+      }
 
     }
     catch (err) {
@@ -229,27 +232,34 @@ export class PlantMappingComponent implements OnInit {
   }
 
   editData() {
-    let payload: UpdatePlantMapping = {
-      "plantUserMappingId": this.editableId,
-      "userId": this.registartionForm.value.userId,
-      "plantId": this.registartionForm.value.plantId,
-      "roleId": this.registartionForm.value.roleId,
-      "isActive": true
 
+    if (this.registartionForm.valid) {
+      let payload: UpdatePlantMapping = {
+        "plantUserMappingId": this.editableId,
+        "userId": this.registartionForm.value.userId,
+        "plantId": this.registartionForm.value.plantId,
+        "roleId": this.registartionForm.value.roleId,
+        "isActive": true
+
+      }
+
+      this.plantAPI.updatePlantMapping(payload).subscribe({
+        next: (res: any) => {
+          this.editableId = null;
+          this.registartionForm.reset();
+          this.getData();
+          this.dialog.successDialog(GlobalConstants.editSuccess)
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    else {
+      this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
-    this.plantAPI.updatePlantMapping(payload).subscribe({
-      next: (res: any) => {
-        this.editableId = null;
-        this.registartionForm.reset();
-        this.getData();
-        this.dialog.successDialog(GlobalConstants.editSuccess)
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
 
   }
 
