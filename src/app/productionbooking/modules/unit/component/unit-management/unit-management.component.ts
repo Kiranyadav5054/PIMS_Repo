@@ -151,6 +151,8 @@ export class UnitManagementComponent {
   editUnit(){
     console.log('editunit called')
     try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
       let payload:UpdateUnit = {
         "unitId": this.editableId,
         "unitName": this.registartionForm.value.unitName,
@@ -173,6 +175,7 @@ export class UnitManagementComponent {
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         },
       })
+    }
     }
     catch (err) {
       console.log("edit Unit Error ", err);

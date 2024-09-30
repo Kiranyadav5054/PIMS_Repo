@@ -169,6 +169,8 @@ export class LocationManagementComponent implements OnInit{
   editLocation()
   {
     try {
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
       let payload: UpdateLocation= {
         "locationId": this.editableId,
         "locationName": this.registartionForm.value.locationName,
@@ -192,6 +194,7 @@ export class LocationManagementComponent implements OnInit{
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         },
       })
+      }
     }
     catch (err) {
       console.log("edit Location Error ", err);
