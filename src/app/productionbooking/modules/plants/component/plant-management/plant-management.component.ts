@@ -31,8 +31,8 @@ export class PlantManagementComponent implements OnInit {
     { label: 'Plant Name', def: 'plant_name' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Display Name', def: 'display_name' },
-    { label: 'Business Unit Code', def: 'business_unit_code' },
-    { label: 'Location', def: 'location_id' },
+    // { label: 'Business Unit Code', def: 'business_unit_code' },
+    { label: 'Location', def: 'location_name' },
     { label: 'Latitude', def: 'latitude' },
     { label: 'Longitude', def: 'longitude' },
     { label: 'Status', def: 'status' },
@@ -81,20 +81,20 @@ export class PlantManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      businessUnitCode: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
-      ]],
+      // businessUnitCode: ['', [
+      //   Validators.required,
+      //   Validators.maxLength(32),
+      //   Validators.minLength(2),
+      //   UsernameValidator.noWhitespaceValidator
+      // ]],
       locationId: ['', [
         Validators.required
       ]],
       latitude: ['', [
-        Validators.required
+        Validators.nullValidator
       ]],
       longitude: ['', [
-        Validators.required
+        Validators.nullValidator
       ]],
       isActive: [true, [Validators.nullValidator]]
 
@@ -165,7 +165,7 @@ export class PlantManagementComponent implements OnInit {
       plantName: editRow.plant_name,
       plantCode: editRow.plant_code,
       displayName: editRow.display_name,
-      businessUnitCode: editRow.business_unit_code,
+      // businessUnitCode: editRow.business_unit_code,
       locationId: editRow.fk_location_id,
       latitude: editRow.latitude,
       longitude: editRow.longitude,
@@ -190,7 +190,7 @@ export class PlantManagementComponent implements OnInit {
           "plantName": this.registartionForm.value.plantName,
           "plantCode": this.registartionForm.value.plantCode,
           "displayName": this.registartionForm.value.displayName,
-          "businessUnitCode": this.registartionForm.value.businessUnitCode,
+          // "businessUnitCode": this.registartionForm.value.businessUnitCode,
           "locationId": this.registartionForm.value.locationId,
           "latitude": this.registartionForm.value.latitude,
           "longitude": this.registartionForm.value.longitude,
@@ -199,13 +199,23 @@ export class PlantManagementComponent implements OnInit {
         }
 
         this.httpService.postMethod(APIConstant.addPlant, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getData();
-          this.dialog.successDialog(GlobalConstants.addSuccess);
+
+          if (response?.result?.message) {
+            this.dialog.warningDialog(response?.result?.message)
+          }
+          else {
+            this.registartionForm.reset();
+            this.getData();
+            this.dialog.successDialog(GlobalConstants.addSuccess);
+          }
+
         }, err => {
           console.log(GlobalConstants.apiError, err);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         });
+      }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
       }
 
     }
@@ -215,29 +225,36 @@ export class PlantManagementComponent implements OnInit {
   }
 
   editData() {
-    let payload = {
-      "plantId": this.editableId,
-      "plantName": this.registartionForm.value.plantName,
-      "plantCode": this.registartionForm.value.plantCode,
-      "displayName": this.registartionForm.value.displayName,
-      "businessUnitCode": this.registartionForm.value.businessUnitCode,
-      "locationId": this.registartionForm.value.locationId,
-      "latitude": this.registartionForm.value.latitude,
-      "longitude": this.registartionForm.value.longitude,
-      "isActive": this.registartionForm.value.isActive,
+    this.registartionForm.markAllAsTouched();
+    if (this.registartionForm.valid) {
+      let payload = {
+        "plantId": this.editableId,
+        "plantName": this.registartionForm.value.plantName,
+        "plantCode": this.registartionForm.value.plantCode,
+        "displayName": this.registartionForm.value.displayName,
+        // "businessUnitCode": this.registartionForm.value.businessUnitCode,
+        "locationId": this.registartionForm.value.locationId,
+        "latitude": this.registartionForm.value.latitude,
+        "longitude": this.registartionForm.value.longitude,
+        "isActive": this.registartionForm.value.isActive,
 
+      }
+
+      this.httpService.putMethod(APIConstant.updatePlant, payload).subscribe(response => {
+        this.editableId = null;
+        this.registartionForm.reset();
+        this.getData();
+        this.dialog.successDialog(GlobalConstants.editSuccess)
+      }, err => {
+        this.dialog.warningDialog("Oops! Something went wrong.")
+        console.log(GlobalConstants.apiError, err);
+
+      })
+    }
+    else {
+      this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
-    this.httpService.putMethod(APIConstant.updatePlant, payload).subscribe(response => {
-      this.editableId = null;
-      this.registartionForm.reset();
-      this.getData();
-      this.dialog.successDialog(GlobalConstants.editSuccess)
-    }, err => {
-      this.dialog.warningDialog("Oops! Something went wrong.")
-      console.log(GlobalConstants.apiError, err);
-
-    })
   }
 
   deleteConfirm(item) {

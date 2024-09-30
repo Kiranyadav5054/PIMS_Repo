@@ -86,12 +86,11 @@
                         <!-- Error Code END -->
                     </div>
 
-                    <div class="field col-4 md:col-4">
+                    <!-- <div class="field col-4 md:col-4">
                         <label htmlFor="businessUnitCode">Business Unit Code<span class="text-red"> *</span></label>
                         <input pInputText formControlName="businessUnitCode" id="businessUnitCode"
                             placeholder="Enter Business Unit Code" type="text" />
 
-                        <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('businessUnitCode').hasError('required') && registartionForm.get('businessUnitCode').touched">
                             {{"validation.errormessage.mandatory" | translate}}
@@ -105,8 +104,7 @@
                         <span class="input-error" *ngIf="f['businessUnitCode'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
-                        <!-- Error Code END -->
-                    </div>
+                    </div> -->
 
                     <div class="field col-4 md:col-4">
                         <label htmlFor="email">Location<span class="text-red"> *</span></label>
@@ -115,7 +113,7 @@
 
                         <p-dropdown formControlName="locationId" [options]="locationList" optionLabel="location_name"
                             [filter]="true" filterBy="location_name" filterPlaceholder="Search"
-                            optionValue="location_id"></p-dropdown>
+                            optionValue="location_id" appendTo="body"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -135,7 +133,7 @@
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="latitude">Latitude<span class="text-red"> *</span></label>
+                        <label htmlFor="latitude">Latitude</label>
                         <input pInputText formControlName="latitude" id="latitude" placeholder="Enter Latitude"
                             type="number" />
 
@@ -157,7 +155,7 @@
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="longitude">Longitude<span class="text-red"> *</span></label>
+                        <label htmlFor="longitude">Longitude</label>
                         <input pInputText formControlName="longitude" id="longitude" placeholder="Enter Longitude"
                             type="number" />
 

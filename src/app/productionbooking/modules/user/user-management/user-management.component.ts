@@ -142,7 +142,7 @@ export class UserManagementComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.user_id;
 
-    this.registartionForm.get('role')?.disable(); //This restrict Role to be updated
+    // this.registartionForm.get('role')?.disable(); //This restrict Role to be updated
     this.registartionForm.setValue({
       firstName: editRow.first_name,
       lastName: editRow.last_name,
@@ -179,13 +179,22 @@ export class UserManagementComponent implements OnInit {
         }
 
         this.httpService.postMethod(APIConstant.addUsers, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getUsers();
-          this.dialog.successDialog(GlobalConstants.addSuccess);
+          if (response?.result?.message) {
+            this.dialog.warningDialog(response?.result?.message)
+          }
+          else {
+            this.registartionForm.reset();
+            this.getUsers();
+            this.dialog.successDialog(GlobalConstants.addSuccess);
+          }
+
         }, err => {
           console.log(GlobalConstants.apiError, err);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         });
+      }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
       }
 
     }
@@ -195,30 +204,38 @@ export class UserManagementComponent implements OnInit {
   }
 
   editUser() {
-    let payload = {
-      "userId": this.editableId,
-      "firstName": this.registartionForm.value.firstName,
-      "lastName": this.registartionForm.value.lastName,
-      "userName": this.registartionForm.value.firstName,
-      "emailId": this.registartionForm.value.email,
-      "contactNo": this.registartionForm.value.roleDescription,
-      "address": this.registartionForm.value.roleDescription,
-      "isActive": this.registartionForm.value.isActive,
-      // "roleId": this.registartionForm.value.role,
 
+    this.registartionForm.markAllAsTouched();
+    if (this.registartionForm.valid) {
+      let payload = {
+        "userId": this.editableId,
+        "firstName": this.registartionForm.value.firstName,
+        "lastName": this.registartionForm.value.lastName,
+        "userName": this.registartionForm.value.firstName,
+        "emailId": this.registartionForm.value.email,
+        "contactNo": this.registartionForm.value.roleDescription,
+        "address": this.registartionForm.value.roleDescription,
+        "isActive": this.registartionForm.value.isActive,
+        "roleId": this.registartionForm.value.role,
+
+      }
+
+      this.httpService.putMethod(APIConstant.updateUsers, payload).subscribe(response => {
+        this.editableId = null;
+        this.registartionForm.reset();
+        this.getUsers();
+        this.dialog.successDialog(GlobalConstants.editSuccess);
+        this.registartionForm.get('role')?.enable();  //This Enable the Role Filed
+      }, err => {
+        this.dialog.warningDialog("Oops! Something went wrong.")
+        console.log(GlobalConstants.apiError, err);
+
+      })
+    }
+    else {
+      this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
-    this.httpService.putMethod(APIConstant.updateUsers, payload).subscribe(response => {
-      this.editableId = null;
-      this.registartionForm.reset();
-      this.getUsers();
-      this.dialog.successDialog(GlobalConstants.editSuccess);
-      this.registartionForm.get('role')?.enable();  //This Enable the Role Filed
-    }, err => {
-      this.dialog.warningDialog("Oops! Something went wrong.")
-      console.log(GlobalConstants.apiError, err);
-
-    })
   }
 
   deleteConfirm(item) {

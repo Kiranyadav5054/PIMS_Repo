@@ -177,6 +177,9 @@ export class RoleManagementComponent implements OnInit {
           },
         })
       }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+      }
 
     }
     catch (err) {
@@ -187,32 +190,38 @@ export class RoleManagementComponent implements OnInit {
 
   editRole() {
     try {
-      let payload: UpdateRole = {
-        "roleId": this.editableId,
-        "roleName": this.registartionForm.value.roleName,
-        "description": this.registartionForm.value.roleDescription,
-        "isActive": this.registartionForm.value.isActive
+      this.registartionForm.markAllAsTouched();
+      if (this.registartionForm.valid) {
+        let payload: UpdateRole = {
+          "roleId": this.editableId,
+          "roleName": this.registartionForm.value.roleName,
+          "description": this.registartionForm.value.roleDescription,
+          "isActive": this.registartionForm.value.isActive
+        }
+
+        this.roleAPI.update(payload).subscribe({
+          next: (res: any) => {
+
+            this.editableId = null;
+            this.registartionForm.reset();
+            this.getRoles();
+
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res?.result?.message)
+            }
+            else {
+              this.dialog.successDialog(GlobalConstants.editSuccess)
+            }
+          },
+          error: (err) => {
+            console.log(GlobalConstants.apiError, err);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          },
+        })
       }
-
-      this.roleAPI.update(payload).subscribe({
-        next: (res: any) => {
-
-          this.editableId = null;
-          this.registartionForm.reset();
-          this.getRoles();
-
-          if (res?.result?.message) {
-            this.dialog.warningDialog(res?.result?.message)
-          }
-          else {
-            this.dialog.successDialog(GlobalConstants.editSuccess)
-          }
-        },
-        error: (err) => {
-          console.log(GlobalConstants.apiError, err);
-          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-        },
-      })
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+      }
     }
     catch (err) {
       console.log("edit Role Error ", err);

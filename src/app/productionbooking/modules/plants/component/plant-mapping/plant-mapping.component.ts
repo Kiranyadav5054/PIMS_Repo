@@ -30,7 +30,7 @@ export class PlantMappingComponent implements OnInit {
   userList: any;
   plantList: any;
   roleList: any;
-
+  userRoleList: any
 
   plantIdForMappingList: any;
 
@@ -63,6 +63,7 @@ export class PlantMappingComponent implements OnInit {
 
   ngOnInit(): void {
     this.getMaster();
+    this.getData();
     this.initForm();
 
     this.filterColumn = this.displayedColumns.map(item => {
@@ -100,6 +101,14 @@ export class PlantMappingComponent implements OnInit {
 
   formVisibleState() {
     this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
+
+  handleRole(userId) {
+    let selectedUser = this.userList.find(user => user.user_id == userId);
+
+    this.userRoleList = this.roleList.filter(item => {
+      return item.role_id == selectedUser.fk_role_id
+    })
   }
 
   // ----------------------------NetworkCall------------------------
@@ -147,7 +156,8 @@ export class PlantMappingComponent implements OnInit {
     try {
 
       let payload = {
-        plantId: this.plantIdForMappingList
+        // plantId: this.plantIdForMappingList
+        plantId: 0
       }
 
       this.plantAPI.getAllPlantMapping(payload).subscribe({
@@ -156,8 +166,8 @@ export class PlantMappingComponent implements OnInit {
           this.dataSource = resultData;
         },
         error: (error) => {
-         console.log(GlobalConstants.apiError, error);
-         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         }
       });
 
@@ -171,14 +181,16 @@ export class PlantMappingComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.plant_user_mapping_id;
 
+    this.handleRole(editRow.fk_user_id);
 
     this.registartionForm.setValue({
       userId: editRow.fk_user_id,
       plantId: editRow.fk_plant_id,
       roleId: editRow.fk_role_id,
-    })
-
+    });
+    
   }
+
   addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
       this.addData();
@@ -219,6 +231,9 @@ export class PlantMappingComponent implements OnInit {
           }
         });
       }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+      }
 
     }
     catch (err) {
@@ -227,27 +242,34 @@ export class PlantMappingComponent implements OnInit {
   }
 
   editData() {
-    let payload: UpdatePlantMapping = {
-      "plantUserMappingId": this.editableId,
-      "userId": this.registartionForm.value.userId,
-      "plantId": this.registartionForm.value.plantId,
-      "roleId": this.registartionForm.value.roleId,
-      "isActive": true
 
+    if (this.registartionForm.valid) {
+      let payload: UpdatePlantMapping = {
+        "plantUserMappingId": this.editableId,
+        "userId": this.registartionForm.value.userId,
+        "plantId": this.registartionForm.value.plantId,
+        "roleId": this.registartionForm.value.roleId,
+        "isActive": true
+
+      }
+
+      this.plantAPI.updatePlantMapping(payload).subscribe({
+        next: (res: any) => {
+          this.editableId = null;
+          this.registartionForm.reset();
+          this.getData();
+          this.dialog.successDialog(GlobalConstants.editSuccess)
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    else {
+      this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
-    this.plantAPI.updatePlantMapping(payload).subscribe({
-      next: (res: any) => {
-        this.editableId = null;
-        this.registartionForm.reset();
-        this.getData();
-        this.dialog.successDialog(GlobalConstants.editSuccess)
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
 
   }
 

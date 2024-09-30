@@ -1,9 +1,9 @@
-<p-tabView>
+<p-tabView [(activeIndex)]="activeIndex">
     <p-tabPanel header="Manage Plant">
-       <app-plant-management></app-plant-management>
+        <app-plant-management *ngIf="activeIndex == 0"></app-plant-management>
     </p-tabPanel>
     <p-tabPanel header="Plant User Mapping">
-        <app-plant-mapping></app-plant-mapping>
+        <app-plant-mapping *ngIf="activeIndex == 1"></app-plant-mapping>
     </p-tabPanel>
-    
+
 </p-tabView>
