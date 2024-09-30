@@ -4,7 +4,10 @@ import { Table } from 'primeng/table';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { LocationApiService } from '../../service/location-api.service';
+import { AddLocation, DeleteLocation, UpdateLocation } from '../../model/location.model';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 
 @Component({
   selector: 'app-location-management',
@@ -31,7 +34,8 @@ export class LocationManagementComponent implements OnInit{
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
-    private dialog: DialogService
+    private dialog: DialogService,
+    private locationAPI: LocationApiService
   ) { }
 
 
@@ -77,20 +81,21 @@ export class LocationManagementComponent implements OnInit{
   getLocation() {
     try {
       this.loading = true;
-      this.httpService.getCall(APIConstant.getLocation).subscribe(res => {
+      this.locationAPI.getAll().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.loading = false;
 
-        let resultData = res['result']['rows'];
-        this.loading = false;
-
-        resultData.map((item) => {
-          item.status = item.isActive == true ? 'Active' : 'In Active';
-        });
-
-        this.dataSource = resultData;
-
-      }, err => {
-        this.loading=false;
-      });
+          resultData.map((item) => {
+            item.status = item.is_active == 1 ? 'Active' : 'In Active';
+          });
+          this.dataSource = resultData;
+      }, 
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
     }
     catch (err) {
 
@@ -124,53 +129,63 @@ export class LocationManagementComponent implements OnInit{
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
-        let payload = {
+        let payload:AddLocation = {
           "locationName": this.registartionForm.value.locationName,
           "description": this.registartionForm.value.locationDescription,
           "isActive": this.registartionForm.value.isActive
         }
-
-        this.httpService.postMethod(APIConstant.addLocation, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getLocation();
-          this.dialog.successDialog("Location Added Successfully.")
-        }, err => {
-          console.log("Add Location API error ", err);
-
+        this.locationAPI.add(payload).subscribe({
+          next: (res: any) => {
+            this.registartionForm.reset();
+            this.getLocation();
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res?.result?.message)
+            }
+            else {
+              this.dialog.successDialog(GlobalConstants.addSuccess);
+            }
+          },
+          error: (err) => {
+            console.log(GlobalConstants.apiError, err);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          }
         })
       }
-
     }
     catch (err) {
       console.log("Add Location Error ", err);
     }
-
   }
 
   editLocation()
   {
     try {
-      let payload = {
+      let payload: UpdateLocation= {
         "locationId": this.editableId,
         "locationName": this.registartionForm.value.locationName,
         "description": this.registartionForm.value.locationDescription,
         "isActive": this.registartionForm.value.isActive
       }
-
-      this.httpService.putMethod(APIConstant.updateLocation, payload).subscribe(response => {
-        this.editableId = null;
-        this.registartionForm.reset();
-        this.getLocation();
-        this.dialog.successDialog("Location Updated Successfully.")
-
-      }, err => {
-        console.log("edit Location API error ", err);
-
+      this.locationAPI.update(payload).subscribe({
+        next: (res: any) => {
+          this.editableId = null;
+          this.registartionForm.reset();
+          this.getLocation();
+          if (res?.result?.message) {
+            this.dialog.warningDialog(res?.result?.message)
+          }
+          else {
+            this.dialog.successDialog(GlobalConstants.editSuccess)
+          }
+        },
+        error: (err) => {
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        },
       })
     }
     catch (err) {
       console.log("edit Location Error ", err);
-
     }
   }
 
@@ -182,22 +197,23 @@ export class LocationManagementComponent implements OnInit{
 
   delete(item) {
     try {
-      let payload = {
+      let payload: DeleteLocation = {
         "locationId": item.location_id,
       }
 
-      this.httpService.deleteMethod(APIConstant.deleteLocation, payload).subscribe(response => {
-        this.getLocation();
-        this.dialog.successDialog("Location Deleted Successfully.")
-
-      }, err => {
-        console.log("delete API error ", err);
-
-      })
+      this.locationAPI.delete(payload).subscribe({
+        next: (res: any) => {
+          this.getLocation();
+          this.dialog.successDialog(GlobalConstants.deleteSuccess)
+        },
+        error: (err) => {
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        },
+      });
     }
     catch (err) {
       console.log("delete Error ", err);
-
     }
   }
 

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { UnitRoutingModule } from './unit-routing.module';
-import { UnitManagementComponent } from './unit-management/unit-management.component';
+import { UnitManagementComponent } from './component/unit-management/unit-management.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';

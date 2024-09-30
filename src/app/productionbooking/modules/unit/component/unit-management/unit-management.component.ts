@@ -1,10 +1,11 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
-import { APIConstant } from 'src/app/core/constants/api.constants';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
-import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
+import { UnitApiService } from '../../service/unit-api.service';
+import { AddUnit, DeleteUnit, UpdateUnit, GetUnit } from '../../model/unit.model';
 
 @Component({
   selector: 'app-unit-management',
@@ -27,8 +28,8 @@ export class UnitManagementComponent {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   constructor(private fb: FormBuilder,
-    private httpService: HttpServiceService,
-    private dialog: DialogService
+    private dialog: DialogService,
+    private unitAPI: UnitApiService
   ) { }
 
 
@@ -67,23 +68,23 @@ export class UnitManagementComponent {
   getUnits() {
     try {
       this.loading = true;
-      this.httpService.getCall(APIConstant.getUnits).subscribe(res => {
-
-        let resultData = res['result']['rows'];
-        this.loading = false;
-
-        resultData.map((item) => {
-          item.status = item.isActive == true ? 'Active' : 'In Active';
-        });
-
-        this.dataSource = resultData;
-
-      }, err => {
-        this.loading=false;
-      });
+      this.unitAPI.getAll().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.loading = false;
+          resultData.map((item) => {
+            item.status = item.is_active == 1 ? 'Active' : 'In Active';
+          });
+          this.dataSource = resultData;
+      }, 
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
     }
     catch (err) {
-
+      console.log('Error ',err)
     }
   }
 
@@ -112,45 +113,56 @@ export class UnitManagementComponent {
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
-        let payload = {
+        let payload:AddUnit = {
           "unitName": this.registartionForm.value.unitName,
           "isActive": this.registartionForm.value.isActive
         }
-
-        this.httpService.postMethod(APIConstant.addUnit, payload).subscribe(response => {
-          this.registartionForm.reset();
-          this.getUnits();
-          this.dialog.successDialog("Unit Added Successfully.")
-        }, err => {
-          console.log("Add Unit API error ", err);
-
+        this.unitAPI.add(payload).subscribe({
+          next: (res: any) => {
+            this.registartionForm.reset();
+            this.getUnits();
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res?.result?.message)
+            }
+            else {
+              this.dialog.successDialog(GlobalConstants.addSuccess);
+            }
+          },
+          error: (err) => {
+            console.log(GlobalConstants.apiError, err);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          }
         })
       }
-
     }
     catch (err) {
       console.log("Add Unit Error ", err);
     }
-
   }
   editUnit(){
     console.log('editunit called')
     try {
-      let payload = {
+      let payload:UpdateUnit = {
         "unitId": this.editableId,
         "unitName": this.registartionForm.value.unitName,
         "isActive": this.registartionForm.value.isActive
       }
-
-      this.httpService.putMethod(APIConstant.updateUnit, payload).subscribe(response => {
-        this.editableId = null;
-        this.registartionForm.reset();
-        this.getUnits();
-        this.dialog.successDialog("Unit Updated Successfully.")
-
-      }, err => {
-        console.log("edit Unit API error ", err);
-
+      this.unitAPI.update(payload).subscribe({
+        next: (res: any) => {
+          this.editableId = null;
+          this.registartionForm.reset();
+          this.getUnits();
+          if (res?.result?.message) {
+            this.dialog.warningDialog(res?.result?.message)
+          }
+          else {
+            this.dialog.successDialog(GlobalConstants.editSuccess)
+          }
+        },
+        error: (err) => {
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        },
       })
     }
     catch (err) {
@@ -166,17 +178,18 @@ export class UnitManagementComponent {
 
   delete(item) {
     try {
-      let payload = {
+      let payload :DeleteUnit = {
         "unitId": item.unit_id,
       }
-
-      this.httpService.deleteMethod(APIConstant.deleteUnit, payload).subscribe(response => {
-        this.getUnits();
-        this.dialog.successDialog("Unit Deleted Successfully.")
-
-      }, err => {
-        console.log("delete API error ", err);
-
+      this.unitAPI.delete(payload).subscribe({
+        next: (res: any) => {
+          this.getUnits();
+          this.dialog.successDialog(GlobalConstants.deleteSuccess)
+        },
+        error: (err) => {
+          console.log(GlobalConstants.apiError, err);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        },
       })
     }
     catch (err) {
