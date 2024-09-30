@@ -32,7 +32,7 @@ export class PlantManagementComponent implements OnInit {
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Display Name', def: 'display_name' },
     { label: 'Business Unit Code', def: 'business_unit_code' },
-    { label: 'Location', def: 'location_id' },
+    { label: 'Location', def: 'location_name' },
     { label: 'Latitude', def: 'latitude' },
     { label: 'Longitude', def: 'longitude' },
     { label: 'Status', def: 'status' },

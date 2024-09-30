@@ -63,6 +63,7 @@ export class PlantMappingComponent implements OnInit {
 
   ngOnInit(): void {
     this.getMaster();
+    this.getData();
     this.initForm();
 
     this.filterColumn = this.displayedColumns.map(item => {
@@ -147,7 +148,8 @@ export class PlantMappingComponent implements OnInit {
     try {
 
       let payload = {
-        plantId: this.plantIdForMappingList
+        // plantId: this.plantIdForMappingList
+        plantId: 0
       }
 
       this.plantAPI.getAllPlantMapping(payload).subscribe({
