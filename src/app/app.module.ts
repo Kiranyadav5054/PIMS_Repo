@@ -20,9 +20,9 @@ import { LoaderInterceptor } from './core/services/network-service/loader.interc
     declarations: [AppComponent, LoaderComponentComponent],
     imports: [
         CommonModule,
-        AppRoutingModule,
-        AppLayoutModule,
-        NgxPermissionsModule.forRoot(),
+        AppRoutingModule, //approx 400 KB
+        AppLayoutModule, //approx 300 KB
+        NgxPermissionsModule.forRoot(), //approx 10-60kb
         HttpClientModule,
         TranslateModule.forRoot({
             loader: {

@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { PlantManagementComponent } from './plant-management/plant-management.component';
-import { PlantMappingComponent } from './plant-mapping/plant-mapping.component';
-import { TabComponent } from './tab/tab.component';
+import { PlantManagementComponent } from './component/plant-management/plant-management.component';
+import { PlantMappingComponent } from './component/plant-mapping/plant-mapping.component';
+import { TabComponent } from './component/tab/tab.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'tab', pathMatch: "full" },
