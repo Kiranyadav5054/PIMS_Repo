@@ -2,13 +2,31 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { UnitRoutingModule } from './unit-routing.module';
+import { UnitManagementComponent } from './unit-management/unit-management.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { TableModule } from 'primeng/table';
+import { TagModule } from 'primeng/tag';
+import { ToastModule } from 'primeng/toast';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    UnitManagementComponent
+  ],
   imports: [
     CommonModule,
-    UnitRoutingModule
+    UnitRoutingModule,
+    ToastModule,
+    FormsModule,
+    ReactiveFormsModule,
+    TableModule,
+    TranslateModule,
+    ButtonModule,
+    InputTextModule,
+    TagModule
   ]
 })
 export class UnitModule { }
