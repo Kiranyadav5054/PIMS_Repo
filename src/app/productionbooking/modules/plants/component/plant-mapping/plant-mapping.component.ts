@@ -30,7 +30,7 @@ export class PlantMappingComponent implements OnInit {
   userList: any;
   plantList: any;
   roleList: any;
-
+  userRoleList:any
 
   plantIdForMappingList: any;
 
@@ -101,6 +101,14 @@ export class PlantMappingComponent implements OnInit {
 
   formVisibleState() {
     this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
+
+  handleRole(userId){
+    let selectedUser = this.userList.find(user=>user.user_id == userId);
+    
+    this.userRoleList = this.roleList.filter(item=>{
+      return item.role_id == selectedUser.fk_role_id
+    })
   }
 
   // ----------------------------NetworkCall------------------------
