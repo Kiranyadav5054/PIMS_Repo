@@ -104,6 +104,12 @@ export class PlantMappingComponent implements OnInit {
 
   // ----------------------------NetworkCall------------------------
 
+  handleClose() {
+    this.editableId = null;
+    this.registartionForm.reset();
+  }
+
+
   getMaster() {
     try {
       this.roleAPI.getAll().subscribe({

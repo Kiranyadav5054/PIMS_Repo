@@ -20,7 +20,7 @@ export class UserManagementComponent implements OnInit {
   isLoading = false;
   buttonDisable = false;
 
-  roleList:any;
+  roleList: any;
 
 
   // ---------Table Content---------------
@@ -31,7 +31,8 @@ export class UserManagementComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
 
 
-  addFormVisible = false; 
+  addFormVisible = false;
+  // dialogVisiblity
 
 
   constructor(private fb: FormBuilder,
@@ -112,6 +113,11 @@ export class UserManagementComponent implements OnInit {
     }
   }
 
+  handleClose() {
+    this.editableId = null;
+    this.registartionForm.reset();
+  }
+
   getUsers() {
     try {
       this.httpService.getCall(APIConstant.getUsers).subscribe(res => {
@@ -146,6 +152,7 @@ export class UserManagementComponent implements OnInit {
     })
 
   }
+
   addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
       this.addUser();
@@ -155,8 +162,7 @@ export class UserManagementComponent implements OnInit {
     }
   }
 
-  addUser() 
-  {
+  addUser() {
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
@@ -188,10 +194,9 @@ export class UserManagementComponent implements OnInit {
     }
   }
 
-  editUser() 
-  {
+  editUser() {
     let payload = {
-      "userId":this.editableId,
+      "userId": this.editableId,
       "firstName": this.registartionForm.value.firstName,
       "lastName": this.registartionForm.value.lastName,
       "userName": this.registartionForm.value.firstName,

@@ -12,6 +12,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { MenuModule } from 'primeng/menu';
 import { CheckboxModule } from 'primeng/checkbox';
 import { RoleManagementComponent } from './component/role-management/role-management.component';
+import { TooltipModule } from 'primeng/tooltip';
+import { DialogModule } from 'primeng/dialog';
 
 
 @NgModule({
@@ -31,7 +33,9 @@ import { RoleManagementComponent } from './component/role-management/role-manage
     InputTextModule,
     MenuModule,
     CheckboxModule,
-    ToastModule
+    ToastModule,
+    TooltipModule,
+    DialogModule
   ]
 })
 export class RolesModule { }
