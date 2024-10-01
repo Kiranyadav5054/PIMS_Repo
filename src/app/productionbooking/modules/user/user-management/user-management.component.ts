@@ -188,6 +188,7 @@ export class UserManagementComponent implements OnInit {
           else {
             this.registartionForm.reset();
             this.getUsers();
+            this.formVisibleState();
             this.dialog.successDialog(GlobalConstants.addSuccess);
           }
 
@@ -226,6 +227,7 @@ export class UserManagementComponent implements OnInit {
       this.httpService.putMethod(APIConstant.updateUsers, payload).subscribe(response => {
         this.editableId = null;
         this.registartionForm.reset();
+        this.formVisibleState();
         this.getUsers();
         this.dialog.successDialog(GlobalConstants.editSuccess);
         this.registartionForm.get('role')?.enable();  //This Enable the Role Filed

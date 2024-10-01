@@ -13,7 +13,7 @@
             </div>
         </div>
 
-        <p-dialog header="Add/Edit User" [modal]="true" [(visible)]="addFormVisible" (visibleChange)="handleClose()">
+        <p-dialog header="Add/Edit Mapping" [modal]="true" [(visible)]="addFormVisible" (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
 
                 <div class="p-fluid p-formgrid grid">
@@ -36,7 +36,7 @@
                         <label htmlFor="roleId">Select User Role<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="roleId" [options]="userRoleList" optionLabel="role_name"
                             placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
-                            optionValue="role_id" appendTo="body"></p-dropdown>
+                            optionValue="role_id" appendTo="body" [(ngModel)]="selectedRole"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"

@@ -162,13 +162,14 @@ export class RoleManagementComponent implements OnInit {
 
         this.roleAPI.add(payload).subscribe({
           next: (res: any) => {
-            this.registartionForm.reset();
-            this.getRoles();
             if (res?.result?.message) {
               this.dialog.warningDialog(res?.result?.message)
             }
             else {
+              this.registartionForm.reset();
+              this.getRoles();
               this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.formVisibleState();
             }
           },
           error: (err) => {
@@ -210,7 +211,8 @@ export class RoleManagementComponent implements OnInit {
               this.dialog.warningDialog(res?.result?.message)
             }
             else {
-              this.dialog.successDialog(GlobalConstants.editSuccess)
+              this.dialog.successDialog(GlobalConstants.editSuccess);
+              this.formVisibleState();
             }
           },
           error: (err) => {
