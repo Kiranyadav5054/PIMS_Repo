@@ -1,0 +1,9 @@
+<p-tabView [(activeIndex)]="activeIndex">
+    <p-tabPanel header="Section Type">
+        <app-section-type-management *ngIf="activeIndex == 0"></app-section-type-management>
+    </p-tabPanel>
+    <p-tabPanel header="Section Master">
+        <app-section-master-management *ngIf="activeIndex == 1"></app-section-master-management >
+    </p-tabPanel>
+
+</p-tabView>
