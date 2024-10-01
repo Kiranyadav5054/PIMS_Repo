@@ -156,7 +156,7 @@ export class SectionMasterManagementComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
-    this.editableId = editRow.section_type_id;
+    this.editableId = editRow.section_id;
 
 
     this.registartionForm.setValue({
@@ -183,13 +183,13 @@ export class SectionMasterManagementComponent implements OnInit {
       if (this.registartionForm.valid) {
         let payload = {
           "sectionName": this.registartionForm.value.sectionName,
-          "sectionDescription": this.registartionForm.value.sectionDescription,
+          "sectionDesc": this.registartionForm.value.sectionDescription,
           "fkSectionTypeId": this.registartionForm.value.fkSectionTypeId,
           "fkPlantId": this.registartionForm.value.fkPlantId,
           "isActive": this.registartionForm.value.isActive,
         }
 
-        this.sectionApi.addSectionType(payload).subscribe({
+        this.sectionApi.addSectionMaster(payload).subscribe({
           next: (res: any) => {
             if (res?.result?.message) {
               this.dialog.warningDialog(res.result.message);
@@ -224,14 +224,14 @@ export class SectionMasterManagementComponent implements OnInit {
       let payload = {
         "sectionId": this.editableId,
         "sectionName": this.registartionForm.value.sectionName,
-        "sectionDescription": this.registartionForm.value.sectionDescription,
+        "sectionDesc": this.registartionForm.value.sectionDescription,
         "fkSectionTypeId": this.registartionForm.value.fkSectionTypeId,
         "fkPlantId": this.registartionForm.value.fkPlantId,
         "isActive": this.registartionForm.value.isActive,
 
       }
 
-      this.sectionApi.updateSectionType(payload).subscribe({
+      this.sectionApi.updateSectionMaster(payload).subscribe({
         next: (res: any) => {
           this.editableId = null;
           this.registartionForm.reset();
@@ -261,10 +261,10 @@ export class SectionMasterManagementComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "section_id": item.section_id,
+        "sectionId": item.section_id,
       }
 
-      this.sectionApi.deleteSectionType(payload).subscribe({
+      this.sectionApi.deleteSectionMaster(payload).subscribe({
         next: (res: any) => {
           this.dialog.successDialog(GlobalConstants.deleteSuccess);
           this.getData();
