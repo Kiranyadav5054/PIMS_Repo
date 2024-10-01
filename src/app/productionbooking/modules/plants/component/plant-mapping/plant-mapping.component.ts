@@ -107,7 +107,7 @@ export class PlantMappingComponent implements OnInit {
     let selectedUser = this.userList.find(user => user.user_id == userId);
 
     this.userRoleList = this.roleList.filter(item => {
-      return item.role_id == selectedUser.fk_role_id
+      return item.role_id == selectedUser.role_id
     })
   }
 
