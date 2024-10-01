@@ -146,7 +146,7 @@ export class SectionTypeManagementComponent implements OnInit {
       if (this.registartionForm.valid) {
         let payload = {
           "sectionTypeName": this.registartionForm.value.sectionName,
-          "sectionTypeDescription": this.registartionForm.value.sectionDesc,
+          "sectionTypeDesc": this.registartionForm.value.sectionDesc,
           "isActive": this.registartionForm.value.isActive,
         }
 
@@ -183,9 +183,9 @@ export class SectionTypeManagementComponent implements OnInit {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       let payload = {
-        "section_type_id": this.editableId,
+        "sectionTypeId": this.editableId,
         "sectionTypeName": this.registartionForm.value.sectionName,
-        "sectionTypeDescription": this.registartionForm.value.sectionDesc,
+        "sectionTypeDesc": this.registartionForm.value.sectionDesc,
         "isActive": this.registartionForm.value.isActive,
 
       }
@@ -220,7 +220,7 @@ export class SectionTypeManagementComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "section_type_id": item.section_type_id,
+        "sectionTypeId": item.section_type_id,
       }
 
       this.sectionApi.deleteSectionType(payload).subscribe({
