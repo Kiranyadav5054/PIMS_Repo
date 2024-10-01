@@ -181,6 +181,9 @@ export class UserManagementComponent implements OnInit {
         this.httpService.postMethod(APIConstant.addUsers, payload).subscribe(response => {
           if (response?.result?.message) {
             this.dialog.warningDialog(response?.result?.message)
+            if (response?.result?.rowDeleted == 1) {
+              this.reviewuserFromDelete(response?.result?.rowId);
+            }
           }
           else {
             this.registartionForm.reset();
@@ -236,6 +239,14 @@ export class UserManagementComponent implements OnInit {
       this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
+  }
+
+  reviewuserFromDelete(item) {
+    this.dialog.confirmDialog("Confirm", "User is already deleted from the system, Do you want to continue", () => {
+      // this.delete(item);
+      this.editableId = item;
+      this.editUser();
+    });
   }
 
   deleteConfirm(item) {
