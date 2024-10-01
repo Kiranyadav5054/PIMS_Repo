@@ -29,8 +29,8 @@ export class SectionTypeManagementComponent implements OnInit {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Section Name', def: 'section_type_name' },
-    { label: 'Section Description', def: 'section_type_desc' },
+    { label: 'Section Type Name', def: 'section_type_name' },
+    { label: 'Section Type Description', def: 'section_type_desc' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
   ];
@@ -158,6 +158,7 @@ export class SectionTypeManagementComponent implements OnInit {
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.formVisibleState();
               this.getData();
             }
           },
@@ -195,7 +196,8 @@ export class SectionTypeManagementComponent implements OnInit {
           this.editableId = null;
           this.registartionForm.reset();
           this.getData();
-          this.dialog.successDialog(GlobalConstants.editSuccess)
+          this.dialog.successDialog(GlobalConstants.editSuccess);
+          this.formVisibleState();
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);

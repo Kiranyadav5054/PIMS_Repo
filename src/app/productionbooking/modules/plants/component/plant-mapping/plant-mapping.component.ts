@@ -31,6 +31,7 @@ export class PlantMappingComponent implements OnInit {
   plantList: any;
   roleList: any;
   userRoleList: any
+  selectedRole:any;
 
   plantIdForMappingList: any;
 
@@ -109,6 +110,8 @@ export class PlantMappingComponent implements OnInit {
     this.userRoleList = this.roleList.filter(item => {
       return item.role_id == selectedUser.role_id
     })
+
+    this.selectedRole = this.userRoleList?.[0]?.role_id;
   }
 
   // ----------------------------NetworkCall------------------------
@@ -274,7 +277,7 @@ export class PlantMappingComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this plant", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this mapping", () => {
       this.delete(item);
     });
   }
