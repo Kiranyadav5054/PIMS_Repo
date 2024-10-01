@@ -64,4 +64,10 @@ export class APIConstant {
   public static addMaterial = 'api/v1/plant/createMaterial';
   public static updateMaterial = 'api/v1/plant/updateMaterial';
   public static deleteMaterial = 'api/v1/plant/deleteMaterial';
+
+  //Bom
+  public static getBoms = 'api/v1/plant/getAllBoms';
+  public static addBom = 'api/v1/plant/createBom';
+  public static updateBom = 'api/v1/plant/updateBom';
+  public static deleteBom = 'api/v1/plant/deleteBom';
 } //end of 'api' block
