@@ -39,7 +39,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Location Master', icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
                     { label: 'Plants', icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
                     { label: 'Line Master', icon: 'pi pi-discord', routerLink: ['/home/unit/manage'] },
-                    { label: 'Section', icon: 'pi pi-discord', routerLink: ['/home/section/section-tab'] },
+                    { label: 'Section', icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
                    
                 ]
             },
