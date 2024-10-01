@@ -31,7 +31,7 @@ export class PlantMappingComponent implements OnInit {
   plantList: any;
   roleList: any;
   userRoleList: any
-  selectedRole:any;
+  selectedRole: any;
 
   plantIdForMappingList: any;
 
@@ -191,7 +191,7 @@ export class PlantMappingComponent implements OnInit {
       plantId: editRow.fk_plant_id,
       roleId: editRow.fk_role_id,
     });
-    
+
   }
 
   addEditOperation() {
@@ -222,7 +222,7 @@ export class PlantMappingComponent implements OnInit {
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-
+              this.formVisibleState();
               if (this.plantIdForMappingList != undefined || this.plantIdForMappingList != '' || this.plantIdForMappingList != null) {
                 this.getData();
               }
@@ -260,6 +260,7 @@ export class PlantMappingComponent implements OnInit {
         next: (res: any) => {
           this.editableId = null;
           this.registartionForm.reset();
+          this.formVisibleState();
           this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess)
         },
