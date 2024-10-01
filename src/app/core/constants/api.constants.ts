@@ -48,5 +48,16 @@ export class APIConstant {
   public static updateUnit = 'api/v1/unit/updateUnit';
   public static deleteUnit = 'api/v1/unit/deleteUnit';
 
+  //Section
+  public static getSectionType = 'api/v1/section/getAllSectionTypes';
+  public static addSectionType = 'api/v1/section/createSectionType';
+  public static updateSectionType = 'api/v1/section/updateSectionType';
+  public static deleteSectionType = 'api/v1/section/deleteSectionType';
+
+  public static getSectionMaster = 'api/v1/section/getAllSections';
+  public static addSectionMaster = 'api/v1/section/createSection';
+  public static updateSectionMaster = 'api/v1/section/updateSection';
+  public static deleteSectionMaster = 'api/v1/section/deleteSection';
+
   
 } //end of 'api' block
