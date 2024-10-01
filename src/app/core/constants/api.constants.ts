@@ -59,5 +59,9 @@ export class APIConstant {
   public static updateSectionMaster = 'api/v1/section/updateSection';
   public static deleteSectionMaster = 'api/v1/section/deleteSection';
 
-  
+  //Material
+  public static getMaterials = 'api/v1/plant/getAllMaterials';
+  public static addMaterial = 'api/v1/plant/createMaterial';
+  public static updateMaterial = 'api/v1/plant/updateMaterial';
+  public static deleteMaterial = 'api/v1/plant/deleteMaterial';
 } //end of 'api' block

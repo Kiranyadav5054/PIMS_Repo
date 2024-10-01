@@ -40,6 +40,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Plants', icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
                     { label: 'Line Master', icon: 'pi pi-discord', routerLink: ['/home/unit/manage'] },
                     { label: 'Section', icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
+                    { label: 'Material Master', icon: 'pi pi-discord', routerLink: ['/home/material/manage'] },
                    
                 ]
             },
