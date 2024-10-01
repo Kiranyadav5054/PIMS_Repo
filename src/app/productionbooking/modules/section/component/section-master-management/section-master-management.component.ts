@@ -31,10 +31,9 @@ export class SectionMasterManagementComponent implements OnInit {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Section Name', def: 'section_name' },
-    { label: 'Section Description', def: 'section_type_desc' },
-    { label: 'Section Type Name', def: 'section_type_desc' },
-    { label: 'Section Plant Id', def: 'section_type_desc' },
+    { label: 'Section Master Name', def: 'section_name' },
+    { label: 'Section Master Description', def: 'section_desc' },
+    { label: 'Section Type Name', def: 'section_type_name' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
   ];
@@ -198,6 +197,7 @@ export class SectionMasterManagementComponent implements OnInit {
               this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
               this.getData();
+              this.formVisibleState();
             }
           },
           error: (error) => {
@@ -236,6 +236,7 @@ export class SectionMasterManagementComponent implements OnInit {
           this.editableId = null;
           this.registartionForm.reset();
           this.getData();
+          this.formVisibleState();
           this.dialog.successDialog(GlobalConstants.editSuccess)
         },
         error: (error) => {

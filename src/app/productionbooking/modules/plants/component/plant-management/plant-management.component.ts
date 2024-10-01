@@ -201,11 +201,15 @@ export class PlantManagementComponent implements OnInit {
         this.httpService.postMethod(APIConstant.addPlant, payload).subscribe(response => {
 
           if (response?.result?.message) {
-            this.dialog.warningDialog(response?.result?.message)
+            this.dialog.warningDialog(response?.result?.message);
+            if (response?.result?.rowDeleted == 1) {
+              this.reviewuserFromDelete(response?.result?.rowId);
+            }
           }
           else {
             this.registartionForm.reset();
             this.getData();
+            this.formVisibleState();
             this.dialog.successDialog(GlobalConstants.addSuccess);
           }
 
@@ -244,6 +248,7 @@ export class PlantManagementComponent implements OnInit {
         this.editableId = null;
         this.registartionForm.reset();
         this.getData();
+        this.formVisibleState();
         this.dialog.successDialog(GlobalConstants.editSuccess)
       }, err => {
         this.dialog.warningDialog("Oops! Something went wrong.")
@@ -255,6 +260,13 @@ export class PlantManagementComponent implements OnInit {
       this.dialog.warningDialog(GlobalConstants.formFieldMissing)
     }
 
+  }
+
+  reviewuserFromDelete(item) {
+    this.dialog.confirmDialog("Confirm", "Plant is already deleted from the system, Do you want to continue", () => {
+      this.editableId = item;
+      this.editData();
+    });
   }
 
   deleteConfirm(item) {

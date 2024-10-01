@@ -31,6 +31,7 @@ export class PlantMappingComponent implements OnInit {
   plantList: any;
   roleList: any;
   userRoleList: any
+  selectedRole: any;
 
   plantIdForMappingList: any;
 
@@ -109,6 +110,8 @@ export class PlantMappingComponent implements OnInit {
     this.userRoleList = this.roleList.filter(item => {
       return item.role_id == selectedUser.role_id
     })
+
+    this.selectedRole = this.userRoleList?.[0]?.role_id;
   }
 
   // ----------------------------NetworkCall------------------------
@@ -188,7 +191,7 @@ export class PlantMappingComponent implements OnInit {
       plantId: editRow.fk_plant_id,
       roleId: editRow.fk_role_id,
     });
-    
+
   }
 
   addEditOperation() {
@@ -219,7 +222,7 @@ export class PlantMappingComponent implements OnInit {
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-
+              this.formVisibleState();
               if (this.plantIdForMappingList != undefined || this.plantIdForMappingList != '' || this.plantIdForMappingList != null) {
                 this.getData();
               }
@@ -257,6 +260,7 @@ export class PlantMappingComponent implements OnInit {
         next: (res: any) => {
           this.editableId = null;
           this.registartionForm.reset();
+          this.formVisibleState();
           this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess)
         },
@@ -274,7 +278,7 @@ export class PlantMappingComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this plant", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this mapping", () => {
       this.delete(item);
     });
   }
