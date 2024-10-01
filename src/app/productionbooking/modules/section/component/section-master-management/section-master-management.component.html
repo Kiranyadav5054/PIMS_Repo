@@ -78,19 +78,17 @@
                         <!-- Error Code END -->
                     </div>
 
-                    <div class="field col-4 md:col-4">
+                    <!-- <div class="field col-4 md:col-4">
                         <label htmlFor="fkPlantId">Select Plant<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="fkPlantId" [options]="plantList" optionLabel="plant_name"
                             placeholder="Click to view" [filter]="true" filterBy="plant_name" filterPlaceholder="Search"
                             optionValue="plant_id" appendTo="body"></p-dropdown>
 
-                        <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('fkPlantId').hasError('required') && registartionForm.get('fkPlantId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <!-- Error Code END -->
-                    </div>
+                    </div> -->
 
                     <div class="field col-2 md:col-2">
                         <label htmlFor="isActive">Active</label><br>

@@ -79,9 +79,9 @@ export class SectionMasterManagementComponent implements OnInit {
       fkSectionTypeId: ['', [
         Validators.required
       ]],
-      fkPlantId: ['', [
-        Validators.required
-      ]],
+      // fkPlantId: ['', [
+      //   Validators.required
+      // ]],
       isActive: [true, [Validators.nullValidator]]
 
     });
@@ -163,7 +163,7 @@ export class SectionMasterManagementComponent implements OnInit {
       sectionName: editRow.section_name,
       sectionDescription: editRow.section_desc,
       fkSectionTypeId: editRow.fk_section_type_id,
-      fkPlantId: editRow.fk_plant_id,
+      // fkPlantId: editRow.fk_plant_id,
       isActive: editRow.is_active == 1 ? true : false
     })
 
@@ -185,7 +185,7 @@ export class SectionMasterManagementComponent implements OnInit {
           "sectionName": this.registartionForm.value.sectionName,
           "sectionDesc": this.registartionForm.value.sectionDescription,
           "fkSectionTypeId": this.registartionForm.value.fkSectionTypeId,
-          "fkPlantId": this.registartionForm.value.fkPlantId,
+          // "fkPlantId": this.registartionForm.value.fkPlantId,
           "isActive": this.registartionForm.value.isActive,
         }
 
@@ -226,7 +226,7 @@ export class SectionMasterManagementComponent implements OnInit {
         "sectionName": this.registartionForm.value.sectionName,
         "sectionDesc": this.registartionForm.value.sectionDescription,
         "fkSectionTypeId": this.registartionForm.value.fkSectionTypeId,
-        "fkPlantId": this.registartionForm.value.fkPlantId,
+        // "fkPlantId": this.registartionForm.value.fkPlantId,
         "isActive": this.registartionForm.value.isActive,
 
       }
