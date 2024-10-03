@@ -59,5 +59,18 @@ export class APIConstant {
   public static updateSectionMaster = 'api/v1/section/updateSection';
   public static deleteSectionMaster = 'api/v1/section/deleteSection';
 
+  //Resource
+  public static getAllResource = 'api/v1/resource/getAllResources';
+  public static addResource = 'api/v1/resource/addResource';
+  public static updateResource = 'api/v1/resource/updateResource';
+  public static deleteResource= 'api/v1/resource/deleteResource';
+
+  //Material
+  public static getAllMaterial = 'api/v1/material/getAllMaterials';
+  public static addMaterial = 'api/v1/material/createMaterial';
+  public static updateMaterial = 'api/v1/material/updateMaterial';
+  public static deleteMaterial= 'api/v1/material/deleteMaterial';
+
+
   
 } //end of 'api' block
