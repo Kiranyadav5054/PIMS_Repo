@@ -171,17 +171,6 @@ export class MaterialMappingComponent implements OnInit {
       }
     });
 
-    this.materialAPI.getAllMaterial().subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.materialMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-
     this.sectionApi.getAllSectionMaster().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
@@ -205,6 +194,18 @@ export class MaterialMappingComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+
+
+    this.materialAPI.getAllMaterialParams({ fk_plant_id: plantId }).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
