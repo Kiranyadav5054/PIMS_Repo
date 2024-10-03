@@ -50,7 +50,11 @@
                         <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_name"
                             placeholder="Click to view" [filter]="true" filterBy="plant_name" filterPlaceholder="Search"
-                            optionValue="plant_id" appendTo="body"></p-dropdown>
+                            optionValue="plant_id" appendTo="body">
+                            <ng-template let-item pTemplate="item">
+                                {{item.plant_name}} - {{item.plant_code}}
+                            </ng-template>
+                        </p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
