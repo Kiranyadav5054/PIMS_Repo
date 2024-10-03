@@ -6,7 +6,7 @@ import { SectionMasterManagementComponent } from './component/section-master-man
 
 const routes: Routes = [
   { path: '', redirectTo: 'section-tab', pathMatch: "full" },
-  { path: 'section-tab', component: TabComponent },
+  { path: 'section-tab', component: SectionMasterManagementComponent },
   { path: 'manage', component: SectionTypeManagementComponent },
   { path: 'mapping', component: SectionMasterManagementComponent },
 ];

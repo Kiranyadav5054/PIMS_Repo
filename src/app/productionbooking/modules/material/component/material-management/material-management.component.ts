@@ -30,6 +30,7 @@ export class MaterialManagementComponent implements OnInit {
   displayedColumns = [
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
+    { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Material Code', def: 'material_code' },
     { label: 'Material Type', def: 'material_type' },
     { label: 'Material Description', def: 'material_description' },
