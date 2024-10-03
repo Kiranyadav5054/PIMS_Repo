@@ -89,7 +89,7 @@
                         <label htmlFor="fkPlantId">Select Plant<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="fkPlantId" [options]="plantMasterList" optionLabel="plant_name"
                             placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" filterPlaceholder="Search"
-                            optionValue="plant_id" appendTo="body">
+                            optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
                             <ng-template let-item pTemplate="item">
                                 {{item.plant_name}} - {{item.plant_code}}
                             </ng-template>
@@ -98,21 +98,6 @@
                         <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('fkPlantId').hasError('required') && registartionForm.get('fkPlantId').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <!-- Error Code END -->
-                    </div>
-
-                    <div class="field col-4 md:col-4">
-                        <label htmlFor="fkSectionId">Select Section Master<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkSectionId" [options]="sectionMasterList"
-                            optionLabel="section_name" placeholder="Click to view" [filter]="true"
-                            filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
-                            appendTo="body"></p-dropdown>
-
-                        <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('fkSectionId').hasError('required') && registartionForm.get('fkSectionId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
@@ -131,6 +116,21 @@
                         </span>
                         <!-- Error Code END -->
                     </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="fkSectionId">Select Section Master<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="fkSectionId" [options]="sectionMasterList"
+                            optionLabel="section_name" placeholder="Click to view" [filter]="true"
+                            filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
+                            appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('fkSectionId').hasError('required') && registartionForm.get('fkSectionId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>              
 
                     <div class="field col-2 md:col-2">
                         <label htmlFor="isActive">Active</label><br>

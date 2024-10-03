@@ -155,7 +155,22 @@ export class ResourceManagementComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
+  }
 
+  getLine(plantId) {
+    let payload = {
+      fk_plant_id: plantId
+    }
+    this.lineAPI.getAllParam(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
 
