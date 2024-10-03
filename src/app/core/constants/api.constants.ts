@@ -67,9 +67,16 @@ export class APIConstant {
 
   //Material
   public static getAllMaterial = 'api/v1/material/getAllMaterials';
+  public static getAllMaterialType = 'api/v1/material/getAllMaterialType';
   public static addMaterial = 'api/v1/material/createMaterial';
   public static updateMaterial = 'api/v1/material/updateMaterial';
   public static deleteMaterial= 'api/v1/material/deleteMaterial';
+
+  //Material Mapping
+  public static getAllMaterialMapping = 'api/v1/resource/material/getAllMapping';
+  public static addMaterialMapping = 'api/v1/resource/material/addMapping';
+  public static updateMaterialMapping = 'api/v1/resource/material/updateMapping';
+  public static deleteMaterialMapping= 'api/v1/resource/material/deleteMapping';
 
 
   //Bom

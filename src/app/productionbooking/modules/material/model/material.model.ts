@@ -6,7 +6,7 @@ export interface AddMaterial {
     "materialCode": string,
     "materialDescription": string,
     "plantId": string,
-    "materialType": number,
+    "materialTypeId": number,
     "isActive": boolean
 }
 
@@ -15,7 +15,7 @@ export interface UpdateMaterial {
     "materialCode": string,
     "materialDescription": string,
     "plantId": string,
-    "materialType": number,
+    "materialTypeId": number,
     "isActive": boolean
 }
 

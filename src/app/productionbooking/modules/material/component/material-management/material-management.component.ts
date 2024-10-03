@@ -24,6 +24,7 @@ export class MaterialManagementComponent implements OnInit {
   filterColumn: any;
 
   plantMasterList: any;
+  materialTypeList: any;
 
 
   // ---------Table Content---------------
@@ -32,7 +33,7 @@ export class MaterialManagementComponent implements OnInit {
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Material Code', def: 'material_code' },
-    { label: 'Material Type', def: 'material_type' },
+    { label: 'Material Type', def: 'material_type_name' },
     { label: 'Material Description', def: 'material_description' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
@@ -81,9 +82,6 @@ export class MaterialManagementComponent implements OnInit {
       ]],
       materialType: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
       ]],
       isActive: [true, [Validators.nullValidator]]
 
@@ -142,6 +140,19 @@ export class MaterialManagementComponent implements OnInit {
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
         }
       });
+
+      this.materialAPI.getMaterialType().subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          this.materialTypeList = resultData;
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+
+
     }
     catch (err) {
 
@@ -162,7 +173,7 @@ export class MaterialManagementComponent implements OnInit {
     })
 
   }
-  
+
   addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
       this.addData();
@@ -180,7 +191,7 @@ export class MaterialManagementComponent implements OnInit {
           "materialCode": this.registartionForm.value.materialCode,
           "materialDescription": this.registartionForm.value.materialDescription,
           "plantId": this.registartionForm.value.plantId,
-          "materialType": this.registartionForm.value.materialType,
+          "materialTypeId": this.registartionForm.value.materialType,
           "isActive": this.registartionForm.value.isActive,
         }
 
@@ -222,7 +233,7 @@ export class MaterialManagementComponent implements OnInit {
         "materialCode": this.registartionForm.value.materialCode,
         "materialDescription": this.registartionForm.value.materialDescription,
         "plantId": this.registartionForm.value.plantId,
-        "materialType": this.registartionForm.value.materialType,
+        "materialTypeId": this.registartionForm.value.materialType,
         "isActive": this.registartionForm.value.isActive,
 
       }

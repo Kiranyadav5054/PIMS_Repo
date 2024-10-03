@@ -6,6 +6,11 @@ import { Table } from 'primeng/table';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
 import { PlantApiService } from '../../../plants/service/plant-api.service';
+import { LineApiService } from '../../../line/service/line-api.service';
+import { SectionApiService } from '../../../section/service/section-api.service';
+import { ResourceApiService } from '../../../resource/service/resource-api.service';
+import { MaterialApiService } from '../../../material/service/material-api.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-material-mapping',
@@ -22,7 +27,11 @@ export class MaterialMappingComponent implements OnInit {
 
   filterColumn: any;
 
+  sectionMasterList: any;
   plantMasterList: any;
+  lineMasterList: any;
+  resourceMasterList: any;
+  materialMasterList: any;
 
 
   // ---------Table Content---------------
@@ -30,9 +39,13 @@ export class MaterialMappingComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant Display Name', def: 'display_name' },
+    { label: 'Line Name', def: 'line_name' },
+    { label: 'Section Name', def: 'section_name' },
+    { label: 'Resource Name', def: 'resource_name' },
     { label: 'Material Code', def: 'material_code' },
-    { label: 'Material Type', def: 'material_type' },
-    { label: 'Material Description', def: 'material_description' },
+    { label: 'Percentage Error', def: 'percent_error' },
+    { label: 'From Date', def: 'from_date_time' },
+    { label: 'To Date', def: 'to_date_time' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
   ];
@@ -43,16 +56,30 @@ export class MaterialMappingComponent implements OnInit {
 
   addFormVisible = false;
 
+  defaultFromDateMoment = moment('01-01-1990 12:00:00').format('DD-MM-YY HH:mm:ss');
+  defaultToDateMoment = moment('2100-12-31 11:59:00').format();
+
+
+  defaultFromDate = new Date(this.defaultFromDateMoment);
+  defaultToDate = new Date(this.defaultToDateMoment);
+
+  //From Date :- 01/01/1990 12:00:00
+  //To Date :- 31/12/2100 12:00:00
 
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
     private materialMappingAPI: MaterialMappingApiService,
     private plantAPI: PlantApiService,
-    private lineAPI: PlantApiService,
-    private sectionAPI: PlantApiService,
-    // private sectionAPI: PlantApiService,
-    
-  ) { }
+    private lineAPI: LineApiService,
+    private sectionApi: SectionApiService,
+    private resourceAPI: ResourceApiService,
+    private materialAPI: MaterialApiService,
+
+  ) {
+    console.log("defaultToDateMoment", this.defaultToDateMoment);
+    console.log("defaultToDate", this.defaultToDate);
+
+  }
 
 
   ngOnInit(): void {
@@ -67,26 +94,29 @@ export class MaterialMappingComponent implements OnInit {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      plantId: ['', [
+      fkPlantId: ['', [
         Validators.required
       ]],
-      materialCode: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+      fkLineId: ['', [
+        Validators.nullValidator
       ]],
-      materialDescription: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+      fkSectionId: ['', [
+        Validators.required
       ]],
-      materialType: ['', [
+      fkResourceId: ['', [
+        Validators.required
+      ]],
+      fkMaterialId: ['', [
+        Validators.required
+      ]],
+      percentageError: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+      ]],
+      fromDate: ['', [
+        Validators.required
+      ]],
+      toDate: ['', [
+        Validators.required
       ]],
       isActive: [true, [Validators.nullValidator]]
 
@@ -130,6 +160,57 @@ export class MaterialMappingComponent implements OnInit {
       }
     });
 
+    this.resourceAPI.getAllResource().subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+
+    this.materialAPI.getAllMaterial().subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+
+    this.sectionApi.getAllSectionMaster().subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.sectionMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+
+
+
+  }
+
+  getLine(plantId) {
+    let payload = {
+      fk_plant_id: plantId
+    }
+    this.lineAPI.getAllParam(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
 
@@ -138,6 +219,10 @@ export class MaterialMappingComponent implements OnInit {
       this.materialMappingAPI.getAllMaterialMapping().subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
+          resultData.map(item => {
+            item['from_date_time'] = moment(item['from_date_time']).format('DD-MMM-YY HH:mm:ss')
+            return item['to_date_time'] = moment(item['to_date_time']).format('DD-MMM-YY HH:mm:ss')
+          })
           this.dataSource = resultData;
         },
         error: (error) => {
@@ -153,14 +238,20 @@ export class MaterialMappingComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
-    this.editableId = editRow.material_id;
+    this.editableId = editRow.resource_material_id;
 
+    this.defaultFromDate = new Date(editRow.from_date_time);
+    this.defaultToDate = new Date(editRow.to_date_time);
 
     this.registartionForm.setValue({
-      materialCode: editRow.material_code,
-      materialType: editRow.material_type,
-      materialDescription: editRow.material_description,
-      plantId: editRow.fk_plant_id,
+      "fkPlantId": editRow.fk_plant_id,
+      "fkLineId": editRow.fk_line_id,
+      "fkSectionId": editRow.fk_section_id,
+      "fkResourceId": editRow.fk_resource_id,
+      "fkMaterialId": editRow.fk_material_id,
+      "percentageError": editRow.percent_error,
+      "fromDate": new Date(editRow.from_date_time),
+      "toDate": new Date(editRow.to_date_time),
       isActive: editRow.is_active == 1 ? true : false
     })
 
@@ -179,10 +270,14 @@ export class MaterialMappingComponent implements OnInit {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
-          "materialCode": this.registartionForm.value.materialCode,
-          "materialDescription": this.registartionForm.value.materialDescription,
-          "plantId": this.registartionForm.value.plantId,
-          "materialType": this.registartionForm.value.materialType,
+          "fkPlantId": this.registartionForm.value.fkPlantId,
+          "fkLineId": this.registartionForm.value.fkLineId,
+          "fkSectionId": this.registartionForm.value.fkSectionId,
+          "fkResourceId": this.registartionForm.value.fkResourceId,
+          "fkMaterialId": this.registartionForm.value.fkMaterialId,
+          "percentError": this.registartionForm.value.percentageError,
+          "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
+          "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
           "isActive": this.registartionForm.value.isActive,
         }
 
@@ -220,11 +315,15 @@ export class MaterialMappingComponent implements OnInit {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       let payload = {
-        "materialId": this.editableId,
-        "materialCode": this.registartionForm.value.materialCode,
-        "materialDescription": this.registartionForm.value.materialDescription,
-        "plantId": this.registartionForm.value.plantId,
-        "materialType": this.registartionForm.value.materialType,
+        "resourceMaterialId": this.editableId,
+        "fkPlantId": this.registartionForm.value.fkPlantId,
+        "fkLineId": this.registartionForm.value.fkLineId,
+        "fkSectionId": this.registartionForm.value.fkSectionId,
+        "fkResourceId": this.registartionForm.value.fkResourceId,
+        "fkMaterialId": this.registartionForm.value.fkMaterialId,
+        "percentError": this.registartionForm.value.percentageError,
+        "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
+        "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
         "isActive": this.registartionForm.value.isActive,
 
       }
@@ -260,7 +359,7 @@ export class MaterialMappingComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "materialId": item.resource_id,
+        "resourceMaterialId": item.resource_id,
       }
 
       this.materialMappingAPI.deleteMaterialMapping(payload).subscribe({
