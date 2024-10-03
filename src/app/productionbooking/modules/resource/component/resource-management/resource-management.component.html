@@ -13,9 +13,8 @@
             </div>
         </div>
 
-        <p-dialog header="Add/Edit Resource" [modal]="true" 
-        [style]="{ padding: '10px' }" 
-        [(visible)]="addFormVisible" (visibleChange)="handleClose()">
+        <p-dialog header="Add/Edit Resource" [modal]="true" [style]="{ padding: '10px' }" [(visible)]="addFormVisible"
+            (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
 
                 <div class="p-fluid p-formgrid grid">
@@ -44,8 +43,8 @@
 
                     <div class="field col-4 md:col-4">
                         <label htmlFor="sapWorkCenter">SAP Work Center<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="sapWorkCenter" id="sapWorkCenter" placeholder="SAP Work Center"
-                            type="text" />
+                        <input pInputText formControlName="sapWorkCenter" id="sapWorkCenter"
+                            placeholder="SAP Work Center" type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -66,8 +65,8 @@
 
                     <div class="field col-4 md:col-4">
                         <label htmlFor="sapCostCenter">SAP Cost Center<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="sapCostCenter" id="sapCostCenter" placeholder="SAP Cost Center"
-                            type="text" />
+                        <input pInputText formControlName="sapCostCenter" id="sapCostCenter"
+                            placeholder="SAP Cost Center" type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -89,8 +88,12 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="fkPlantId">Select Plant<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="fkPlantId" [options]="plantMasterList" optionLabel="plant_name"
-                            placeholder="Click to view" [filter]="true" filterBy="plant_name" filterPlaceholder="Search"
-                            optionValue="plant_id" appendTo="body"></p-dropdown>
+                            placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" filterPlaceholder="Search"
+                            optionValue="plant_id" appendTo="body">
+                            <ng-template let-item pTemplate="item">
+                                {{item.plant_name}} - {{item.plant_code}}
+                            </ng-template>
+                        </p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -102,9 +105,10 @@
 
                     <div class="field col-4 md:col-4">
                         <label htmlFor="fkSectionId">Select Section Master<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkSectionId" [options]="sectionMasterList" optionLabel="section_name"
-                            placeholder="Click to view" [filter]="true" filterBy="section_name" filterPlaceholder="Search"
-                            optionValue="section_id" appendTo="body"></p-dropdown>
+                        <p-dropdown formControlName="fkSectionId" [options]="sectionMasterList"
+                            optionLabel="section_name" placeholder="Click to view" [filter]="true"
+                            filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
+                            appendTo="body"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -113,7 +117,7 @@
                         </span>
                         <!-- Error Code END -->
                     </div>
-              
+
                     <div class="field col-4 md:col-4">
                         <label htmlFor="fkLineId">Select Line<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="fkLineId" [options]="lineMasterList" optionLabel="line_name"
