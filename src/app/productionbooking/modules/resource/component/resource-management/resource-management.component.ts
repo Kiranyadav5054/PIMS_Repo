@@ -227,7 +227,7 @@ export class ResourceManagementComponent implements OnInit {
           "sapCostCenter": this.registartionForm.value.sapCostCenter,
           "fkSectionId": this.registartionForm.value.fkSectionId,
           "fkPlantId": this.registartionForm.value.fkPlantId,
-          "fkLineId": 1, //this.registartionForm.value.fkLineId,
+          "fkLineId": this.registartionForm.value.fkLineId,
           "isActive": this.registartionForm.value.isActive,
         }
 
