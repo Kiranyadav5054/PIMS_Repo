@@ -85,30 +85,17 @@
                             <!-- Error Code END -->
                         </div>
     
-                        <div class="field col-4 md:col-4">
+                        <!-- <div class="field col-4 md:col-4">
                             <label htmlFor="email">Role<span class="text-red"> *</span></label>
-                            <!-- <input pInputText formControlName="role" id="role"
-                                placeholder="Enter Role" type="text" /> -->
     
                             <p-dropdown formControlName="role" [options]="roleList" optionLabel="role_name" [filter]="true"
                                 filterBy="role_name" filterPlaceholder="Search" optionValue="role_id" appendTo="body"></p-dropdown>
     
-                            <!-- Error Code Start -->
                             <span class="input-error"
                                 *ngIf="registartionForm.get('role').hasError('required') && registartionForm.get('role').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['role'].errors?.['minlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['role'].errors?.['maxlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['role'].errors?.['pattern']">
-                                {{"validation.errormessage.pattern1" | translate}}
-                            </span>
-                            <!-- Error Code END -->
-                        </div>
+                        </div> -->
     
                         <div class="field col-2 md:col-2">
                             <label htmlFor="isActive">Active</label><br>
@@ -175,9 +162,9 @@
                             {{data.email_id}}
                         </td>
 
-                        <td>
+                        <!-- <td>
                             {{data.role_name}}
-                        </td>
+                        </td> -->
 
                         <td>
                             <p-tag severity="success" value="Active" *ngIf="data.is_active == 1"></p-tag>

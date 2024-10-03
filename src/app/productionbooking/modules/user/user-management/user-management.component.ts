@@ -24,7 +24,8 @@ export class UserManagementComponent implements OnInit {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' }, { label: 'Role', def: 'role_name' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' },  { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  // { label: 'Role', def: 'role_name' },
   filterColumn: any;
   dataSource: any
   loading = false;
@@ -71,9 +72,9 @@ export class UserManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      role: ['', [
-        Validators.required
-      ]],
+      // role: ['', [
+      //   Validators.required
+      // ]],
       isActive: [true, [Validators.nullValidator]]
 
     });
@@ -147,7 +148,7 @@ export class UserManagementComponent implements OnInit {
       firstName: editRow.first_name,
       lastName: editRow.last_name,
       email: editRow.email_id,
-      role: editRow.role_id,
+      // role: editRow.role_id,
       isActive: editRow.is_active == 1 ? true : false
     })
 
@@ -174,7 +175,7 @@ export class UserManagementComponent implements OnInit {
           "contactNo": this.registartionForm.value.roleDescription,
           "address": this.registartionForm.value.roleDescription,
           "isActive": this.registartionForm.value.isActive,
-          "roleId": this.registartionForm.value.role,
+          // "roleId": this.registartionForm.value.role,
 
         }
 
@@ -220,7 +221,7 @@ export class UserManagementComponent implements OnInit {
         "contactNo": this.registartionForm.value.roleDescription,
         "address": this.registartionForm.value.roleDescription,
         "isActive": this.registartionForm.value.isActive,
-        "roleId": this.registartionForm.value.role,
+        // "roleId": this.registartionForm.value.role,
 
       }
 
