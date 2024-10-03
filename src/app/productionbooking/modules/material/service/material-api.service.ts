@@ -15,6 +15,10 @@ export class MaterialApiService {
     return this.http.getCall(APIConstant.getAllMaterial);
   }
 
+  getMaterialType<T>(): Observable<T> {
+    return this.http.getCall(APIConstant.getAllMaterialType);
+  }
+
   addMaterial<T>(section: AddMaterial): Observable<T> {
     return this.http.postMethod(APIConstant.addMaterial, section);
   }
