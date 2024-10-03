@@ -25,8 +25,8 @@ export class LocationManagementComponent implements OnInit{
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Location Name',def:''}, {label:'Location Description',def:''}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
-
+  displayedColumns = [{label:'No',def:'no'},{label:'Location Name',def:'location_name'}, {label:'Location Description',def:'description'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
+  filterColumn:any;
   dataSource: any
   loading = false;
   addFormVisible = false;
@@ -43,6 +43,9 @@ export class LocationManagementComponent implements OnInit{
   ngOnInit(): void {
     this.getLocation();
     this.initForm();
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
   }
 
   initForm() {
