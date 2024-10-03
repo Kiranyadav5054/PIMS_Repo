@@ -21,6 +21,7 @@ export class LineManagementComponent {
 
   isLoading = false;
   buttonDisable = false;
+  plantId:any;
   plantList: any;
   plantDetails: any;
   plantName:any;
@@ -150,6 +151,7 @@ export class LineManagementComponent {
 
   prepareFormEdit(editRow) {
     console.log('editRow',editRow)
+    this.plantId= editRow.fk_plant_id;
     this.plantName = editRow.plant_name;
     this.plantDisplayName= editRow.plant_name;
     this.locationName= editRow.location_name;
