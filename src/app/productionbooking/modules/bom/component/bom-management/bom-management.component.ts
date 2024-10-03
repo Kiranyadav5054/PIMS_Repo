@@ -22,13 +22,15 @@ export class BomsManagementComponent {
   buttonDisable = false;
 
   filterColumn: any;
+  materialList:any;
+  plantList:any;
 
 
 
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Material', def: 'material' },
+    { label: 'Material', def: 'material_id' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'BOM Usg', def: 'bom_usg' },
     { label: 'AltBOM', def: 'alt_bom' },
@@ -41,7 +43,6 @@ export class BomsManagementComponent {
     { label: 'Item', def: 'item' },
     { label: 'Uom2', def: 'uom2' },
     { label: 'Quantity', def: 'quantity' },
-    { label: 'Uom3', def: 'uom3' },
     { label: 'PrLoc', def: 'prloc' },
     { label: 'Action', def: 'action' }
   ];
@@ -62,7 +63,8 @@ export class BomsManagementComponent {
   ngOnInit(): void {
     this.getData();
     this.initForm();
-
+    this.getMaterial();
+    this.getPlants();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -70,42 +72,41 @@ export class BomsManagementComponent {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      material: ['', [
+      materialId: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
       ]],
-      plantCode: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
+      plantId: ['', [
+        Validators.required
       ]],
       bomUsg: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
+        Validators.pattern("^[0-9]*$"), 
+        Validators.min(1), 
+        Validators.max(100000)
       ]],
       altBom: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.pattern("^[0-9]*$"), 
+        Validators.min(1), 
+        Validators.max(100000)
       ]],
       validFrom: ['', [
         Validators.required,
       ]],
       baseQty: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.pattern("^[0-9]*$"), 
+        Validators.min(1), 
+        Validators.max(100000)
       ]],
       uom1: ['', [
         Validators.required
       ]],
       bomSt: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern("^[0-9]*$"), 
+        Validators.min(1), 
+        Validators.max(100000)
       ]],
       component: ['', [
         Validators.required
@@ -120,10 +121,10 @@ export class BomsManagementComponent {
         Validators.required
       ]],
       quantity: ['', [
-        Validators.required
-      ]],
-      uom3: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern("^[0-9]*$"), 
+        Validators.min(0), 
+        Validators.max(100000)
       ]],
       prloc: ['', [
         Validators.required
@@ -155,6 +156,34 @@ export class BomsManagementComponent {
     this.registartionForm.reset();
   }
 
+  getPlants() {
+    try {
+      this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
+        let resultData = res['result']['rows'];
+        console.log('resultData',resultData)
+        this.plantList = resultData;
+      }, err => {
+        console.log(err)
+      });
+    }
+    catch (err) {
+      console.log(err)
+    }
+  }
+  getMaterial() {
+    try {
+      this.httpService.getCall(APIConstant.getAllMaterial).subscribe(res => {
+        let resultData = res['result']['rows'];
+        console.log('resultData',resultData)
+        this.materialList = resultData;
+      }, err => {
+        console.log(err)
+      });
+    }
+    catch (err) {
+      console.log(err)
+    }
+  }
   getData() {
     try {
       this.httpService.getCall(APIConstant.getBoms).subscribe(res => {
@@ -177,8 +206,8 @@ export class BomsManagementComponent {
 
 
     this.registartionForm.setValue({
-      material: editRow.material,
-      plantCode: editRow.plant_code,
+      materialId: editRow.material_id,
+      plantId: editRow.plant_code,
       bomUsg: editRow.bom_usg,
       altBom: editRow.alt_bom,
       validFrom: editRow.valid_from,
@@ -190,7 +219,6 @@ export class BomsManagementComponent {
       item: editRow.item,
       uom2: editRow.uom2,
       quantity: editRow.quantity,
-      uom3: editRow.uom3,
       prloc: editRow.prloc,
     })
 
@@ -209,8 +237,8 @@ export class BomsManagementComponent {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
-          "material": this.registartionForm.value.material,
-          "plantCode": this.registartionForm.value.plantCode,
+          "materialId": this.registartionForm.value.material_id,
+          "plantId": this.registartionForm.value.plantId,
           "bomUsg": this.registartionForm.value.bomUsg,
           "altBom": this.registartionForm.value.altBom,
           "validFrom": this.registartionForm.value.validFrom,
@@ -222,7 +250,6 @@ export class BomsManagementComponent {
           "item": this.registartionForm.value.item,
           "uom2": this.registartionForm.value.uom2,
           "quantity": this.registartionForm.value.quantity,
-          "uom3": this.registartionForm.value.uom3,
           "prloc": this.registartionForm.value.prloc,
         }
 
@@ -257,8 +284,8 @@ export class BomsManagementComponent {
     if (this.registartionForm.valid) {
       let payload = {
         "bomId": this.editableId,
-        "material": this.registartionForm.value.material,
-        "plantCode": this.registartionForm.value.plantCode,
+        "materialId": this.registartionForm.value.material_id,
+        "plantId": this.registartionForm.value.plantId,
         "bomUsg": this.registartionForm.value.bomUsg,
         "altBom": this.registartionForm.value.altBom,
         "validFrom": this.registartionForm.value.validFrom,
@@ -270,7 +297,6 @@ export class BomsManagementComponent {
         "item": this.registartionForm.value.item,
         "uom2": this.registartionForm.value.uom2,
         "quantity": this.registartionForm.value.quantity,
-        "uom3": this.registartionForm.value.uom3,
         "prloc": this.registartionForm.value.prloc,
       }
 

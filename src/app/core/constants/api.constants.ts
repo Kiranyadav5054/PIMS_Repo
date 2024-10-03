@@ -77,4 +77,10 @@ export class APIConstant {
   public static addBom = 'api/v1/plant/createBom';
   public static updateBom = 'api/v1/plant/updateBom';
   public static deleteBom = 'api/v1/plant/deleteBom';
+
+  //Factor
+  public static getFactors = 'api/v1/factor/getAllFactors';
+  public static addFactor = 'api/v1/factor/addFactor';
+  public static updateFactor = 'api/v1/factor/updateFactor';
+  public static deleteFactor = 'api/v1/factor/deleteFactor';
 } //end of 'api' block
