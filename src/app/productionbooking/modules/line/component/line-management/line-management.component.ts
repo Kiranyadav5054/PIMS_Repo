@@ -29,8 +29,9 @@ export class LineManagementComponent {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Line Name',def:''}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Line Name',def:'line_name'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Plant Display Name',def:'display_name'},{label:'Location Name',def:'location_name'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
 
+  filterColumn :any;
   dataSource: any
   loading = false;
   addFormVisible = false;
@@ -46,6 +47,9 @@ export class LineManagementComponent {
     this.getLines();
     this.getPlants();
     this.initForm();
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
   }
   initForm() {
     this.registartionForm = this.fb.group({
@@ -58,9 +62,15 @@ export class LineManagementComponent {
       plantId: ['', [
         Validators.required
       ]],
-      plantName: [''],
-      plantDisplayName:[''],
-      locationName:[''],
+      plantName: ['',[
+        Validators.required
+      ]],
+      plantDisplayName:['',[
+        Validators.required
+      ]],
+      locationName:['',[
+        Validators.required
+      ]],
       isActive: [false, [Validators.nullValidator]]
     });
     this.registartionForm.get('plantName')?.disable();
@@ -139,12 +149,19 @@ export class LineManagementComponent {
   }
 
   prepareFormEdit(editRow) {
-    // console.log('editRow',editRow)
+    console.log('editRow',editRow)
+    this.plantName = editRow.plant_name;
+    this.plantDisplayName= editRow.plant_name;
+    this.locationName= editRow.location_name;
     this.addFormVisible = true;
     this.editableId = editRow.line_id;
 
     this.registartionForm.setValue({
       lineName: editRow.line_name,
+      plantId: editRow.fk_plant_id,
+      plantName: editRow.plant_name,
+      plantDisplayName: editRow.plant_name,
+      locationName: editRow.location_name,
       isActive: editRow.is_active == 1 ? true : false
     })
 

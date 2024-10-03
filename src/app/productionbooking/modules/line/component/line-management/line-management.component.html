@@ -96,7 +96,7 @@
         <div class="card">
             <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true"
                 [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
-                [paginator]="true" [globalFilterFields]="['id','orgname','displayname','isActive']"
+                [paginator]="true" [globalFilterFields]="filterColumn"
                 responsiveLayout="scroll" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 15, 25]">
                 <ng-template pTemplate="caption">
                     <div class="flex justify-content-between flex-column sm:flex-row">
@@ -128,6 +128,18 @@
                         </td>
                         <td>
                             {{data.line_name}}
+                        </td>
+                        <td>
+                            {{data.plant_code}}
+                        </td>
+                        <td>
+                            {{data.plant_name}}
+                        </td>
+                        <td>
+                            {{data.display_name}}
+                        </td>
+                        <td>
+                            {{data.location_name}}
                         </td>
                         <td>
                             <p-tag severity="success" value="Active" *ngIf="data.is_active == true"></p-tag>
