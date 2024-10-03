@@ -1,0 +1,445 @@
+<div class="grid"></div>
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-3">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>BOM Configuration</h3>
+            <div>
+                <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
+                    <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
+                        style="font-size:16px;cursor: pointer;"></i>
+                    <span class="ml-2">Add New BOM</span>
+                </div>
+            </div>
+        </div>
+
+        <p-dialog header="Add/Edit BOM" [modal]="true" 
+        [style]="{ padding: '10px' }" 
+        [(visible)]="addFormVisible" (visibleChange)="handleClose()">
+            <form [formGroup]="registartionForm" *ngIf="addFormVisible">
+
+                <div class="p-fluid p-formgrid grid">
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="material">Material<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="material" id="material" placeholder="Enter Material"
+                            type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('material').hasError('required') && registartionForm.get('material').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['material'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['material'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['material'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="plantCode">Plant Code<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="plantCode" id="plantCode" placeholder="Plant Code"
+                            type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('plantCode').hasError('required') && registartionForm.get('plantCode').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantCode'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantCode'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantCode'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="bomUsg">BOM Usg<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="bomUsg" id="bomUsg" placeholder="Enter BOM Usg"
+                            type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('bomUsg').hasError('required') && registartionForm.get('bomUsg').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="altBom">Alt Bom<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="altBom" id="altBom"
+                            placeholder="Enter Alt Bom" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('altBom').hasError('required') && registartionForm.get('altBom').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['altBom'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['altBom'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['altBom'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                   
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="validFrom">Valid From<span class="text-red"> *</span></label>
+                        <p-calendar formControlName="validFrom" id="validFrom"
+                        placeholder="Enter Valid From" />
+                        <!-- <input  type="text" /> -->
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('validFrom').hasError('required') && registartionForm.get('validFrom').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['validFrom'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['validFrom'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['validFrom'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="baseQty">Base Quantity<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="baseQty" id="baseQty"
+                            placeholder="Enter Base Quantity" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('baseQty').hasError('required') && registartionForm.get('baseQty').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['baseQty'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['baseQty'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['baseQty'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="uom1">Uom<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="uom1" id="uom1"
+                            placeholder="Enter Uom" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('uom1').hasError('required') && registartionForm.get('uom1').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom1'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom1'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom1'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="bomSt">Bom St<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="bomSt" id="bomSt"
+                            placeholder="Enter Bom St" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('bomSt').hasError('required') && registartionForm.get('bomSt').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['bomSt'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['bomSt'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['bomSt'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="component">Component<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="component" id="component"
+                            placeholder="Enter Component" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('component').hasError('required') && registartionForm.get('component').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['component'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['component'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['component'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="ict">ICT<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="ict" id="ict"
+                            placeholder="Enter ICT" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('ict').hasError('required') && registartionForm.get('ict').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['ict'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['ict'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['ict'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="item">Item<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="item" id="item"
+                            placeholder="Enter Item" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('item').hasError('required') && registartionForm.get('item').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['item'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['item'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['item'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="uom2">Uom<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="uom2" id="uom2"
+                            placeholder="Enter Uom" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('uom2').hasError('required') && registartionForm.get('uom2').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom2'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom2'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom2'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="quantity">Quantity<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="quantity" id="quantity"
+                            placeholder="Enter Uom" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('quantity').hasError('required') && registartionForm.get('quantity').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['quantity'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['quantity'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['quantity'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="uom3">Uom<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="uom3" id="uom3"
+                            placeholder="Enter Uom" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('uom3').hasError('required') && registartionForm.get('uom3').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom3'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom3'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['uom3'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="prloc">PrLoc<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="prloc" id="prloc"
+                            placeholder="Enter Uom" type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('prloc').hasError('required') && registartionForm.get('prloc').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['prloc'].errors?.['minlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['prloc'].errors?.['maxlength']">
+                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['prloc'].errors?.['pattern']">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+                    
+
+                    <div class="field col-4 md:col-2">
+                        <button pButton pRipple type="button" label="Save" icon="pi pi-save"
+                            (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+        </p-dialog>
+
+    </div>
+</div>
+
+<div class="col-12 pt-0">
+    <div class="card">
+
+        <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="5" [resizableColumns]="true" [autoLayout]="true"
+            [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
+            [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
+            [rowsPerPageOptions]="[5, 15, 25]">
+            <ng-template pTemplate="caption">
+                <div class="flex justify-content-between flex-column sm:flex-row">
+                    <span class="p-input-icon-left mb-2">
+                        <i class="pi pi-search"></i>
+                        <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)"
+                            placeholder="Search Keyword" class="w-full" />
+                    </span>
+                    <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
+                        (click)="clear(dt1)"></button>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th *ngFor="let header of displayedColumns">
+                        <div class="flex align-items-center">
+                            {{header.label}}
+                            <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                                display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-i="rowIndex">
+                <tr>
+                    <td *ngFor="let columnData of displayedColumns">
+
+                        <ng-container [ngSwitch]="columnData.def">
+
+                            <ng-container *ngSwitchCase="'no'">
+                                {{i+1}}
+                            </ng-container>
+
+                            <ng-container *ngSwitchCase="'status'">
+                                <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
+                                    [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
+                            </ng-container>
+
+                            <ng-container *ngSwitchCase="'action'">
+                                <i class="pi pi-pencil table-icon-css" pTooltip="Edit"
+                                    (click)="prepareFormEdit(data)"></i>
+                                <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
+                                    (click)="deleteConfirm(data)"></i>
+                            </ng-container>
+
+                            <ng-container *ngSwitchDefault>
+                                {{data[columnData?.def]}}
+                            </ng-container>
+
+                        </ng-container>
+
+                    </td>
+                </tr>
+
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="8">No data found.</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="loadingbody">
+                <tr>
+                    <td colspan="8">Loading data. Please wait.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+
+    </div>
+</div>

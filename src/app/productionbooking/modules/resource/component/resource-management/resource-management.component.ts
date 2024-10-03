@@ -6,9 +6,10 @@ import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../service/resource-api.service';
-import { UnitApiService } from '../../../unit/service/unit-api.service';
+// import { UnitApiService } from '../../../unit/service/unit-api.service';
 import { AddResource, DeleteResource, UpdateResource } from '../../model/resource.model';
 import { PlantApiService } from '../../../plants/service/plant-api.service';
+import { LineApiService } from '../../../line/service/line-api.service';
 
 @Component({
   selector: 'app-resource-management',
@@ -58,7 +59,7 @@ export class ResourceManagementComponent implements OnInit {
     private dialog: DialogService,
     private sectionApi: SectionApiService,
     private resourceAPI: ResourceApiService,
-    private lineAPI: UnitApiService,
+    private lineAPI: LineApiService,
     private plantAPI: PlantApiService
   ) { }
 

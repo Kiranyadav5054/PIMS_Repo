@@ -42,11 +42,11 @@ export class APIConstant {
   public static updateLocation = 'api/v1/location/updateLocation';
   public static deleteLocation = 'api/v1/location/deleteLocation';
 
-  //Units
-  public static getUnits = 'api/v1/unit/getAllUnits';
-  public static addUnit = 'api/v1/unit/addUnit';
-  public static updateUnit = 'api/v1/unit/updateUnit';
-  public static deleteUnit = 'api/v1/unit/deleteUnit';
+  //Lines
+  public static getLines = 'api/v1/line/getAllLines';
+  public static addLine = 'api/v1/line/addLine';
+  public static updateLine = 'api/v1/line/updateLine';
+  public static deleteLine = 'api/v1/line/deleteLine';
 
   //Section
   public static getSectionType = 'api/v1/section/getAllSectionTypes';
@@ -72,5 +72,9 @@ export class APIConstant {
   public static deleteMaterial= 'api/v1/material/deleteMaterial';
 
 
-  
+  //Bom
+  public static getBoms = 'api/v1/plant/getAllBoms';
+  public static addBom = 'api/v1/plant/createBom';
+  public static updateBom = 'api/v1/plant/updateBom';
+  public static deleteBom = 'api/v1/plant/deleteBom';
 } //end of 'api' block

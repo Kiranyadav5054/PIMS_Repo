@@ -16,10 +16,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     { path: 'user', loadChildren: () => import('./productionbooking/modules/user/user.module').then(m => m.UserModule),canActivate: [AuthGuardService] },
                     { path: 'location', loadChildren: () => import('./productionbooking/modules/location/location.module').then(m => m.LocationModule),canActivate: [AuthGuardService] },
                     { path: 'plant', loadChildren: () => import('./productionbooking/modules/plants/plants.module').then(m => m.PlantsModule),canActivate: [AuthGuardService] },
-                    { path: 'unit', loadChildren: () => import('./productionbooking/modules/unit/unit.module').then(m => m.UnitModule),canActivate: [AuthGuardService] },
+                    { path: 'line', loadChildren: () => import('./productionbooking/modules/line/line.module').then(m => m.LineModule),canActivate: [AuthGuardService] },
                     { path: 'section', loadChildren: () => import('./productionbooking/modules/section/section.module').then(m => m.SectionModule),canActivate: [AuthGuardService] },
                     { path: 'resource', loadChildren: () => import('./productionbooking/modules/resource/resource.module').then(m => m.ResourceModule),canActivate: [AuthGuardService] },
-                    { path: 'material', loadChildren: () => import('./productionbooking/modules/material/material.module').then(m => m.MaterialModule),canActivate: [AuthGuardService] }
+                    { path: 'material', loadChildren: () => import('./productionbooking/modules/material/material.module').then(m => m.MaterialModule),canActivate: [AuthGuardService] },
+                    { path: 'bom', loadChildren: () => import('./productionbooking/modules/bom/bom.module').then(m => m.BomModule),canActivate: [AuthGuardService] },
+                    
                 ]
             },
             { path: '**', redirectTo: '/notfound' },

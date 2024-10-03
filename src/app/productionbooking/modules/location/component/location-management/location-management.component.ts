@@ -153,6 +153,7 @@ export class LocationManagementComponent implements OnInit{
             else {
               this.dialog.successDialog(GlobalConstants.addSuccess);
             }
+            this.formVisibleState();
           },
           error: (err) => {
             console.log(GlobalConstants.apiError, err);
@@ -188,6 +189,7 @@ export class LocationManagementComponent implements OnInit{
           else {
             this.dialog.successDialog(GlobalConstants.editSuccess)
           }
+          this.formVisibleState();
         },
         error: (err) => {
           console.log(GlobalConstants.apiError, err);

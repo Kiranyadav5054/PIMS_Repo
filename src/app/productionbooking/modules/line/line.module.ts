@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { UnitRoutingModule } from './unit-routing.module';
-import { UnitManagementComponent } from './component/unit-management/unit-management.component';
+import { LineRoutingModule } from './line-routing.module';
+import { LineManagementComponent } from './component/line-management/line-management.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
@@ -13,15 +13,16 @@ import { ToastModule } from 'primeng/toast';
 import { DialogModule } from 'primeng/dialog';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TooltipModule } from 'primeng/tooltip';
+import { DropdownModule } from 'primeng/dropdown';
 
 
 @NgModule({
   declarations: [
-    UnitManagementComponent
+    LineManagementComponent
   ],
   imports: [
     CommonModule,
-    UnitRoutingModule,
+    LineRoutingModule,
     ToastModule,
     FormsModule,
     ReactiveFormsModule,
@@ -32,7 +33,8 @@ import { TooltipModule } from 'primeng/tooltip';
     TagModule,
     DialogModule,
     CheckboxModule,
-    TooltipModule
+    TooltipModule,
+    DropdownModule
   ]
 })
-export class UnitModule { }
+export class LineModule { }
