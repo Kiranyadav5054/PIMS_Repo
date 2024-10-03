@@ -22,8 +22,7 @@ export class AppMenuComponent implements OnInit {
 
     constructor(public layoutService: LayoutService) { }
 
-    ngOnInit() 
-    {
+    ngOnInit() {
         this.model = [
             {
                 label: 'Home',
@@ -40,9 +39,10 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Plants', icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
                     { label: 'Line Master', icon: 'pi pi-discord', routerLink: ['/home/line/manage'] },
                     { label: 'Section', icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
-                    { label: 'Material Master', icon: 'pi pi-discord', routerLink: ['/home/material/manage'] },
+                    { label: 'Resource', icon: 'pi pi-th-large', routerLink: ['/home/resource/manage-resource'] },
+                    { label: 'Material', icon: 'pi pi-th-large', routerLink: ['/home/material/manage-material'] },
                     { label: 'Bom Master', icon: 'pi pi-discord', routerLink: ['/home/bom/manage'] },
-                   
+
                 ]
             },
         ];
