@@ -72,9 +72,9 @@ export class UserManagementComponent implements OnInit {
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      // role: ['', [
-      //   Validators.required
-      // ]],
+      role: ['', [
+        Validators.required
+      ]],
       isActive: [true, [Validators.nullValidator]]
 
     });
@@ -148,7 +148,7 @@ export class UserManagementComponent implements OnInit {
       firstName: editRow.first_name,
       lastName: editRow.last_name,
       email: editRow.email_id,
-      // role: editRow.role_id,
+      role: editRow.role_id,
       isActive: editRow.is_active == 1 ? true : false
     })
 
@@ -175,7 +175,7 @@ export class UserManagementComponent implements OnInit {
           "contactNo": this.registartionForm.value.roleDescription,
           "address": this.registartionForm.value.roleDescription,
           "isActive": this.registartionForm.value.isActive,
-          // "roleId": this.registartionForm.value.role,
+          "roleId": this.registartionForm.value.role,
 
         }
 
@@ -221,7 +221,7 @@ export class UserManagementComponent implements OnInit {
         "contactNo": this.registartionForm.value.roleDescription,
         "address": this.registartionForm.value.roleDescription,
         "isActive": this.registartionForm.value.isActive,
-        // "roleId": this.registartionForm.value.role,
+        "roleId": this.registartionForm.value.role,
 
       }
 

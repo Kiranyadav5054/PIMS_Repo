@@ -162,6 +162,7 @@ export class MaterialManagementComponent implements OnInit {
     })
 
   }
+  
   addEditOperation() {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
       this.addData();
