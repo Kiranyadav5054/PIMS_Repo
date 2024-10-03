@@ -39,8 +39,8 @@ export class PlantMappingComponent implements OnInit {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Plant Name', def: 'plant_name' },
     { label: 'Plant Code', def: 'plant_code' },
+    { label: 'Plant Name', def: 'plant_name' },
     { label: 'User Email', def: 'email_id' },
     { label: 'User Plant Role', def: 'role_name' },
     { label: 'Status', def: 'status' },
@@ -107,11 +107,11 @@ export class PlantMappingComponent implements OnInit {
   handleRole(userId) {
     let selectedUser = this.userList.find(user => user.user_id == userId);
 
-    this.userRoleList = this.roleList.filter(item => {
-      return item.role_id == selectedUser.role_id
-    })
+    // this.userRoleList = this.roleList.filter(item => {
+    //   return item.role_id == selectedUser.role_id
+    // })
 
-    this.selectedRole = this.userRoleList?.[0]?.role_id;
+    // this.selectedRole = this.userRoleList?.[0]?.role_id;
   }
 
   // ----------------------------NetworkCall------------------------

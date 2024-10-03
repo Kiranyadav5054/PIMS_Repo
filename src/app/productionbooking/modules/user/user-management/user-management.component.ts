@@ -24,7 +24,8 @@ export class UserManagementComponent implements OnInit {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' }, { label: 'Role', def: 'role_name' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' },  { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  // { label: 'Role', def: 'role_name' },
   filterColumn: any;
   dataSource: any
   loading = false;

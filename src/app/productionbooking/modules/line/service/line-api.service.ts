@@ -17,6 +17,11 @@ export class LineApiService {
     return this.http.getCall(APIConstant.getLines);
   }
 
+  getAllParam<GetLine>(params):Observable<GetLine>
+  {
+    return this.http.getCallByParams(APIConstant.getLines,params);
+  }
+
   add<T>(unit:AddLine):Observable<T>
   {
     return this.http.postMethod(APIConstant.addLine,unit);

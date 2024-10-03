@@ -39,8 +39,8 @@ export class ResourceManagementComponent implements OnInit {
     { label: 'Resource Name', def: 'resource_name' },
     { label: 'SAP Work', def: 'sap_work_center' },
     { label: 'SAP Cost', def: 'sap_cost_center' },
-    { label: 'Plant Name', def: 'plant_name' },
     { label: 'Plant Code', def: 'plant_code' },
+    { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Section Master', def: 'section_name' },
     { label: 'Section Type', def: 'section_type_name' },
     { label: 'Line Name', def: 'line_name' },
@@ -155,7 +155,22 @@ export class ResourceManagementComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
+  }
 
+  getLine(plantId) {
+    let payload = {
+      fk_plant_id: plantId
+    }
+    this.lineAPI.getAllParam(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
 
@@ -212,7 +227,7 @@ export class ResourceManagementComponent implements OnInit {
           "sapCostCenter": this.registartionForm.value.sapCostCenter,
           "fkSectionId": this.registartionForm.value.fkSectionId,
           "fkPlantId": this.registartionForm.value.fkPlantId,
-          "fkLineId": 1, //this.registartionForm.value.fkLineId,
+          "fkLineId": this.registartionForm.value.fkLineId,
           "isActive": this.registartionForm.value.isActive,
         }
 

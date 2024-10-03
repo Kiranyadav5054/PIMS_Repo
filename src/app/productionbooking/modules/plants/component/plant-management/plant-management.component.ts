@@ -28,8 +28,8 @@ export class PlantManagementComponent implements OnInit {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Plant Name', def: 'plant_name' },
     { label: 'Plant Code', def: 'plant_code' },
+    { label: 'Plant Name', def: 'plant_name' },
     { label: 'Display Name', def: 'display_name' },
     // { label: 'Business Unit Code', def: 'business_unit_code' },
     { label: 'Location', def: 'location_name' },
