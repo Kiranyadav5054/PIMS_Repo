@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UnitManagementComponent } from './unit-management.component';
+import { LineManagementComponent } from './line-management.component';
 
-describe('UnitManagementComponent', () => {
-  let component: UnitManagementComponent;
-  let fixture: ComponentFixture<UnitManagementComponent>;
+describe('LineManagementComponent', () => {
+  let component: LineManagementComponent;
+  let fixture: ComponentFixture<LineManagementComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [UnitManagementComponent]
+      declarations: [LineManagementComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(UnitManagementComponent);
+    fixture = TestBed.createComponent(LineManagementComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

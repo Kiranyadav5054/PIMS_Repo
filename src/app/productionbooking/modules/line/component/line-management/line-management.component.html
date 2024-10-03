@@ -3,39 +3,77 @@
     <div class="col-12 pt-0 mt-3">
         <div class="card">
             <div class="flex justify-content-between flex-column sm:flex-row">
-                <h3>Add Unit</h3>
+                <h3>Line Configuration</h3>
                 <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
                     <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
-                        pTooltip="Add New Unit" style="font-size:16px;cursor: pointer;"></i>
-                    <span class="ml-2">Add New Unit</span>
+                        pTooltip="Add New Line" style="font-size:16px;cursor: pointer;"></i>
+                    <span class="ml-2">Add New Line</span>
                 </div>
             </div>
-            <p-dialog header="Add/Edit Unit" [modal]="true" [(visible)]="addFormVisible"
+            <p-dialog header="Add/Edit Line" [modal]="true" [(visible)]="addFormVisible"
                 (visibleChange)="handleClose()">
                 <form [formGroup]="registartionForm" *ngIf="addFormVisible">
                     <div class="p-fluid p-formgrid grid">
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="unitName">Unit Name<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="unitName" id="unitName" placeholder="Enter Unit Name"
+                            <label htmlFor="lineName">Line Name<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="lineName" id="lineName" placeholder="Enter Line Name"
                                 type="text" />
 
                             <!-- Error Code Start -->
                             <span class="input-error"
-                                *ngIf="registartionForm.get('unitName').hasError('required') && registartionForm.get('unitName').touched">
+                                *ngIf="registartionForm.get('lineName').hasError('required') && registartionForm.get('lineName').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['unitName'].errors?.['minlength']">
+                            <span class="input-error" *ngIf="f['lineName'].errors?.['minlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['unitName'].errors?.['maxlength']">
+                            <span class="input-error" *ngIf="f['lineName'].errors?.['maxlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['unitName'].errors?.['pattern']">
+                            <span class="input-error" *ngIf="f['lineName'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
 
+                        <div class="field col-4 md:col-4">
+                            <label htmlFor="plantId">Plant Code<span class="text-red"> *</span></label>
+                            <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_code"
+                                [filter]="true" filterBy="plant_code" filterPlaceholder="Search"
+                                optionValue="plant_id" appendTo="body" (onChange)="onChange($event)"></p-dropdown>
+    
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['plantId'].errors?.['minlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['plantId'].errors?.['maxlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['plantId'].errors?.['pattern']">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <!-- Error Code END -->
+                        </div>
+
+                        <div class="field col-4 md:col-4">
+                            <label htmlFor="plantName">Plant Name<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="plantName" id="plantName" [(ngModel)]="plantName"
+                                type="text" />
+                        </div>
+                        <div class="field col-4 md:col-4">
+                            <label htmlFor="plantDisplayName">Plant Display Name<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="plantDisplayName" id="plantDisplayName" [(ngModel)]="plantDisplayName"
+                                type="text" />
+                        </div>
+                        <div class="field col-4 md:col-4">
+                            <label htmlFor="locationName">Location Name<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="locationName" id="locationName" [(ngModel)]="locationName"
+                                type="text" />
+                        </div>
                         <div class="field col-2 md:col-2">
                             <label htmlFor="isActive">Active</label><br>
                             <p-checkbox formControlName="isActive" variant="filled" [binary]="true" inputId="binary"
@@ -58,7 +96,7 @@
         <div class="card">
             <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true"
                 [autoLayout]="true" [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped"
-                [paginator]="true" [globalFilterFields]="['id','orgname','displayname','isActive']"
+                [paginator]="true" [globalFilterFields]="filterColumn"
                 responsiveLayout="scroll" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 15, 25]">
                 <ng-template pTemplate="caption">
                     <div class="flex justify-content-between flex-column sm:flex-row">
@@ -89,7 +127,19 @@
                             {{i+1}}
                         </td>
                         <td>
-                            {{data.unit_name}}
+                            {{data.line_name}}
+                        </td>
+                        <td>
+                            {{data.plant_code}}
+                        </td>
+                        <td>
+                            {{data.plant_name}}
+                        </td>
+                        <td>
+                            {{data.display_name}}
+                        </td>
+                        <td>
+                            {{data.location_name}}
                         </td>
                         <td>
                             <p-tag severity="success" value="Active" *ngIf="data.is_active == true"></p-tag>

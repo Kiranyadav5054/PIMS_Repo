@@ -4,50 +4,78 @@ import { Table } from 'primeng/table';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
-import { UnitApiService } from '../../service/unit-api.service';
-import { AddUnit, DeleteUnit, UpdateUnit, GetUnit } from '../../model/unit.model';
+import { LineApiService } from '../../service/line-api.service';
+import { AddLine, DeleteLine, UpdateLine, GetLine } from '../../model/line.model';
+import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { APIConstant } from 'src/app/core/constants/api.constants';
 
 @Component({
-  selector: 'app-unit-management',
-  templateUrl: './unit-management.component.html',
-  styleUrl: './unit-management.component.scss'
+  selector: 'app-line-management',
+  templateUrl: './line-management.component.html',
+  styleUrl: './line-management.component.scss'
 })
-export class UnitManagementComponent {
+export class LineManagementComponent {
   registartionForm: FormGroup;
 
   editableId: any;
 
   isLoading = false;
   buttonDisable = false;
+  plantList: any;
+  plantDetails: any;
+  plantName:any;
+  plantDisplayName:any;
+  locationName:any;
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Unit Name',def:''}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Line Name',def:'line_name'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Plant Display Name',def:'display_name'},{label:'Location Name',def:'location_name'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
 
+  filterColumn :any;
   dataSource: any
   loading = false;
   addFormVisible = false;
   @ViewChild('filter') filter!: ElementRef;
   constructor(private fb: FormBuilder,
+    private httpService: HttpServiceService,
     private dialog: DialogService,
-    private unitAPI: UnitApiService
+    private lineAPI: LineApiService
   ) { }
 
 
   ngOnInit(): void {
-    this.getUnits();
+    this.getLines();
+    this.getPlants();
     this.initForm();
+    this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
   }
   initForm() {
     this.registartionForm = this.fb.group({
-      unitName: ['', [
+      lineName: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
+      plantId: ['', [
+        Validators.required
+      ]],
+      plantName: ['',[
+        Validators.required
+      ]],
+      plantDisplayName:['',[
+        Validators.required
+      ]],
+      locationName:['',[
+        Validators.required
+      ]],
       isActive: [false, [Validators.nullValidator]]
     });
+    this.registartionForm.get('plantName')?.disable();
+    this.registartionForm.get('plantDisplayName')?.disable();
+    this.registartionForm.get('locationName')?.disable();
   }
 
   get f() {
@@ -67,16 +95,26 @@ export class UnitManagementComponent {
     this.addFormVisible = this.addFormVisible == true ? false : true;
   }
 
+  onChange(event){
+    console.log('plantCode',event.value)
+    this.plantDetails= this.plantList.filter((plant)=>{
+      return parseInt(plant.plant_id) == parseInt(event.value)
+    });
+    this.plantName = this.plantDetails[0]?.plant_name;
+    this.plantDisplayName = this.plantDetails[0]?.display_name;
+    this.locationName = this.plantDetails[0]?.location_name;
+    // console.log(this.plantName)
+  }
   // ----------------------------NetworkCall------------------------
 
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
   }
-  getUnits() {
+  getLines() {
     try {
       this.loading = true;
-      this.unitAPI.getAll().subscribe({
+      this.lineAPI.getAll().subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           this.loading = false;
@@ -95,14 +133,35 @@ export class UnitManagementComponent {
       console.log('Error ',err)
     }
   }
+  getPlants() {
+    try {
+      this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
+        let resultData = res['result']['rows'];
+        console.log('resultData',resultData)
+        this.plantList = resultData;
+      }, err => {
+        console.log(err)
+      });
+    }
+    catch (err) {
+      console.log(err)
+    }
+  }
 
   prepareFormEdit(editRow) {
-    // console.log('editRow',editRow)
+    console.log('editRow',editRow)
+    this.plantName = editRow.plant_name;
+    this.plantDisplayName= editRow.plant_name;
+    this.locationName= editRow.location_name;
     this.addFormVisible = true;
-    this.editableId = editRow.unit_id;
+    this.editableId = editRow.line_id;
 
     this.registartionForm.setValue({
-      unitName: editRow.unit_name,
+      lineName: editRow.line_name,
+      plantId: editRow.fk_plant_id,
+      plantName: editRow.plant_name,
+      plantDisplayName: editRow.plant_name,
+      locationName: editRow.location_name,
       isActive: editRow.is_active == 1 ? true : false
     })
 
@@ -110,32 +169,35 @@ export class UnitManagementComponent {
   addEditOperation()
   {
     if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
-      this.addUnit();
+      this.addLine();
     }
     else {
-      this.editUnit();
+      this.editLine();
     }
   }
 
-  addUnit(){
-    console.log('Addunit called')
+
+  addLine(){
+    console.log('Addline called')
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
-        let payload:AddUnit = {
-          "unitName": this.registartionForm.value.unitName,
+        let payload:AddLine = {
+          "lineName": this.registartionForm.value.lineName,
+          "plantId": this.registartionForm.value.plantId,
           "isActive": this.registartionForm.value.isActive
         }
-        this.unitAPI.add(payload).subscribe({
+        this.lineAPI.add(payload).subscribe({
           next: (res: any) => {
             this.registartionForm.reset();
-            this.getUnits();
+            this.getLines();
             if (res?.result?.message) {
               this.dialog.warningDialog(res?.result?.message)
             }
             else {
               this.dialog.successDialog(GlobalConstants.addSuccess);
             }
+            this.formVisibleState();
           },
           error: (err) => {
             console.log(GlobalConstants.apiError, err);
@@ -145,30 +207,32 @@ export class UnitManagementComponent {
       }
     }
     catch (err) {
-      console.log("Add Unit Error ", err);
+      console.log("Add Line Error ", err);
     }
   }
-  editUnit(){
-    console.log('editunit called')
+  editLine(){
+    console.log('editline called')
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
-      let payload:UpdateUnit = {
-        "unitId": this.editableId,
-        "unitName": this.registartionForm.value.unitName,
+      let payload:UpdateLine = {
+        "lineId": this.editableId,
+        "lineName": this.registartionForm.value.lineName,
+        "plantId": this.registartionForm.value.plantId,
         "isActive": this.registartionForm.value.isActive
       }
-      this.unitAPI.update(payload).subscribe({
+      this.lineAPI.update(payload).subscribe({
         next: (res: any) => {
           this.editableId = null;
           this.registartionForm.reset();
-          this.getUnits();
+          this.getLines();
           if (res?.result?.message) {
             this.dialog.warningDialog(res?.result?.message)
           }
           else {
             this.dialog.successDialog(GlobalConstants.editSuccess)
           }
+          this.formVisibleState();
         },
         error: (err) => {
           console.log(GlobalConstants.apiError, err);
@@ -178,24 +242,24 @@ export class UnitManagementComponent {
     }
     }
     catch (err) {
-      console.log("edit Unit Error ", err);
+      console.log("edit Line Error ", err);
 
     }
   }
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this unit", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this line", () => {
       this.delete(item);
     });
   }
 
   delete(item) {
     try {
-      let payload :DeleteUnit = {
-        "unitId": item.unit_id,
+      let payload :DeleteLine = {
+        "lineId": item.line_id,
       }
-      this.unitAPI.delete(payload).subscribe({
+      this.lineAPI.delete(payload).subscribe({
         next: (res: any) => {
-          this.getUnits();
+          this.getLines();
           this.dialog.successDialog(GlobalConstants.deleteSuccess)
         },
         error: (err) => {
