@@ -80,8 +80,14 @@ export class APIConstant {
 
 
   //Bom
-  public static getBoms = 'api/v1/plant/getAllBoms';
-  public static addBom = 'api/v1/plant/createBom';
-  public static updateBom = 'api/v1/plant/updateBom';
-  public static deleteBom = 'api/v1/plant/deleteBom';
+  public static getBoms = 'api/v1/bom/getAllBoms';
+  public static addBom = 'api/v1/bom/createBom';
+  public static updateBom = 'api/v1/bom/updateBom';
+  public static deleteBom = 'api/v1/bom/deleteBom';
+
+  //Factor
+  public static getFactors = 'api/v1/factor/getAllFactors';
+  public static addFactor = 'api/v1/factor/addFactor';
+  public static updateFactor = 'api/v1/factor/updateFactor';
+  public static deleteFactor = 'api/v1/factor/deleteFactor';
 } //end of 'api' block

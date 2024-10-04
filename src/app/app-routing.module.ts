@@ -22,6 +22,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     { path: 'material', loadChildren: () => import('./productionbooking/modules/material/material.module').then(m => m.MaterialModule),canActivate: [AuthGuardService] },
                     { path: 'material-mapping', loadChildren: () => import('./productionbooking/modules/material-mapping/material-mapping.module').then(m => m.MaterialMappingModule),canActivate: [AuthGuardService] },
                     { path: 'bom', loadChildren: () => import('./productionbooking/modules/bom/bom.module').then(m => m.BomModule),canActivate: [AuthGuardService] },
+                    { path: 'factor', loadChildren: () => import('./productionbooking/modules/factor/factor.module').then(m => m.FactorModule),canActivate: [AuthGuardService] },
                     
                 ]
             },
