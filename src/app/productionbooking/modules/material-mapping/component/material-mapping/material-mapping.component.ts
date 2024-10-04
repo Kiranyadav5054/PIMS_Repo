@@ -352,7 +352,7 @@ export class MaterialMappingComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Section Type", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this Material Mapping", () => {
       this.delete(item);
     });
   }
@@ -360,7 +360,7 @@ export class MaterialMappingComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "resourceMaterialId": item.resource_id,
+        "resourceMaterialId": item.resource_material_id,
       }
 
       this.materialMappingAPI.deleteMaterialMapping(payload).subscribe({

@@ -42,7 +42,7 @@ export class ResourceManagementComponent implements OnInit {
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Section Master', def: 'section_name' },
-    { label: 'Section Type', def: 'section_type_name' },
+    // { label: 'Section Type', def: 'section_type_name' },
     { label: 'Line Name', def: 'line_name' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
