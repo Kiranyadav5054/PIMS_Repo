@@ -2960,6 +2960,10 @@
     color: rgba(0, 0, 0, 0.87);
     background: #ffffff;
     transition: none;
+
+    word-wrap: break-word;
+    white-space: normal;
+    /* max-width: 40px; */
   }
   .p-datatable .p-datatable-tfoot > tr > td {
     text-align: left;
@@ -2969,6 +2973,7 @@
     font-weight: 500;
     color: rgba(0, 0, 0, 0.87);
     background: #ffffff;
+    
   }
   .p-datatable .p-sortable-column .p-sortable-column-icon {
     color: rgba(0, 0, 0, 0.6);

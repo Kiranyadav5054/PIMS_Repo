@@ -166,7 +166,7 @@ export class MaterialManagementComponent implements OnInit {
 
     this.registartionForm.setValue({
       materialCode: editRow.material_code,
-      materialType: editRow.material_type,
+      materialType: editRow.material_type_id,
       materialDescription: editRow.material_description,
       plantId: editRow.fk_plant_id,
       isActive: editRow.is_active == 1 ? true : false
@@ -261,7 +261,7 @@ export class MaterialManagementComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Section Type", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete Material", () => {
       this.delete(item);
     });
   }
@@ -269,7 +269,7 @@ export class MaterialManagementComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "materialId": item.resource_id,
+        "materialId": item.material_id,
       }
 
       this.materialAPI.deleteMaterial(payload).subscribe({
