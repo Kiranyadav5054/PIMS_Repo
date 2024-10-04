@@ -299,7 +299,7 @@ export class ResourceManagementComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Section Type", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this Resource", () => {
       this.delete(item);
     });
   }
