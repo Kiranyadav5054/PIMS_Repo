@@ -145,6 +145,8 @@ export class MaterialMappingComponent implements OnInit {
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
+    this.defaultFromDate = new Date(this.defaultFromDateMoment);
+    this.defaultToDate = new Date(this.defaultToDateMoment);
   }
 
 
