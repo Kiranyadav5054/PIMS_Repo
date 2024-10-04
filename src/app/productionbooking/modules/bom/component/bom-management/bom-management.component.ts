@@ -324,7 +324,7 @@ export class BomsManagementComponent {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this bom", () => {
+    this.dialog.confirmDialog("Confirm", "Do you want to delete this bom", () => {
       this.delete(item);
     });
   }
