@@ -7,6 +7,7 @@ import { APIConstant } from 'src/app/core/constants/api.constants';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
+import { AddBom, UpdateBom } from '../../model/bom.model';
 
 @Component({
   selector: 'app-bom-management',
@@ -30,20 +31,20 @@ export class BomsManagementComponent {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Material', def: 'material_id' },
+    { label: 'Material', def: 'material_code' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'BOM Usg', def: 'bom_usg' },
     { label: 'AltBOM', def: 'alt_bom' },
     { label: 'Valid From', def: 'valid_from' },
-    { label: 'Base Qty', def: 'base_qty' },
-    { label: 'Uom1', def: 'uom1' },
+    { label: 'Base Qty', def: 'base_quantity' },
+    { label: 'Uom1', def: 'uom' },
     { label: 'BOM St', def: 'bom_st' },
     { label: 'Component', def: 'component' },
     { label: 'ICT', def: 'ict' },
     { label: 'Item', def: 'item' },
     { label: 'Uom2', def: 'uom2' },
     { label: 'Quantity', def: 'quantity' },
-    { label: 'PrLoc', def: 'prloc' },
+    { label: 'PrLoc', def: 'PrLoc' },
     { label: 'Action', def: 'action' }
   ];
 
@@ -93,13 +94,13 @@ export class BomsManagementComponent {
       validFrom: ['', [
         Validators.required,
       ]],
-      baseQty: ['', [
+      baseQuantity: ['', [
         Validators.required,
         Validators.pattern("^[0-9]*$"), 
         Validators.min(1), 
         Validators.max(100000)
       ]],
-      uom1: ['', [
+      uom: ['', [
         Validators.required
       ]],
       bomSt: ['', [
@@ -126,7 +127,7 @@ export class BomsManagementComponent {
         Validators.min(0), 
         Validators.max(100000)
       ]],
-      prloc: ['', [
+      PrLoc: ['', [
         Validators.required
       ]],
     });
@@ -203,23 +204,23 @@ export class BomsManagementComponent {
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
     this.editableId = editRow.bom_id;
-
+    console.log('editRow',editRow)
 
     this.registartionForm.setValue({
-      materialId: editRow.material_id,
-      plantId: editRow.plant_code,
+      materialId: editRow.fk_material_id,
+      plantId: editRow.fk_plant_id,
       bomUsg: editRow.bom_usg,
       altBom: editRow.alt_bom,
       validFrom: editRow.valid_from,
-      baseQty: editRow.base_qty,
-      uom1: editRow.uom1,
+      baseQuantity: editRow.base_quantity,
+      uom: editRow.uom,
       bomSt: editRow.bom_st,
       component: editRow.component,
       ict: editRow.ict,
       item: editRow.item,
       uom2: editRow.uom2,
       quantity: editRow.quantity,
-      prloc: editRow.prloc,
+      PrLoc: editRow.pr_loc,
     })
 
   }
@@ -236,21 +237,22 @@ export class BomsManagementComponent {
     try {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
-        let payload = {
-          "materialId": this.registartionForm.value.material_id,
+        let payload :AddBom = {
+          "materialId": this.registartionForm.value.materialId,
           "plantId": this.registartionForm.value.plantId,
           "bomUsg": this.registartionForm.value.bomUsg,
           "altBom": this.registartionForm.value.altBom,
           "validFrom": this.registartionForm.value.validFrom,
-          "baseQty": this.registartionForm.value.baseQty,
-          "uom1": this.registartionForm.value.uom1,
+          "baseQuantity": this.registartionForm.value.baseQuantity,
+          "uom": this.registartionForm.value.uom,
           "bomSt": this.registartionForm.value.bomSt,
           "component": this.registartionForm.value.component,
           "ict": this.registartionForm.value.ict,
           "item": this.registartionForm.value.item,
           "uom2": this.registartionForm.value.uom2,
           "quantity": this.registartionForm.value.quantity,
-          "prloc": this.registartionForm.value.prloc,
+          "PrLoc": this.registartionForm.value.PrLoc,
+          "isActive":true
         }
 
         this.httpService.postMethod(APIConstant.addBom, payload).subscribe(response => {
@@ -282,22 +284,23 @@ export class BomsManagementComponent {
   editData() {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
-      let payload = {
+      let payload:UpdateBom = {
         "bomId": this.editableId,
-        "materialId": this.registartionForm.value.material_id,
+        "materialId": this.registartionForm.value.materialId,
         "plantId": this.registartionForm.value.plantId,
         "bomUsg": this.registartionForm.value.bomUsg,
         "altBom": this.registartionForm.value.altBom,
         "validFrom": this.registartionForm.value.validFrom,
-        "baseQty": this.registartionForm.value.baseQty,
-        "uom1": this.registartionForm.value.uom1,
+        "baseQuantity": this.registartionForm.value.baseQuantity,
+        "uom": this.registartionForm.value.uom,
         "bomSt": this.registartionForm.value.bomSt,
         "component": this.registartionForm.value.component,
         "ict": this.registartionForm.value.ict,
         "item": this.registartionForm.value.item,
         "uom2": this.registartionForm.value.uom2,
         "quantity": this.registartionForm.value.quantity,
-        "prloc": this.registartionForm.value.prloc,
+        "PrLoc": this.registartionForm.value.PrLoc,
+        "isActive":true
       }
 
       this.httpService.putMethod(APIConstant.updateBom, payload).subscribe(response => {

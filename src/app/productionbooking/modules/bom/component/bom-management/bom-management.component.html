@@ -137,44 +137,44 @@
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="baseQty">Base Quantity<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="baseQty" id="baseQty"
+                        <label htmlFor="baseQuantity">Base Quantity<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="baseQuantity" id="baseQuantity"
                             placeholder="Enter Base Quantity" type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('baseQty').hasError('required') && registartionForm.get('baseQty').touched">
+                            *ngIf="registartionForm.get('baseQuantity').hasError('required') && registartionForm.get('baseQuantity').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['baseQty'].errors?.['minlength']">
+                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['minlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['baseQty'].errors?.['maxlength']">
+                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['maxlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['baseQty'].errors?.['pattern']">
+                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="uom1">Uom<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="uom1" id="uom1"
+                        <label htmlFor="uom">Uom<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="uom" id="uom"
                             placeholder="Enter Uom" type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('uom1').hasError('required') && registartionForm.get('uom1').touched">
+                            *ngIf="registartionForm.get('uom').hasError('required') && registartionForm.get('uom').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['uom1'].errors?.['minlength']">
+                        <span class="input-error" *ngIf="f['uom'].errors?.['minlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['uom1'].errors?.['maxlength']">
+                        <span class="input-error" *ngIf="f['uom'].errors?.['maxlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['uom1'].errors?.['pattern']">
+                        <span class="input-error" *ngIf="f['uom'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
@@ -313,22 +313,22 @@
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="prloc">PrLoc<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="prloc" id="prloc"
+                        <label htmlFor="PrLoc">PrLoc<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="PrLoc" id="PrLoc"
                             placeholder="Enter Uom" type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('prloc').hasError('required') && registartionForm.get('prloc').touched">
+                            *ngIf="registartionForm.get('PrLoc').hasError('required') && registartionForm.get('PrLoc').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['prloc'].errors?.['minlength']">
+                        <span class="input-error" *ngIf="f['PrLoc'].errors?.['minlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['prloc'].errors?.['maxlength']">
+                        <span class="input-error" *ngIf="f['PrLoc'].errors?.['maxlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['prloc'].errors?.['pattern']">
+                        <span class="input-error" *ngIf="f['PrLoc'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
