@@ -8,6 +8,7 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
 import { AddBom, UpdateBom } from '../../model/bom.model';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-bom-management',
@@ -44,7 +45,7 @@ export class BomsManagementComponent {
     { label: 'Item', def: 'item' },
     { label: 'Uom2', def: 'uom2' },
     { label: 'Quantity', def: 'quantity' },
-    { label: 'PrLoc', def: 'PrLoc' },
+    { label: 'PrLoc', def: 'pr_loc' },
     { label: 'Action', def: 'action' }
   ];
 
@@ -53,7 +54,8 @@ export class BomsManagementComponent {
   @ViewChild('filter') filter!: ElementRef;
 
   addFormVisible = false;
-
+  defaultFromDateMoment = moment('01-01-1990 12:00:00').format('DD-MM-YY HH:mm:ss');
+  validFrom = new Date(this.defaultFromDateMoment);
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -205,13 +207,13 @@ export class BomsManagementComponent {
     this.addFormVisible = true;
     this.editableId = editRow.bom_id;
     console.log('editRow',editRow)
-
+    this.validFrom = new Date(editRow.valid_from);
     this.registartionForm.setValue({
       materialId: editRow.fk_material_id,
       plantId: editRow.fk_plant_id,
       bomUsg: editRow.bom_usg,
       altBom: editRow.alt_bom,
-      validFrom: editRow.valid_from,
+      validFrom: new Date(editRow.valid_from),
       baseQuantity: editRow.base_quantity,
       uom: editRow.uom,
       bomSt: editRow.bom_st,
@@ -242,7 +244,7 @@ export class BomsManagementComponent {
           "plantId": this.registartionForm.value.plantId,
           "bomUsg": this.registartionForm.value.bomUsg,
           "altBom": this.registartionForm.value.altBom,
-          "validFrom": this.registartionForm.value.validFrom,
+          "validFrom": moment(this.registartionForm.value.validFrom).format('YYYY-MM-DD HH:mm:ss'),
           "baseQuantity": this.registartionForm.value.baseQuantity,
           "uom": this.registartionForm.value.uom,
           "bomSt": this.registartionForm.value.bomSt,
@@ -265,7 +267,7 @@ export class BomsManagementComponent {
             this.getData();
             this.dialog.successDialog(GlobalConstants.addSuccess);
           }
-
+          this.formVisibleState();
         }, err => {
           console.log(GlobalConstants.apiError, err);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
@@ -290,7 +292,7 @@ export class BomsManagementComponent {
         "plantId": this.registartionForm.value.plantId,
         "bomUsg": this.registartionForm.value.bomUsg,
         "altBom": this.registartionForm.value.altBom,
-        "validFrom": this.registartionForm.value.validFrom,
+        "validFrom": moment(this.registartionForm.value.validFrom).format('YYYY-MM-DD HH:mm:ss'),
         "baseQuantity": this.registartionForm.value.baseQuantity,
         "uom": this.registartionForm.value.uom,
         "bomSt": this.registartionForm.value.bomSt,
@@ -308,6 +310,7 @@ export class BomsManagementComponent {
         this.registartionForm.reset();
         this.getData();
         this.dialog.successDialog(GlobalConstants.editSuccess)
+        this.formVisibleState();
       }, err => {
         this.dialog.warningDialog("Oops! Something went wrong.")
         console.log(GlobalConstants.apiError, err);

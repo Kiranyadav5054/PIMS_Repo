@@ -116,6 +116,7 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="validFrom">Valid From<span class="text-red"> *</span></label>
                         <p-calendar formControlName="validFrom" id="validFrom"
+                        [hourFormat]="12" [showTime]="true" [(ngModel)]="validFrom"
                         placeholder="Enter Valid From" />
                         <!-- <input  type="text" /> -->
 
