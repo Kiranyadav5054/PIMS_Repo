@@ -1,0 +1,12 @@
+version: "3.7"
+
+services:
+  frontend:
+    image: productionFE/frontend:latest
+    deploy:
+      replicas: 1        
+    networks:
+      - backend_network 
+
+networks:
+  backend_network:
