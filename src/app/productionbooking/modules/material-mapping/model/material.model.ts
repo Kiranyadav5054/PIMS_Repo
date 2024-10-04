@@ -3,22 +3,30 @@ export interface GetAllMaterial {
 }
 
 export interface AddMaterialMapping {
-    "materialCode": string,
-    "materialDescription": string,
-    "plantId": string,
-    "materialType": number,
+    "fkPlantId": number,
+    "fkLineId": number,
+    "fkSectionId": number,
+    "fkResourceId": number,
+    "fkMaterialId": number,
+    "percentError": number,
+    "fromDateTime": string,
+    "toDateTime": string,
     "isActive": boolean
 }
 
 export interface UpdateMapping {
-    "materialId": number,
-    "materialCode": string,
-    "materialDescription": string,
-    "plantId": string,
-    "materialType": number,
+    "resourceMaterialId":number,
+    "fkPlantId": number,
+    "fkLineId": number,
+    "fkSectionId": number,
+    "fkResourceId": number,
+    "fkMaterialId": number,
+    "percentError": number,
+    "fromDateTime": string,
+    "toDateTime": string,
     "isActive": boolean
 }
 
 export interface DeleteMapping {
-    "materialId": number
+    "resourceMaterialId": number
 }

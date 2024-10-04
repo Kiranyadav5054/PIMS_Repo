@@ -13,9 +13,8 @@
             </div>
         </div>
 
-        <p-dialog header="Add/Edit Material" [modal]="true" 
-        [style]="{ padding: '10px' }" 
-        [(visible)]="addFormVisible" (visibleChange)="handleClose()">
+        <p-dialog header="Add/Edit Material" [modal]="true" [style]="{ padding: '10px' }" [(visible)]="addFormVisible"
+            (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
 
                 <div class="p-fluid p-formgrid grid">
@@ -29,6 +28,22 @@
                         <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="materialType">Material Type<span class="text-red"> *</span></label>
+
+
+                        <p-dropdown formControlName="materialType" [options]="materialTypeList" optionLabel="material_type_name"
+                            placeholder="Click to view" [filter]="true" filterBy="material_type_name" filterPlaceholder="Search"
+                            optionValue="material_type_id" appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('materialType').hasError('required') && registartionForm.get('materialType').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
@@ -56,32 +71,13 @@
                         <!-- Error Code END -->
                     </div>
 
-                    <div class="field col-4 md:col-4">
-                        <label htmlFor="materialType">Material Type<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="materialType" id="materialType" placeholder="Material Type"
-                            type="text" />
-
-                        <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('materialType').hasError('required') && registartionForm.get('materialType').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['materialType'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['materialType'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['materialType'].errors?.['pattern']">
-                            {{"validation.errormessage.pattern1" | translate}}
-                        </span>
-                        <!-- Error Code END -->
-                    </div>
+                    
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="materialDescription">Material Description<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="materialDescription" id="materialDescription" placeholder="Material Description"
-                            type="text" />
+                        <label htmlFor="materialDescription">Material Description<span class="text-red">
+                                *</span></label>
+                        <input pInputText formControlName="materialDescription" id="materialDescription"
+                            placeholder="Material Description" type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -100,7 +96,7 @@
                         <!-- Error Code END -->
                     </div>
 
-                   
+
 
                     <div class="field col-2 md:col-2">
                         <label htmlFor="isActive">Active</label><br>

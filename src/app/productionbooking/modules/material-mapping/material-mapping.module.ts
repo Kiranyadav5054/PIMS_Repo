@@ -15,6 +15,7 @@ import { TabViewModule } from 'primeng/tabview';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
+import { CalendarModule } from 'primeng/calendar';
 
 
 @NgModule({
@@ -36,7 +37,8 @@ import { TooltipModule } from 'primeng/tooltip';
     CheckboxModule,
     DropdownModule,
     DialogModule,
-    TooltipModule
+    TooltipModule,
+    CalendarModule
   ]
 })
 export class MaterialMappingModule { }
