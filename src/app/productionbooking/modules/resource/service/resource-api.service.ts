@@ -15,15 +15,19 @@ export class ResourceApiService {
     return this.http.getCall(APIConstant.getAllResource);
   }
 
-  addResource<T>(section: AddResource): Observable<T> {
-    return this.http.postMethod(APIConstant.addResource, section);
+  getAllResourceParams<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getAllResource,payload);
   }
 
-  updateResource<T>(section: UpdateResource): Observable<T> {
-    return this.http.putMethod(APIConstant.updateResource, section);
+  addResource<T>(resource: AddResource): Observable<T> {
+    return this.http.postMethod(APIConstant.addResource, resource);
   }
 
-  deleteResource<T>(section: DeleteResource): Observable<T> {
-    return this.http.deleteMethod(APIConstant.deleteResource, section);
+  updateResource<T>(resource: UpdateResource): Observable<T> {
+    return this.http.putMethod(APIConstant.updateResource, resource);
+  }
+
+  deleteResource<T>(resource: DeleteResource): Observable<T> {
+    return this.http.deleteMethod(APIConstant.deleteResource, resource);
   }
 }

@@ -162,17 +162,6 @@ export class MaterialMappingComponent implements OnInit {
       }
     });
 
-    this.resourceAPI.getAllResource().subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-
     this.sectionApi.getAllSectionMaster().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
@@ -183,9 +172,24 @@ export class MaterialMappingComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
+  }
 
-
-
+  getResource() {
+    let payload = {
+      "fkPlantId": this.registartionForm.value.fkPlantId,
+      "fkLineId": this.registartionForm.value.fkLineId,
+      "fkSectionId": this.registartionForm.value.fkSectionId,
+    }
+    this.resourceAPI.getAllResourceParams(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
   getLine(plantId) {
