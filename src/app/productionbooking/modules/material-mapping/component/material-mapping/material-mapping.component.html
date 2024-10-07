@@ -57,7 +57,7 @@
                         <p-dropdown formControlName="fkSectionId" [options]="sectionMasterList"
                             optionLabel="section_name" placeholder="Click to view" [filter]="true"
                             filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
-                            appendTo="body"></p-dropdown>
+                            appendTo="body" (onChange)="getResource()"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -72,7 +72,7 @@
                         <p-dropdown formControlName="fkResourceId" [options]="resourceMasterList"
                             optionLabel="resource_name" placeholder="Click to view" [filter]="true"
                             filterBy="resource_name" filterPlaceholder="Search" optionValue="resource_id"
-                            appendTo="body"></p-dropdown>
+                            appendTo="body" ></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
