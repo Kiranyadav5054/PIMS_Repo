@@ -4,11 +4,8 @@ import { MaterialMixApiService } from '../../service/material-api.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
-import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
 import { PlantApiService } from '../../../plants/service/plant-api.service';
 import { LineApiService } from '../../../line/service/line-api.service';
-import { SectionApiService } from '../../../section/service/section-api.service';
-import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import * as moment from 'moment';
 
@@ -27,12 +24,11 @@ export class MaterialMixComponent implements OnInit {
 
   filterColumn: any;
 
-  sectionMasterList: any;
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
   materialMasterList: any;
-
+  materialListIdNameMap=new Map<string, string>();
 
   // ---------Table Content---------------
   displayedColumns = [
@@ -40,13 +36,11 @@ export class MaterialMixComponent implements OnInit {
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Line Name', def: 'line_name' },
-    { label: 'Section Name', def: 'section_name' },
-    { label: 'Resource Name', def: 'resource_name' },
-    { label: 'Material Code', def: 'material_code' },
-    { label: 'Percentage Error', def: 'percent_error' },
-    { label: 'From Date', def: 'from_date_time' },
-    { label: 'To Date', def: 'to_date_time' },
-    { label: 'Status', def: 'status' },
+    { label: 'Consumption Material', def: 'consumption_material_id' },
+    { label: 'Booking Material', def: 'booking_material_id' },
+    { label: 'Mix Name', def: 'mix_name' },
+    { label: 'Material Code', def: 'material_id' },
+    { label: 'Proportion %', def: 'proportion' },
     { label: 'Action', def: 'action' }
   ];
 
@@ -56,13 +50,6 @@ export class MaterialMixComponent implements OnInit {
 
   addFormVisible = false;
 
-  defaultFromDateMoment = moment('01-01-1990 12:00:00').format('DD-MM-YY HH:mm:ss');
-  defaultToDateMoment = moment('2100-12-31 11:59:00').format();
-
-
-  defaultFromDate = new Date(this.defaultFromDateMoment);
-  defaultToDate = new Date(this.defaultToDateMoment);
-
   //From Date :- 01/01/1990 12:00:00
   //To Date :- 31/12/2100 12:00:00
 
@@ -71,13 +58,9 @@ export class MaterialMixComponent implements OnInit {
     private materialMixAPI: MaterialMixApiService,
     private plantAPI: PlantApiService,
     private lineAPI: LineApiService,
-    private sectionApi: SectionApiService,
-    private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
 
   ) {
-    console.log("defaultToDateMoment", this.defaultToDateMoment);
-    console.log("defaultToDate", this.defaultToDate);
 
   }
 
@@ -94,32 +77,27 @@ export class MaterialMixComponent implements OnInit {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      fkPlantId: ['', [
+      plantId: ['', [
         Validators.required
       ]],
-      fkLineId: ['', [
+      lineId: ['', [
         Validators.nullValidator
       ]],
-      fkSectionId: ['', [
+      consumptionMaterialId: ['', [
         Validators.required
       ]],
-      fkResourceId: ['', [
+      bookingMaterialId: ['', [
         Validators.required
       ]],
-      fkMaterialId: ['', [
+      materialId: ['', [
         Validators.required
       ]],
-      percentageError: ['', [
+      mixName: ['', [
         Validators.required,
       ]],
-      fromDate: ['', [
+      proportion: ['', [
         Validators.required
       ]],
-      toDate: ['', [
-        Validators.required
-      ]],
-      isActive: [true, [Validators.nullValidator]]
-
     });
   }
 
@@ -145,27 +123,50 @@ export class MaterialMixComponent implements OnInit {
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
-    this.defaultFromDate = new Date(this.defaultFromDateMoment);
-    this.defaultToDate = new Date(this.defaultToDateMoment);
   }
 
 
   getMaster() {
-
     this.plantAPI.getAllPlant().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
+        console.log('plantMasterList',this.plantMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
       }
     });
-
-    this.sectionApi.getAllSectionMaster().subscribe({
+    this.materialAPI.getAllMaterialParams({}).subscribe({
+      next: (res) => {
+        let mat_code = '';
+        let resultData = res['result']['rows'];
+        resultData.map(row=>{
+          this.materialListIdNameMap.set(row.material_id,row.material_code);
+        });
+        console.log('resultData--',resultData)
+        console.log('this.materialListIdNameMap--',this.materialListIdNameMap)
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+    this.lineAPI.getAllParam({}).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
-        this.sectionMasterList = resultData;
+        this.lineMasterList = resultData;
+        console.log('lineMasterList',this.lineMasterList)
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+    this.materialAPI.getAllMaterialParams({}).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -174,23 +175,6 @@ export class MaterialMixComponent implements OnInit {
     });
   }
 
-  getResource() {
-    let payload = {
-      "fkPlantId": this.registartionForm.value.fkPlantId,
-      "fkLineId": this.registartionForm.value.fkLineId,
-      "fkSectionId": this.registartionForm.value.fkSectionId,
-    }
-    this.resourceAPI.getAllResourceParams(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
 
   getLine(plantId) {
     let payload = {
@@ -200,6 +184,7 @@ export class MaterialMixComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.lineMasterList = resultData;
+        console.log('lineMasterList',this.lineMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -247,19 +232,15 @@ export class MaterialMixComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.resource_material_id;
 
-    this.defaultFromDate = new Date(editRow.from_date_time);
-    this.defaultToDate = new Date(editRow.to_date_time);
-
     this.registartionForm.setValue({
-      "fkPlantId": editRow.fk_plant_id,
-      "fkLineId": editRow.fk_line_id,
-      "fkSectionId": editRow.fk_section_id,
-      "fkResourceId": editRow.fk_resource_id,
-      "fkMaterialId": editRow.fk_material_id,
-      "percentageError": editRow.percent_error,
-      "fromDate": new Date(editRow.from_date_time),
-      "toDate": new Date(editRow.to_date_time),
-      isActive: editRow.is_active == 1 ? true : false
+      "plantId": editRow.fk_plant_id,
+      "lineId": editRow.fk_line_id,
+      "consumptionMaterialId": editRow.consumption_material_id,
+      "bookingMaterialId": editRow.booking_material_id,
+      "mixName": editRow.mix_name,
+      "materialId": editRow.material_id,
+      "proportion": editRow.proportion,
+      // isActive: true,
     })
 
   }
@@ -277,15 +258,15 @@ export class MaterialMixComponent implements OnInit {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
-          "fkPlantId": this.registartionForm.value.fkPlantId,
-          "fkLineId": this.registartionForm.value.fkLineId,
-          "fkSectionId": this.registartionForm.value.fkSectionId,
-          "fkResourceId": this.registartionForm.value.fkResourceId,
-          "fkMaterialId": this.registartionForm.value.fkMaterialId,
-          "percentError": this.registartionForm.value.percentageError,
-          "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
-          "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
-          "isActive": this.registartionForm.value.isActive,
+          "plantId": this.registartionForm.value.plantId,
+          "lineId": this.registartionForm.value.lineId,
+          "consumptionMaterialId": this.registartionForm.value.consumptionMaterialId,
+          "bookingMaterialId": this.registartionForm.value.bookingMaterialId,
+          "mixName": this.registartionForm.value.mixName,
+          "materialId": this.registartionForm.value.materialId,
+          "proportion": this.registartionForm.value.proportion,
+          "createdBy":1,
+          "isActive": true,
         }
 
         this.materialMixAPI.addMaterialMix(payload).subscribe({
@@ -323,16 +304,14 @@ export class MaterialMixComponent implements OnInit {
     if (this.registartionForm.valid) {
       let payload = {
         "resourceMaterialId": this.editableId,
-        "fkPlantId": this.registartionForm.value.fkPlantId,
-        "fkLineId": this.registartionForm.value.fkLineId,
-        "fkSectionId": this.registartionForm.value.fkSectionId,
-        "fkResourceId": this.registartionForm.value.fkResourceId,
-        "fkMaterialId": this.registartionForm.value.fkMaterialId,
-        "percentError": this.registartionForm.value.percentageError,
-        "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
-        "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
-        "isActive": this.registartionForm.value.isActive,
-
+        "plantId": this.registartionForm.value.plantId,
+        "lineId": this.registartionForm.value.lineId,
+        "consumptionMaterialId": this.registartionForm.value.consumptionMaterialId,
+        "bookingMaterialId": this.registartionForm.value.bookingMaterialId,
+        "mixName": this.registartionForm.value.mixName,
+        "materialId": this.registartionForm.value.materialId,
+        "proportion": this.registartionForm.value.proportion,
+        "isActive": true,
       }
 
       this.materialMixAPI.updateMaterialMix(payload).subscribe({
@@ -358,15 +337,17 @@ export class MaterialMixComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Material Mix", () => {
+    this.dialog.confirmDialog("Confirm", "Do you want to delete this Material Mix?", () => {
       this.delete(item);
     });
   }
 
   delete(item) {
+    console.log(item)
     try {
       let payload = {
-        "resourceMaterialId": item.resource_material_id,
+        "materialMixId": item.material_mix_id,
+        "deletedBy":1
       }
 
       this.materialMixAPI.deleteMaterialMix(payload).subscribe({

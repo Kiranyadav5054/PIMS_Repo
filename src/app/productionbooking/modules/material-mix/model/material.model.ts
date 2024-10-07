@@ -3,30 +3,29 @@ export interface GetAllMaterial {
 }
 
 export interface AddMaterialMix {
-    "fkPlantId": number,
-    "fkLineId": number,
-    "fkSectionId": number,
-    "fkResourceId": number,
-    "fkMaterialId": number,
-    "percentError": number,
-    "fromDateTime": string,
-    "toDateTime": string,
+    "plantId": number,
+    "lineId": number,
+    "consumptionMaterialId": number,
+    "bookingMaterialId": number,
+    "mixName": number,
+    "materialId": number,
+    "proportion": string,
     "isActive": boolean
 }
 
 export interface UpdateMix {
     "resourceMaterialId":number,
-    "fkPlantId": number,
-    "fkLineId": number,
-    "fkSectionId": number,
-    "fkResourceId": number,
-    "fkMaterialId": number,
-    "percentError": number,
-    "fromDateTime": string,
-    "toDateTime": string,
+    "plantId": number,
+    "lineId": number,
+    "consumptionMaterialId": number,
+    "bookingMaterialId": number,
+    "mixName": number,
+    "materialId": number,
+    "proportion": string,
     "isActive": boolean
 }
 
 export interface DeleteMix {
-    "resourceMaterialId": number
+    "materialMixId": number,
+    "deletedBy":number
 }

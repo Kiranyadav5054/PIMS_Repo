@@ -79,10 +79,10 @@ export class APIConstant {
   public static deleteMaterialMapping= 'api/v1/resource/deleteMapping';
 
   //Material Mix
-  public static getAllMaterialMix = 'api/v1/material-mix/getAllMix';
-  public static addMaterialMix = 'api/v1/material-mix/addMix';
-  public static updateMaterialMix = 'api/v1/material-mix/updateMix';
-  public static deleteMaterialMix= 'api/v1/resource/deleteMix';
+  public static getAllMaterialMix = 'api/v1/materialMix/getAllMaterialMix';
+  public static addMaterialMix = 'api/v1/materialMix/createMaterialMix';
+  public static updateMaterialMix = 'api/v1/materialMix/updateMaterialMix';
+  public static deleteMaterialMix= 'api/v1//materialMix/deleteMaterialMix';
 
 
   //Bom
