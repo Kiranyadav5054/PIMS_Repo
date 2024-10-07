@@ -288,6 +288,7 @@ export class FactorManagementComponent {
     try {
       let payload :DeleteFactor = {
         "factorId": item.factor_id,
+        "userId": 1,
       }
       this.factorAPI.delete(payload).subscribe({
         next: (res: any) => {

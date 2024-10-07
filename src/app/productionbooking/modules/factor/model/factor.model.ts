@@ -34,5 +34,6 @@ export interface UpdateFactor{
 }
 
 export interface DeleteFactor{
-    factorId:number
+    factorId:number,
+    userId:number,
 }
