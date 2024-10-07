@@ -88,9 +88,29 @@
                         </div>
                        
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="lineName">Location Name<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="lineName" id="lineName" [(ngModel)]="lineName"
-                                type="text" />
+                            <label htmlFor="lineId">Line Name<span class="text-red"> *</span></label>
+                            <!-- <input pInputText formControlName="lineName" id="lineName" [(ngModel)]="lineName"
+                                type="text" /> -->
+                                
+                            <p-dropdown formControlName="lineId" [options]="lineList" optionLabel="line_name"
+                                [filter]="true" filterBy="line_name" filterPlaceholder="Search"
+                                optionValue="line_id" appendTo="body" ></p-dropdown>
+
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('lineId').hasError('required') && registartionForm.get('lineId').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['lineId'].errors?.['minlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['lineId'].errors?.['maxlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['lineId'].errors?.['pattern']">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <!-- Error Code END -->
                         </div>
                         <div class="field col-4 md:col-4">
                             <label htmlFor="uom">Uom<span class="text-red"> *</span></label>
@@ -165,16 +185,16 @@
                             {{data.factor_name}}
                         </td>
                         <td>
+                            {{data.factor_value}}
+                        </td>
+                        <td>
                             {{data.plant_code}}
                         </td>
                         <td>
                             {{data.plant_name}}
                         </td>
                         <td>
-                            {{data.display_name}}
-                        </td>
-                        <td>
-                            {{data.location_name}}
+                            {{data.line_name}}
                         </td>
                         <td>
                             <p-tag severity="success" value="Active" *ngIf="data.is_active == true"></p-tag>

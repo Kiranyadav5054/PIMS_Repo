@@ -23,9 +23,13 @@ export class FactorManagementComponent {
   buttonDisable = false;
   plantId:any;
   plantList: any;
+  lineList:any;
   plantDetails: any;
   plantName:any;
-  plantDisplayName:any;
+  factorName:any;
+  factorValue:any;
+  uom:any;
+  lineId:any;
   lineName:any;
 
 
@@ -47,6 +51,7 @@ export class FactorManagementComponent {
   ngOnInit(): void {
     this.getFactors();
     this.getPlants();
+    this.getLines();
     this.initForm();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
@@ -75,16 +80,11 @@ export class FactorManagementComponent {
       plantName: ['',[
         Validators.required
       ]],
-      plantDisplayName:['',[
-        Validators.required
-      ]],
-      lineName:['',[
+      lineId:['',[
         Validators.required
       ]],
     });
     this.registartionForm.get('plantName')?.disable();
-    this.registartionForm.get('plantDisplayName')?.disable();
-    this.registartionForm.get('lineName')?.disable();
   }
 
   get f() {
@@ -110,8 +110,6 @@ export class FactorManagementComponent {
       return parseInt(plant.plant_id) == parseInt(event.value)
     });
     this.plantName = this.plantDetails[0]?.plant_name;
-    this.plantDisplayName = this.plantDetails[0]?.display_name;
-    this.lineName = this.plantDetails[0]?.line_name;
     // console.log(this.plantName)
   }
   // ----------------------------NetworkCall------------------------
@@ -156,23 +154,39 @@ export class FactorManagementComponent {
       console.log(err)
     }
   }
+  getLines() {
+    try {
+      this.httpService.getCall(APIConstant.getLines).subscribe(res => {
+        let resultData = res['result']['rows'];
+        console.log('resultData',resultData)
+        this.lineList = resultData;
+      }, err => {
+        console.log(err)
+      });
+    }
+    catch (err) {
+      console.log(err)
+    }
+  }
 
   prepareFormEdit(editRow) {
     console.log('editRow',editRow)
-    this.plantId= editRow.fk_plant_id;
-    this.plantName = editRow.plant_name;
-    this.plantDisplayName= editRow.display_name;
-    this.lineName= editRow.line_name;
     this.addFormVisible = true;
     this.editableId = editRow.factor_id;
+    this.factorName = editRow.factor_name;
+    this.factorValue = editRow.factor_value;
+    this.plantId= editRow.fk_plant_id;
+    this.plantName = editRow.plant_name;
+    this.uom= editRow.uom;
+    this.lineId= editRow.fk_line_id;
 
     this.registartionForm.setValue({
       factorName: editRow.factor_name,
       factorValue: editRow.factor_value,
       plantId: editRow.fk_plant_id,
+      uom:editRow.uom,
       plantName: editRow.plant_name,
-      plantDisplayName: editRow.display_name,
-      lineName: editRow.line_name,
+      lineId: editRow.fk_line_id,
     })
 
   }
@@ -197,6 +211,9 @@ export class FactorManagementComponent {
           "factorValue": this.registartionForm.value.factorValue,
           "uom": this.registartionForm.value.uom,
           "plantId": this.registartionForm.value.plantId,
+          "lineId": this.registartionForm.value.lineId,
+          "userId": 1,
+          "isActive":true
         }
         this.factorAPI.add(payload).subscribe({
           next: (res: any) => {
@@ -232,6 +249,9 @@ export class FactorManagementComponent {
         "factorValue": this.registartionForm.value.factorValue,
         "uom": this.registartionForm.value.uom,
         "plantId": this.registartionForm.value.plantId,
+        "lineId": this.registartionForm.value.lineId,
+        "userId": 1,
+        "isActive":true
       }
       this.factorAPI.update(payload).subscribe({
         next: (res: any) => {
@@ -259,7 +279,7 @@ export class FactorManagementComponent {
     }
   }
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this factor", () => {
+    this.dialog.confirmDialog("Confirm", "Do you want to delete this factor", () => {
       this.delete(item);
     });
   }

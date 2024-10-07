@@ -207,7 +207,7 @@ export class LocationManagementComponent implements OnInit{
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this location", () => {
+    this.dialog.confirmDialog("Confirm", "Do you want to delete this location", () => {
       this.delete(item);
     });
   }

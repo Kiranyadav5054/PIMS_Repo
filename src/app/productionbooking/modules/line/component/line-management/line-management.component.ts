@@ -249,7 +249,7 @@ export class LineManagementComponent {
     }
   }
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this line", () => {
+    this.dialog.confirmDialog("Confirm", "Do you want to delete this line", () => {
       this.delete(item);
     });
   }
