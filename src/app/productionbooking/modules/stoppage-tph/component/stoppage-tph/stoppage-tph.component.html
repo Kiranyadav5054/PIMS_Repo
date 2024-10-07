@@ -3,17 +3,17 @@
 <div class="col-12 pt-0 mt-3">
     <div class="card">
         <div class="flex justify-content-between flex-column sm:flex-row">
-            <h3>Material Mapping Configuration</h3>
+            <h3>Stoppage Tph Configuration</h3>
             <div>
                 <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
                     <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
                         style="font-size:16px;cursor: pointer;"></i>
-                    <span class="ml-2">Add Material Mapping</span>
+                    <span class="ml-2">Add Stoppage Tph</span>
                 </div>
             </div>
         </div>
 
-        <p-dialog header="Add/Edit Material Mapping" [modal]="true" 
+        <p-dialog header="Add/Edit Stoppage Tph" [modal]="true" 
         [style]="{ padding: '10px' }" 
         [(visible)]="addFormVisible" (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
