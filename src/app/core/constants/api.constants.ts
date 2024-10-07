@@ -90,4 +90,10 @@ export class APIConstant {
   public static addFactor = 'api/v1/factor/createFactor';
   public static updateFactor = 'api/v1/factor/updateFactor';
   public static deleteFactor = 'api/v1/factor/deleteFactor';
+
+  //Material Mapping
+  public static getAllStoppageTph = 'api/v1/stoppage-tph/getAllMapping';
+  public static addStoppageTph = 'api/v1/stoppage-tph/addMapping';
+  public static updateStoppageTph = 'api/v1/stoppage-tph/updateMapping';
+  public static deleteStoppageTph= 'api/v1/stoppage-tph/deleteMapping';
 } //end of 'api' block

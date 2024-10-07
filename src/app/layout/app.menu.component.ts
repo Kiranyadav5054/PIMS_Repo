@@ -44,6 +44,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Material Mapping', icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
                     { label: 'Bom Master', icon: 'pi pi-discord', routerLink: ['/home/bom/manage'] },
                     { label: 'Deviation & Factor Master', icon: 'pi pi-discord', routerLink: ['/home/factor/manage'] },
+                    { label: 'Stoppage TPH', icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] },
 
                 ]
             },
