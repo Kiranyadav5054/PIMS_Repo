@@ -16,7 +16,6 @@ export interface GetBom {
     uom2:string,
     quantity:number,
     PrLoc:string,
-    isActive:boolean
 }
 
 export interface AddBom {
@@ -34,7 +33,6 @@ export interface AddBom {
     uom2:string,
     quantity:number,
     PrLoc:string,
-    isActive:boolean
 }
 
 export interface UpdateBom {
@@ -53,7 +51,6 @@ export interface UpdateBom {
     uom2:string,
     quantity:number,
     PrLoc:string,
-    isActive:boolean
 }
 
 export interface DeleteBom {

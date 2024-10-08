@@ -12,7 +12,6 @@ export interface AddStoppageTph {
     "tphTag": string,
     "relatedTph": number,
     "tphTheashold":number,
-    "isActive": boolean
 }
 
 export interface UpdateMapping {
@@ -26,7 +25,6 @@ export interface UpdateMapping {
     "tphTag": string,
     "relatedTph": number,
     "tphTheashold":number,
-    "isActive": boolean
 }
 
 export interface DeleteMapping {

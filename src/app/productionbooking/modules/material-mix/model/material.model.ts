@@ -10,11 +10,10 @@ export interface AddMaterialMix {
     "mixName": number,
     "materialId": number,
     "proportion": string,
-    "isActive": boolean
 }
 
 export interface UpdateMix {
-    "resourceMaterialId":number,
+    "materialMixId":number,
     "plantId": number,
     "lineId": number,
     "consumptionMaterialId": number,
@@ -22,7 +21,6 @@ export interface UpdateMix {
     "mixName": number,
     "materialId": number,
     "proportion": string,
-    "isActive": boolean
 }
 
 export interface DeleteMix {

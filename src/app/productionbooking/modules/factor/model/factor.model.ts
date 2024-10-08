@@ -18,8 +18,6 @@ export interface AddFactor{
     uom:string,
     plantId:number,
     lineId:number,
-    userId:number,
-    isActive:boolean
 }
 
 export interface UpdateFactor{
@@ -29,11 +27,8 @@ export interface UpdateFactor{
     uom:string,
     plantId:number,
     lineId:number,
-    userId:number,
-    isActive:boolean
 }
 
 export interface DeleteFactor{
     factorId:number,
-    userId:number,
 }

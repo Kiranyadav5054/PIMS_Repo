@@ -295,7 +295,6 @@ export class StoppageTphComponent implements OnInit {
           "tphTag": this.registartionForm.value.tphTag,
           "relatedTph": this.registartionForm.value.relatedTph,
           "tphTheashold":this.registartionForm.value.tphTheashold,
-          "isActive": true,
         }
 
         this.stoppageTphAPI.addStoppageTph(payload).subscribe({
@@ -342,8 +341,6 @@ export class StoppageTphComponent implements OnInit {
         "tphTag": this.registartionForm.value.tphTag,
         "relatedTph": this.registartionForm.value.relatedTph,
         "tphTheashold":this.registartionForm.value.tphTheashold,
-        "isActive": true,
-
       }
 
       this.stoppageTphAPI.updateStoppageTph(payload).subscribe({

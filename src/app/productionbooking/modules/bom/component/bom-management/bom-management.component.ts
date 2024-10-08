@@ -254,7 +254,6 @@ export class BomsManagementComponent {
           "uom2": this.registartionForm.value.uom2,
           "quantity": this.registartionForm.value.quantity,
           "PrLoc": this.registartionForm.value.PrLoc,
-          "isActive":true
         }
 
         this.httpService.postMethod(APIConstant.addBom, payload).subscribe(response => {
@@ -302,7 +301,6 @@ export class BomsManagementComponent {
         "uom2": this.registartionForm.value.uom2,
         "quantity": this.registartionForm.value.quantity,
         "PrLoc": this.registartionForm.value.PrLoc,
-        "isActive":true
       }
 
       this.httpService.putMethod(APIConstant.updateBom, payload).subscribe(response => {
