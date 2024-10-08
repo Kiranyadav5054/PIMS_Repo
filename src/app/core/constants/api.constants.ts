@@ -78,6 +78,12 @@ export class APIConstant {
   public static updateMaterialMapping = 'api/v1/resource/material/updateMapping';
   public static deleteMaterialMapping= 'api/v1/resource/deleteMapping';
 
+  //Material Mix
+  public static getAllMaterialMix = 'api/v1/materialMix/getAllMaterialMix';
+  public static addMaterialMix = 'api/v1/materialMix/createMaterialMix';
+  public static updateMaterialMix = 'api/v1/materialMix/updateMaterialMix';
+  public static deleteMaterialMix= 'api/v1//materialMix/deleteMaterialMix';
+
 
   //Bom
   public static getBoms = 'api/v1/bom/getAllBoms';
@@ -90,4 +96,10 @@ export class APIConstant {
   public static addFactor = 'api/v1/factor/createFactor';
   public static updateFactor = 'api/v1/factor/updateFactor';
   public static deleteFactor = 'api/v1/factor/deleteFactor';
+
+  //Stoppage Tph
+  public static getAllStoppageTph = 'api/v1/stoppage/getAllStoppage';
+  public static addStoppageTph = 'api/v1/stoppage/addStoppage';
+  public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
+  public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
 } //end of 'api' block

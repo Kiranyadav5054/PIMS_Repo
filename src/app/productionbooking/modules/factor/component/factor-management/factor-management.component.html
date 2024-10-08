@@ -59,6 +59,28 @@
                         </div>
 
                         <div class="field col-4 md:col-4">
+                            <label htmlFor="uom">Uom<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="uom" id="uom"
+                                placeholder="Enter Uom" type="text" />
+    
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('uom').hasError('required') && registartionForm.get('uom').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['uom'].errors?.['minlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['uom'].errors?.['maxlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['uom'].errors?.['pattern']">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <!-- Error Code END -->
+                        </div>
+                        
+                        <div class="field col-4 md:col-4">
                             <label htmlFor="plantId">Plant Code<span class="text-red"> *</span></label>
                             <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_code"
                                 [filter]="true" filterBy="plant_code" filterPlaceholder="Search"
@@ -112,27 +134,7 @@
                             </span>
                             <!-- Error Code END -->
                         </div>
-                        <div class="field col-4 md:col-4">
-                            <label htmlFor="uom">Uom<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="uom" id="uom"
-                                placeholder="Enter Uom" type="text" />
-    
-                            <!-- Error Code Start -->
-                            <span class="input-error"
-                                *ngIf="registartionForm.get('uom').hasError('required') && registartionForm.get('uom').touched">
-                                {{"validation.errormessage.mandatory" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['uom'].errors?.['minlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['uom'].errors?.['maxlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['uom'].errors?.['pattern']">
-                                {{"validation.errormessage.pattern1" | translate}}
-                            </span>
-                            <!-- Error Code END -->
-                        </div>
+                        
                         
                         <div class="field col-4 md:col-3">
                             <button pButton pRipple type="button" label="Save" icon="pi pi-save"
@@ -188,6 +190,9 @@
                             {{data.factor_value}}
                         </td>
                         <td>
+                            {{data.uom}}
+                        </td>
+                        <td>
                             {{data.plant_code}}
                         </td>
                         <td>
@@ -196,10 +201,10 @@
                         <td>
                             {{data.line_name}}
                         </td>
-                        <td>
+                        <!-- <td>
                             <p-tag severity="success" value="Active" *ngIf="data.is_active == true"></p-tag>
                             <p-tag severity="danger" value="In Active" *ngIf="data.is_active != true"></p-tag>
-                        </td>
+                        </td> -->
 
                         <td class="align-items-center">
                             <!-- <i class="pi pi-ellipsis-v" style="font-size: 1rem"></i> -->
