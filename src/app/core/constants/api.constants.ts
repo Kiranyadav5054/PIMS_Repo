@@ -44,7 +44,7 @@ export class APIConstant {
 
   //Lines
   public static getLines = 'api/v1/line/getAllLines';
-  public static addLine = 'api/v1/line/addLine';
+  public static addLine = 'api/v1/line/createLine';
   public static updateLine = 'api/v1/line/updateLine';
   public static deleteLine = 'api/v1/line/deleteLine';
 

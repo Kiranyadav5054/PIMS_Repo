@@ -231,8 +231,6 @@ export class FactorManagementComponent {
           "uom": this.registartionForm.value.uom,
           "plantId": this.registartionForm.value.plantId,
           "lineId": this.registartionForm.value.lineId,
-          "userId": 1,
-          "isActive":true
         }
         this.factorAPI.add(payload).subscribe({
           next: (res: any) => {
@@ -269,8 +267,6 @@ export class FactorManagementComponent {
         "uom": this.registartionForm.value.uom,
         "plantId": this.registartionForm.value.plantId,
         "lineId": this.registartionForm.value.lineId,
-        "userId": 1,
-        "isActive":true
       }
       this.factorAPI.update(payload).subscribe({
         next: (res: any) => {
@@ -307,7 +303,6 @@ export class FactorManagementComponent {
     try {
       let payload :DeleteFactor = {
         "factorId": item.factor_id,
-        "userId": 1,
       }
       this.factorAPI.delete(payload).subscribe({
         next: (res: any) => {

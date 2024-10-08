@@ -230,7 +230,8 @@ export class MaterialMixComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
-    this.editableId = editRow.resource_material_id;
+    console.log('editRow',editRow)
+    this.editableId = editRow.material_mix_id;
 
     this.registartionForm.setValue({
       "plantId": editRow.fk_plant_id,
@@ -240,7 +241,6 @@ export class MaterialMixComponent implements OnInit {
       "mixName": editRow.mix_name,
       "materialId": editRow.material_id,
       "proportion": editRow.proportion,
-      // isActive: true,
     })
 
   }
@@ -265,8 +265,6 @@ export class MaterialMixComponent implements OnInit {
           "mixName": this.registartionForm.value.mixName,
           "materialId": this.registartionForm.value.materialId,
           "proportion": this.registartionForm.value.proportion,
-          "createdBy":1,
-          "isActive": true,
         }
 
         this.materialMixAPI.addMaterialMix(payload).subscribe({
@@ -303,7 +301,7 @@ export class MaterialMixComponent implements OnInit {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       let payload = {
-        "resourceMaterialId": this.editableId,
+        "materialMixId": this.editableId,
         "plantId": this.registartionForm.value.plantId,
         "lineId": this.registartionForm.value.lineId,
         "consumptionMaterialId": this.registartionForm.value.consumptionMaterialId,
@@ -311,7 +309,6 @@ export class MaterialMixComponent implements OnInit {
         "mixName": this.registartionForm.value.mixName,
         "materialId": this.registartionForm.value.materialId,
         "proportion": this.registartionForm.value.proportion,
-        "isActive": true,
       }
 
       this.materialMixAPI.updateMaterialMix(payload).subscribe({
