@@ -31,7 +31,9 @@ export class StoppageTphComponent implements OnInit {
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
-  tagMasterList: [{tagId:1,tagName:'TagName'},{tagId:2,tagName:'TagName2'}];
+  tagMasterList: any;
+  runStopTagList:any;
+  
 
   
   // ---------Table Content---------------
@@ -65,14 +67,15 @@ export class StoppageTphComponent implements OnInit {
     private resourceAPI: ResourceApiService,
     // private materialAPI: MaterialApiService,
 
-  ) {}
+  ) {
+    console.log(this.tagMasterList)
+  }
 
 
   ngOnInit(): void {
     this.getMaster();
     this.getData();
     this.initForm();
-
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -80,16 +83,16 @@ export class StoppageTphComponent implements OnInit {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      fkPlantId: ['', [
+      plantId: ['', [
         Validators.required
       ]],
-      fkLineId: ['', [
+      lineId: ['', [
         Validators.nullValidator
       ]],
-      fkSectionId: ['', [
+      sectionId: ['', [
         Validators.required
       ]],
-      fkResourceId: ['', [
+      resourceId: ['', [
         Validators.required
       ]],
       runStopTag: ['', [
@@ -101,7 +104,7 @@ export class StoppageTphComponent implements OnInit {
       tphTag: ['', [
         Validators.required
       ]],
-      ratedTph: ['', [
+      relatedTph: ['', [
         Validators.required
       ]],
       tphTheashold:['', [
@@ -137,7 +140,9 @@ export class StoppageTphComponent implements OnInit {
 
 
   getMaster() {
-
+    this.tagMasterList= [{tagId:1,tagName:'TagName'},{tagId:2,tagName:'TagName2'}]
+    this.runStopTagList=[{runStopId:1,runStopName:'Run'},{runStopId:2,runStopName:'Stop'}]
+    console.log(this.tagMasterList)
     this.plantAPI.getAllPlant().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
@@ -159,13 +164,33 @@ export class StoppageTphComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
+    this.lineAPI.getAllParam({}).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+    this.resourceAPI.getAllResourceParams({}).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
   getResource() {
     let payload = {
-      "fkPlantId": this.registartionForm.value.fkPlantId,
-      "fkLineId": this.registartionForm.value.fkLineId,
-      "fkSectionId": this.registartionForm.value.fkSectionId,
+      "plantId": this.registartionForm.value.plantId,
+      "lineId": this.registartionForm.value.lineId,
+      "sectionId": this.registartionForm.value.sectionId,
     }
     this.resourceAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -232,18 +257,18 @@ export class StoppageTphComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
-    this.editableId = editRow.resource_material_id;
-
+    this.editableId = editRow.stoppage_id;
+    console.log('editRow',editRow);
     this.registartionForm.setValue({
-      "fkPlantId": editRow.fk_plant_id,
-      "fkLineId": editRow.fk_line_id,
-      "fkSectionId": editRow.fk_section_id,
-      "fkResourceId": editRow.fk_resource_id,
-      "runStopTag": editRow.fk_material_id,
-      "workCenter": editRow.percent_error,
-      "tphTag": editRow.percent_error,
-      "ratedTph": editRow.percent_error,
-      isActive: true
+      "plantId": editRow.fk_plant_id,
+      "lineId": editRow.fk_line_id,
+      "sectionId": editRow.fk_section_id,
+      "resourceId": editRow.fk_resource_id,
+      "runStopTag": editRow.run_stop_tag,
+      "workCenter": editRow.work_center,
+      "tphTag": editRow.tph_tag,
+      "relatedTph": editRow.rated_thp,
+      "tphTheashold":editRow.tph_theashold,
     })
 
   }
@@ -261,14 +286,14 @@ export class StoppageTphComponent implements OnInit {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
-          "fkPlantId": this.registartionForm.value.fkPlantId,
-          "fkLineId": this.registartionForm.value.fkLineId,
-          "fkSectionId": this.registartionForm.value.fkSectionId,
-          "fkResourceId": this.registartionForm.value.fkResourceId,
+          "plantId": this.registartionForm.value.plantId,
+          "lineId": this.registartionForm.value.lineId,
+          "sectionId": this.registartionForm.value.sectionId,
+          "resourceId": this.registartionForm.value.resourceId,
           "runStopTag": this.registartionForm.value.runStopTag,
           "workCenter": this.registartionForm.value.workCenter,
           "tphTag": this.registartionForm.value.tphTag,
-          "ratedTph": this.registartionForm.value.ratedTph,
+          "relatedTph": this.registartionForm.value.relatedTph,
           "tphTheashold":this.registartionForm.value.tphTheashold,
           "isActive": true,
         }
@@ -307,15 +332,15 @@ export class StoppageTphComponent implements OnInit {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       let payload = {
-        "resourceMaterialId": this.editableId,
-        "fkPlantId": this.registartionForm.value.fkPlantId,
-        "fkLineId": this.registartionForm.value.fkLineId,
-        "fkSectionId": this.registartionForm.value.fkSectionId,
-        "fkResourceId": this.registartionForm.value.fkResourceId,
+        "stoppageId": this.editableId,
+        "plantId": this.registartionForm.value.plantId,
+        "lineId": this.registartionForm.value.lineId,
+        "sectionId": this.registartionForm.value.sectionId,
+        "resourceId": this.registartionForm.value.resourceId,
         "runStopTag": this.registartionForm.value.runStopTag,
         "workCenter": this.registartionForm.value.workCenter,
         "tphTag": this.registartionForm.value.tphTag,
-        "ratedTph": this.registartionForm.value.ratedTph,
+        "relatedTph": this.registartionForm.value.relatedTph,
         "tphTheashold":this.registartionForm.value.tphTheashold,
         "isActive": true,
 
@@ -344,7 +369,7 @@ export class StoppageTphComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Material Mapping", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this Stoppage?", () => {
       this.delete(item);
     });
   }
@@ -352,7 +377,7 @@ export class StoppageTphComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "resourceMaterialId": item.resource_material_id,
+        "stoppageId": item.stoppage_id,
       }
 
       this.stoppageTphAPI.deleteStoppageTph(payload).subscribe({
