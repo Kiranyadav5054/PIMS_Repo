@@ -15,36 +15,57 @@ export class HttpServiceService {
   baseUrlAuth = APIConstant.baseUrlAuth;
   securityToken;
 
+  private excludeURL: string[] = [
+    APIConstant.login,
+    APIConstant.logout
+  ]
+
+  userDetails ;
   constructor(public httpService: HttpClient, private globalService: GlobalSharedService) { }
+
+  getUser(){
+    return this.globalService.getLoggedInUser();
+  }
 
   /**
    *
    * This function will call GET APIs.
    */
 
-  getCallAuth(endPoint) 
-  {const headers =new HttpHeaders({'Authorization':'Bearer '+ this.globalService.getJwtToken(),
-  'Content-Type':'application/json'}); 
-    return this.httpService.get<any>(this.baseUrlAuth + endPoint,{headers: headers }).pipe(timeout(60000), retry(1))
+  getCallAuth(endPoint) {
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
+      'Content-Type': 'application/json'
+    });
+    return this.httpService.get<any>(this.baseUrlAuth + endPoint, { headers: headers }).pipe(timeout(60000), retry(1))
 
   }//end of getMethod.
 
-  getCall(endPoint) {const headers =new HttpHeaders({'Authorization':'Bearer '+ this.globalService.getJwtToken(),
-  'Content-Type':'application/json'}); 
-    return this.httpService.get<any>(this.baseUrl + endPoint, {headers: headers }).pipe(timeout(60000), retry(1))
+  getCall(endPoint) {
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
+      'Content-Type': 'application/json'
+    });
+    return this.httpService.get<any>(this.baseUrl + endPoint, { headers: headers }).pipe(timeout(60000), retry(1))
 
   }//end of getMethod.
 
-  postMethodAuth(endpoint, payload)  {const headers =new HttpHeaders({'Authorization':'Bearer '+ this.globalService.getJwtToken(),
-  'Content-Type':'application/json'}); 
+  postMethodAuth(endpoint, payload) {
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
+      'Content-Type': 'application/json'
+    });
     // return this.httpService.post<any>(this.baseUrl + endpoint, payload).pipe(shareReplay(1));
-     return this.httpService.post<any>(this.baseUrlAuth + endpoint, payload,{headers: headers }).pipe();
+    return this.httpService.post<any>(this.baseUrlAuth + endpoint, payload, { headers: headers }).pipe();
   }//end of postMethod
 
-  postMethodPermsision(endpoint, payload)  {const headers =new HttpHeaders({'Authorization':'Bearer '+ this.globalService.getJwtToken(),
-  'Content-Type':'application/json'}); 
+  postMethodPermsision(endpoint, payload) {
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
+      'Content-Type': 'application/json'
+    });
     // return this.httpService.post<any>(this.baseUrl + endpoint, payload).pipe(shareReplay(1));
-    return this.httpService.post<any>(this.baseUrl + endpoint, payload,{headers: headers }).pipe();
+    return this.httpService.post<any>(this.baseUrl + endpoint, payload, { headers: headers }).pipe();
   }
 
 
@@ -54,21 +75,26 @@ export class HttpServiceService {
    */
   postMethod(endpoint, payload, authToken?) {
     let headers = new HttpHeaders({
-        'Authorization': 'Bearer ' + this.globalService.getJwtToken()
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken()
     });
 
     let options = { headers: headers };
 
+    
+    if (!this.excludeURL.some(url => endpoint == url)) {
+      payload['createdBy'] = this.getUser()['user_id'];
+    }
+
     if (payload instanceof FormData) {
-        // If payload is FormData, set appropriate headers
-        headers = new HttpHeaders({
-            'Authorization': 'Bearer ' + this.globalService.getJwtToken()
-        });
-        options = { headers: headers };
+      // If payload is FormData, set appropriate headers
+      headers = new HttpHeaders({
+        'Authorization': 'Bearer ' + this.globalService.getJwtToken()
+      });
+      options = { headers: headers };
     }
 
     return this.httpService.post<any>(this.baseUrl + endpoint, payload, options);
-}
+  }
 
 
 
@@ -77,21 +103,25 @@ export class HttpServiceService {
    *
    * This function will call PUT APIs.
    */
-  putMethod(endpoint, payload?,authToken?) {
+  putMethod(endpoint, payload?, authToken?) {
     let headers = new HttpHeaders({
       'Authorization': 'Bearer ' + this.globalService.getJwtToken()
-  });
+    });
 
-  let options = { headers: headers };
+    let options = { headers: headers };
 
-  if (payload instanceof FormData) {
+    if (!this.excludeURL.some(url => endpoint == url)) {
+      payload['updatedBy'] = this.getUser()['user_id'];
+    }
+
+    if (payload instanceof FormData) {
       // If payload is FormData, set appropriate headers
       headers = new HttpHeaders({
-          'Authorization': 'Bearer ' + this.globalService.getJwtToken()
+        'Authorization': 'Bearer ' + this.globalService.getJwtToken()
       });
       options = { headers: headers };
-  }
-    return this.httpService.put<any>(this.baseUrl + endpoint, payload,options).pipe()
+    }
+    return this.httpService.put<any>(this.baseUrl + endpoint, payload, options).pipe()
   }//end of putMethod
 
 
@@ -99,25 +129,30 @@ export class HttpServiceService {
    *
    * This function will call DELETE APIs.
    */
-  deleteMethod(endPoint:string, params) {
-     // Retrieving the bearer token dynamically
-     const token = this.globalService.getJwtToken();
+  deleteMethod(endPoint: string, params) {
+    // Retrieving the bearer token dynamically
+    const token = this.globalService.getJwtToken();
 
-     // Creating headers with Authorization header containing Bearer token
-     const headers = new HttpHeaders({
-       'Authorization': `Bearer ${token}`,
-       'Content-Type': 'application/json'
-     });
- 
-      // Appending query parameters to the URL
-      let queryParams = '';
-      if (params) {
-        queryParams = Object.keys(params).map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`).join('&');
-      }
-  
-      // Constructing the complete URL with query parameters
-      const url = this.baseUrl + endPoint + (queryParams ? `?${queryParams}` : '');
-    return this.httpService.delete<any>(url, {headers: headers}).pipe(timeout(60000), retry(1))
+    // Creating headers with Authorization header containing Bearer token
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    });
+
+    // Appending query parameters to the URL
+    let queryParams = '';
+
+    if (!this.excludeURL.some(url => endPoint == url)) {
+      params['deletedBy'] = this.getUser()['user_id'];
+    }
+
+    if (params) {
+      queryParams = Object.keys(params).map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`).join('&');
+    }
+
+    // Constructing the complete URL with query parameters
+    const url = this.baseUrl + endPoint + (queryParams ? `?${queryParams}` : '');
+    return this.httpService.delete<any>(url, { headers: headers }).pipe(timeout(60000), retry(1))
   }//end of putMethod
 
 
@@ -125,7 +160,7 @@ export class HttpServiceService {
  *
  * This function will call GET APIs with Payload.
  */
-  getCallByParams(endPoint: string, params: any) : Observable<any> {
+  getCallByParams(endPoint: string, params: any): Observable<any> {
     // Creating HTTP parameters with the correct format
 
     // Retrieving the bearer token dynamically
@@ -137,17 +172,17 @@ export class HttpServiceService {
       'Content-Type': 'application/json'
     });
 
-     // Appending query parameters to the URL
-     let queryParams = '';
-     if (params) {
-       queryParams = Object.keys(params).map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`).join('&');
-     }
- 
-     // Constructing the complete URL with query parameters
-     const url = this.baseUrl + endPoint + (queryParams ? `?${queryParams}` : '');
+    // Appending query parameters to the URL
+    let queryParams = '';
+    if (params) {
+      queryParams = Object.keys(params).map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`).join('&');
+    }
+
+    // Constructing the complete URL with query parameters
+    const url = this.baseUrl + endPoint + (queryParams ? `?${queryParams}` : '');
 
     // Making the HTTP request with headers and parameters
-    return this.httpService.get<any>(url, {headers: headers})
+    return this.httpService.get<any>(url, { headers: headers })
       .pipe(
         timeout(60000), // Adding timeout
         retry(1) // Adding retry mechanism
