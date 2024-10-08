@@ -99,7 +99,7 @@ export class APIConstant {
 
   //Stoppage Tph
   public static getAllStoppageTph = 'api/v1/stoppage/getAllStoppage';
-  public static addStoppageTph = 'api/v1/stoppage/addStoppage';
+  public static addStoppageTph = 'api/v1/stoppage/createStoppage';
   public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
 } //end of 'api' block

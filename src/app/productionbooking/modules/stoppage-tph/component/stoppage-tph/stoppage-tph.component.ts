@@ -31,9 +31,11 @@ export class StoppageTphComponent implements OnInit {
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
-  materialMasterList: any;
+  tagMasterList: any;
+  runStopTagList:any;
+  
 
-
+  
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
@@ -42,11 +44,11 @@ export class StoppageTphComponent implements OnInit {
     { label: 'Line Name', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Resource Name', def: 'resource_name' },
-    { label: 'Material Code', def: 'material_code' },
-    { label: 'Percentage Error', def: 'percent_error' },
-    { label: 'From Date', def: 'from_date_time' },
-    { label: 'To Date', def: 'to_date_time' },
-    { label: 'Status', def: 'status' },
+    { label: 'Work Center', def: 'work_center' },
+    { label: 'Run Stop Tag', def: 'run_stop_tag' },
+    { label: 'TPH Tag', def: 'tph_tag' },
+    { label: 'Rated Tph', def: 'rated_thp' },
+    { label: 'TPH Theashold', def: 'tph_theashold' },
     { label: 'Action', def: 'action' }
   ];
 
@@ -55,16 +57,6 @@ export class StoppageTphComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
 
   addFormVisible = false;
-
-  defaultFromDateMoment = moment('01-01-1990 12:00:00').format('DD-MM-YY HH:mm:ss');
-  defaultToDateMoment = moment('2100-12-31 11:59:00').format();
-
-
-  defaultFromDate = new Date(this.defaultFromDateMoment);
-  defaultToDate = new Date(this.defaultToDateMoment);
-
-  //From Date :- 01/01/1990 12:00:00
-  //To Date :- 31/12/2100 12:00:00
 
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
@@ -76,9 +68,7 @@ export class StoppageTphComponent implements OnInit {
     // private materialAPI: MaterialApiService,
 
   ) {
-    console.log("defaultToDateMoment", this.defaultToDateMoment);
-    console.log("defaultToDate", this.defaultToDate);
-
+    console.log(this.tagMasterList)
   }
 
 
@@ -86,7 +76,6 @@ export class StoppageTphComponent implements OnInit {
     this.getMaster();
     this.getData();
     this.initForm();
-
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -94,31 +83,33 @@ export class StoppageTphComponent implements OnInit {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      fkPlantId: ['', [
+      plantId: ['', [
         Validators.required
       ]],
-      fkLineId: ['', [
+      lineId: ['', [
         Validators.nullValidator
       ]],
-      fkSectionId: ['', [
+      sectionId: ['', [
         Validators.required
       ]],
-      fkResourceId: ['', [
+      resourceId: ['', [
         Validators.required
       ]],
-      fkMaterialId: ['', [
+      runStopTag: ['', [
         Validators.required
       ]],
-      percentageError: ['', [
+      workCenter: ['', [
         Validators.required,
       ]],
-      fromDate: ['', [
+      tphTag: ['', [
         Validators.required
       ]],
-      toDate: ['', [
+      relatedTph: ['', [
         Validators.required
       ]],
-      isActive: [true, [Validators.nullValidator]]
+      tphTheashold:['', [
+        Validators.required
+      ]],
 
     });
   }
@@ -145,17 +136,18 @@ export class StoppageTphComponent implements OnInit {
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
-    this.defaultFromDate = new Date(this.defaultFromDateMoment);
-    this.defaultToDate = new Date(this.defaultToDateMoment);
   }
 
 
   getMaster() {
-
+    this.tagMasterList= [{tagId:1,tagName:'TagName'},{tagId:2,tagName:'TagName2'}]
+    this.runStopTagList=[{runStopId:1,runStopName:'Run'},{runStopId:2,runStopName:'Stop'}]
+    console.log(this.tagMasterList)
     this.plantAPI.getAllPlant().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
+        console.log('plantMasterList',this.plantMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -172,13 +164,33 @@ export class StoppageTphComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
+    this.lineAPI.getAllParam({}).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+    this.resourceAPI.getAllResourceParams({}).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
   getResource() {
     let payload = {
-      "fkPlantId": this.registartionForm.value.fkPlantId,
-      "fkLineId": this.registartionForm.value.fkLineId,
-      "fkSectionId": this.registartionForm.value.fkSectionId,
+      "plantId": this.registartionForm.value.plantId,
+      "lineId": this.registartionForm.value.lineId,
+      "sectionId": this.registartionForm.value.sectionId,
     }
     this.resourceAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -226,10 +238,10 @@ export class StoppageTphComponent implements OnInit {
       this.stoppageTphAPI.getAllStoppageTph().subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
-          resultData.map(item => {
-            item['from_date_time'] = moment(item['from_date_time']).format('DD-MMM-YY HH:mm:ss')
-            return item['to_date_time'] = moment(item['to_date_time']).format('DD-MMM-YY HH:mm:ss')
-          })
+          // resultData.map(item => {
+          //   item['from_date_time'] = moment(item['from_date_time']).format('DD-MMM-YY HH:mm:ss')
+          //   return item['to_date_time'] = moment(item['to_date_time']).format('DD-MMM-YY HH:mm:ss')
+          // })
           this.dataSource = resultData;
         },
         error: (error) => {
@@ -245,21 +257,18 @@ export class StoppageTphComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.addFormVisible = true;
-    this.editableId = editRow.resource_material_id;
-
-    this.defaultFromDate = new Date(editRow.from_date_time);
-    this.defaultToDate = new Date(editRow.to_date_time);
-
+    this.editableId = editRow.stoppage_id;
+    console.log('editRow',editRow);
     this.registartionForm.setValue({
-      "fkPlantId": editRow.fk_plant_id,
-      "fkLineId": editRow.fk_line_id,
-      "fkSectionId": editRow.fk_section_id,
-      "fkResourceId": editRow.fk_resource_id,
-      "fkMaterialId": editRow.fk_material_id,
-      "percentageError": editRow.percent_error,
-      "fromDate": new Date(editRow.from_date_time),
-      "toDate": new Date(editRow.to_date_time),
-      isActive: editRow.is_active == 1 ? true : false
+      "plantId": editRow.fk_plant_id,
+      "lineId": editRow.fk_line_id,
+      "sectionId": editRow.fk_section_id,
+      "resourceId": editRow.fk_resource_id,
+      "runStopTag": editRow.run_stop_tag,
+      "workCenter": editRow.work_center,
+      "tphTag": editRow.tph_tag,
+      "relatedTph": editRow.rated_thp,
+      "tphTheashold":editRow.tph_theashold,
     })
 
   }
@@ -277,15 +286,16 @@ export class StoppageTphComponent implements OnInit {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
-          "fkPlantId": this.registartionForm.value.fkPlantId,
-          "fkLineId": this.registartionForm.value.fkLineId,
-          "fkSectionId": this.registartionForm.value.fkSectionId,
-          "fkResourceId": this.registartionForm.value.fkResourceId,
-          "fkMaterialId": this.registartionForm.value.fkMaterialId,
-          "percentError": this.registartionForm.value.percentageError,
-          "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
-          "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
-          "isActive": this.registartionForm.value.isActive,
+          "plantId": this.registartionForm.value.plantId,
+          "lineId": this.registartionForm.value.lineId,
+          "sectionId": this.registartionForm.value.sectionId,
+          "resourceId": this.registartionForm.value.resourceId,
+          "runStopTag": this.registartionForm.value.runStopTag,
+          "workCenter": this.registartionForm.value.workCenter,
+          "tphTag": this.registartionForm.value.tphTag,
+          "relatedTph": this.registartionForm.value.relatedTph,
+          "tphTheashold":this.registartionForm.value.tphTheashold,
+          "isActive": true,
         }
 
         this.stoppageTphAPI.addStoppageTph(payload).subscribe({
@@ -322,16 +332,17 @@ export class StoppageTphComponent implements OnInit {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       let payload = {
-        "resourceMaterialId": this.editableId,
-        "fkPlantId": this.registartionForm.value.fkPlantId,
-        "fkLineId": this.registartionForm.value.fkLineId,
-        "fkSectionId": this.registartionForm.value.fkSectionId,
-        "fkResourceId": this.registartionForm.value.fkResourceId,
-        "fkMaterialId": this.registartionForm.value.fkMaterialId,
-        "percentError": this.registartionForm.value.percentageError,
-        "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
-        "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
-        "isActive": this.registartionForm.value.isActive,
+        "stoppageId": this.editableId,
+        "plantId": this.registartionForm.value.plantId,
+        "lineId": this.registartionForm.value.lineId,
+        "sectionId": this.registartionForm.value.sectionId,
+        "resourceId": this.registartionForm.value.resourceId,
+        "runStopTag": this.registartionForm.value.runStopTag,
+        "workCenter": this.registartionForm.value.workCenter,
+        "tphTag": this.registartionForm.value.tphTag,
+        "relatedTph": this.registartionForm.value.relatedTph,
+        "tphTheashold":this.registartionForm.value.tphTheashold,
+        "isActive": true,
 
       }
 
@@ -358,7 +369,7 @@ export class StoppageTphComponent implements OnInit {
   }
 
   deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Material Mapping", () => {
+    this.dialog.confirmDialog("Confirm", "You want to delete this Stoppage?", () => {
       this.delete(item);
     });
   }
@@ -366,7 +377,7 @@ export class StoppageTphComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "resourceMaterialId": item.resource_material_id,
+        "stoppageId": item.stoppage_id,
       }
 
       this.stoppageTphAPI.deleteStoppageTph(payload).subscribe({

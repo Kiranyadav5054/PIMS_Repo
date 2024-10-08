@@ -21,8 +21,8 @@
                 <div class="p-fluid p-formgrid grid">
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="fkPlantId">Select Plant<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkPlantId" [options]="plantMasterList" optionLabel="plant_name"
+                        <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_name"
                             placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" filterPlaceholder="Search"
                             optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
                             <ng-template let-item pTemplate="item">
@@ -32,143 +32,150 @@
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('fkPlantId').hasError('required') && registartionForm.get('fkPlantId').touched">
+                            *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="fkLineId">Select Line<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkLineId" [options]="lineMasterList" optionLabel="line_name"
+                        <label htmlFor="lineId">Select Line<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="lineId" [options]="lineMasterList" optionLabel="line_name"
                             placeholder="Click to view" [filter]="true" filterBy="line_name" filterPlaceholder="Search"
                             optionValue="line_id" appendTo="body"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('fkLineId').hasError('required') && registartionForm.get('fkLineId').touched">
+                            *ngIf="registartionForm.get('lineId').hasError('required') && registartionForm.get('lineId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="fkSectionId">Select Section Master<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkSectionId" [options]="sectionMasterList"
+                        <label htmlFor="sectionId">Select Section Master<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="sectionId" [options]="sectionMasterList"
                             optionLabel="section_name" placeholder="Click to view" [filter]="true"
                             filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
                             appendTo="body" (onChange)="getResource()"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('fkSectionId').hasError('required') && registartionForm.get('fkSectionId').touched">
+                            *ngIf="registartionForm.get('sectionId').hasError('required') && registartionForm.get('sectionId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>    
                     
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="fkResourceId">Select Resource<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkResourceId" [options]="resourceMasterList"
+                        <label htmlFor="resourceId">Select Resource<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="resourceId" [options]="resourceMasterList"
                             optionLabel="resource_name" placeholder="Click to view" [filter]="true"
                             filterBy="resource_name" filterPlaceholder="Search" optionValue="resource_id"
                             appendTo="body" ></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('fkResourceId').hasError('required') && registartionForm.get('fkResourceId').touched">
+                            *ngIf="registartionForm.get('resourceId').hasError('required') && registartionForm.get('resourceId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>    
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="fkMaterialId">Select Material<span class="text-red"> *</span></label>
-                        <p-dropdown formControlName="fkMaterialId" [options]="materialMasterList"
-                            optionLabel="material_code" placeholder="Click to view" [filter]="true"
-                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
-                            appendTo="body"></p-dropdown>
-
-                        <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('fkMaterialId').hasError('required') && registartionForm.get('fkMaterialId').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <!-- Error Code END -->
-                    </div>    
-
-                    <div class="field col-4 md:col-4">
-                        <label htmlFor="percentageError">Percentage Error<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="percentageError" id="percentageError" placeholder="Percentage Error"
+                        <label htmlFor="workCenter">Work Center<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="workCenter" id="workCenter" placeholder="Work Center"
                             type="text" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('percentageError').hasError('required') && registartionForm.get('percentageError').touched">
+                            *ngIf="registartionForm.get('workCenter').hasError('required') && registartionForm.get('workCenter').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['percentageError'].errors?.['minlength']">
+                        <span class="input-error" *ngIf="f['workCenter'].errors?.['minlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['percentageError'].errors?.['maxlength']">
+                        <span class="input-error" *ngIf="f['workCenter'].errors?.['maxlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['percentageError'].errors?.['pattern']">
+                        <span class="input-error" *ngIf="f['workCenter'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="fromDate">From Date<span class="text-red"> *</span></label>
-                        <p-calendar formControlName="fromDate" id="fromDate" placeholder="From Date"
-                            appendTo="body" [hourFormat]="12" [showTime]="true" [(ngModel)]="defaultFromDate"/>
+                        <label htmlFor="runStopTag">Run Stop Tag<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="runStopTag" [options]="runStopTagList"
+                            optionLabel="runStopName" placeholder="Click to view" [filter]="true"
+                            filterBy="runStopName" filterPlaceholder="Search" optionValue="runStopName"
+                            appendTo="body"></p-dropdown>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('fromDate').hasError('required') && registartionForm.get('fromDate').touched">
+                            *ngIf="registartionForm.get('runStopTag').hasError('required') && registartionForm.get('runStopTag').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['fromDate'].errors?.['minlength']">
+                        <!-- Error Code END -->
+                    </div>
+                    
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="tphTag">TPH Tag<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="tphTag" [options]="tagMasterList"
+                            optionLabel="tagName" placeholder="Click to view" [filter]="true"
+                            filterBy="tagName" filterPlaceholder="Search" optionValue="tagName"
+                            appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('tphTag').hasError('required') && registartionForm.get('tphTag').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="relatedTph">Rated TPH<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="relatedTph" id="relatedTph" placeholder="Rated TPH"
+                            type="number" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('relatedTph').hasError('required') && registartionForm.get('relatedTph').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['relatedTph'].errors?.['minlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['fromDate'].errors?.['maxlength']">
+                        <span class="input-error" *ngIf="f['relatedTph'].errors?.['maxlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['fromDate'].errors?.['pattern']">
+                        <span class="input-error" *ngIf="f['relatedTph'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="toDate">To Date<span class="text-red"> *</span></label>
-                        <p-calendar formControlName="toDate" id="toDate" placeholder="To Date"
-                        appendTo="body" [hourFormat]="12" [showTime]="true" [(ngModel)]="defaultToDate"/>
+                        <label htmlFor="tphTheashold">TPH Theashold<span class="text-red"> *</span></label>
+                        <input pInputText formControlName="tphTheashold" id="tphTheashold" placeholder="TPH Theashold"
+                            type="number" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
-                            *ngIf="registartionForm.get('toDate').hasError('required') && registartionForm.get('toDate').touched">
+                            *ngIf="registartionForm.get('tphTheashold').hasError('required') && registartionForm.get('tphTheashold').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['toDate'].errors?.['minlength']">
+                        <span class="input-error" *ngIf="f['tphTheashold'].errors?.['minlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['toDate'].errors?.['maxlength']">
+                        <span class="input-error" *ngIf="f['tphTheashold'].errors?.['maxlength']">
                             {{"validation.errormessage.minmaxlength1" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['toDate'].errors?.['pattern']">
+                        <span class="input-error" *ngIf="f['tphTheashold'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
-                    </div>
-
-                   
-
-                    <div class="field col-2 md:col-2">
-                        <label htmlFor="isActive">Active</label><br>
-                        <p-checkbox class="mt-2" formControlName="isActive" variant="filled" [binary]="true"
-                            inputId="binary" id="isActive" />
                     </div>
 
                     <div class="field col-4 md:col-2">

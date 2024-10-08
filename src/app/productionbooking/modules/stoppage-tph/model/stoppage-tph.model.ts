@@ -3,30 +3,32 @@ export interface GetAllMaterial {
 }
 
 export interface AddStoppageTph {
-    "fkPlantId": number,
-    "fkLineId": number,
-    "fkSectionId": number,
-    "fkResourceId": number,
-    "fkMaterialId": number,
-    "percentError": number,
-    "fromDateTime": string,
-    "toDateTime": string,
+    "plantId": number,
+    "lineId": number,
+    "sectionId": number,
+    "resourceId": number,
+    "runStopTag": string,
+    "workCenter": number,
+    "tphTag": string,
+    "relatedTph": number,
+    "tphTheashold":number,
     "isActive": boolean
 }
 
 export interface UpdateMapping {
-    "resourceMaterialId":number,
-    "fkPlantId": number,
-    "fkLineId": number,
-    "fkSectionId": number,
-    "fkResourceId": number,
-    "fkMaterialId": number,
-    "percentError": number,
-    "fromDateTime": string,
-    "toDateTime": string,
+    "stoppageId":number,
+    "plantId": number,
+    "lineId": number,
+    "sectionId": number,
+    "resourceId": number,
+    "runStopTag": string,
+    "workCenter": number,
+    "tphTag": string,
+    "relatedTph": number,
+    "tphTheashold":number,
     "isActive": boolean
 }
 
 export interface DeleteMapping {
-    "resourceMaterialId": number
+    "stoppageId": number
 }
