@@ -7,10 +7,11 @@ export interface AddStoppageTph {
     "fkLineId": number,
     "fkSectionId": number,
     "fkResourceId": number,
-    "fkMaterialId": number,
-    "percentError": number,
-    "fromDateTime": string,
-    "toDateTime": string,
+    "runStopTag": number,
+    "workCenter": number,
+    "tphTag": string,
+    "ratedTph": string,
+    "tphTheashold":string,
     "isActive": boolean
 }
 
@@ -20,10 +21,11 @@ export interface UpdateMapping {
     "fkLineId": number,
     "fkSectionId": number,
     "fkResourceId": number,
-    "fkMaterialId": number,
-    "percentError": number,
-    "fromDateTime": string,
-    "toDateTime": string,
+    "runStopTag": number,
+    "workCenter": number,
+    "tphTag": string,
+    "ratedTph": string,
+    "tphTheashold":string,
     "isActive": boolean
 }
 
