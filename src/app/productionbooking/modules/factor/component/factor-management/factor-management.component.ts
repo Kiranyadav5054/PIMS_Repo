@@ -8,6 +8,7 @@ import { FactorApiService } from '../../service/factor-api.service';
 import { AddFactor, DeleteFactor, UpdateFactor, GetFactor } from '../../model/factor.model';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
+import { LineApiService } from '../../../line/service/line-api.service';
 
 @Component({
   selector: 'app-factor-management',
@@ -34,7 +35,7 @@ export class FactorManagementComponent {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Factor Name',def:'factor_name'},{label:'Factor Value',def:'factor_value'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Line Name',def:'line_name'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Factor Name',def:'factor_name'},{label:'Factor Value',def:'factor_value'},{label:'Uom',def:'uom'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Line Name',def:'line_name'}, {label:'Action',def:'action'} ];
 
   filterColumn :any;
   dataSource: any
@@ -44,7 +45,8 @@ export class FactorManagementComponent {
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
-    private factorAPI: FactorApiService
+    private factorAPI: FactorApiService,
+    private lineAPI: LineApiService,
   ) { }
 
 
@@ -110,9 +112,11 @@ export class FactorManagementComponent {
       return parseInt(plant.plant_id) == parseInt(event.value)
     });
     this.plantName = this.plantDetails[0]?.plant_name;
+    this.getLine(event.value);
     // console.log(this.plantName)
   }
   // ----------------------------NetworkCall------------------------
+
 
   handleClose() {
     this.editableId = null;
@@ -167,6 +171,21 @@ export class FactorManagementComponent {
     catch (err) {
       console.log(err)
     }
+  }
+  getLine(plantId) {
+    let payload = {
+      fk_plant_id: plantId
+    }
+    this.lineAPI.getAllParam(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
   prepareFormEdit(editRow) {
