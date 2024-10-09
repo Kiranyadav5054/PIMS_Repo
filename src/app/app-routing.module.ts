@@ -25,6 +25,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     { path: 'factor', loadChildren: () => import('./productionbooking/modules/factor/factor.module').then(m => m.FactorModule),canActivate: [AuthGuardService] },
                     { path: 'material-mix', loadChildren: () => import('./productionbooking/modules/material-mix/material-mix.module').then(m => m.MaterialMixModule),canActivate: [AuthGuardService] },
                     { path: 'stoppage-tph', loadChildren: () => import('./productionbooking/modules/stoppage-tph/stoppage-tph.module').then(m => m.StoppageTphModule),canActivate: [AuthGuardService] },
+                    { path: 'booking', loadChildren: () => import('./productionbooking/modules/booking/booking.module').then(m => m.BookingModule),canActivate: [AuthGuardService] },
                     
                 ]
             },

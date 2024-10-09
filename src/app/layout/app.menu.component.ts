@@ -46,6 +46,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Deviation & Factor Master', icon: 'pi pi-discord', routerLink: ['/home/factor/manage'] },
                     { label: 'Material Mix', icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
                     { label: 'Stoppage TPH', icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] },
+                    { label: 'Booking', icon: 'pi pi-discord', routerLink: ['/home/booking/manage'] },
 
                 ]
             },
