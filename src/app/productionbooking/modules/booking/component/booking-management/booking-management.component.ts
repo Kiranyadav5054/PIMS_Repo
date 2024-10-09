@@ -1,0 +1,142 @@
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { PlantApiService } from '../../../plants/service/plant-api.service';
+import { RoleApiService } from '../../../roles/service/role-api.service';
+import { DialogService } from 'src/app/core/services/dialog/dialog.service';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
+import { SectionApiService } from '../../../section/service/section-api.service';
+import { ResourceApiService } from '../../../resource/service/resource-api.service';
+
+@Component({
+  selector: 'app-booking-management',
+  templateUrl: './booking-management.component.html',
+  styleUrl: './booking-management.component.scss'
+})
+export class BookingManagementComponent implements OnInit {
+
+  registartionForm: FormGroup;
+  editableId: any;
+
+  isLoading = false;
+  buttonDisable = false;
+
+  filterColumn: any;
+
+
+  plantList: any;
+  sectionList: any;
+  materialList: any;
+  resourceList: any;
+  bomVerison: any;
+  locationList: any;
+
+  plantIdForMappingList: any;
+
+  selectedRole: any;
+
+  dataSource: any
+  loading = false;
+  @ViewChild('filter') filter!: ElementRef;
+
+  addFormVisible = false;
+
+  defaultFromDate: any;
+
+  selectedPlant:any;
+  selectedSection:any;
+
+  constructor(private fb: FormBuilder,
+    private httpService: HttpServiceService,
+    private dialog: DialogService,
+    private plantAPI: PlantApiService,
+    private sectionAPI: SectionApiService,
+    private resourcenAPI: ResourceApiService,
+  ) { }
+
+
+  ngOnInit(): void {
+    this.initForm();
+
+    this.getMaster();
+  }
+
+  initForm() {
+    this.registartionForm = this.fb.group({
+
+      bookingDate: ['', [
+        Validators.required
+      ]],
+      plantId: ['', [
+        Validators.required
+      ]],
+      // lineId: ['', [
+      //   Validators.required
+      // ]],
+      sectionId: ['', [
+        Validators.required
+      ]],
+      materialId: ['', [
+        Validators.required
+      ]],
+      resourceId: ['', [
+        Validators.required
+      ]],
+      bomVersion: ['', [
+        Validators.required
+      ]],
+      storageLocation: ['', [
+        Validators.required
+      ]]
+    });
+  }
+
+  get f() {
+    return this.registartionForm.controls;
+  }
+
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+  }
+
+  getMaster() {
+    this.plantAPI.getAllPlant().subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.plantList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
+
+
+    this.sectionAPI.getAllSectionMaster().subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.sectionList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
+  }
+
+  getResource()
+  {
+    let payload = {
+      "fkPlantId": this.selectedPlant,
+      "fkSectionId": this.selectedSection,
+    }
+    this.resourcenAPI.getAllResourceParams(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
+  }
+
+}
