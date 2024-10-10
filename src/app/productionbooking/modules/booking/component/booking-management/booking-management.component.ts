@@ -7,6 +7,7 @@ import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
+import { MaterialApiService } from '../../../material/service/material-api.service';
 
 @Component({
   selector: 'app-booking-management',
@@ -43,8 +44,8 @@ export class BookingManagementComponent implements OnInit {
 
   defaultFromDate: any;
 
-  selectedPlant:any;
-  selectedSection:any;
+  selectedPlant: any;
+  selectedSection: any;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -52,6 +53,7 @@ export class BookingManagementComponent implements OnInit {
     private plantAPI: PlantApiService,
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
+    private materialAPI: MaterialApiService,
   ) { }
 
 
@@ -120,10 +122,28 @@ export class BookingManagementComponent implements OnInit {
         console.log(GlobalConstants.apiError, error);
       }
     })
+
   }
 
-  getResource()
-  {
+  getMaterial() {
+    let payload = {
+      "fk_plant_id": this.selectedPlant,
+      "materialControl" : 2
+    }
+
+
+    this.materialAPI.getAllMaterialParams(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
+  }
+
+  getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
       "fkSectionId": this.selectedSection,
