@@ -9402,10 +9402,10 @@
     transition: none !important;
 
     /* word-wrap */
-    white-space: normal;
+    /* white-space: normal;
     word-wrap: break-word;
     word-break: break-word;
-    overflow-wrap: break-word;
+    overflow-wrap: break-word; */
     /* max-width: 60px; */
   }
 
@@ -9415,11 +9415,11 @@
     padding: 0.2rem 0.2rem;
     text-align: left;
 
-    white-space: normal;
+    /* white-space: normal;
     word-wrap: break-word;
     word-break: break-word;
     overflow-wrap: break-word;
-    max-width: 50px;
+    max-width: 50px; */
     /* /* white-space: nowrap; */
   }
 
