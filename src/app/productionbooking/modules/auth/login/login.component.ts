@@ -150,7 +150,7 @@ export class LoginComponent implements OnInit {
 
                         this.logginDisable = false;
                         this.isLoading = false;
-                        if (res['result']) {
+                        if (res['result']?.['email_id']) {
                             let User = res['result'];
 
                             this.globalService.storeUserDataCookie(User);
@@ -159,8 +159,10 @@ export class LoginComponent implements OnInit {
 
                             this.navigate(Routes.dashboard);
                         }
+                        else{
+                            this.dialog.warningDialog(res.result)
+                        }
 
-                        this.dialog.warningDialog(res.result)
                     }, error: (err) => {
                         this.logginDisable = false;
                         this.isLoading = false;
