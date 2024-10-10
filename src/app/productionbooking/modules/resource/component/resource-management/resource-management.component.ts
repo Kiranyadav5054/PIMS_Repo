@@ -37,10 +37,10 @@ export class ResourceManagementComponent implements OnInit {
   displayedColumns = [
     { label: 'No', def: 'no' },
     { label: 'Resource Name', def: 'resource_name' },
-    { label: 'SAP Work', def: 'sap_work_center' },
-    { label: 'SAP Cost', def: 'sap_cost_center' },
+    { label: 'Work Center', def: 'sap_work_center' },
+    { label: 'Cost Center', def: 'sap_cost_center' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant Display Name', def: 'display_name' },
+    { label: 'Plant', def: 'display_name' },
     { label: 'Section Master', def: 'section_name' },
     // { label: 'Section Type', def: 'section_type_name' },
     { label: 'Line Name', def: 'line_name' },
