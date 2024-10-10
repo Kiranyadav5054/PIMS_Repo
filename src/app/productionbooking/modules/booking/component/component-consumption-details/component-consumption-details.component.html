@@ -1,7 +1,6 @@
-<p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="5" [resizableColumns]="true" [autoLayout]="true"
-    [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
-    [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
-    [rowsPerPageOptions]="[5, 15, 25]">
+<p-table #dt1 [value]="this.dataSource" dataKey="id"  [resizableColumns]="true" [autoLayout]="true"
+    [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" 
+    [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
         <tr>
             <th *ngFor="let header of displayedColumns">
