@@ -45,6 +45,7 @@ export class SiloLevelElogComponent implements OnInit {
     { label: 'Plant', def: 'display_name' },
     { label: 'Line Name', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
+    { label: 'Material', def: 'material_code' },
     { label: 'Resource Name', def: 'resource_name' },
     { label: 'Booking Date', def: 'elog_date' },
     { label: 'Quantity', def: 'quantity' },
