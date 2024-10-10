@@ -42,7 +42,7 @@ export class SiloLevelElogComponent implements OnInit {
   displayedColumns = [
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant Display Name', def: 'display_name' },
+    { label: 'Plant', def: 'display_name' },
     { label: 'Line Name', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Resource Name', def: 'resource_name' },
@@ -257,9 +257,9 @@ export class SiloLevelElogComponent implements OnInit {
   prepareFormEdit(editRow) {
     this.editableId = editRow.silo_elog_id;
     console.log('editRow',editRow);
-    this.bookingDate = new Date(editRow.elog_date);
+    // this.bookingDate = new Date(editRow.elog_date);
     this.registartionForm.setValue({
-      "bookingDate":editRow.elog_date,
+      "bookingDate":new Date(editRow.elog_date),
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
       "sectionId": editRow.fk_section_id,

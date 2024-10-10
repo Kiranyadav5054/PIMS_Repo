@@ -134,106 +134,69 @@ export class QualityElogComponent implements OnInit {
     this.registartionForm.reset();
   }
 
-  onUpload(event) {
-    for (let file of event.files) {
-      this.uploadedFiles.push(file);
+  uploadQualityElogMaterial(event,filetype) {
+    console.log('event.target',event.files)
+    let fileList: FileList = event.files;
+    if (fileList.length < 1) {
+      return;
     }
-    this.dialog.successDialog(GlobalConstants.addSuccess);
+    let file: File = fileList[0];
+    let formData:FormData = new FormData();
+    formData.append('uploadFile', file, file.name)
+    if (file) {
+      if(filetype=='material'){
+        this.qualityElog.uploadQualityElogMaterial(file).subscribe({
+          next: (res: any) => {
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res.result.message);
+            }
+            else {
+              this.registartionForm.reset();
+              this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.getData();
+            }
+          },
+          error: (error) => {
+            console.log(GlobalConstants.apiError, error);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          }
+        });
+      }else{
+        this.qualityElog.uploadQualityElogCoal(file).subscribe({
+          next: (res: any) => {
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res.result.message);
+            }
+            else {
+              this.registartionForm.reset();
+              this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.getData();
+            }
+          },
+          error: (error) => {
+            console.log(GlobalConstants.apiError, error);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          }
+        });
+      }
+    } else {
+      alert("Please select a file first")
+    }
   }
+ 
 
 
   getMaster() {
-    this.tagMasterList= [{tagId:1,tagName:'TagName'},{tagId:2,tagName:'TagName2'}]
-    this.runStopTagList=[{runStopId:1,runStopName:'Run'},{runStopId:2,runStopName:'Stop'}]
-    console.log(this.tagMasterList)
     this.plantAPI.getAllPlant().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
-        console.log('plantMasterList',this.plantMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
-      }
-    });
-
-    this.sectionApi.getAllSectionMaster().subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.sectionMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.lineAPI.getAllParam({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.lineMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.resourceAPI.getAllResourceParams({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.materialAPI.getAllMaterialParams({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.materialMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
   }
-
-  getResource() {
-    let payload = {
-      "plantId": this.registartionForm.value.plantId,
-      "lineId": this.registartionForm.value.lineId,
-      "sectionId": this.registartionForm.value.sectionId,
-    }
-    this.resourceAPI.getAllResourceParams(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
-
-  getLine(plantId) {
-    let payload = {
-      fk_plant_id: plantId
-    }
-    this.lineAPI.getAllParam(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.lineMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-
-  }
-
 
   getData() {
     try {
@@ -260,127 +223,8 @@ export class QualityElogComponent implements OnInit {
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
       "sectionId": editRow.fk_section_id,
-      "resourceId": editRow.fk_resource_id,
-      "materialId": editRow.material_id,
-      "runStopTag": editRow.run_stop_tag,
-      "workCenter": editRow.work_center,
     })
 
-  }
-  addEditOperation() {
-    if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
-      this.addData();
-    }
-    else {
-      this.editData();
-    }
-  }
-
-  addData() {
-    try {
-      this.registartionForm.markAllAsTouched();
-      if (this.registartionForm.valid) {
-        let payload = {
-          "plantId": this.registartionForm.value.plantId,
-          "lineId": this.registartionForm.value.lineId,
-          "sectionId": this.registartionForm.value.sectionId,
-          "resourceId": this.registartionForm.value.resourceId,
-          "materialId": this.registartionForm.value.materialId,
-          "runStopTag": this.registartionForm.value.runStopTag,
-          "workCenter": this.registartionForm.value.workCenter,
-        }
-
-        this.qualityElog.addQualityElog(payload).subscribe({
-          next: (res: any) => {
-            if (res?.result?.message) {
-              this.dialog.warningDialog(res.result.message);
-            }
-            else {
-              this.registartionForm.reset();
-              this.dialog.successDialog(GlobalConstants.addSuccess);
-              this.getData();
-            }
-          },
-          error: (error) => {
-            console.log(GlobalConstants.apiError, error);
-            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-          }
-        });
-
-
-      }
-      else {
-        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
-      }
-
-    }
-    catch (err) {
-      console.log(GlobalConstants.functionError, err);
-    }
-  }
-
-  editData() {
-    this.registartionForm.markAllAsTouched();
-    if (this.registartionForm.valid) {
-      let payload = {
-        "stoppageId": this.editableId,
-        "plantId": this.registartionForm.value.plantId,
-        "lineId": this.registartionForm.value.lineId,
-        "sectionId": this.registartionForm.value.sectionId,
-        "resourceId": this.registartionForm.value.resourceId,
-        "materialId": this.registartionForm.value.materialId,
-        "runStopTag": this.registartionForm.value.runStopTag,
-        "workCenter": this.registartionForm.value.workCenter,
-      }
-
-      this.qualityElog.updateQualityElog(payload).subscribe({
-        next: (res: any) => {
-          this.editableId = null;
-          this.registartionForm.reset();
-          this.getData();
-          this.dialog.successDialog(GlobalConstants.editSuccess);
-        },
-        error: (error) => {
-          console.log(GlobalConstants.apiError, error);
-          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-        }
-      });
-
-
-    }
-    else {
-      this.dialog.warningDialog(GlobalConstants.formFieldMissing)
-    }
-
-  }
-
-  deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Stoppage?", () => {
-      this.delete(item);
-    });
-  }
-
-  delete(item) {
-    try {
-      let payload = {
-        "stoppageId": item.stoppage_id,
-      }
-
-      this.qualityElog.deleteQualityElog(payload).subscribe({
-        next: (res: any) => {
-          this.dialog.successDialog(GlobalConstants.deleteSuccess);
-          this.getData();
-        },
-        error: (error) => {
-          console.log(GlobalConstants.apiError, error);
-          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-        }
-      })
-    }
-    catch (err) {
-      console.log(GlobalConstants.functionError, err);
-
-    }
   }
 
 }

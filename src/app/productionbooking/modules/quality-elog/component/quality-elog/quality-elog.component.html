@@ -10,21 +10,33 @@
 
                     <div class="p-fluid p-formgrid grid">
                         
-                        
-                        <div class="field col-8 md:col-8">
-                            <!-- <button pButton pRipple type="button" label="Save" icon="pi pi-save"
-                                (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
-                                <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
-                            </button> -->
-                            <p-fileUpload name="myfile[]" customUpload="true" multiple="multiple" 
-                            (uploadHandler)="onUpload($event)" 
-                            accept="application/pdf" chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
+                        <div class="field col-7 md:col-7">
+                            <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
+                            <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_name"
+                                placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" filterPlaceholder="Search"
+                                optionValue="plant_id" appendTo="body" >
+                                <ng-template let-item pTemplate="item">
+                                    {{item.plant_name}} - {{item.plant_code}}
+                                </ng-template>
+                            </p-dropdown>
+    
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <!-- Error Code END -->
+                        </div>
+                        <div class="field col-7 md:col-7">
+                            <p-fileUpload name="materialFile[]" customUpload="true" multiple="multiple" 
+                            (uploadHandler)="uploadQualityElogMaterial($event,'material')" 
+                            accept=".txt,.xlsm,application/msexcel" chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
                         </div>
                         
-                        <div class="field col-8 md:col-8">
-                            <p-fileUpload name="myfile1[]" customUpload="true" multiple="multiple" 
-                            (uploadHandler)="onUpload($event)" 
-                            accept="application/pdf" chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
+                        <div class="field col-7 md:col-7">
+                            <p-fileUpload name="coalFile[]" customUpload="true" multiple="multiple" 
+                            (uploadHandler)="uploadQualityElogMaterial($event,'coal')" 
+                            accept=".txt,.xlsm,application/msexcel" chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
                         </div>
     
                     </div>
@@ -82,8 +94,6 @@
                             <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-pencil table-icon-css" pTooltip="Edit"
                                     (click)="prepareFormEdit(data)"></i>
-                                <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
-                                    (click)="deleteConfirm(data)"></i>
                             </ng-container>
 
                             <ng-container *ngSwitchDefault>
