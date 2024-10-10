@@ -102,4 +102,16 @@ export class APIConstant {
   public static addStoppageTph = 'api/v1/stoppage/createStoppage';
   public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
+
+  //SiloLevelElog
+  public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloLevelElog';
+  public static addSiloLevelElog = 'api/v1/siloLevelElog/createSiloLevelElog';
+  public static updateSiloLevelElog = 'api/v1/siloLevelElog/updateSiloLevelElog';
+  public static deleteSiloLevelElog= 'api/v1/siloLevelElog/deleteSiloLevelElog';
+
+  //QualityElog
+  public static getAllQualityElog = 'api/v1/siloLevelElog/getAllQualityElog';
+  public static addQualityElog = 'api/v1/siloLevelElog/createQualityElog';
+  public static updateQualityElog = 'api/v1/siloLevelElog/updateQualityElog';
+  public static deleteQualityElog= 'api/v1/siloLevelElog/deleteQualityElog';
 } //end of 'api' block
