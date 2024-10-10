@@ -156,7 +156,7 @@
 <div class="col-12 pt-0">
     <div class="card">
 
-        <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10"
+        <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
             [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
             [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
             [rowsPerPageOptions]="[10, 15, 25]">
