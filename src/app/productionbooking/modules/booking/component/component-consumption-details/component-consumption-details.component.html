@@ -1,0 +1,54 @@
+<p-table #dt1 [value]="this.dataSource" dataKey="id"  [resizableColumns]="true" [autoLayout]="true"
+    [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" 
+    [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true">
+    <ng-template pTemplate="header">
+        <tr>
+            <th *ngFor="let header of displayedColumns">
+                <div class="flex align-items-center">
+                    {{header.label}}
+                    <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def" display="menu"
+                        placeholder="Search by {{header.label}}"></p-columnFilter>
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-i="rowIndex">
+        <tr>
+            <td *ngFor="let columnData of displayedColumns">
+
+                <ng-container [ngSwitch]="columnData.def">
+
+                    <ng-container *ngSwitchCase="'no'">
+                        {{i+1}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'status'">
+                        <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
+                            [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'action'">
+                        
+                    </ng-container>
+
+                    <ng-container *ngSwitchDefault>
+                        {{data[columnData?.def]}}
+                    </ng-container>
+
+                </ng-container>
+
+            </td>
+        </tr>
+
+    </ng-template>
+    <!-- <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="8">No data found.</td>
+        </tr>
+    </ng-template> -->
+    <!-- <ng-template pTemplate="loadingbody">
+        <tr>
+            <td colspan="8">Loading data. Please wait.</td>
+        </tr>
+    </ng-template> -->
+</p-table>
