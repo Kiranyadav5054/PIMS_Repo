@@ -7,20 +7,22 @@ export interface AddSiloLevelElog {
     "lineId": number,
     "sectionId": number,
     "resourceId": number,
-    "runStopTag": string,
-    "workCenter": number,
+    "quantity": number,
+    "uom": string,
+    "elogDate":string,
 }
 
 export interface UpdateMapping {
-    "stoppageId":number,
+    "siloElogId":number,
     "plantId": number,
     "lineId": number,
     "sectionId": number,
     "resourceId": number,
-    "runStopTag": string,
-    "workCenter": number,
+    "quantity": number,
+    "uom": string,
+    "elogDate":string,
 }
 
 export interface DeleteMapping {
-    "stoppageId": number
+    "siloElogId": number
 }

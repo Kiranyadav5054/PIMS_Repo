@@ -103,15 +103,15 @@ export class APIConstant {
   public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
 
-  //SiloLevelElog
-  public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloLevelElog';
-  public static addSiloLevelElog = 'api/v1/siloLevelElog/createSiloLevelElog';
-  public static updateSiloLevelElog = 'api/v1/siloLevelElog/updateSiloLevelElog';
-  public static deleteSiloLevelElog= 'api/v1/siloLevelElog/deleteSiloLevelElog';
+  //Silo Level Elog
+  public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloElog';
+  public static addSiloLevelElog = 'api/v1/siloLevelElog/createSiloElog';
+  public static updateSiloLevelElog = 'api/v1/siloLevelElog/updateSiloElog';
+  public static deleteSiloLevelElog= 'api/v1/siloLevelElog/deleteSiloElog';
 
   //QualityElog
-  public static getAllQualityElog = 'api/v1/siloLevelElog/getAllQualityElog';
-  public static addQualityElog = 'api/v1/siloLevelElog/createQualityElog';
-  public static updateQualityElog = 'api/v1/siloLevelElog/updateQualityElog';
-  public static deleteQualityElog= 'api/v1/siloLevelElog/deleteQualityElog';
+  public static getAllQualityElog = 'api/v1/qualityElog/getAllQualityElog';
+  public static addQualityElog = 'api/v1/qualityElog/createQualityElog';
+  public static updateQualityElog = 'api/v1/qualityElog/updateQualityElog';
+  public static deleteQualityElog= 'api/v1/qualityElog/deleteQualityElog';
 } //end of 'api' block

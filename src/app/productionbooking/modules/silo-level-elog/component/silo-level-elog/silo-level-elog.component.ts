@@ -32,9 +32,7 @@ export class SiloLevelElogComponent implements OnInit {
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
-  tagMasterList: any;
-  runStopTagList:any;
-  defaultFromDateMoment = moment('01-01-2024 12:00:00').format('DD-MM-YY HH:mm:ss');
+  defaultFromDateMoment = moment(new Date()).format('DD-MM-YY');
   bookingDate = new Date(this.defaultFromDateMoment);
   materialMasterList: any;
   
@@ -48,8 +46,9 @@ export class SiloLevelElogComponent implements OnInit {
     { label: 'Line Name', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Resource Name', def: 'resource_name' },
-    { label: 'Work Center', def: 'work_center' },
-    { label: 'Run Stop Tag', def: 'run_stop_tag' },
+    { label: 'Booking Date', def: 'elog_date' },
+    { label: 'Quantity', def: 'quantity' },
+    { label: 'Uom', def: 'uom' },
     { label: 'Action', def: 'action' }
   ];
 
@@ -68,7 +67,6 @@ export class SiloLevelElogComponent implements OnInit {
     private materialAPI: MaterialApiService,
 
   ) {
-    console.log(this.tagMasterList)
   }
 
 
@@ -101,22 +99,12 @@ export class SiloLevelElogComponent implements OnInit {
       materialId: ['', [
         Validators.required
       ]],
-      runStopTag: ['', [
+      uom: ['', [
         Validators.required
       ]],
-      workCenter: ['', [
+      quantity: ['', [
         Validators.required,
       ]],
-      tphTag: ['', [
-        Validators.required
-      ]],
-      relatedTph: ['', [
-        Validators.required
-      ]],
-      tphTheashold:['', [
-        Validators.required
-      ]],
-
     });
   }
 
@@ -143,9 +131,6 @@ export class SiloLevelElogComponent implements OnInit {
 
 
   getMaster() {
-    this.tagMasterList= [{tagId:1,tagName:'TagName'},{tagId:2,tagName:'TagName2'}]
-    this.runStopTagList=[{runStopId:1,runStopName:'Run'},{runStopId:2,runStopName:'Stop'}]
-    console.log(this.tagMasterList)
     this.plantAPI.getAllPlant().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
@@ -192,6 +177,7 @@ export class SiloLevelElogComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialMasterList = resultData;
+        console.log('this.materialMasterList',this.materialMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -234,16 +220,16 @@ export class SiloLevelElogComponent implements OnInit {
     });
 
 
-    // this.materialAPI.getAllMaterialParams({ fk_plant_id: plantId }).subscribe({
-    //   next: (res) => {
-    //     let resultData = res['result']['rows'];
-    //     this.materialMasterList = resultData;
-    //   },
-    //   error: (error) => {
-    //     console.log(GlobalConstants.apiError, error);
-    //     this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-    //   }
-    // });
+    this.materialAPI.getAllMaterialParams({ fk_plant_id: plantId }).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
 
@@ -252,11 +238,10 @@ export class SiloLevelElogComponent implements OnInit {
       this.siloLevelElogAPI.getAllSiloLevelElog().subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
-          // resultData.map(item => {
-          //   item['from_date_time'] = moment(item['from_date_time']).format('DD-MMM-YY HH:mm:ss')
-          //   return item['to_date_time'] = moment(item['to_date_time']).format('DD-MMM-YY HH:mm:ss')
-          // })
           this.dataSource = resultData;
+          this.dataSource.map(item=>{
+            item.elog_date = moment(new Date(item.elog_date)).format('DD-MM-YYYY')
+          })
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -270,18 +255,18 @@ export class SiloLevelElogComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
-    this.editableId = editRow.stoppage_id;
+    this.editableId = editRow.silo_elog_id;
     console.log('editRow',editRow);
-    this.bookingDate = new Date(editRow.valid_from);
+    this.bookingDate = new Date(editRow.elog_date);
     this.registartionForm.setValue({
-      "bookingDate":editRow.bookingDate,
+      "bookingDate":editRow.elog_date,
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
       "sectionId": editRow.fk_section_id,
       "resourceId": editRow.fk_resource_id,
-      "materialId": editRow.material_id,
-      "runStopTag": editRow.run_stop_tag,
-      "workCenter": editRow.work_center,
+      "materialId": editRow.fk_material_id,
+      "uom": editRow.uom,
+      "quantity": editRow.quantity,
     })
 
   }
@@ -296,6 +281,7 @@ export class SiloLevelElogComponent implements OnInit {
 
   addData() {
     try {
+      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
@@ -304,9 +290,11 @@ export class SiloLevelElogComponent implements OnInit {
           "sectionId": this.registartionForm.value.sectionId,
           "resourceId": this.registartionForm.value.resourceId,
           "materialId": this.registartionForm.value.materialId,
-          "runStopTag": this.registartionForm.value.runStopTag,
-          "workCenter": this.registartionForm.value.workCenter,
+          "quantity": this.registartionForm.value.quantity,
+          "uom": this.registartionForm.value.uom,
+          "elogDate":bookDate,
         }
+        console.log(payload)
 
         this.siloLevelElogAPI.addSiloLevelElog(payload).subscribe({
           next: (res: any) => {
@@ -339,16 +327,18 @@ export class SiloLevelElogComponent implements OnInit {
 
   editData() {
     this.registartionForm.markAllAsTouched();
+    let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
     if (this.registartionForm.valid) {
       let payload = {
-        "stoppageId": this.editableId,
+        "siloElogId": this.editableId,
         "plantId": this.registartionForm.value.plantId,
         "lineId": this.registartionForm.value.lineId,
         "sectionId": this.registartionForm.value.sectionId,
         "resourceId": this.registartionForm.value.resourceId,
         "materialId": this.registartionForm.value.materialId,
-        "runStopTag": this.registartionForm.value.runStopTag,
-        "workCenter": this.registartionForm.value.workCenter,
+        "quantity": this.registartionForm.value.quantity,
+        "uom": this.registartionForm.value.uom,
+        "elogDate":bookDate,
       }
 
       this.siloLevelElogAPI.updateSiloLevelElog(payload).subscribe({
@@ -381,7 +371,7 @@ export class SiloLevelElogComponent implements OnInit {
   delete(item) {
     try {
       let payload = {
-        "stoppageId": item.stoppage_id,
+        "siloElogId": item.siloElogId,
       }
 
       this.siloLevelElogAPI.deleteSiloLevelElog(payload).subscribe({

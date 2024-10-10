@@ -13,7 +13,7 @@
                         <div class="field col-4 md:col-4">
                             <label htmlFor="bookingDate">Booking Date<span class="text-red"> *</span></label>
                             <p-calendar formControlName="bookingDate" id="bookingDate"
-                            [hourFormat]="12" [showTime]="true" [(ngModel)]="bookingDate"
+                            [hourFormat]="12" [showTime]="false" [(ngModel)]="bookingDate"
                             placeholder="Enter Booking Date" />
                             <!-- <input  type="text" /> -->
     
@@ -111,38 +111,45 @@
                         </div>  
     
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="workCenter">Work Center<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="workCenter" id="workCenter" placeholder="Work Center"
+                            <label htmlFor="quantity">Enter Silo Stock<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="quantity" id="quantity" placeholder="Enter Silo Stock"
                                 type="text" />
     
                             <!-- Error Code Start -->
                             <span class="input-error"
-                                *ngIf="registartionForm.get('workCenter').hasError('required') && registartionForm.get('workCenter').touched">
+                                *ngIf="registartionForm.get('quantity').hasError('required') && registartionForm.get('quantity').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['workCenter'].errors?.['minlength']">
+                            <span class="input-error" *ngIf="f['quantity'].errors?.['minlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['workCenter'].errors?.['maxlength']">
+                            <span class="input-error" *ngIf="f['quantity'].errors?.['maxlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['workCenter'].errors?.['pattern']">
+                            <span class="input-error" *ngIf="f['quantity'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
     
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="runStopTag">Run Stop Tag<span class="text-red"> *</span></label>
-                            <p-dropdown formControlName="runStopTag" [options]="runStopTagList"
-                                optionLabel="runStopName" placeholder="Click to view" [filter]="true"
-                                filterBy="runStopName" filterPlaceholder="Search" optionValue="runStopName"
-                                appendTo="body"></p-dropdown>
+                            <label htmlFor="uom">Uom<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="uom" id="uom" placeholder="Enter Silo Stock"
+                                type="text" />
     
                             <!-- Error Code Start -->
                             <span class="input-error"
-                                *ngIf="registartionForm.get('runStopTag').hasError('required') && registartionForm.get('runStopTag').touched">
+                                *ngIf="registartionForm.get('uom').hasError('required') && registartionForm.get('uom').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['uom'].errors?.['minlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['uom'].errors?.['maxlength']">
+                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['uom'].errors?.['pattern']">
+                                {{"validation.errormessage.pattern1" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
@@ -201,7 +208,9 @@
                             <ng-container *ngSwitchCase="'no'">
                                 {{i+1}}
                             </ng-container>
-
+                            <!-- <ng-container *ngSwitchCase="'elog_date'">
+                                {{'elog_date'|date}}
+                            </ng-container> -->
                             <ng-container *ngSwitchCase="'status'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
@@ -210,8 +219,8 @@
                             <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-pencil table-icon-css" pTooltip="Edit"
                                     (click)="prepareFormEdit(data)"></i>
-                                <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
-                                    (click)="deleteConfirm(data)"></i>
+                                <!-- <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
+                                    (click)="deleteConfirm(data)"></i> -->
                             </ng-container>
 
                             <ng-container *ngSwitchDefault>
