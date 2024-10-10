@@ -33,7 +33,7 @@
                     <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']"  filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" [(ngModel)]="selectedPlant" (onChange)="getResource()">
+                        optionValue="plant_id" appendTo="body" [(ngModel)]="selectedPlant" (onChange)="getResource();getMaterial()">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_name}} - {{item.plant_code}}
                         </ng-template>
@@ -70,9 +70,9 @@
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="materialId" [options]="sectionList" optionLabel="role_name"
-                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
-                        optionValue="role_id" appendTo="body" [(ngModel)]="selectedRole"></p-dropdown>
+                    <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
+                        optionValue="material_id" appendTo="body" [(ngModel)]="selectedRole"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
