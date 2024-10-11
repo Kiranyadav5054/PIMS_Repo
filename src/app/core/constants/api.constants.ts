@@ -102,4 +102,10 @@ export class APIConstant {
   public static addStoppageTph = 'api/v1/stoppage/createStoppage';
   public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
+
+
+  //Booking
+  public static booking= 'api/v1/booking';
+
+
 } //end of 'api' block

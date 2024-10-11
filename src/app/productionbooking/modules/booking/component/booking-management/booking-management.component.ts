@@ -8,6 +8,9 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
+import { APIConstant } from 'src/app/core/constants/api.constants';
+import { Subject } from 'rxjs';
+import { CommunicationService } from '../../service/communication.service';
 
 @Component({
   selector: 'app-booking-management',
@@ -47,6 +50,8 @@ export class BookingManagementComponent implements OnInit {
   selectedPlant: any;
   selectedSection: any;
 
+  private destroy$ = new Subject<void>();
+
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
@@ -54,6 +59,7 @@ export class BookingManagementComponent implements OnInit {
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
+    private communicationService: CommunicationService
   ) { }
 
 
@@ -128,7 +134,7 @@ export class BookingManagementComponent implements OnInit {
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl" : 2
+      "materialControl": 2
     }
 
 
@@ -156,6 +162,24 @@ export class BookingManagementComponent implements OnInit {
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
       }
+    })
+  }
+
+
+  getBookingDetails() {
+    let payload = {
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialId,
+      sectionId: this.registartionForm.value.sectionId
+    }
+    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+
+      let result = res['result'];
+      this.communicationService.sendbookingDetails(result);
+
+    }, err => {
+      console.log("Error", err);
+
     })
   }
 

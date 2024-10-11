@@ -1,30 +1,50 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
+import { CommunicationService } from '../../service/communication.service';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-component-consumption-details',
   templateUrl: './component-consumption-details.component.html',
   styleUrl: './component-consumption-details.component.scss'
 })
-export class ComponentConsumptionDetailsComponent {
+export class ComponentConsumptionDetailsComponent implements OnInit , OnDestroy{
 
   filterColumn: any;
 
   displayedColumns = [
     { label: 'Item No', def: 'no' },
-    { label: 'Material', def: 'plant_code' },
-    { label: 'Storage Location', def: 'plant_name' },
-    { label: 'Batch', def: 'email_id' },
-    { label: 'Base UOM', def: 'role_name' },
-    { label: 'Oty', def: 'oty' },
+    { label: 'Material', def: 'material' },
+    { label: 'Storage Location', def: 'storageLocation' },
+    { label: 'Batch', def: 'batch' },
+    { label: 'Base UOM', def: 'baseUom' },
+    { label: 'Oty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Oty', def: 'moisture' }
+    { label: 'Final Oty', def: 'finalQuantity' }
   ];
 
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
+  private destroy$ = new Subject<void>();
+
+  constructor(private communicationService:CommunicationService)
+  {
+
+  }
+  ngOnInit(): void 
+  {
+    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    .subscribe((bookingDetails: any) => {
+      this.dataSource = bookingDetails['componentDetails'];
+    });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   
 
   onGlobalFilter(table: Table, event: Event) {
