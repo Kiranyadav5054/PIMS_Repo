@@ -110,7 +110,7 @@ export class APIConstant {
   public static deleteSiloLevelElog= 'api/v1/siloLevelElog/deleteSiloElog';
 
   //QualityElog
-  public static uploadQualityElogMaterial = 'api/v1/qualityElog/uploadQualityElogMaterial'
-  public static uploadQualityElogCoal = 'api/v1/qualityElog/uploadQualityElogCoal'
+  public static uploadQualityElogMaterial = 'api/v1/qualityElog/materialMoistureData'
+  public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
   public static getAllQualityElog = 'api/v1/qualityElog/getAllQualityElog';
 } //end of 'api' block
