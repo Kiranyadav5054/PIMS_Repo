@@ -11,8 +11,11 @@ export class QualityElogApiService {
 
   constructor(public http: HttpServiceService) { }
 
-  getAllQualityElog<T>(): Observable<T> {
-    return this.http.getCall(APIConstant.getAllQualityElog);
+  getAllCoalMoistureData<T>(): Observable<T> {
+    return this.http.getCall(APIConstant.getAllCoalMoistureData);
+  }
+  getAllMaterialMoistureData<T>(): Observable<T> {
+    return this.http.getCall(APIConstant.getAllMaterialMoistureData);
   }
   uploadQualityElogMaterial<T>(file: File): Observable<T> {
     let formParams = new FormData();

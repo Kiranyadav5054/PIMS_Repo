@@ -9,6 +9,7 @@ import { LineApiService } from '../../../line/service/line-api.service';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-quality-elog',
@@ -24,6 +25,7 @@ export class QualityElogComponent implements OnInit {
   buttonDisable = false;
 
   filterColumn: any;
+  filterColumn1: any;
 
   sectionMasterList: any;
   plantMasterList: any;
@@ -39,17 +41,27 @@ export class QualityElogComponent implements OnInit {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
+    { label: 'Date', def: 'date' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Line Name', def: 'line_name' },
-    { label: 'Section Name', def: 'section_name' },
-    { label: 'Resource Name', def: 'resource_name' },
-    { label: 'Work Center', def: 'work_center' },
-    { label: 'Run Stop Tag', def: 'run_stop_tag' },
+    { label: 'Material Code', def: 'material_code' },
+    { label: 'Moisture %', def: 'moisture' },
+    { label: 'Action', def: 'action' }
+  ];
+  displayedColumns1 = [
+    { label: 'No', def: 'no' },
+    { label: 'Date', def: 'date' },
+    { label: 'Plant Code', def: 'plant_code' },
+    { label: 'Line Name', def: 'line_name' },
+    { label: 'Material Code', def: 'material_code' },
+    { label: 'Resource', def: 'resource_name' },
+    { label: 'IM', def: 'moisture' },
+    { label: 'DustDilution', def: 'dust_dilution' },
     { label: 'Action', def: 'action' }
   ];
 
   dataSource: any
+  dataSource1:any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
@@ -70,9 +82,13 @@ export class QualityElogComponent implements OnInit {
 
   ngOnInit(): void {
     this.getMaster();
-    this.getData();
+    this.getMaterialData();
+    this.getCoalData();
     this.initForm();
     this.filterColumn = this.displayedColumns.map(item => {
+      return item.def
+    });
+    this.filterColumn1 = this.displayedColumns1.map(item => {
       return item.def
     });
   }
@@ -153,7 +169,7 @@ export class QualityElogComponent implements OnInit {
             else{
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
-              // this.getData();
+              this.getMaterialData();
             }
           },
           error: (error) => {
@@ -170,7 +186,7 @@ export class QualityElogComponent implements OnInit {
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
-              this.getData();
+              this.getCoalData();
             }
           },
           error: (error) => {
@@ -198,12 +214,15 @@ export class QualityElogComponent implements OnInit {
     });
   }
 
-  getData() {
+  getMaterialData() {
     try {
-      this.qualityElog.getAllQualityElog().subscribe({
+      this.qualityElog.getAllMaterialMoistureData().subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;
+          this.dataSource.map(item=>{
+            item.date = moment(new Date(item.date)).format('DD-MM-YYYY')
+          })
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -212,7 +231,27 @@ export class QualityElogComponent implements OnInit {
       });
     }
     catch (err) {
-
+      console.log(err)
+    }
+  }
+  getCoalData() {
+    try {
+      this.qualityElog.getAllCoalMoistureData().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.dataSource1 = resultData;
+          this.dataSource1.map(item=>{
+            item.date = moment(new Date(item.date)).format('DD-MM-YYYY')
+          })
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    catch (err) {
+      console.log(err)
     }
   }
 
