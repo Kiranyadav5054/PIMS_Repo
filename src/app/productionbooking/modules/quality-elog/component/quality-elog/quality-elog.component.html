@@ -13,7 +13,8 @@
                         <div class="field col-7 md:col-7">
                             <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
                             <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_name"
-                                placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" filterPlaceholder="Search"
+                                placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']" 
+                                filterPlaceholder="Search"
                                 optionValue="plant_id" appendTo="body" >
                                 <ng-template let-item pTemplate="item">
                                     {{item.plant_name}} - {{item.plant_code}}

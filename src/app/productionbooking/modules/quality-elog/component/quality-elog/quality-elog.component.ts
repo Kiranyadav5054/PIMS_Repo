@@ -147,13 +147,13 @@ export class QualityElogComponent implements OnInit {
       if(filetype=='material'){
         this.qualityElog.uploadQualityElogMaterial(file).subscribe({
           next: (res: any) => {
-            if (res?.result?.message) {
-              this.dialog.warningDialog(res.result.message);
+            if (res?.warning) {
+              this.dialog.warningDialog(res?.message);
             }
-            else {
+            else{
               this.registartionForm.reset();
-              this.dialog.successDialog(GlobalConstants.addSuccess);
-              this.getData();
+              this.dialog.successDialog(res?.message);
+              // this.getData();
             }
           },
           error: (error) => {
@@ -164,12 +164,12 @@ export class QualityElogComponent implements OnInit {
       }else{
         this.qualityElog.uploadQualityElogCoal(file).subscribe({
           next: (res: any) => {
-            if (res?.result?.message) {
-              this.dialog.warningDialog(res.result.message);
+            if (res?.warning) {
+              this.dialog.warningDialog(res?.message);
             }
             else {
               this.registartionForm.reset();
-              this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.dialog.successDialog(res?.message);
               this.getData();
             }
           },

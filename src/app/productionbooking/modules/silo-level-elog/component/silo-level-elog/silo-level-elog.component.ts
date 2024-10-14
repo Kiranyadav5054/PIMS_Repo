@@ -27,7 +27,7 @@ export class SiloLevelElogComponent implements OnInit {
   buttonDisable = false;
 
   filterColumn: any;
-
+  uom:string='TO';
   sectionMasterList: any;
   plantMasterList: any;
   lineMasterList: any;
@@ -46,8 +46,8 @@ export class SiloLevelElogComponent implements OnInit {
     { label: 'Line Name', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Material', def: 'material_code' },
-    { label: 'Resource Name', def: 'resource_name' },
-    { label: 'Booking Date', def: 'elog_date' },
+    { label: 'Silo Name', def: 'resource_name' },
+    { label: 'Date', def: 'elog_date' },
     { label: 'Quantity', def: 'quantity' },
     { label: 'Uom', def: 'uom' },
     { label: 'Action', def: 'action' }
@@ -100,7 +100,7 @@ export class SiloLevelElogComponent implements OnInit {
       materialId: ['', [
         Validators.required
       ]],
-      uom: ['', [
+      uom: [{value:'TO',disabled: true}, [
         Validators.required
       ]],
       quantity: ['', [
@@ -260,7 +260,7 @@ export class SiloLevelElogComponent implements OnInit {
     console.log('editRow',editRow);
     // this.bookingDate = new Date(editRow.elog_date);
     this.registartionForm.setValue({
-      "bookingDate":new Date(editRow.elog_date),
+      "bookingDate":'',
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
       "sectionId": editRow.fk_section_id,
