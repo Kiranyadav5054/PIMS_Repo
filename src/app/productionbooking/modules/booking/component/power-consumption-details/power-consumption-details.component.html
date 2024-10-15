@@ -25,7 +25,7 @@
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'quantity'">
-                        {{data[columnData?.def]}}
+                        {{data[columnData?.def] | number:'1.2-2'}}
                     </ng-container>
 
                     <ng-container *ngSwitchDefault>

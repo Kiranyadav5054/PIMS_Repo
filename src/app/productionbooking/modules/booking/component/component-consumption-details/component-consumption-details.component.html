@@ -1,5 +1,5 @@
-<p-table #dt1 [value]="this.dataSource" dataKey="id"  [resizableColumns]="true" [autoLayout]="true"
-    [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" responsiveLayout="scroll" [showCurrentPageReport]="true">
+<p-table #dt1 [value]="this.dataSource" dataKey="id" [resizableColumns]="true" [autoLayout]="true" [loading]="loading"
+    [rowHover]="true" styleClass="p-datatable-striped" responsiveLayout="scroll" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
         <tr>
             <th *ngFor="let header of displayedColumns">
@@ -26,18 +26,16 @@
 
                     <ng-container *ngSwitchCase="'storageLocation'">
                         <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span>
-                        <p-dropdown 
-                        *ngIf="!data.storageLocation"
-                        placeholder="select strorage"></p-dropdown>
+                        <p-dropdown *ngIf="!data.storageLocation" placeholder="select strorage"></p-dropdown>
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'finalQuantity'">
-                        {{data[columnData?.def]}}
+                        {{data[columnData?.def] | number:'1.2-2'}}
                     </ng-container>
 
-                    <!-- <ng-container *ngSwitchCase="'quantity'">
-                        {{data[columnData?.def].toFixed(2)}}
-                    </ng-container> -->
+                    <ng-container *ngSwitchCase="'quantity'">
+                        {{data[columnData?.def] | number:'1.2-2'}}
+                    </ng-container>
 
                     <ng-container *ngSwitchDefault>
                         {{data[columnData?.def]}}
