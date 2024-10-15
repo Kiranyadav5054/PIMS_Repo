@@ -1,13 +1,10 @@
-<p-table #dt1 [value]="this.dataSource" dataKey="id"  [resizableColumns]="true" [autoLayout]="true"
-    [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" 
-    [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true">
+<p-table #dt1 [value]="this.dataSource" dataKey="id" [resizableColumns]="true" [autoLayout]="true" [loading]="loading"
+    [rowHover]="true" styleClass="p-datatable-striped" responsiveLayout="scroll" [showCurrentPageReport]="true">
     <ng-template pTemplate="header">
         <tr>
             <th *ngFor="let header of displayedColumns">
                 <div class="flex align-items-center">
                     {{header.label}}
-                    <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def" display="menu"
-                        placeholder="Search by {{header.label}}"></p-columnFilter>
                 </div>
             </th>
         </tr>
@@ -27,8 +24,17 @@
                             [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                     </ng-container>
 
-                    <ng-container *ngSwitchCase="'action'">
-                        
+                    <ng-container *ngSwitchCase="'storageLocation'">
+                        <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span>
+                        <p-dropdown *ngIf="!data.storageLocation" placeholder="select strorage"></p-dropdown>
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'finalQuantity'">
+                        {{data[columnData?.def] | number:'1.2-2'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'quantity'">
+                        {{data[columnData?.def] | number:'1.2-2'}}
                     </ng-container>
 
                     <ng-container *ngSwitchDefault>
@@ -41,14 +47,4 @@
         </tr>
 
     </ng-template>
-    <!-- <ng-template pTemplate="emptymessage">
-        <tr>
-            <td colspan="8">No data found.</td>
-        </tr>
-    </ng-template> -->
-    <!-- <ng-template pTemplate="loadingbody">
-        <tr>
-            <td colspan="8">Loading data. Please wait.</td>
-        </tr>
-    </ng-template> -->
 </p-table>

@@ -1,10 +1,43 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommunicationService } from '../../service/communication.service';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-production-details',
   templateUrl: './production-details.component.html',
   styleUrl: './production-details.component.scss'
 })
-export class ProductionDetailsComponent {
+export class ProductionDetailsComponent implements OnInit, OnDestroy {
+
+
+  private destroy$ = new Subject<void>();
+
+  calculatedProduction = 0;
+  runHr: any;
+  workCenter: any;
+
+  constructor(private communicationService: CommunicationService) {
+
+  }
+  ngOnInit(): void {
+    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((bookingDetails: any) => {
+        this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
+        this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).hours();
+        this.workCenter = bookingDetails['workCenter'];
+      });
+
+    this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((finalQty: any) => {
+        this.calculatedProduction = finalQty;
+      });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
 
 }
