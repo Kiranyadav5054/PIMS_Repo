@@ -8,6 +8,10 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
+import { APIConstant } from 'src/app/core/constants/api.constants';
+import { Subject } from 'rxjs';
+import { CommunicationService } from '../../service/communication.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-booking-management',
@@ -42,10 +46,21 @@ export class BookingManagementComponent implements OnInit {
 
   addFormVisible = false;
 
-  defaultFromDate: any;
 
   selectedPlant: any;
   selectedSection: any;
+
+  private destroy$ = new Subject<void>();
+
+  uom: any;
+
+  defaultBookingDateMoment = moment().subtract(1, 'days').format();
+  defaultDocumentDateMoment = moment().subtract(1, 'days').format();
+
+  defaultBookingDate = new Date(this.defaultBookingDateMoment);
+  defaultDocumentDate = new Date(this.defaultDocumentDateMoment);
+
+  maxDate = new Date();
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -54,7 +69,11 @@ export class BookingManagementComponent implements OnInit {
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-  ) { }
+    private communicationService: CommunicationService
+  ) {
+    console.log(this.defaultBookingDateMoment);
+    console.log(this.defaultBookingDate);
+  }
 
 
   ngOnInit(): void {
@@ -64,9 +83,17 @@ export class BookingManagementComponent implements OnInit {
   }
 
   initForm() {
+
+
     this.registartionForm = this.fb.group({
 
       bookingDate: ['', [
+        Validators.required
+      ]],
+      documentDate: ['', [
+        Validators.required
+      ]],
+      header: ['', [
         Validators.required
       ]],
       plantId: ['', [
@@ -81,9 +108,9 @@ export class BookingManagementComponent implements OnInit {
       materialId: ['', [
         Validators.required
       ]],
-      resourceId: ['', [
-        Validators.required
-      ]],
+      // resourceId: ['', [
+      //   Validators.required
+      // ]],
       bomVersion: ['', [
         Validators.required
       ]],
@@ -91,6 +118,9 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]]
     });
+
+    // this.getBookingDetails();
+
   }
 
   get f() {
@@ -128,7 +158,7 @@ export class BookingManagementComponent implements OnInit {
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl" : 2
+      "materialControl": 2
     }
 
 
@@ -156,6 +186,36 @@ export class BookingManagementComponent implements OnInit {
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
       }
+    })
+  }
+
+
+  getBookingDetails() {
+    let payload = {
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialId,
+      sectionId: this.registartionForm.value.sectionId,
+      bookingData: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD HH:mm:ss'),
+      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD HH:mm:ss'),
+    }
+
+    // let payload = {
+    //   plantId: 29,
+    //   materialId: 51,
+    //   sectionId: 1,
+    //   bookingData: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD HH:mm:ss'),
+    //   postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD HH:mm:ss'),
+    // }
+
+    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+
+      let result = res['result'];
+      this.uom = result['baseUom']
+      this.communicationService.sendbookingDetails(result);
+
+    }, err => {
+      console.log("Error", err);
+
     })
   }
 

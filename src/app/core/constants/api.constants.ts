@@ -103,6 +103,11 @@ export class APIConstant {
   public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
 
+
+  //Booking
+  public static booking= 'api/v1/booking';
+
+
   //Silo Level Elog
   public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloElog';
   public static addSiloLevelElog = 'api/v1/siloLevelElog/createSiloElog';
