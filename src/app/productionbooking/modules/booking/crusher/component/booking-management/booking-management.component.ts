@@ -62,6 +62,8 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
+  sectionCrusher = 1;
+
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
@@ -102,9 +104,9 @@ export class BookingManagementComponent implements OnInit {
       // lineId: ['', [
       //   Validators.required
       // ]],
-      sectionId: ['', [
-        Validators.required
-      ]],
+      // sectionId: ['', [
+      //   Validators.required
+      // ]],
       materialId: ['', [
         Validators.required
       ]],
@@ -176,7 +178,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.selectedSection,
+      "fkSectionId": this.sectionCrusher,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -194,7 +196,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.registartionForm.value.sectionId,
+      sectionId: this.sectionCrusher,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }

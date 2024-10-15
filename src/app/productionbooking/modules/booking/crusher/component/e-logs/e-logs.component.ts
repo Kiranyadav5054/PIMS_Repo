@@ -15,8 +15,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
   displayedColumns = [
     { label: 'Material Code', def: 'materialCode' },
     { label: 'Resource Name', def: 'resourceName' },
-    { label: 'Base UOM', def: 'baseUOM' },
-    { label: 'Oty', def: 'quantity' },
+    { label: 'UOM', def: 'baseUOM' },
+    { label: 'Qty', def: 'quantity' },
   ];
 
   dataSource: any

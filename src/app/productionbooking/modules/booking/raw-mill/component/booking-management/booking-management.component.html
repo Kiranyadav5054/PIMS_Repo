@@ -8,7 +8,6 @@
                         style="font-size:16px;cursor: pointer;"></i>
                     <span class="ml-2">Production Booking</span>
                 </div> -->
-
                 <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" class="p-button-primary">
                 </button>
             </div>
@@ -22,7 +21,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"/>
+                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" />
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -64,7 +63,7 @@
                         filterPlaceholder="Search" optionValue="plant_id" appendTo="body" [(ngModel)]="selectedPlant"
                         (onChange)="getResource();getMaterial()">
                         <ng-template let-item pTemplate="item">
-                            {{item.plant_name}} - {{item.plant_code}}
+                            {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
                     </p-dropdown>
 
@@ -85,7 +84,7 @@
                     </span>
                 </div> -->
 
-                <div class="field col-2 md:col-2">
+                <!-- <div class="field col-2 md:col-2">
                     <label htmlFor="sectionId">Select Section<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="sectionId" [options]="sectionList" optionLabel="section_name"
                         placeholder="Click to view" [filter]="true" filterBy="section_name" filterPlaceholder="Search"
@@ -95,7 +94,7 @@
                         *ngIf="registartionForm.get('sectionId').hasError('required') && registartionForm.get('sectionId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
-                </div>
+                </div> -->
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>

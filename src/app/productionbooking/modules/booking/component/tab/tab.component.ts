@@ -30,6 +30,21 @@ export class TabComponent implements OnInit {
           this.router.navigate(['/home/booking/manage/raw-mill'])
         }
       },
+      {
+        label: 'Coal Mill', command: () => {
+          // this.router.navigate(['/home/booking/manage/raw-mill'])
+        }
+      },
+      {
+        label: 'Clinker', command: () => {
+          // this.router.navigate(['/home/booking/manage/raw-mill'])
+        }
+      },
+      {
+        label: 'Cement Mill', command: () => {
+          // this.router.navigate(['/home/booking/manage/raw-mill'])
+        }
+      },
     ];
 
     this.activeItem = this.tabs[0];

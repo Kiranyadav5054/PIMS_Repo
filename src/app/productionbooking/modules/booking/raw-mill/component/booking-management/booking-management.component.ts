@@ -52,6 +52,8 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
+  sectionRawMill = 2;
+
   uom: any;
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
@@ -102,9 +104,9 @@ export class BookingManagementComponent implements OnInit {
       // lineId: ['', [
       //   Validators.required
       // ]],
-      sectionId: ['', [
-        Validators.required
-      ]],
+      // sectionId: ['', [
+      //   Validators.required
+      // ]],
       materialId: ['', [
         Validators.required
       ]],
@@ -176,7 +178,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.selectedSection,
+      "fkSectionId": this.sectionRawMill,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -194,7 +196,8 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.registartionForm.value.sectionId,
+      // sectionId: this.registartionForm.value.sectionId,
+      sectionId: this.sectionRawMill,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }

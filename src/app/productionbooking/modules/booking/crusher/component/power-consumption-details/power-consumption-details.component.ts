@@ -16,8 +16,8 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
   displayedColumns = [
     { label: 'Item No', def: 'itemNo' },
     { label: 'Power Category', def: 'powerCategory' },
-    { label: 'Base UOM', def: 'uom' },
-    { label: 'Oty', def: 'quantity' },
+    { label: 'UOM', def: 'uom' },
+    { label: 'Qty', def: 'quantity' },
   ];
 
   dataSource: any
