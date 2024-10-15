@@ -119,4 +119,10 @@ export class APIConstant {
   public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
   public static getAllCoalMoistureData = 'api/v1/qualityElog/getAllCoalMoistureData';
   public static getAllMaterialMoistureData = 'api/v1/qualityElog/getAllMaterialMoistureData';
+
+  //Material Weighing Elog
+  public static getAllMaterialWeighingElog = 'api/v1/materialWeighingElog/getAllWeighingElogs';
+  public static addMaterialWeighingElog = 'api/v1/materialWeighingElog/createMaterialWeighingElogs';
+  public static updateMaterialWeighingElog = 'api/v1/materialWeighingElog/updateMaterialWeighingElogs';
+  public static deleteMaterialWeighingElog= 'api/v1/materialWeighingElog/deleteMaterialWeighingElogs';
 } //end of 'api' block

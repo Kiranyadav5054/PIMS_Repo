@@ -28,6 +28,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     { path: 'silo-level-elog', loadChildren: () => import('./productionbooking/modules/silo-level-elog/silo-level-elog.module').then(m => m.SiloLevelElogModule),canActivate: [AuthGuardService] },
                     { path: 'quality-elog', loadChildren: () => import('./productionbooking/modules/quality-elog/quality-elog.module').then(m => m.QualityElogModule),canActivate: [AuthGuardService] },
                     { path: 'booking', loadChildren: () => import('./productionbooking/modules/booking/booking.module').then(m => m.BookingModule),canActivate: [AuthGuardService] },
+                    { path: 'material-weighing-elog', loadChildren: () => import('./productionbooking/modules/material-weighing-elog/material-weighing-elog.module').then(m => m.MaterialWeighingElogModule),canActivate: [AuthGuardService] },
                     
                 ]
             },
