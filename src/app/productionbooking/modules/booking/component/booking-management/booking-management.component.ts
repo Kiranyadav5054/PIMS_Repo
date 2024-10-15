@@ -195,8 +195,8 @@ export class BookingManagementComponent implements OnInit {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
       sectionId: this.registartionForm.value.sectionId,
-      bookingData: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD HH:mm:ss'),
-      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD HH:mm:ss'),
+      bookingData: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
 
     // let payload = {
