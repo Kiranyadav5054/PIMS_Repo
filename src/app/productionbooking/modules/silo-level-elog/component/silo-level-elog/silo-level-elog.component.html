@@ -2,7 +2,7 @@
 <p-toast></p-toast>
 <div class="col-12 pt-0 mt-3">
     <div class="card">
-        <h3>Silo Level Elog Configuration</h3>
+        <h3>Silo Level Elog </h3>
         <div class="flex justify-content-between flex-column sm:flex-row">
             <div class="d-flex align-items-center"  style="cursor: pointer;">
 
@@ -11,10 +11,10 @@
                     <div class="p-fluid p-formgrid grid">
                         
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="bookingDate">Booking Date<span class="text-red"> *</span></label>
+                            <label htmlFor="bookingDate">Date<span class="text-red"> *</span></label>
                             <p-calendar formControlName="bookingDate" id="bookingDate"
                             [hourFormat]="12" [showTime]="false" [(ngModel)]="bookingDate"
-                            placeholder="Enter Booking Date" />
+                            placeholder="Enter Date" />
                             <!-- <input  type="text" /> -->
     
                             <!-- Error Code Start -->
@@ -36,7 +36,8 @@
                         <div class="field col-4 md:col-4">
                             <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
                             <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_name"
-                                placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" filterPlaceholder="Search"
+                                placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
+                                 filterPlaceholder="Search"
                                 optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
                                 <ng-template let-item pTemplate="item">
                                     {{item.plant_name}} - {{item.plant_code}}
@@ -133,9 +134,10 @@
                         </div>
     
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="uom">Uom<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="uom" id="uom" placeholder="Enter Silo Stock"
-                                type="text" />
+                            <label htmlFor="uom">UOM<span class="text-red"> *</span></label>
+                            <input pInputText type="text" formControlName="uom" [disabled] = "true"
+                             id="uom" [(ngModel)]="uom"/>
+                                 
     
                             <!-- Error Code Start -->
                             <span class="input-error"

@@ -110,8 +110,8 @@ export class APIConstant {
   public static deleteSiloLevelElog= 'api/v1/siloLevelElog/deleteSiloElog';
 
   //QualityElog
-  public static getAllQualityElog = 'api/v1/qualityElog/getAllQualityElog';
-  public static addQualityElog = 'api/v1/qualityElog/createQualityElog';
-  public static updateQualityElog = 'api/v1/qualityElog/updateQualityElog';
-  public static deleteQualityElog= 'api/v1/qualityElog/deleteQualityElog';
+  public static uploadQualityElogMaterial = 'api/v1/qualityElog/materialMoistureData'
+  public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
+  public static getAllCoalMoistureData = 'api/v1/qualityElog/getAllCoalMoistureData';
+  public static getAllMaterialMoistureData = 'api/v1/qualityElog/getAllMaterialMoistureData';
 } //end of 'api' block
