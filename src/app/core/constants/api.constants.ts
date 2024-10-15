@@ -108,4 +108,15 @@ export class APIConstant {
   public static booking= 'api/v1/booking';
 
 
+  //Silo Level Elog
+  public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloElog';
+  public static addSiloLevelElog = 'api/v1/siloLevelElog/createSiloElog';
+  public static updateSiloLevelElog = 'api/v1/siloLevelElog/updateSiloElog';
+  public static deleteSiloLevelElog= 'api/v1/siloLevelElog/deleteSiloElog';
+
+  //QualityElog
+  public static uploadQualityElogMaterial = 'api/v1/qualityElog/materialMoistureData'
+  public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
+  public static getAllCoalMoistureData = 'api/v1/qualityElog/getAllCoalMoistureData';
+  public static getAllMaterialMoistureData = 'api/v1/qualityElog/getAllMaterialMoistureData';
 } //end of 'api' block
