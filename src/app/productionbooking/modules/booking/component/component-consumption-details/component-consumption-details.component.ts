@@ -8,12 +8,12 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
   templateUrl: './component-consumption-details.component.html',
   styleUrl: './component-consumption-details.component.scss'
 })
-export class ComponentConsumptionDetailsComponent implements OnInit , OnDestroy{
+export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   filterColumn: any;
 
   displayedColumns = [
-    { label: 'Item No', def: 'no' },
+    { label: 'Item No', def: 'itemNo' },
     { label: 'Material', def: 'material' },
     { label: 'Storage Location', def: 'storageLocation' },
     { label: 'Batch', def: 'batch' },
@@ -29,23 +29,42 @@ export class ComponentConsumptionDetailsComponent implements OnInit , OnDestroy{
 
   private destroy$ = new Subject<void>();
 
-  constructor(private communicationService:CommunicationService)
-  {
+  constructor(private communicationService: CommunicationService) {
 
   }
-  ngOnInit(): void 
-  {
+  ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((bookingDetails: any) => {
-      this.dataSource = bookingDetails['componentDetails'];
-    });
+      .subscribe((bookingDetails: any) => {
+        this.dataSource = bookingDetails['componentDetails'];
+
+        let powerComponent = bookingDetails['powerComponent'];
+
+        let powerQuantity = powerComponent.reduce((acc, curr, index) => {
+          return acc + (curr?.quantity ?? 0)
+        }, 0)
+
+        const finalPower = powerQuantity;
+
+        this.dataSource[1]['quantity'] = powerQuantity;
+        this.dataSource[1]['finalQuantity'] = finalPower;
+
+        //Initial
+      });
+
+    this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((componentConsuptionDryLimeStone: any) => {
+        this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
+        const final = componentConsuptionDryLimeStone * (1 - (this.dataSource[0]['moisture'] / 100))
+        this.dataSource[0]['finalQuantity'] = final;
+        this.communicationService.sendProductionQuantity(final);
+      });
   }
 
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
-  
+
 
   onGlobalFilter(table: Table, event: Event) {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');

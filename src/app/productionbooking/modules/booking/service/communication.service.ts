@@ -9,10 +9,33 @@ export class CommunicationService {
   public bookingSubject = new Subject<void>();
   public bookingFunction = this.bookingSubject.asObservable();
 
+
+  public sendToComponentTableSubject = new Subject<void>();
+  public sendToComponentTableFunction = this.sendToComponentTableSubject.asObservable();
+
+  public sendToProductionQtySubject = new Subject<void>();
+  public sendToProductionQtyFunction = this.sendToProductionQtySubject.asObservable();
+
+  public sendToReconcilitionQtySubject = new Subject<void>();
+  public sendToReconcilitionQtyFunction = this.sendToReconcilitionQtySubject.asObservable();
+
   constructor() { }
 
   sendbookingDetails(data)
   {
     this.bookingSubject.next(data);
+  }
+
+
+  sendToComponentTable(data){
+    this.sendToComponentTableSubject.next(data);
+  }
+
+  sendProductionQuantity(data){
+    this.sendToProductionQtySubject.next(data);
+  }
+
+  sendToReconcilitionQty(data){
+    this.sendToReconcilitionQtySubject.next(data);
   }
 }
