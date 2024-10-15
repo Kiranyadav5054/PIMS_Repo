@@ -18,9 +18,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     { label: 'Storage Location', def: 'storageLocation' },
     { label: 'Batch', def: 'batch' },
     { label: 'Base UOM', def: 'baseUom' },
-    { label: 'Oty', def: 'quantity' },
+    { label: 'Qty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Oty', def: 'finalQuantity' }
+    { label: 'Final Qty', def: 'finalQuantity' }
   ];
 
   dataSource: any

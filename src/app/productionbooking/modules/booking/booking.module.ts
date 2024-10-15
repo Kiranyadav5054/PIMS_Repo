@@ -20,6 +20,8 @@ import { ProductionDetailsComponent } from './component/production-details/produ
 import { OutputDetailsComponent } from './component/output-details/output-details.component';
 import { ComponentConsumptionDetailsComponent } from './component/component-consumption-details/component-consumption-details.component';
 import { ELogsComponent } from './component/e-logs/e-logs.component';
+import { TabComponent } from './component/tab/tab.component';
+import { TabMenuModule } from 'primeng/tabmenu';
 
 
 @NgModule({
@@ -29,7 +31,8 @@ import { ELogsComponent } from './component/e-logs/e-logs.component';
     ProductionDetailsComponent,
     OutputDetailsComponent,
     ComponentConsumptionDetailsComponent,
-    ELogsComponent
+    ELogsComponent,
+    TabComponent
   ],
   imports: [
     CommonModule,
@@ -46,7 +49,9 @@ import { ELogsComponent } from './component/e-logs/e-logs.component';
     CheckboxModule,
     DropdownModule,
     DialogModule,
-    CalendarModule
+    CalendarModule,
+    TabViewModule,
+    TabMenuModule
   ]
 })
 export class BookingModule { }

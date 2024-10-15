@@ -17,7 +17,7 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
     { label: 'Item No', def: 'itemNo' },
     { label: 'Power Category', def: 'powerCategory' },
     { label: 'Base UOM', def: 'uom' },
-    { label: 'Oty', def: 'quantity' },
+    { label: 'Qty', def: 'quantity' },
   ];
 
   dataSource: any
