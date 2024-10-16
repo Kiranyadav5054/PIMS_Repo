@@ -19,6 +19,9 @@ export class CommunicationService {
   public sendToReconcilitionQtySubject = new Subject<void>();
   public sendToReconcilitionQtyFunction = this.sendToReconcilitionQtySubject.asObservable();
 
+  public workCenterSubject = new Subject<void>();
+  public workCenterFunction = this.workCenterSubject.asObservable();
+
   constructor() { }
 
   sendbookingDetails(data)
@@ -37,5 +40,9 @@ export class CommunicationService {
 
   sendToReconcilitionQty(data){
     this.sendToReconcilitionQtySubject.next(data);
+  }
+
+  sendWorkCenter(data){
+    this.workCenterSubject.next(data);
   }
 }

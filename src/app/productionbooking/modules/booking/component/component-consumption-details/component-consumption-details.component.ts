@@ -35,7 +35,29 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        this.dataSource = bookingDetails['componentDetails'];
+
+        let componentDatawithStorageLocation = bookingDetails['componentDetails'];
+        let storageLocationData = bookingDetails['sap_storage_location']['mstock'];
+
+        //!This Function bind the existing Storage Location in SAP Array();
+        componentDatawithStorageLocation.map(item => {
+
+          if (item?.storageLocation) {
+            const existingstorageDetails = {
+              "charg": "",
+              "clabs": "",
+              "lgort": item.storageLocation
+            }
+
+            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
+          }
+          else {
+            item['storageLocation'] = storageLocationData
+          }
+        });
+        //!This Function bind the existing Storage Location in SAP Array();
+
+        this.dataSource = componentDatawithStorageLocation;
 
         let powerComponent = bookingDetails['powerComponent'];
 

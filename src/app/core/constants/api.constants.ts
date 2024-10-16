@@ -119,4 +119,8 @@ export class APIConstant {
   public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
   public static getAllCoalMoistureData = 'api/v1/qualityElog/getAllCoalMoistureData';
   public static getAllMaterialMoistureData = 'api/v1/qualityElog/getAllMaterialMoistureData';
+
+  //Production Version
+  public static getProductionVersion = 'api/v1/productionVersion/getProductionVersionData';
+
 } //end of 'api' block

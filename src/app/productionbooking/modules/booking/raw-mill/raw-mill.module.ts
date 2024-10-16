@@ -21,6 +21,7 @@ import { TableModule } from 'primeng/table';
 import { TabViewModule } from 'primeng/tabview';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
+import { TooltipModule } from 'primeng/tooltip';
 
 
 
@@ -49,7 +50,9 @@ import { ToastModule } from 'primeng/toast';
     DropdownModule,
     DialogModule,
     CalendarModule,
-    TabViewModule
+    TabViewModule,
+    TooltipModule,
+    ToastModule
   ]
 })
 export class RawMillModule { }

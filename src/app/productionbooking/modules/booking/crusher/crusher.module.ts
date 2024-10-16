@@ -47,7 +47,8 @@ import { ToastModule } from 'primeng/toast';
     DropdownModule,
     DialogModule,
     CalendarModule,
-    TabViewModule
+    TabViewModule,
+    ToastModule
   ]
 })
 export class CrusherModule { }
