@@ -34,6 +34,7 @@ export class MaterialWeighingElogComponent implements OnInit {
   resourceMasterList: any;
   // defaultFromDateMoment = 
   bookingDate = moment(new Date()).format('DD-MM-YY');
+  maxDate = new Date();
   materialMasterList: any;
   
 
@@ -43,6 +44,7 @@ export class MaterialWeighingElogComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant', def: 'display_name' },
+    { label: 'Line', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Material', def: 'material_code' },
     { label: 'Resource Name', def: 'resource_name' },
@@ -90,29 +92,13 @@ export class MaterialWeighingElogComponent implements OnInit {
       plantId: ['', [
         Validators.required
       ]],
+      lineId: ['', [
+        Validators.nullValidator
+      ]],
       sectionId: ['', [
         Validators.required
       ]],
-      resourceId: ['', [
-        Validators.required
-      ]],
-      materialId: ['', [
-        Validators.required
-      ]],
-      uom: ['TO', [
-        Validators.required
-      ]],
-      quantity: ['', [
-        Validators.required,
-      ]],
-      cquantity: ['', [
-        Validators.required,
-      ]],
-      per_error: ['', [
-        Validators.required,
-      ]],
     });
-    this.registartionForm.get('uom')?.disable();
   }
 
   get f() {
@@ -174,17 +160,6 @@ export class MaterialWeighingElogComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
-    this.materialAPI.getAllMaterialParams({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.materialMasterList = resultData;
-        console.log('this.materialMasterList',this.materialMasterList)
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
   }
 
   getResource() {
@@ -233,6 +208,10 @@ export class MaterialWeighingElogComponent implements OnInit {
     });
   }
 
+  getCalculatedQty(qty,per_error){
+    console.log(qty,per_error)
+    //write code to calculated qty
+  }
 
   getData() {
     try {
@@ -242,6 +221,12 @@ export class MaterialWeighingElogComponent implements OnInit {
           this.dataSource = resultData;
           this.dataSource.map(item=>{
             item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
+            if (item['resource_name'].includes('Manual')) {
+              item['isDisabled'] = false;
+            }
+            else {
+              item['isDisabled'] = true;
+            }
           })
         },
         error: (error) => {
