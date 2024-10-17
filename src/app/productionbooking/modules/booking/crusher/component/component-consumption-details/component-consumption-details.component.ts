@@ -4,7 +4,7 @@ import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'app-component-consumption-details',
+  selector: 'app-component-consumption-details-crusher',
   templateUrl: './component-consumption-details.component.html',
   styleUrl: './component-consumption-details.component.scss'
 })
@@ -39,14 +39,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         let powerComponent = bookingDetails['powerComponent'];
 
+        //!Calculate the Power 
         let powerQuantity = powerComponent.reduce((acc, curr, index) => {
           return acc + (curr?.quantity ?? 0)
         }, 0)
 
         const finalPower = powerQuantity;
-
-        this.dataSource[1]['quantity'] = powerQuantity;
-        this.dataSource[1]['finalQuantity'] = finalPower;
+        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
+        this.dataSource[getIndex]['quantity'] = powerQuantity;
+        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        //!Calculate the Power 
 
         //Initial
       });

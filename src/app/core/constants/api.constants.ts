@@ -126,4 +126,8 @@ export class APIConstant {
   public static addMaterialWeighingElog = 'api/v1/materialWeighingElog/createMaterialWeighingElogs';
   public static updateMaterialWeighingElog = 'api/v1/materialWeighingElog/updateMaterialWeighingElogs';
   public static deleteMaterialWeighingElog= 'api/v1/materialWeighingElog/deleteMaterialWeighingElogs';
+
+  //Production Version
+  public static getProductionVersion = 'api/v1/productionVersion/getProductionVersionData';
+
 } //end of 'api' block

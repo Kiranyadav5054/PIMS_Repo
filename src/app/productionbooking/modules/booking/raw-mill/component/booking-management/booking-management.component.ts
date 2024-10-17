@@ -14,7 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-booking-management',
+  selector: 'app-booking-management-raw-mill',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -64,6 +64,8 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
+  productionList:any;
+
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
@@ -72,10 +74,7 @@ export class BookingManagementComponent implements OnInit {
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
     private communicationService: CommunicationService
-  ) {
-    console.log(this.defaultBookingDateMoment);
-    console.log(this.defaultBookingDate);
-  }
+  ) {}
 
 
   ngOnInit(): void {
@@ -113,7 +112,7 @@ export class BookingManagementComponent implements OnInit {
       // resourceId: ['', [
       //   Validators.required
       // ]],
-      bomVersion: ['', [
+      productionVersion: ['', [
         Validators.required
       ]],
       storageLocation: ['', [
@@ -191,6 +190,22 @@ export class BookingManagementComponent implements OnInit {
     })
   }
 
+  async getProductionVersion() {
+    //Get Production Version
+    let productionVersionPayload = {
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialId
+    }
+
+    await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
+      this.productionList = res['result']['rows'];
+    });
+  }
+
+  sendWorkCenter(data){
+    this.communicationService.sendWorkCenter(data?.work_ctr)
+  }
+
 
   getBookingDetails() {
     let payload = {
@@ -202,19 +217,20 @@ export class BookingManagementComponent implements OnInit {
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
 
-    // let payload = {
-    //   plantId: 29,
-    //   materialId: 51,
-    //   sectionId: 1,
-    //   bookingData: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD HH:mm:ss'),
-    //   postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD HH:mm:ss'),
-    // }
+    this.getProductionVersion();
+   
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
-      this.uom = result['baseUom']
-      this.communicationService.sendbookingDetails(result);
+      
+      if (result?.data?.length == 0) {
+        this.dialog.warningDialog(result?.message);
+      }
+      else {
+        this.uom = result['baseUom']
+        this.communicationService.sendbookingDetails(result);
+      }
 
     }, err => {
       console.log("Error", err);
