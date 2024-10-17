@@ -1,21 +1,20 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
-import { PlantApiService } from '../../../../plants/service/plant-api.service';
-import { RoleApiService } from '../../../../roles/service/role-api.service';
+import { PlantApiService } from '../../../../../plants/service/plant-api.service';
+import { RoleApiService } from '../../../../../roles/service/role-api.service';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
-import { SectionApiService } from '../../../../section/service/section-api.service';
-import { ResourceApiService } from '../../../../resource/service/resource-api.service';
-import { MaterialApiService } from '../../../../material/service/material-api.service';
+import { SectionApiService } from '../../../../../section/service/section-api.service';
+import { ResourceApiService } from '../../../../../resource/service/resource-api.service';
+import { MaterialApiService } from '../../../../../material/service/material-api.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
-import { GlobalServiceBookingService } from '../../../service/global-service-power-booking.service';
 
 @Component({
-  selector: 'app-booking-management-crusher',
+  selector: 'app-booking-management-raw-mill',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -39,8 +38,6 @@ export class BookingManagementComponent implements OnInit {
 
   plantIdForMappingList: any;
 
-  productionList: any;
-
   selectedRole: any;
 
   dataSource: any
@@ -55,6 +52,8 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
+  sectionRawMill = 2;
+
   uom: any;
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
@@ -65,7 +64,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  sectionCrusher = 1;
+  productionList:any;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -74,12 +73,8 @@ export class BookingManagementComponent implements OnInit {
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-    private communicationService: CommunicationService,
-    private globalBookingService: GlobalServiceBookingService
-  ) {
-    console.log(this.defaultBookingDateMoment);
-    console.log(this.defaultBookingDate);
-  }
+    private communicationService: CommunicationService
+  ) {}
 
 
   ngOnInit(): void {
@@ -177,13 +172,12 @@ export class BookingManagementComponent implements OnInit {
         console.log(GlobalConstants.apiError, error);
       }
     })
-
   }
 
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionCrusher,
+      "fkSectionId": this.sectionRawMill,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -208,26 +202,28 @@ export class BookingManagementComponent implements OnInit {
     });
   }
 
-  sendWorkCenter(data) {
+  sendWorkCenter(data){
     this.communicationService.sendWorkCenter(data?.work_ctr)
   }
 
 
-  async getBookingDetails() {
+  getBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.sectionCrusher,
+      // sectionId: this.registartionForm.value.sectionId,
+      sectionId: this.sectionRawMill,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
 
     this.getProductionVersion();
+   
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
-
+      
       if (result?.data?.length == 0) {
         this.dialog.warningDialog(result?.message);
       }

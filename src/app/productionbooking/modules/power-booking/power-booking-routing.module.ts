@@ -7,9 +7,9 @@ const routes: Routes = [
   {
     path: 'manage', component: TabComponent,
     children:[
-      { path: 'cpp', loadChildren: () => import('./cpp/cpp.module').then(m => m.CppModule)},
-      { path: 'solar', loadChildren: () => import('./solar/solar.module').then(m => m.SolarModule)},
-      { path: 'whrs', loadChildren: () => import('./whrs/whrs.module').then(m => m.WhrsModule)}
+      { path: 'cpp', loadChildren: () => import('./modules/cpp/cpp.module').then(m => m.CppModule)},
+      { path: 'solar', loadChildren: () => import('./modules/solar/solar.module').then(m => m.SolarModule)},
+      { path: 'whrs', loadChildren: () => import('./modules/whrs/whrs.module').then(m => m.WhrsModule)}
     ]
   }
 ];
