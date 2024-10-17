@@ -26,23 +26,23 @@ export class TabComponent implements OnInit {
         }
       },
       {
-        label: 'Raw Meal', command: () => {
+        label: 'Raw Mill', command: () => {
           this.router.navigate(['/home/booking/manage/raw-mill'])
         }
       },
       {
         label: 'Coal Mill', command: () => {
-          // this.router.navigate(['/home/booking/manage/raw-mill'])
+          this.router.navigate(['/home/booking/manage/coal-mill'])
         }
       },
       {
         label: 'Clinker', command: () => {
-          // this.router.navigate(['/home/booking/manage/raw-mill'])
+          this.router.navigate(['/home/booking/manage/clinker'])
         }
       },
       {
         label: 'Cement Mill', command: () => {
-          // this.router.navigate(['/home/booking/manage/raw-mill'])
+          this.router.navigate(['/home/booking/manage/cement-mill'])
         }
       },
     ];
