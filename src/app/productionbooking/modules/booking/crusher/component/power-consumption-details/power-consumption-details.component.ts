@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 
 @Component({
-  selector: 'app-power-consumption-details',
+  selector: 'app-power-consumption-details-crusher',
   templateUrl: './power-consumption-details.component.html',
   styleUrl: './power-consumption-details.component.scss'
 })

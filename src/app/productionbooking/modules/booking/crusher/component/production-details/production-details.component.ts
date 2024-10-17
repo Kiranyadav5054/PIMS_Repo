@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-production-details',
+  selector: 'app-production-details-crusher',
   templateUrl: './production-details.component.html',
   styleUrl: './production-details.component.scss'
 })
@@ -25,12 +25,16 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
         this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
         this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).hours();
-        this.workCenter = bookingDetails['workCenter'];
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+      });
+
+    this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((workCenter: any) => {
+        this.workCenter = workCenter;
       });
   }
 

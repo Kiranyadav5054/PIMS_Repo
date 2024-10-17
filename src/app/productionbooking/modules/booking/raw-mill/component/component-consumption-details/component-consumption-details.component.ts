@@ -4,7 +4,7 @@ import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'app-component-consumption-details',
+  selector: 'app-component-consumption-details-raw-mill',
   templateUrl: './component-consumption-details.component.html',
   styleUrl: './component-consumption-details.component.scss'
 })
@@ -29,26 +29,56 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+
   constructor(private communicationService: CommunicationService) {
 
   }
+
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        this.dataSource = bookingDetails['componentDetails'];
 
+        const componentDatawithStorageLocation = bookingDetails['componentDetails'];
+        const storageLocationData = bookingDetails['sap_storage_location']['mstock'];
+
+        //!This Function bind the existing Storage Location in SAP Array();
+        componentDatawithStorageLocation.map(item => {
+
+          if (item?.storageLocation) {
+            const existingstorageDetails = {
+              "charg": "",
+              "clabs": "",
+              "lgort": item.storageLocation
+            }
+
+            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
+          }
+          else {
+            item['storageLocation'] = storageLocationData
+          }
+        });
+        //!This Function bind the existing Storage Location in SAP Array();
+
+
+        //!Add Data in Table
+        this.dataSource = componentDatawithStorageLocation;
+        //!Add Data in Table
+        
+        
+        //!Calculate the Power 
         let powerComponent = bookingDetails['powerComponent'];
-
         let powerQuantity = powerComponent.reduce((acc, curr, index) => {
           return acc + (curr?.quantity ?? 0)
         }, 0)
 
         const finalPower = powerQuantity;
 
-        this.dataSource[1]['quantity'] = powerQuantity;
-        this.dataSource[1]['finalQuantity'] = finalPower;
+        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
 
-        //Initial
+        this.dataSource[getIndex]['quantity'] = powerQuantity;
+        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+
+        //!Calculate the Power  END
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))

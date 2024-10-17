@@ -12,9 +12,10 @@ import { APIConstant } from 'src/app/core/constants/api.constants';
 import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
+import { GlobalServiceBookingService } from '../../../service/global-service-booking.service';
 
 @Component({
-  selector: 'app-booking-management',
+  selector: 'app-booking-management-crusher',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -37,6 +38,8 @@ export class BookingManagementComponent implements OnInit {
   locationList: any;
 
   plantIdForMappingList: any;
+
+  productionList: any;
 
   selectedRole: any;
 
@@ -71,7 +74,8 @@ export class BookingManagementComponent implements OnInit {
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-    private communicationService: CommunicationService
+    private communicationService: CommunicationService,
+    private globalBookingService: GlobalServiceBookingService
   ) {
     console.log(this.defaultBookingDateMoment);
     console.log(this.defaultBookingDate);
@@ -113,7 +117,7 @@ export class BookingManagementComponent implements OnInit {
       // resourceId: ['', [
       //   Validators.required
       // ]],
-      bomVersion: ['', [
+      productionVersion: ['', [
         Validators.required
       ]],
       storageLocation: ['', [
@@ -173,6 +177,7 @@ export class BookingManagementComponent implements OnInit {
         console.log(GlobalConstants.apiError, error);
       }
     })
+
   }
 
   getResource() {
@@ -191,8 +196,24 @@ export class BookingManagementComponent implements OnInit {
     })
   }
 
+  async getProductionVersion() {
+    //Get Production Version
+    let productionVersionPayload = {
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialId
+    }
 
-  getBookingDetails() {
+    await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
+      this.productionList = res['result']['rows'];
+    });
+  }
+
+  sendWorkCenter(data) {
+    this.communicationService.sendWorkCenter(data?.work_ctr)
+  }
+
+
+  async getBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
@@ -201,19 +222,19 @@ export class BookingManagementComponent implements OnInit {
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
 
-    // let payload = {
-    //   plantId: 29,
-    //   materialId: 51,
-    //   sectionId: 1,
-    //   bookingData: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD HH:mm:ss'),
-    //   postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD HH:mm:ss'),
-    // }
+    this.getProductionVersion();
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
-      this.uom = result['baseUom']
-      this.communicationService.sendbookingDetails(result);
+
+      if (result?.data?.length == 0) {
+        this.dialog.warningDialog(result?.message);
+      }
+      else {
+        this.uom = result['baseUom']
+        this.communicationService.sendbookingDetails(result);
+      }
 
     }, err => {
       console.log("Error", err);

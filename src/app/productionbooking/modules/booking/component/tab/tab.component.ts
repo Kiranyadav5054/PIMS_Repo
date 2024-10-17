@@ -26,7 +26,7 @@ export class TabComponent implements OnInit {
         }
       },
       {
-        label: 'Raw Mill', command: () => {
+        label: 'Raw Meal', command: () => {
           this.router.navigate(['/home/booking/manage/raw-mill'])
         }
       },

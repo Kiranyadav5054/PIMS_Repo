@@ -25,8 +25,14 @@
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'storageLocation'">
-                        <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span>
-                        <p-dropdown *ngIf="!data.storageLocation" placeholder="select strorage"></p-dropdown>
+                        <!-- <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span> -->
+                        <p-dropdown [options]="data.storageLocation" 
+                        optionLabel="lgort" optionValue="lgort"
+                            appendTo="body" placeholder="select strorage">
+                            <ng-template let-item pTemplate="item">
+                                {{item.clabs}} - {{item.lgort}}
+                            </ng-template>
+                        </p-dropdown>
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'finalQuantity'">
