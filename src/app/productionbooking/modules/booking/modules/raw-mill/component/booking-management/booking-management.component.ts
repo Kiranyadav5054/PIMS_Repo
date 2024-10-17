@@ -1,13 +1,13 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
-import { PlantApiService } from '../../../../plants/service/plant-api.service';
-import { RoleApiService } from '../../../../roles/service/role-api.service';
+import { PlantApiService } from '../../../../../plants/service/plant-api.service';
+import { RoleApiService } from '../../../../../roles/service/role-api.service';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
-import { SectionApiService } from '../../../../section/service/section-api.service';
-import { ResourceApiService } from '../../../../resource/service/resource-api.service';
-import { MaterialApiService } from '../../../../material/service/material-api.service';
+import { SectionApiService } from '../../../../../section/service/section-api.service';
+import { ResourceApiService } from '../../../../../resource/service/resource-api.service';
+import { MaterialApiService } from '../../../../../material/service/material-api.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
