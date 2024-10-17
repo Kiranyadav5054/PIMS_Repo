@@ -1,0 +1,207 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-3">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>Production Booking Clinker</h3>
+            <div>
+                <!-- <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
+                    <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
+                        style="font-size:16px;cursor: pointer;"></i>
+                    <span class="ml-2">Production Booking</span>
+                </div> -->
+                <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" class="p-button-primary">
+                </button>
+            </div>
+        </div>
+
+        <!-- <p-dialog header="Add/Edit Mapping" [modal]="true" [(visible)]="addFormVisible"> -->
+        <form [formGroup]="registartionForm">
+
+            <div class="p-fluid p-formgrid grid">
+
+                <div class="field col-4 md:col-4">
+                    <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
+                    <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
+                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" />
+
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('bookingDate').hasError('required') && registartionForm.get('bookingDate').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-4 md:col-4">
+                    <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
+                    <p-calendar formControlName="documentDate" id="documentDate" placeholder="Document Date"
+                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" />
+
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('documentDate').hasError('required') && registartionForm.get('documentDate').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-4 md:col-4">
+                    <label htmlFor="header">Header Text</label><span class="text-red"> *</span>
+                    <input pInputText id="header" placeholder="Header Text" maxlength="25" formControlName="header"
+                        type="text" />
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('documentDate').hasError('required') && registartionForm.get('documentDate').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_code"
+                        placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']"
+                        filterPlaceholder="Search" optionValue="plant_id" appendTo="body" [(ngModel)]="selectedPlant"
+                        (onChange)="getResource();getMaterial()">
+                        <ng-template let-item pTemplate="item">
+                            {{item.plant_code}} - {{item.plant_name}}
+                        </ng-template>
+                    </p-dropdown>
+
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <!-- <div class="field col-2 md:col-2">
+                    <label htmlFor="lineId">Select Line<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="lineId" [options]="userList" optionLabel="email_id"
+                        placeholder="Click to view" [filter]="true" filterBy="email_id" filterPlaceholder="Search"
+                        optionValue="user_id" appendTo="body"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('lineId').hasError('required') && registartionForm.get('lineId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div> -->
+
+                <!-- <div class="field col-2 md:col-2">
+                    <label htmlFor="sectionId">Select Section<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="sectionId" [options]="sectionList" optionLabel="section_name"
+                        placeholder="Click to view" [filter]="true" filterBy="section_name" filterPlaceholder="Search"
+                        optionValue="section_id" appendTo="body" (onChange)="getResource()"
+                        [(ngModel)]="selectedSection"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('sectionId').hasError('required') && registartionForm.get('sectionId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div> -->
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
+                        optionValue="material_id" appendTo="body" [(ngModel)]="selectedRole"
+                        (onChange)="getBookingDetails()"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <!-- <div class="field col-2 md:col-2">
+                    <label htmlFor="resourceId">Select Resource<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="resourceId" [options]="resourceList" optionLabel="resource_name"
+                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
+                        optionValue="resource_id" appendTo="body"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('resourceId').hasError('required') && registartionForm.get('resourceId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div> -->
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
+                        optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value)">
+                        <ng-template let-item pTemplate="item">
+                            {{item.production_version_text}} - {{item.description}}
+                        </ng-template>
+                    </p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('productionVersion').hasError('required') && registartionForm.get('productionVersion').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <!-- <div class="field col-2 md:col-2">
+                    <label htmlFor="storageLocation">Storage Location<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="storageLocation" [options]="sectionList" optionLabel="role_name"
+                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
+                        optionValue="role_id" appendTo="body" [(ngModel)]="selectedRole"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div> -->
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="storageLocation">Storage Location <span class="text-red"> *</span></label>
+                    <input pInputText id="storageLocation" placeholder="Storage Location" type="text" maxlength="4"
+                        formControlName="storageLocation" />
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="displayName">UOM</label>
+                    <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" disabled />
+                </div>
+
+            </div>
+
+        </form>
+        <!-- </p-dialog> -->
+
+    </div>
+
+    <div class="card d-flex w-100 h-100 flex-column">
+
+        <div class="d-flex w-100 h-100">
+            <div class="d-flex w-100 h-100 flex-column">
+                <div class="h-50">
+                    <app-production-details-clinker></app-production-details-clinker>
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <app-output-details-clinker></app-output-details-clinker>
+                </div>
+            </div>
+
+            <div class="d-flex w-100 h-100 flex-column">
+                <div class="p-2 mt-2 h-50" style="margin-top: 10px;">
+                    <span>Material Weighing Details</span>
+                    <app-e-logs-clinker></app-e-logs-clinker>
+                </div>
+
+                <div class="p-2 mt-2 h-50" style="margin-top: 10px;">
+                    <span>Power Consumption Details</span>
+                    <app-power-consumption-details-clinker></app-power-consumption-details-clinker>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex w-100">
+            <div class="p-2 w-100">
+                <span>Component Consumption Details</span>
+                <app-component-consumption-details-clinker class="mt-2"></app-component-consumption-details-clinker>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>

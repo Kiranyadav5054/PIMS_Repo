@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -13,7 +13,7 @@ export class TabComponent implements OnInit {
 
   activeItem: MenuItem | undefined;
 
-  constructor(public router: Router) {
+  constructor(public router: Router, private route: ActivatedRoute) {
 
   }
 
@@ -21,33 +21,28 @@ export class TabComponent implements OnInit {
   ngOnInit() {
     this.tabs = [
       {
-        label: 'Crusher' , command: () => {          
-          this.router.navigate(['/home/booking/manage/crusher'])
-        }
+        label: 'Crusher', routerLink: '/home/booking/manage/crusher'
       },
       {
-        label: 'Raw Meal', command: () => {
-          this.router.navigate(['/home/booking/manage/raw-mill'])
-        }
+        label: 'Raw Mill', routerLink: '/home/booking/manage/raw-mill'
       },
       {
-        label: 'Coal Mill', command: () => {
-          // this.router.navigate(['/home/booking/manage/raw-mill'])
-        }
+        label: 'Coal Mill', routerLink: '/home/booking/manage/coal-mill'
       },
       {
-        label: 'Clinker', command: () => {
-          // this.router.navigate(['/home/booking/manage/raw-mill'])
-        }
+        label: 'Clinker', routerLink: '/home/booking/manage/clinker'
       },
       {
-        label: 'Cement Mill', command: () => {
-          // this.router.navigate(['/home/booking/manage/raw-mill'])
-        }
+        label: 'Cement Mill', routerLink: '/home/booking/manage/cement-mill'
       },
     ];
 
-    this.activeItem = this.tabs[0];
+    this.route.url.subscribe(urlSegment => {
+      const currentPage = this.router.url;
+      this.activeItem = this.tabs.find(item => currentPage.includes(item.routerLink))
+    })
+
+    // this.activeItem = this.tabs[0];
   }
 
 }

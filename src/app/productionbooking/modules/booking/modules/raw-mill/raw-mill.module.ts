@@ -9,19 +9,7 @@ import { ComponentConsumptionDetailsComponent } from './component/component-cons
 import { ELogsComponent } from './component/e-logs/e-logs.component';
 import { OutputDetailsComponent } from './component/output-details/output-details.component';
 import { ProductionDetailsComponent } from './component/production-details/production-details.component';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
-import { CalendarModule } from 'primeng/calendar';
-import { CheckboxModule } from 'primeng/checkbox';
-import { DialogModule } from 'primeng/dialog';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputTextModule } from 'primeng/inputtext';
-import { TableModule } from 'primeng/table';
-import { TabViewModule } from 'primeng/tabview';
-import { TagModule } from 'primeng/tag';
-import { ToastModule } from 'primeng/toast';
-import { TooltipModule } from 'primeng/tooltip';
+
 import { BookingSharedModule } from '../../shared-module/booking-shared.module';
 
 
