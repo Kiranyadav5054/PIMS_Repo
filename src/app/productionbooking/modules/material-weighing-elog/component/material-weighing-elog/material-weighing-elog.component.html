@@ -73,14 +73,6 @@
                     </span>
                     <!-- Error Code END -->
                 </div>    
-                
-                <!-- <div class="field col-4 md:col-2">
-                    <button pButton pRipple type="button" label="Save" icon="pi pi-save"
-                        (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
-                        <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
-                    </button>
-                </div> -->
-
             </div>
         </form>
     </div>
@@ -101,7 +93,7 @@
                             placeholder="Search Keyword" class="w-full" />
                     </span>
                     <button pButton label="Save" class="p-button-primary mb-2" icon="pi pi-save"
-                        (click)="addEditOperation()">
+                        (click)="editData(dataSource)">
                         <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                     </button>
                     <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
@@ -143,7 +135,7 @@
 
                             <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-save table-icon-css" pTooltip="Save"
-                                    (click)="prepareFormEdit(data)"></i>
+                                    (click)="editData(dataSource)"></i>
                                 <!-- <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
                                     (click)="deleteConfirm(data)"></i> -->
                             </ng-container>

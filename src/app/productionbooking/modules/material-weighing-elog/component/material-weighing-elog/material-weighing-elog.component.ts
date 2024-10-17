@@ -43,10 +43,10 @@ export class MaterialWeighingElogComponent implements OnInit {
   displayedColumns = [
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant', def: 'plant_display_name' },
+    { label: 'Plant', def: 'display_name' },
     { label: 'Line', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
-    { label: 'Material', def: 'materialCode' },
+    { label: 'Material', def: 'material_code' },
     { label: 'Resource Name', def: 'resource_name' },
     { label: 'Date', def: 'posting_date' },
     { label: 'Uom', def: 'uom' },
@@ -213,7 +213,7 @@ export class MaterialWeighingElogComponent implements OnInit {
       }
       this.weighingElogAPI.getAllMaterialWeighingElog(payload).subscribe({
         next: (res) => {
-          let resultData = res['result'];
+          let resultData = res['result']['rows'];
           this.dataSource = resultData;
           this.dataSource.map(item=>{
             item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
@@ -254,91 +254,87 @@ export class MaterialWeighingElogComponent implements OnInit {
     })
 
   }
-  addEditOperation() {
-    if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
-      this.addData();
-    }
-    else {
-      this.editData();
-    }
-  }
+  // addEditOperation(data) {
+  //   // if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
+  //   //   this.addData();
+  //   // }
+  //   // else {
+  //     this.editData(data);
+  //   // }
+  // }
 
-  addData() {
-    try {
-      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-      // console.log('this.registartionForm',this.registartionForm)
-      this.registartionForm.markAllAsTouched();
-      if (this.registartionForm.valid) {
-        let payload = {
-          "plantId": this.registartionForm.value.plantId,
-          "sectionId": this.registartionForm.value.sectionId,
-          "resourceId": this.registartionForm.value.resourceId,
-          "materialId": this.registartionForm.value.materialId,
-          "quantity": this.registartionForm.value.quantity,
-          "calculatedQuantity": this.registartionForm.value.cquantity,
-          "error": this.registartionForm.value.per_error,
-          "uom": 'TO',
-          "postingDate":bookDate,
-        }
-        // console.log(payload)
+  // addData() {
+  //   try {
+  //     let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+  //     // console.log('this.registartionForm',this.registartionForm)
+  //     this.registartionForm.markAllAsTouched();
+  //     if (this.registartionForm.valid) {
+  //       let payload = {
+  //         "plantId": this.registartionForm.value.plantId,
+  //         "sectionId": this.registartionForm.value.sectionId,
+  //         "resourceId": this.registartionForm.value.resourceId,
+  //         "materialId": this.registartionForm.value.materialId,
+  //         "quantity": this.registartionForm.value.quantity,
+  //         "calculatedQuantity": this.registartionForm.value.cquantity,
+  //         "error": this.registartionForm.value.per_error,
+  //         "uom": 'TO',
+  //         "postingDate":bookDate,
+  //       }
+  //       // console.log(payload)
 
-        this.weighingElogAPI.addMaterialWeighingElog(payload).subscribe({
-          next: (res: any) => {
-            if (res?.result?.message) {
-              this.dialog.warningDialog(res.result.message);
-            }
-            else {
-              this.registartionForm.reset();
-              this.initForm();
-              this.dialog.successDialog(GlobalConstants.addSuccess);
-              this.getData();
-            }
-          },
-          error: (error) => {
-            // console.log( error?.error?.message);
-            if(error?.error?.message){
-              this.dialog.warningDialog(error?.error?.message);
-            }else{
-              this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-            }
-          }
-        });
+  //       this.weighingElogAPI.addMaterialWeighingElog(payload).subscribe({
+  //         next: (res: any) => {
+  //           if (res?.result?.message) {
+  //             this.dialog.warningDialog(res.result.message);
+  //           }
+  //           else {
+  //             this.registartionForm.reset();
+  //             this.initForm();
+  //             this.dialog.successDialog(GlobalConstants.addSuccess);
+  //             this.getData();
+  //           }
+  //         },
+  //         error: (error) => {
+  //           // console.log( error?.error?.message);
+  //           if(error?.error?.message){
+  //             this.dialog.warningDialog(error?.error?.message);
+  //           }else{
+  //             this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+  //           }
+  //         }
+  //       });
 
 
-      }
-      else {
-        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
-      }
+  //     }
+  //     else {
+  //       this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+  //     }
 
-    }
-    catch (err) {
-      console.log(GlobalConstants.functionError, err);
-    }
-  }
+  //   }
+  //   catch (err) {
+  //     console.log(GlobalConstants.functionError, err);
+  //   }
+  // }
 
-  editData() {
+  editData(data) {
     this.registartionForm.markAllAsTouched();
-    let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+    // let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
     if (this.registartionForm.valid) {
-      let payload = {
-        "materialWeighingId": this.editableId,
-        "plantId": this.registartionForm.value.plantId,
-        "sectionId": this.registartionForm.value.sectionId,
-        "resourceId": this.registartionForm.value.resourceId,
-        "materialId": this.registartionForm.value.materialId,
-        "quantity": this.registartionForm.value.quantity,
-        "calculatedQuantity": this.registartionForm.value.cquantity,
-        "error": this.registartionForm.value.per_error,
-        "uom": 'TO',
-        "postingDate":bookDate,
-      }
-
+      let payload = data.map(item=>{
+        return {
+          "materialWeighingId":item.material_weighing_elog_id,
+          "quantity":item.quantity,
+          "calculatedQuantity":item.calculated_quantity,
+          "updatedBy":1
+        }
+      })
+      console.log('data',payload)
       this.weighingElogAPI.updateMaterialWeighingElog(payload).subscribe({
         next: (res: any) => {
           this.editableId = null;
-          this.registartionForm.reset();
-          this.initForm();
-          this.getData();
+          // this.registartionForm.reset();
+          // this.initForm();
+          // this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess);
         },
         error: (error) => {
