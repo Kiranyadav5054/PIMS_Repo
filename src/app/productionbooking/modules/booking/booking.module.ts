@@ -20,26 +20,11 @@ import { TabMenuModule } from 'primeng/tabmenu';
 
 @NgModule({
   declarations: [
-    
     TabComponent
   ],
   imports: [
     CommonModule,
     BookingRoutingModule,
-    ToastModule,
-    FormsModule,
-    ReactiveFormsModule,
-    TranslateModule,
-    TableModule,
-    TagModule,
-    ButtonModule,
-    InputTextModule,
-    TabViewModule,
-    CheckboxModule,
-    DropdownModule,
-    DialogModule,
-    CalendarModule,
-    TabViewModule,
     TabMenuModule
   ]
 })
