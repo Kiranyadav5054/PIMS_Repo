@@ -64,7 +64,7 @@
                     <p-dropdown formControlName="sectionId" [options]="sectionMasterList"
                         optionLabel="section_name" placeholder="Click to view" [filter]="true"
                         filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
-                        appendTo="body" (onChange)="getResource()"></p-dropdown>
+                        appendTo="body" (onChange)="getData()"></p-dropdown>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -131,10 +131,10 @@
                             <ng-container *ngSwitchCase="'quantity'">
                                 <input pInputText id="quantity" placeholder="Quantity" type="number"
                                 [(ngModel)]="data.quantity"
-                                (keyup.enter)="getCalculatedQty(data.quantity,data.error)"
+                                (keyup.enter)="getCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
                                 [value]="data.quantity"
+                                [disabled]="data.isDisabled" 
                                 />
-                                <!-- [disabled]="data.isDisabled"  -->
                             </ng-container>
                             <ng-container *ngSwitchCase="'status'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"

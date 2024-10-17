@@ -43,10 +43,10 @@ export class MaterialWeighingElogComponent implements OnInit {
   displayedColumns = [
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant', def: 'display_name' },
+    { label: 'Plant', def: 'plant_display_name' },
     { label: 'Line', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
-    { label: 'Material', def: 'material_code' },
+    { label: 'Material', def: 'materialCode' },
     { label: 'Resource Name', def: 'resource_name' },
     { label: 'Date', def: 'posting_date' },
     { label: 'Uom', def: 'uom' },
@@ -194,30 +194,26 @@ export class MaterialWeighingElogComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
-
-
-    this.materialAPI.getAllMaterialParams({ fk_plant_id: plantId }).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.materialMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
   }
 
-  getCalculatedQty(qty,per_error){
-    console.log(qty,per_error)
+  getCalculatedQty(id,qty,per_error){
+    console.log("sd",id,qty,per_error)
     //write code to calculated qty
+    this.dataSource.find(item => item.material_weighing_elog_id == id).calculated_quantity = qty - (qty*per_error/100)
   }
 
   getData() {
     try {
-      this.weighingElogAPI.getAllMaterialWeighingElog().subscribe({
+      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+      let payload = {
+        "plantId": this.registartionForm.value.plantId,
+        "lineId": this.registartionForm.value.lineId,
+        "sectionId": this.registartionForm.value.sectionId,
+        "bookingDate": bookDate,
+      }
+      this.weighingElogAPI.getAllMaterialWeighingElog(payload).subscribe({
         next: (res) => {
-          let resultData = res['result']['rows'];
+          let resultData = res['result'];
           this.dataSource = resultData;
           this.dataSource.map(item=>{
             item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
@@ -227,6 +223,7 @@ export class MaterialWeighingElogComponent implements OnInit {
             else {
               item['isDisabled'] = true;
             }
+            item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
           })
         },
         error: (error) => {

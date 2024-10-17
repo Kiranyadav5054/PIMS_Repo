@@ -1,7 +1,12 @@
 export interface GetAllMaterial {
 
 }
-
+export interface GetMaterialWeighingElog {
+    "plantId": number,
+    "lineId": number,
+    "sectionId": number,
+    "bookingDate":string,
+}
 export interface AddMaterialWeighingElog {
     "plantId": number,
     "sectionId": number,
