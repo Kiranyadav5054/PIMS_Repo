@@ -7,8 +7,8 @@ const routes: Routes = [
   {
     path: 'manage', component: TabComponent,
     children:[
-      { path: 'crusher', loadChildren: () => import('./crusher/crusher.module').then(m => m.CrusherModule)},
-      { path: 'raw-mill', loadChildren: () => import('./raw-mill/raw-mill.module').then(m => m.RawMillModule)}
+      { path: 'crusher', loadChildren: () => import('./modules/crusher/crusher.module').then(m => m.CrusherModule)},
+      { path: 'raw-mill', loadChildren: () => import('./modules/raw-mill/raw-mill.module').then(m => m.RawMillModule)}
     ]
   }
 ];

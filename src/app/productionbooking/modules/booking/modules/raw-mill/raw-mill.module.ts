@@ -22,6 +22,7 @@ import { TabViewModule } from 'primeng/tabview';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
+import { BookingSharedModule } from '../../shared-module/booking-shared.module';
 
 
 
@@ -35,24 +36,8 @@ import { TooltipModule } from 'primeng/tooltip';
     ELogsComponent
   ],
   imports: [
-    CommonModule,
     RawMillRoutingModule,
-    ToastModule,
-    FormsModule,
-    ReactiveFormsModule,
-    TranslateModule,
-    TableModule,
-    TagModule,
-    ButtonModule,
-    InputTextModule,
-    TabViewModule,
-    CheckboxModule,
-    DropdownModule,
-    DialogModule,
-    CalendarModule,
-    TabViewModule,
-    TooltipModule,
-    ToastModule
+    BookingSharedModule
   ]
 })
 export class RawMillModule { }
