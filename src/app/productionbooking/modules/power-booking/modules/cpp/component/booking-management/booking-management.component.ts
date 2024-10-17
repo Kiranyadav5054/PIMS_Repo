@@ -65,7 +65,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  sectionCrusher = 1;
+  sectionCrusher = 6;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -227,6 +227,7 @@ export class BookingManagementComponent implements OnInit {
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
+      console.log('result',result)
 
       if (result?.data?.length == 0) {
         this.dialog.warningDialog(result?.message);
@@ -239,6 +240,36 @@ export class BookingManagementComponent implements OnInit {
     }, err => {
       console.log("Error", err);
 
+    })
+  }
+
+  async getPowerBookingDetails() {
+    let payload = {
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialId,
+      sectionId: this.sectionCrusher,
+      bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+      productionVersion:this.registartionForm.value.productionVersion,
+    }
+
+    // this.getProductionVersion();
+
+    this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
+
+      let result = res['result'];
+      console.log('result',result)
+
+      if (result?.data?.length == 0) {
+        this.dialog.warningDialog(result?.message);
+      }
+      else {
+        this.uom = result['baseUom']
+        this.communicationService.sendbookingDetails(result);
+      }
+
+    }, err => {
+      console.log("Error", err);
     })
   }
 

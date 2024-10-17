@@ -107,6 +107,9 @@ export class APIConstant {
   //Booking
   public static booking= 'api/v1/booking';
 
+  //Booking
+  public static powerBooking= 'api/v1/power/booking';
+
 
   //Silo Level Elog
   public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloElog';
