@@ -27,13 +27,13 @@ export class SiloLevelElogComponent implements OnInit {
   buttonDisable = false;
 
   filterColumn: any;
-  uom:string='TO';
+  uom:string='TO';  
   sectionMasterList: any;
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
-  defaultFromDateMoment = moment(new Date()).format('DD-MM-YY');
-  bookingDate = new Date(this.defaultFromDateMoment);
+  // defaultFromDateMoment = 
+  bookingDate = moment(new Date()).format('DD-MM-YY');
   materialMasterList: any;
   
 
@@ -72,6 +72,7 @@ export class SiloLevelElogComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.uom = 'TO';
     this.getMaster();
     this.getData();
     this.initForm();
@@ -82,7 +83,7 @@ export class SiloLevelElogComponent implements OnInit {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      bookingDate: ['', [
+      bookingDate: [, [
         Validators.required,
       ]],
       plantId: ['', [
@@ -100,13 +101,14 @@ export class SiloLevelElogComponent implements OnInit {
       materialId: ['', [
         Validators.required
       ]],
-      uom: [{value:'TO',disabled: true}, [
+      uom: ['TO', [
         Validators.required
       ]],
       quantity: ['', [
         Validators.required,
       ]],
     });
+    this.registartionForm.get('uom')?.disable();
   }
 
   get f() {
@@ -283,6 +285,7 @@ export class SiloLevelElogComponent implements OnInit {
   addData() {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+      // console.log('this.registartionForm',this.registartionForm)
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
@@ -292,10 +295,10 @@ export class SiloLevelElogComponent implements OnInit {
           "resourceId": this.registartionForm.value.resourceId,
           "materialId": this.registartionForm.value.materialId,
           "quantity": this.registartionForm.value.quantity,
-          "uom": this.registartionForm.value.uom,
+          "uom": 'TO',
           "elogDate":bookDate,
         }
-        console.log(payload)
+        // console.log(payload)
 
         this.siloLevelElogAPI.addSiloLevelElog(payload).subscribe({
           next: (res: any) => {
@@ -309,8 +312,12 @@ export class SiloLevelElogComponent implements OnInit {
             }
           },
           error: (error) => {
-            console.log(GlobalConstants.apiError, error);
-            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+            // console.log( error?.error?.message);
+            if(error?.error?.message){
+              this.dialog.warningDialog(error?.error?.message);
+            }else{
+              this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+            }
           }
         });
 
@@ -338,7 +345,7 @@ export class SiloLevelElogComponent implements OnInit {
         "resourceId": this.registartionForm.value.resourceId,
         "materialId": this.registartionForm.value.materialId,
         "quantity": this.registartionForm.value.quantity,
-        "uom": this.registartionForm.value.uom,
+        "uom": 'TO',
         "elogDate":bookDate,
       }
 
