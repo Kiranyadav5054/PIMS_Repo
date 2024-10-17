@@ -316,7 +316,11 @@ export class MaterialMixComponent implements OnInit {
           this.editableId = null;
           this.registartionForm.reset();
           this.getData();
-          this.dialog.successDialog(GlobalConstants.editSuccess);
+          if (res?.result?.message) {
+            this.dialog.warningDialog(res.result.message);
+          }else{
+            this.dialog.successDialog(GlobalConstants.editSuccess);
+          }
           this.formVisibleState();
         },
         error: (error) => {
