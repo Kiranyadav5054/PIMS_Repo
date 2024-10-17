@@ -55,7 +55,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  uom: any;
+  uom: any='TO';
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
   defaultDocumentDateMoment = moment().subtract(1, 'days').format();

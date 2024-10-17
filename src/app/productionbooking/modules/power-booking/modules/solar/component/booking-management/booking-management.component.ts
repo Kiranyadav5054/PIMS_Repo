@@ -54,7 +54,7 @@ export class BookingManagementComponent implements OnInit {
 
   sectionRawMill = 2;
 
-  uom: any;
+  uom: any='TO';
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
   defaultDocumentDateMoment = moment().subtract(1, 'days').format();
@@ -109,9 +109,9 @@ export class BookingManagementComponent implements OnInit {
       materialId: ['', [
         Validators.required
       ]],
-      // resourceId: ['', [
-      //   Validators.required
-      // ]],
+      uom: ['TO', [
+        Validators.required
+      ]],
       productionVersion: ['', [
         Validators.required
       ]],
