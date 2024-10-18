@@ -12,6 +12,7 @@ import { APIConstant } from 'src/app/core/constants/api.constants';
 import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
+import { SectionConstant } from '../../../../service/section.constant';
 
 @Component({
   selector: 'app-booking-management-raw-mill',
@@ -52,7 +53,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  sectionRawMill = 2;
+  section = SectionConstant.RAWMILL;
 
   uom: any;
 
@@ -177,7 +178,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionRawMill,
+      "fkSectionId": this.section,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -212,7 +213,7 @@ export class BookingManagementComponent implements OnInit {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
       // sectionId: this.registartionForm.value.sectionId,
-      sectionId: this.sectionRawMill,
+      sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }

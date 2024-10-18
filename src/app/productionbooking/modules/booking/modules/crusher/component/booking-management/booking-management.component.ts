@@ -13,6 +13,7 @@ import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 import { GlobalServiceBookingService } from '../../../../service/global-service-booking.service';
+import { SectionConstant } from '../../../../service/section.constant';
 
 @Component({
   selector: 'app-booking-management-crusher',
@@ -65,7 +66,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  sectionCrusher = 1;
+  section = SectionConstant.CRUSHER;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -183,7 +184,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionCrusher,
+      "fkSectionId": this.section,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -217,7 +218,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.sectionCrusher,
+      sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
