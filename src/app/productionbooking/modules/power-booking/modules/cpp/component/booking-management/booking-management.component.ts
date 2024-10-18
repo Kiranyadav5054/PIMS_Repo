@@ -224,7 +224,7 @@ export class BookingManagementComponent implements OnInit {
 
     this.getProductionVersion();
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
 
       let result = res['result'];
       console.log('result',result)
@@ -233,7 +233,7 @@ export class BookingManagementComponent implements OnInit {
         this.dialog.warningDialog(result?.message);
       }
       else {
-        this.uom = result['baseUom']
+        this.uom = result?.powerComponent?.uom
         this.communicationService.sendbookingDetails(result);
       }
 

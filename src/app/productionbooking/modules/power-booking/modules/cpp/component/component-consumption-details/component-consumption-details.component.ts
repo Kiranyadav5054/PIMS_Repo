@@ -45,9 +45,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }, 0)
 
         const finalPower = powerQuantity;
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
-        this.dataSource[getIndex]['quantity'] = powerQuantity;
-        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-CPP');
+        if(getIndex!=-1){
+          this.dataSource[getIndex]['quantity'] = powerQuantity?powerQuantity:0;
+          this.dataSource[getIndex]['finalQuantity'] = finalPower?finalPower:0;
+        }
         //!Calculate the Power 
 
         //Initial

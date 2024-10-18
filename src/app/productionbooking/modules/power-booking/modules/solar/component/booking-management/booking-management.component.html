@@ -123,7 +123,7 @@
                 <div class="field col-2 md:col-2">
                     <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
-                        optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
+                        optionLabel="production_version_text" optionValue="production_version_id" [filter]="true" filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value)">
                         <ng-template let-item pTemplate="item">
                             {{item.production_version_text}} - {{item.description}}

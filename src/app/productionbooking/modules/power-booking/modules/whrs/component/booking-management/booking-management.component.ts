@@ -220,7 +220,7 @@ export class BookingManagementComponent implements OnInit {
     this.getProductionVersion();
    
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
 
       let result = res['result'];
       
