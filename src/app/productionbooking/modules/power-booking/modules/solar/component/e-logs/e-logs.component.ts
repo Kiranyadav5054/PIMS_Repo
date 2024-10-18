@@ -4,7 +4,7 @@ import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 
 @Component({
-  selector: 'app-e-logs-raw-mill',
+  selector: 'app-e-logs-solar',
   templateUrl: './e-logs.component.html',
   styleUrl: './e-logs.component.scss'
 })

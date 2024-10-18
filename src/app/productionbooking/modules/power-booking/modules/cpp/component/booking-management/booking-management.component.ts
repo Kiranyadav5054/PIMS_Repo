@@ -15,7 +15,7 @@ import * as moment from 'moment';
 import { GlobalServiceBookingService } from '../../../../service/global-service-power-booking.service';
 
 @Component({
-  selector: 'app-booking-management-crusher',
+  selector: 'app-booking-management-cpp',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -65,7 +65,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  sectionCrusher = 6;
+  sectionSolar = 6;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -183,7 +183,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionCrusher,
+      "fkSectionId": this.sectionSolar,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -217,7 +217,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.sectionCrusher,
+      sectionId: this.sectionSolar,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
@@ -247,7 +247,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.sectionCrusher,
+      sectionId: this.sectionSolar,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
       productionVersion:this.registartionForm.value.productionVersion,

@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-production-details-raw-mill',
+  selector: 'app-production-details-solar',
   templateUrl: './production-details.component.html',
   styleUrl: './production-details.component.scss'
 })

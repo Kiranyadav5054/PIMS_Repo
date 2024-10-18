@@ -14,7 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-booking-management-raw-mill',
+  selector: 'app-booking-management-whrs',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })

@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-production-details-crusher',
+  selector: 'app-production-details-cpp',
   templateUrl: './production-details.component.html',
   styleUrl: './production-details.component.scss'
 })
