@@ -133,4 +133,8 @@ export class APIConstant {
   //Production Version
   public static getProductionVersion = 'api/v1/productionVersion/getProductionVersionData';
 
+  //SEND TO SAP
+  public static sendtoSAP = 'api/v1/booking/save';
+
+
 } //end of 'api' block

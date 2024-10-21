@@ -26,16 +26,18 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.sendToReconcilitionQtyFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((qty: any) => {
         this.reconcilation = qty;
-        this.devation = Math.round((this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100) ;
+        this.devation = Math.round((this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100);
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.prodcutionQty = finalQty;
-        this.devation = Math.round((finalQty - this.reconcilation) / finalQty * 100) ;
+        this.devation = Math.round((finalQty - this.reconcilation) / finalQty * 100);
       });
+  }
 
-
+  returnDataToBooking() {
+    return { 'reconciliation': this.reconcilation, 'silo_level_diff': '', 'deviation': this.devation };
   }
 
   ngOnDestroy() {
