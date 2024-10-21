@@ -53,7 +53,7 @@ export class MaterialWeighingElogComponent implements OnInit {
     { label: 'Quantity', def: 'quantity' },
     { label: '% Error', def: 'error' },
     { label: 'Calculated Quantity', def: 'calculated_quantity' },
-    { label: 'Action', def: 'action' }
+    // { label: 'Action', def: 'action' }
   ];
 
   dataSource: any

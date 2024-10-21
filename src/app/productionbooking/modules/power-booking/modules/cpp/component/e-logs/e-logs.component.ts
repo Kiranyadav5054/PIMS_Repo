@@ -46,6 +46,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
       });
   }
 
+  returnDataToBooking(){
+    return this.dataSource;
+  }
+  
   getCalculation(data) {
 
     console.log("Data", data);
