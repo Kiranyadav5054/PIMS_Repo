@@ -44,5 +44,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  returnDataToBooking() {
+    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+  }
+
 
 }
