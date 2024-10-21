@@ -42,6 +42,23 @@ export class DialogService {
     });
   }
 
+  messageDialog(title: string, message: string, onConfirm: () => void) {
+    this.confirmationService.confirm({
+      message: message,
+      header: title,
+      icon: 'pi pi-info-circle',
+      acceptIcon: "none",
+      rejectVisible:false,
+      rejectIcon: "none",
+      rejectButtonStyleClass: "p-button-text",
+      accept: () => {
+        onConfirm();
+      },
+      reject: () => {
+      }
+    });
+  }
+
   // confirmDialog(title: string, message: string, onConfirm: () => void) {
   //   Swal.fire({
   //     html: `<div class="logo">
