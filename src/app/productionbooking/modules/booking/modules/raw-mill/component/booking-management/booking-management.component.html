@@ -9,7 +9,9 @@
                         style="font-size:16px;cursor: pointer;"></i>
                     <span class="ml-2">Production Booking</span>
                 </div> -->
-                <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" class="p-button-primary">
+                <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" 
+                (click)="getSAPDataFromChild()"
+                class="p-button-primary">
                 </button>
             </div>
         </div>
@@ -200,8 +202,16 @@
             </div>
         </div>
     </div>
-
-
-
-
 </div>
+
+<p-dialog 
+    header="SAP Response" 
+    [modal]="true"
+    [(visible)]="showMessageDialog" 
+    [style]="{ width: '70rem' }" 
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" 
+    [maximizable]="true">
+        <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+            <b>Number - {{message?.number}}</b>, Message {{message?.messageV1}} ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </p>
+</p-dialog>

@@ -39,7 +39,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
-        const storageLocationData = bookingDetails['sap_storage_location']['mstock'];
+        const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -63,8 +63,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //!Add Data in Table
         this.dataSource = componentDatawithStorageLocation;
         //!Add Data in Table
-        
-        
+
+
         //!Calculate the Power 
         let powerComponent = bookingDetails['powerComponent'];
         let powerQuantity = powerComponent.reduce((acc, curr, index) => {
@@ -89,6 +89,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.communicationService.sendProductionQuantity(final);
       });
   }
+
+  returnDataToBooking(){
+    return this.dataSource;
+  }
+
 
   ngOnDestroy() {
     this.destroy$.next();
