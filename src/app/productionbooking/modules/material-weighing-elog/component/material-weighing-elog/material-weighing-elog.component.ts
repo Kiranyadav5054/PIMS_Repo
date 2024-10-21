@@ -336,6 +336,11 @@ export class MaterialWeighingElogComponent implements OnInit {
           // this.initForm();
           // this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess);
+          this.dataSource.map(item=>{
+            if (item['isDisabled'] == false ) {
+              item['isDisabled'] = true;
+            }
+          })
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
