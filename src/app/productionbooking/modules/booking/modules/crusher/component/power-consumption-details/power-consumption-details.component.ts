@@ -38,6 +38,10 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
     });
   }
 
+  returnDataToBooking() {
+    return this.dataSource;
+  }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
