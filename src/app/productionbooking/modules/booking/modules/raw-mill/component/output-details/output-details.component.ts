@@ -34,9 +34,12 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
         this.prodcutionQty = finalQty;
         this.devation = Math.round((finalQty - this.reconcilation) / finalQty * 100) ;
       });
-
-
   }
+
+  returnDataToBooking() {
+    return { 'reconciliation': this.reconcilation, 'silo_level_diff': '', 'deviation': this.devation };
+  }
+
 
   ngOnDestroy() {
     this.destroy$.next();

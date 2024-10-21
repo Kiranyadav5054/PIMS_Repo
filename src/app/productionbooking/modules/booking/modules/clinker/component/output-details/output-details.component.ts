@@ -38,6 +38,12 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
 
   }
 
+  returnDataToBooking() {
+    return { 'reconciliation': this.reconcilation, 'silo_level_diff': '', 'deviation': this.devation };
+  }
+
+
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();

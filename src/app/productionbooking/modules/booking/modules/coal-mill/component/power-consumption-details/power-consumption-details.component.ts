@@ -42,6 +42,11 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+  returnDataToBooking() {
+    return this.dataSource;
+  }
+
   
 
   onGlobalFilter(table: Table, event: Event) {

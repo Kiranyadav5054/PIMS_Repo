@@ -47,4 +47,9 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
   onGlobalFilter(table: Table, event: Event) {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
+
+  returnDataToBooking() {
+    return this.dataSource;
+  }
+
 }

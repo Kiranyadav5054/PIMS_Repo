@@ -98,6 +98,11 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  returnDataToBooking(){
+    return this.dataSource;
+  }
+
+
 
   onGlobalFilter(table: Table, event: Event) {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');

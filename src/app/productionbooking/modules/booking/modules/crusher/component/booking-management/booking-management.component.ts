@@ -110,12 +110,6 @@ export class BookingManagementComponent implements OnInit {
     let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
 
 
-    // console.log("materialFeederData", materialFeederData);
-    // console.log("componentConsuptionData", componentConsuptionData);
-    // console.log("outputDetailsData", outputDetailsData);
-    // console.log("powerConsuptionData", powerConsuptionData);
-    // console.log("productionDetailsData", productionDetailsData);
-
     let componentDetails = Array();
 
     const productionVer = this.registartionForm.value.productionVersion;

@@ -25,7 +25,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
         this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
         this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).hours();
-        
+
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -34,10 +34,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((workCenter: any) => {
-      this.workCenter = workCenter;
-    });
+      .subscribe((workCenter: any) => {
+        this.workCenter = workCenter;
+      });
   }
+
+  returnDataToBooking() {
+    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+  }
+
 
   ngOnDestroy() {
     this.destroy$.next();
