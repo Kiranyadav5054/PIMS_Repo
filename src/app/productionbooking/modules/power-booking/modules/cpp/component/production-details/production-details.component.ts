@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-production-details-crusher',
+  selector: 'app-production-details-cpp',
   templateUrl: './production-details.component.html',
   styleUrl: './production-details.component.scss'
 })
@@ -16,6 +16,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
+  dataSource:any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -23,8 +24,10 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
-        this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).hours();
+        if(bookingDetails['emsDetails'].length>0){
+          this.calculatedProduction = bookingDetails['emsDetails'][0]['itemValue'];
+          this.runHr = moment.duration(bookingDetails['emsDetails'][1]['itemValue']).hours();
+        }
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -36,6 +39,10 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((workCenter: any) => {
         this.workCenter = workCenter;
       });
+  }
+
+  returnDataToBooking(){
+    return this.dataSource;
   }
 
   ngOnDestroy() {

@@ -14,7 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-booking-management-raw-mill',
+  selector: 'app-booking-management-solar',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -52,7 +52,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  sectionRawMill = 2;
+  sectionSolar = 2;
 
   uom: any='TO';
 
@@ -177,7 +177,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionRawMill,
+      "fkSectionId": this.sectionSolar,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -212,7 +212,7 @@ export class BookingManagementComponent implements OnInit {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
       // sectionId: this.registartionForm.value.sectionId,
-      sectionId: this.sectionRawMill,
+      sectionId: this.sectionSolar,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
@@ -220,7 +220,7 @@ export class BookingManagementComponent implements OnInit {
     this.getProductionVersion();
    
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
 
       let result = res['result'];
       

@@ -14,7 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-booking-management-raw-mill',
+  selector: 'app-booking-management-whrs',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -220,7 +220,7 @@ export class BookingManagementComponent implements OnInit {
     this.getProductionVersion();
    
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
 
       let result = res['result'];
       

@@ -136,5 +136,8 @@ export class APIConstant {
   //SEND TO SAP
   public static sendtoSAP = 'api/v1/booking/save';
 
+  //SEND TO SAP Power booking
+  public static sendtoSAPPower = 'api/v1/power/booking/save';
+
 
 } //end of 'api' block

@@ -4,7 +4,7 @@ import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'app-component-consumption-details-crusher',
+  selector: 'app-component-consumption-details-cpp',
   templateUrl: './component-consumption-details.component.html',
   styleUrl: './component-consumption-details.component.scss'
 })
@@ -45,9 +45,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }, 0)
 
         const finalPower = powerQuantity;
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
-        this.dataSource[getIndex]['quantity'] = powerQuantity;
-        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-CPP');
+        if(getIndex!=-1){
+          this.dataSource[getIndex]['quantity'] = powerQuantity?powerQuantity:0;
+          this.dataSource[getIndex]['finalQuantity'] = finalPower?finalPower:0;
+        }
         //!Calculate the Power 
 
         //Initial
@@ -62,6 +64,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
+  returnDataToBooking(){
+    return this.dataSource;
+  }
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();

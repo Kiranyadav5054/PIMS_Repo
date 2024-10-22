@@ -4,7 +4,7 @@ import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 
 @Component({
-  selector: 'app-e-logs-crusher',
+  selector: 'app-e-logs-cpp',
   templateUrl: './e-logs.component.html',
   styleUrl: './e-logs.component.scss'
 })
@@ -46,6 +46,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
       });
   }
 
+  returnDataToBooking(){
+    return this.dataSource;
+  }
+  
   getCalculation(data) {
 
     console.log("Data", data);
