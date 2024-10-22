@@ -51,6 +51,7 @@ export class AppMenuComponent implements OnInit {
                     { label: 'Quality Elog', icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
                     { label: 'Material Weighing Elog', icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
                     { label: 'PowerBooking', icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
+                    { label: 'Migo', icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
 
                 ]
             },

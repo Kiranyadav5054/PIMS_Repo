@@ -16,6 +16,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
+  dataSource:any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -39,6 +40,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  returnDataToBooking(){
+    return this.dataSource;
+  }
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
