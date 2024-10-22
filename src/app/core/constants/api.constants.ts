@@ -139,5 +139,10 @@ export class APIConstant {
   //SEND TO SAP Power booking
   public static sendtoSAPPower = 'api/v1/power/booking/save';
 
+  //Material Weighing Elog
+  public static getAllMigo = 'api/v1/materialWeighingElog/getAllWeighingElogs';
+  public static addMigo = 'api/v1/materialWeighingElog/createMigos';
+  public static updateMigo = 'api/v1/materialWeighingElog/updateMigos';
+  public static deleteMigo= 'api/v1/materialWeighingElog/deleteMigos';
 
 } //end of 'api' block
