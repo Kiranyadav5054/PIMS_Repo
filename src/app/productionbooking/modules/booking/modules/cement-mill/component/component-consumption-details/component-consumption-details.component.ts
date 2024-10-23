@@ -67,13 +67,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         
         //!Calculate the Power 
         let powerComponent = bookingDetails?.['powerComponent'];
-        let powerQuantity = powerComponent.reduce((acc, curr, index) => {
+        let powerQuantity = powerComponent?.reduce((acc, curr, index) => {
           return acc + (curr?.quantity ?? 0)
         }, 0)
 
         const finalPower = powerQuantity;
 
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
+        let getIndex = this.dataSource?.findIndex(element => element.material == 'POWER-COMMON');
 
         this.dataSource[getIndex]['quantity'] = powerQuantity;
         this.dataSource[getIndex]['finalQuantity'] = finalPower;

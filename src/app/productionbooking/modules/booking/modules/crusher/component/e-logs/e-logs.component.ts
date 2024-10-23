@@ -41,8 +41,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
           }
         })
         this.dataSource = bookingDetails['eLog'];
-
         this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
+        this.getCalculation(data);
       });
   }
 
@@ -77,10 +77,6 @@ export class ELogsComponent implements OnInit, OnDestroy {
       });
 
       addadtiveData.sort((a, b) => b.quantity - a.quantity);
-
-      // let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
-      //   return index === 0 ? curr.quantity : acc - (curr?.quantity ?? 0)
-      // }, 0)
 
       let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
         return acc + (curr?.quantity ?? 0)

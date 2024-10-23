@@ -92,7 +92,7 @@
                         [filterFields]="['production_version_text','description']"
                         (onChange)="sendWorkCenter($event.value)">
                         <ng-template let-item pTemplate="item">
-                            {{item.production_version_text}} - {{item.description}}
+                            {{item.production_version}} - {{item.production_version_text}} - {{item.description}}
                         </ng-template>
                     </p-dropdown>
                     <span class="input-error"

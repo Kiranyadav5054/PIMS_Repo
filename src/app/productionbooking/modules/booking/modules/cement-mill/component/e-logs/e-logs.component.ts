@@ -43,6 +43,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.dataSource = bookingDetails['eLog'];
 
         this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
+        this.communicationService.sendToReconcilitionQty(data);
+        this.getCalculation(data);
       });
   }
 
@@ -53,8 +55,6 @@ export class ELogsComponent implements OnInit, OnDestroy {
     {
       const qty = data.quantity - data.moisture;
       console.log("Qty", qty);
-
-      this.communicationService.sendToReconcilitionQty(qty);
       
     }
     else {
