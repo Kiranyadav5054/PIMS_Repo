@@ -16,7 +16,17 @@ export class MigoApiService {
   }
 
   addMigo<T>(payload: AddMigo): Observable<T> {
-    return this.http.postMethod(APIConstant.addMigo, payload);
+    switch(payload.moveType){
+      case '201':
+        return this.http.postMethod(APIConstant.addMigo201, payload);
+        break;
+      case '309': 
+        return this.http.postMethod(APIConstant.addMigo309, payload);
+        break;
+      case '501': 
+        return this.http.postMethod(APIConstant.addMigo501, payload);
+        break;
+    }
   }
 
   updateMigo<T>(payload: UpdateMapping): Observable<T> {
