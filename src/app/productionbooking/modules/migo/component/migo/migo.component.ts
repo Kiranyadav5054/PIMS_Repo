@@ -10,8 +10,10 @@ import { LineApiService } from '../../../line/service/line-api.service';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 // import { MaterialApiService } from '../../../migo/service/migo-api.service';
+import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 import { MaterialApiService } from '../../../material/service/material-api.service';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-migo',
@@ -41,29 +43,33 @@ export class MigoComponent implements OnInit {
   maxDate = new Date();
   mtypeId:any;
   
-
-  
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant', def: 'display_name' },
-    { label: 'Line', def: 'line_name' },
-    { label: 'Section Name', def: 'section_name' },
-    { label: 'Material', def: 'material_code' },
-    { label: 'Resource Name', def: 'resource_name' },
-    { label: 'Date', def: 'posting_date' },
-    { label: 'Uom', def: 'uom' },
-    { label: 'Quantity', def: 'entryQnt' },
-    { label: '% Error', def: 'error' },
-    { label: 'Calculated Quantity', def: 'calculated_quantity' },
+    { label: 'Posting Date', def: 'migo_posting_date' },
+    { label: 'Document Date', def: 'document_date' },
+    { label: 'Material Slip', def: 'migo_gr_gislip_no' },
+    { label: 'Header Text', def: 'migo_header_txn' },
+    { label: 'Movement Type', def: 'migo_move_type' },
+    { label: 'Plant', def: 'plant' },
+    { label: 'Material', def: 'matnr' },
+    { label: 'Storage Location', def: 'migo_storage_location' },
+    { label: 'Destination Plant', def: 'move_plant_code' },
+    { label: 'Destination Material', def: 'move_material_code' },
+    { label: 'Destination Storage Location', def: 'move_storage_location' },
+    { label: 'Cost Center', def: 'migo_cost_center' },
+    { label: 'Quantity', def: 'migo_entry_quantity' },
+    { label: 'Item Text', def: 'migo_item_text' },
+    { label: 'GR Rcpt', def: 'migo_gr_receipt' },
+    { label: 'GL Account', def: 'migo_gl_account' },
+    { label: 'SAP Response', def: 'response' },
     // { label: 'Action', def: 'action' }
   ];
 
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
-
+  private destroy$ = new Subject<void>();
 
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
@@ -73,7 +79,7 @@ export class MigoComponent implements OnInit {
     private sectionApi: SectionApiService,
     private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-
+    private communicationService: CommunicationService
   ) {
     console.log(this.moveTypeList)
   }
@@ -84,12 +90,20 @@ export class MigoComponent implements OnInit {
     this.moveTypeList = [{id:'201',name:'201'},{id:'309',name:'309'},{id:'501',name:'501'}];
     this.storageLocationList = [{lgort:'CL01',clabs:'6298.660'},{lgort:'CL02',clabs:'22225.980'}]
     this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
+    // this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$))
+    //   .subscribe((bookingDetails: any) => {
+    //   this.storageLocationList = bookingDetails?.['sap_storage_location']?.['mstock'];
+    // });
+
+    // console.log('this',this.storageLocationList)
+
     this.getMaster();
-    // this.getData();
+    this.getData();
     this.initForm();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
+
   }
 
   initForm() {
@@ -130,9 +144,6 @@ export class MigoComponent implements OnInit {
       costCenter:['', [
         Validators.required
       ]],
-      lineId: ['', [
-        Validators.nullValidator
-      ]],
       entryQnt:['', [
         Validators.required
       ]],
@@ -151,8 +162,24 @@ export class MigoComponent implements OnInit {
     });
   }
 
+  updateValidation(controls){
+    controls.map(control=>{
+      this.registartionForm.get(control).clearValidators();//201,501
+      this.registartionForm.get(control).updateValueAndValidity();
+    })
+  }
   hideShowField(mtypeId){
     this.mtypeId = mtypeId;
+    console.log('abc',this.registartionForm.get('dPlantId').value)
+    // this.registartionForm.get('dPlantId').validator(null)
+    switch(this.mtypeId){
+      case '201':
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation']);break;
+      case '501':
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);break;
+      case '309':
+        this.updateValidation(['glAccount']);break;
+    }
   }
   get f() {
     return this.registartionForm.controls;
@@ -243,40 +270,27 @@ export class MigoComponent implements OnInit {
   }
   
 
-  // getData() {
-  //   try {
-  //     let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-  //     let payload = {
-  //       "plantId": this.registartionForm.value.plantId,
-  //       "lineId": this.registartionForm.value.lineId,
-  //       "sectionId": this.registartionForm.value.sectionId,
-  //       "bookingDate": bookDate,
-  //     }
-  //     this.migoAPI.getAllMigo(payload).subscribe({
-  //       next: (res) => {
-  //         let resultData = res['result']['rows'];
-  //         this.dataSource = resultData;
-  //         this.dataSource.map(item=>{
-  //           item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
-  //           if (item['resource_name'].includes('Manual')) {
-  //             item['isDisabled'] = false;
-  //           }
-  //           else {
-  //             item['isDisabled'] = true;
-  //           }
-  //           item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
-  //         })
-  //       },
-  //       error: (error) => {
-  //         console.log(GlobalConstants.apiError, error);
-  //         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-  //       }
-  //     });
-  //   }
-  //   catch (err) {
+  getData() {
+    try {
+      this.migoAPI.getAllMigo({}).subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.dataSource = resultData;
+          this.dataSource.map(item=>{
+            item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
+            item.document_date = moment(new Date(item.document_date)).format('DD-MM-YYYY')
+          })
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    catch (err) {
 
-  //   }
-  // }
+    }
+  }
 
   // prepareFormEdit(editRow) {
   //   this.editableId = editRow.material_weighing_elog_id;
@@ -308,7 +322,7 @@ export class MigoComponent implements OnInit {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
       let docuDate = moment(new Date(this.registartionForm.value.docDate)).format('YYYY-MM-DD')
-      // console.log('this.registartionForm',this.registartionForm)
+      console.log('this.registartionForm',this.registartionForm)
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
@@ -324,8 +338,8 @@ export class MigoComponent implements OnInit {
             "entryQnt": this.registartionForm.value.entryQnt,
             "itemText":this.registartionForm.value.itemText,
             "grRcpt":this.registartionForm.value.grRcpt,
-            "moveMat":this.registartionForm.value.dMaterialId,
-            "movePlant":this.registartionForm.value.dPlantId,
+            "moveMat":this.registartionForm.value.dMaterialId?this.registartionForm.value.dMaterialId:0,
+            "movePlant":this.registartionForm.value.dPlantId?this.registartionForm.value.dPlantId:0,
             "moveStloc":this.registartionForm.value.dStorageLocation,
             "costcenter":this.registartionForm.value.costCenter,
             "glAccount":this.registartionForm.value.glAccount,

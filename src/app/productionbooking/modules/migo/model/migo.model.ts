@@ -2,10 +2,6 @@ export interface GetAllMaterial {
 
 }
 export interface GetMigo {
-    "plant": number,
-    "lineId": number,
-    "sectionId": number,
-    "bookingDate":string,
 }
 export interface AddMigo {
     "docDate":string,
@@ -20,8 +16,8 @@ export interface AddMigo {
     "entryQnt": number,
     "itemText":string,
     "grRcpt":string,
-    "moveMat":string,
-    "movePlant":string,
+    "moveMat"?:number|string,
+    "movePlant"?:number|string,
     "moveStloc":string,
     "costcenter":string,
     "glAccount":string,

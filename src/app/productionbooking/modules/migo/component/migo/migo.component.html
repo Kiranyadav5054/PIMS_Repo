@@ -135,7 +135,7 @@
                     <p-dropdown formControlName="storageLocation" [options]="storageLocationList" optionLabel="lgort"
                         placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
                             filterPlaceholder="Search"
-                        optionValue="clabs" appendTo="body" (onChange)="hideShowField($event.value)">
+                        optionValue="lgort" appendTo="body" >
                         <ng-template let-item pTemplate="item">
                             {{item.lgort}}
                         </ng-template>
@@ -193,7 +193,7 @@
                     <p-dropdown formControlName="dStorageLocation" [options]="storageLocationList" optionLabel="lgort"
                         placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
                             filterPlaceholder="Search"
-                        optionValue="clabs" appendTo="body" (onChange)="hideShowField($event.value)"
+                        optionValue="lgort" appendTo="body" 
                         [disabled]="mtypeId=='201'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
                             {{item.lgort}}
@@ -213,7 +213,7 @@
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="name"
                         placeholder="Click to view" [filter]="true" filterBy="name" filterFields ="name"
                             filterPlaceholder="Search"
-                        optionValue="id" appendTo="body" (onChange)="hideShowField($event.value)" [disabled]="mtypeId=='309'||mtypeId=='501'">
+                        optionValue="id" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
                             {{item.name}}
                         </ng-template>
