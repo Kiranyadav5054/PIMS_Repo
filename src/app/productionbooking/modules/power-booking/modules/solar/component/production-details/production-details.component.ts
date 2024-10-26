@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 
 @Component({
-  selector: 'app-production-details-raw-mill',
+  selector: 'app-production-details-solar',
   templateUrl: './production-details.component.html',
   styleUrl: './production-details.component.scss'
 })
@@ -16,6 +16,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
+  dataSource:any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -37,6 +38,10 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     .subscribe((workCenter: any) => {
       this.workCenter = workCenter;
     });
+  }
+
+  returnDataToBooking(){
+    return this.dataSource;
   }
 
   ngOnDestroy() {

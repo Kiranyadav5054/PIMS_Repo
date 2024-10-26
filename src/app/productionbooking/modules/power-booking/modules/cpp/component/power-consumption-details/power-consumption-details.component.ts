@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 
 @Component({
-  selector: 'app-power-consumption-details-crusher',
+  selector: 'app-power-consumption-details-cpp',
   templateUrl: './power-consumption-details.component.html',
   styleUrl: './power-consumption-details.component.scss'
 })
@@ -38,6 +38,10 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
     });
   }
 
+  returnDataToBooking(){
+    return this.dataSource;
+  }
+  
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();

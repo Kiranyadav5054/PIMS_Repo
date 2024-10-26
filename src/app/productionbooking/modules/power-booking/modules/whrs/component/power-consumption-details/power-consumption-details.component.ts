@@ -4,7 +4,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 
 @Component({
-  selector: 'app-power-consumption-details-raw-mill',
+  selector: 'app-power-consumption-details-whrs',
   templateUrl: './power-consumption-details.component.html',
   styleUrl: './power-consumption-details.component.scss'
 })
@@ -36,6 +36,10 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
     .subscribe((bookingDetails: any) => {
       this.dataSource = bookingDetails['powerComponent'];
     });
+  }
+
+  returnDataToBooking(){
+    return this.dataSource;
   }
 
   ngOnDestroy() {

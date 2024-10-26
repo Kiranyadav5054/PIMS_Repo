@@ -30,6 +30,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     { path: 'booking', loadChildren: () => import('./productionbooking/modules/booking/booking.module').then(m => m.BookingModule),canActivate: [AuthGuardService] },
                     { path: 'material-weighing-elog', loadChildren: () => import('./productionbooking/modules/material-weighing-elog/material-weighing-elog.module').then(m => m.MaterialWeighingElogModule),canActivate: [AuthGuardService] },
                     { path: 'power-booking', loadChildren: () => import('./productionbooking/modules/power-booking/power-booking.module').then(m => m.PowerBookingModule),canActivate: [AuthGuardService] },
+                    { path: 'migo', loadChildren: () => import('./productionbooking/modules/migo/migo.module').then(m => m.MigoModule),canActivate: [AuthGuardService] },
                     
                 ]
             },

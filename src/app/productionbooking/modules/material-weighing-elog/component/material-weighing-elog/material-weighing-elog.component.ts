@@ -53,7 +53,7 @@ export class MaterialWeighingElogComponent implements OnInit {
     { label: 'Quantity', def: 'quantity' },
     { label: '% Error', def: 'error' },
     { label: 'Calculated Quantity', def: 'calculated_quantity' },
-    { label: 'Action', def: 'action' }
+    // { label: 'Action', def: 'action' }
   ];
 
   dataSource: any
@@ -336,6 +336,11 @@ export class MaterialWeighingElogComponent implements OnInit {
           // this.initForm();
           // this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess);
+          this.dataSource.map(item=>{
+            if (item['isDisabled'] == false ) {
+              item['isDisabled'] = true;
+            }
+          })
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);

@@ -4,7 +4,7 @@ import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'app-component-consumption-details-raw-mill',
+  selector: 'app-component-consumption-details-whrs',
   templateUrl: './component-consumption-details.component.html',
   styleUrl: './component-consumption-details.component.scss'
 })
@@ -88,6 +88,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.dataSource[0]['finalQuantity'] = final;
         this.communicationService.sendProductionQuantity(final);
       });
+  }
+
+  returnDataToBooking(){
+    return this.dataSource;
   }
 
   ngOnDestroy() {

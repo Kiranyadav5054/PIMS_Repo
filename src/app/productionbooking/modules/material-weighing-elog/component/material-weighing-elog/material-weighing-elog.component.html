@@ -123,7 +123,7 @@
                             <ng-container *ngSwitchCase="'quantity'">
                                 <input pInputText id="quantity" placeholder="Quantity" type="number"
                                 [(ngModel)]="data.quantity"
-                                (keyup.enter)="getCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
+                                (change)="getCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
                                 [value]="data.quantity"
                                 [disabled]="data.isDisabled" 
                                 />
@@ -133,12 +133,12 @@
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                             </ng-container>
 
-                            <ng-container *ngSwitchCase="'action'">
+                            <!-- <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-save table-icon-css" pTooltip="Save"
                                     (click)="editData(dataSource)"></i>
-                                <!-- <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
-                                    (click)="deleteConfirm(data)"></i> -->
-                            </ng-container>
+                                <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
+                                    (click)="deleteConfirm(data)"></i>
+                            </ng-container> -->
 
                             <ng-container *ngSwitchDefault>
                                 {{data[columnData?.def]}}

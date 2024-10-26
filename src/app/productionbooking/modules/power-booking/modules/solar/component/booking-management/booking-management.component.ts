@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { PlantApiService } from '../../../../../plants/service/plant-api.service';
@@ -12,9 +12,13 @@ import { APIConstant } from 'src/app/core/constants/api.constants';
 import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
+import { ELogsComponent } from '../e-logs/e-logs.component';
+import { ComponentConsumptionDetailsComponent } from '../component-consumption-details/component-consumption-details.component';
+import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
+import { ProductionDetailsComponent } from '../production-details/production-details.component';
 
 @Component({
-  selector: 'app-booking-management-raw-mill',
+  selector: 'app-booking-management-solar',
   templateUrl: './booking-management.component.html',
   styleUrl: './booking-management.component.scss'
 })
@@ -52,7 +56,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  sectionRawMill = 2;
+  sectionSolar = 2;
 
   uom: any='TO';
 
@@ -65,6 +69,13 @@ export class BookingManagementComponent implements OnInit {
   maxDate = new Date();
 
   productionList:any;
+  @ViewChildren(ELogsComponent) dataFromMaterialFeeder: QueryList<ELogsComponent>;
+  @ViewChildren(ComponentConsumptionDetailsComponent) dataFromComponentConsuption: QueryList<ComponentConsumptionDetailsComponent>;
+  @ViewChildren(PowerConsumptionDetailsComponent) dataFromPowerConsuption: QueryList<PowerConsumptionDetailsComponent>;
+  @ViewChildren(ProductionDetailsComponent) dataFromProductionDetails: QueryList<ProductionDetailsComponent>;
+
+  showMessageDialog = false;
+  concatMessage: any;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -177,7 +188,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionRawMill,
+      "fkSectionId": this.sectionSolar,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -212,7 +223,7 @@ export class BookingManagementComponent implements OnInit {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
       // sectionId: this.registartionForm.value.sectionId,
-      sectionId: this.sectionRawMill,
+      sectionId: this.sectionSolar,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
@@ -220,7 +231,7 @@ export class BookingManagementComponent implements OnInit {
     this.getProductionVersion();
    
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
 
       let result = res['result'];
       
@@ -238,4 +249,74 @@ export class BookingManagementComponent implements OnInit {
     })
   }
 
+  getSAPDataFromChild() {
+    let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
+    let componentConsuptionData = this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
+    let powerConsuptionData = this.dataFromPowerConsuption.map(data => data.returnDataToBooking());
+    let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+
+
+    // console.log("materialFeederData", materialFeederData);
+    // console.log("componentConsuptionData", componentConsuptionData);
+    // console.log("outputDetailsData", outputDetailsData);
+    // console.log("powerConsuptionData", powerConsuptionData);
+    // console.log("productionDetailsData", productionDetailsData);
+
+    let componentDetails = Array();
+
+    const productionVer = this.registartionForm.value.productionVersion;
+
+    let components = componentConsuptionData?.[0];
+    for (let i = 0; i < components?.length; i++) {
+      const data = components[i];
+      componentDetails.push({
+        "confirmQty": data?.quantity,
+        "material": data?.material,
+        "storageLocation": this.registartionForm.value.storageLocation,
+        "productionLine": "",
+        "componentMaterial": data?.material,
+        "componentQty": data?.finalQuantity,
+        "compStorageLocation": data?.storageLocation,
+        "batch": data?.batch,
+        "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+      })
+    }
+
+    let sapPayload = {
+      "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+      "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+      "headerDesp": this.registartionForm.value.header,
+      "plant":this.registartionForm.value.plantId,
+      "planningPlant": this.registartionForm.value.plantId,
+      "compPlant": this.registartionForm.value.plantId,
+      "productionVersion": productionVer?.production_version_id,
+      "details": componentDetails
+    }
+
+    this.sendDataTOSAP(sapPayload);
+    // console.log("SAP PAYLOAD", sapPayload);
+  }
+
+  sendDataTOSAP(payload) {
+    this.registartionForm.markAllAsTouched();
+    if (this.registartionForm.valid) {
+      this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
+        this.dialog.successDialog("Data Send.")
+        const sapResponse = res?.['result']?.['return'];
+
+        this.concatMessage = sapResponse;
+        this.showMessageDialog = true;
+
+
+      }, err => {
+        this.dialog.warningDialog(GlobalConstants.apiError);
+        console.log("sendDataTOSAP", err);
+
+      });
+    }
+    else {
+      this.dialog.warningDialog(GlobalConstants.formFieldMissing);
+    }
+
+  }
 }
