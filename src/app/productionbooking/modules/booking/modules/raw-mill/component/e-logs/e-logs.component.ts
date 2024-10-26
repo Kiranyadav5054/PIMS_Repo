@@ -107,51 +107,6 @@ export class ELogsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
-  // componentCalculation(feedingData) {
-  //   const distinctMaterialCodes = [...new Set(feedingData.map(material => material.materialCode))];
-
-  //   console.log("DistinctMaterialCOde", distinctMaterialCodes);
-
-  //   //Crushed Limestone - additative from crusher feeder 
-
-  //   const customCalculations = {
-  //     'A123': (quantity) => quantity * 2, // Example: double the quantity
-  //     'B456': (quantity) => quantity + 10, // Example: add 10 to the quantity
-  //     'C789': (quantity) => quantity / 2 // Example: halve the quantity
-  //   };
-
-  //   const materialFeederCalculation = feedingData.reduce((acc, material) => {
-  //     const { materialCode, quantity , moisture} = material;
-  //     console.log("moisture",moisture);
-
-  //     const customCalc = customCalculations[materialCode];
-
-  //     if (customCalc) {
-  //       if (acc[materialCode]) {
-  //         acc[materialCode] += customCalc(quantity);
-  //       } else {
-  //         acc[materialCode] = customCalc(quantity);
-  //       }
-  //     } else {
-  //       // If no custom calculation is defined, just sum the quantities
-
-  //       if (acc[materialCode]) {
-  //         acc[materialCode] += quantity;
-  //       } else {
-  //         acc[materialCode] = quantity;
-  //       }
-  //     }
-
-  //     return acc;
-  //   }, {});
-
-  //   console.log("materialFeederCalculation" , materialFeederCalculation);
-
-
-  //   return materialFeederCalculation;
-
-  // }
-
 
   ngOnDestroy() {
     this.destroy$.next();
