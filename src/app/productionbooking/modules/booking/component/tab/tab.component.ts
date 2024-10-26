@@ -21,25 +21,63 @@ export class TabComponent implements OnInit {
   ngOnInit() {
     this.tabs = [
       {
-        label: 'Crusher', routerLink: '/home/booking/manage/crusher'
+        label: 'Crusher', command:()=>{
+          this.router.navigate(['/home/booking/manage/crusher']);
+        } //routerLink: '/home/booking/manage/crusher'
       },
       {
-        label: 'Raw Mill', routerLink: '/home/booking/manage/raw-mill'
+        label: 'Raw Mill', command:()=>{
+          this.router.navigate(['/home/booking/manage/raw-mill']);
+        }//routerLink: '/home/booking/manage/raw-mill'
       },
       {
-        label: 'Coal Mill', routerLink: '/home/booking/manage/coal-mill'
+        label: 'Coal Mill', command:()=>{
+          this.router.navigate(['/home/booking/manage/coal-mill']);
+        }//routerLink: '/home/booking/manage/coal-mill'
       },
       {
-        label: 'Clinker', routerLink: '/home/booking/manage/clinker'
+        label: 'Clinker', command:()=>{
+          this.router.navigate(['/home/booking/manage/clinker']);
+        }//routerLink: '/home/booking/manage/clinker'
       },
       {
-        label: 'Cement Mill', routerLink: '/home/booking/manage/cement-mill'
+        label: 'Cement', command:()=>{
+          this.router.navigate(['/home/booking/manage/cement-mill']);
+        }//routerLink: '/home/booking/manage/cement-mill'
       },
     ];
 
+    this.activeItem = this.tabs[0];
+
     this.route.url.subscribe(urlSegment => {
       const currentPage = this.router.url;
-      this.activeItem = this.tabs.find(item => currentPage.includes(item.routerLink))
+      // console.log("currentPage" , currentPage);
+      // console.log("tabs", this.tabs);
+      
+      // console.log(this.tabs.find(item => currentPage.includes("cement")));
+      
+      // this.activeItem = this.tabs.find(item => currentPage.includes(item.label))
+
+      if(currentPage.includes('/home/booking/manage/crusher')){
+        this.activeItem = this.tabs[0]
+      }
+
+      if(currentPage.includes('/home/booking/manage/raw-mill')){
+        this.activeItem = this.tabs[1]
+      }
+
+
+      if(currentPage.includes('/home/booking/manage/coal-mill')){
+        this.activeItem = this.tabs[2]
+      }
+
+      if(currentPage.includes('/home/booking/manage/clinker')){
+        this.activeItem = this.tabs[3]
+      }
+
+      if(currentPage.includes('/home/booking/manage/cement-mill')){
+        this.activeItem = this.tabs[4]
+      }
     })
 
     // this.activeItem = this.tabs[0];

@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgxPermissionsService } from 'ngx-permissions';
 import { PrimeNGConfig } from 'primeng/api';
 import { HttpServiceService } from './core/services/network-service/http-service.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, ROUTES } from '@angular/router';
 import { GlobalSharedService } from './core/services/globalShared.service';
 import { APIConstant } from './core/constants/api.constants';
 import { Role } from './core/constants/role.constant';
@@ -56,8 +56,6 @@ export class AppComponent implements OnInit {
         if (this.globalService.getLoggedInUser()) {
 
             const user = this.globalService.getLoggedInUser();
-
-            this.router.navigate(["home/dashboard/superadmin"]);
         }
         else {
            
