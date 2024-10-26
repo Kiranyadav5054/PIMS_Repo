@@ -95,8 +95,7 @@ export class BookingManagementComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
 
-    // this.getMaster();
-    this.getBookingDetails();
+    this.getMaster();
   }
 
   getSAPDataFromChild() {
@@ -290,22 +289,22 @@ export class BookingManagementComponent implements OnInit {
 
 
   getBookingDetails() {
-    // let payload = {
-    //   plantId: this.selectedPlant,
-    //   materialId: this.registartionForm.value.materialId,
-    //   // sectionId: this.registartionForm.value.sectionId,
-    //   sectionId: this.section,
-    //   bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-    //   postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-    // }
-
     let payload = {
-      plantId: 29,
-      materialId: 98,
-      sectionId: 2,
-      bookingDate: '2024-10-16',
-      postingDate: '2024-10-25',
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialId,
+      // sectionId: this.registartionForm.value.sectionId,
+      sectionId: this.section,
+      bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
+
+    // let payload = {
+    //   plantId: 29,
+    //   materialId: 98,
+    //   sectionId: 2,
+    //   bookingDate: '2024-10-16',
+    //   postingDate: '2024-10-25',
+    // }
 
     this.getProductionVersion();
 
