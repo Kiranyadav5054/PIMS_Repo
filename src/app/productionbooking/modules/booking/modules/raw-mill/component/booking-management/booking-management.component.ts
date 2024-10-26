@@ -70,7 +70,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  productionList:any;
+  productionList: any;
 
   @ViewChildren(ELogsComponent) dataFromMaterialFeeder: QueryList<ELogsComponent>;
   @ViewChildren(ComponentConsumptionDetailsComponent) dataFromComponentConsuption: QueryList<ComponentConsumptionDetailsComponent>;
@@ -89,7 +89,7 @@ export class BookingManagementComponent implements OnInit {
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
     private communicationService: CommunicationService
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
@@ -283,7 +283,7 @@ export class BookingManagementComponent implements OnInit {
     });
   }
 
-  sendWorkCenter(data){
+  sendWorkCenter(data) {
     this.communicationService.sendWorkCenter(data?.work_ctr)
   }
 
@@ -298,13 +298,21 @@ export class BookingManagementComponent implements OnInit {
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
 
+    // let payload = {
+    //   plantId: 29,
+    //   materialId: 98,
+    //   sectionId: 2,
+    //   bookingDate: '2024-10-16',
+    //   postingDate: '2024-10-25',
+    // }
+
     this.getProductionVersion();
-   
+
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
-      
+
       if (result?.data?.length == 0) {
         this.dialog.warningDialog(result?.message);
       }

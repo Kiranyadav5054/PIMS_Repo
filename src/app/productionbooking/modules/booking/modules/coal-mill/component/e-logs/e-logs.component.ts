@@ -31,35 +31,35 @@ export class ELogsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        let data = bookingDetails['eLog'];
-        data.map(item => {
-          if (item['resourceName'].includes('Manual')) {
-            item['isDisabled'] = false;
-          }
-          else {
-            item['isDisabled'] = true;
-          }
-        })
-        this.dataSource = bookingDetails['eLog'];
+        let feederData = bookingDetails['eLog'];
+       
+        this.dataSource = feederData;
 
-        this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
+        // this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
+
+
+        //!Send Calculated Data to Component Table
+        const materialCalculation = this.componentCalculation(feederData);
+        this.communicationService.sendToComponentTable(materialCalculation);
+
+        //!Send to reconcilition
+        this.reconcilition(feederData);
       });
   }
 
   getCalculation(data) {
 
     console.log("Data", data);
-    if (data.materialCode == 'DRYLIMESTONERAW') 
-    {
+    if (data.materialCode == 'DRYLIMESTONERAW') {
       const qty = data.quantity - data.moisture;
       console.log("Qty", qty);
 
       this.communicationService.sendToReconcilitionQty(qty);
-      
+
     }
     else {
-      console.log("crushedLimeStoneQTY" , "crushedLimeStoneQTY");
-      
+      console.log("crushedLimeStoneQTY", "crushedLimeStoneQTY");
+
       let crushedLimeStoneQTY = this.dataSource[0]['quantity'];
 
       let addadtiveData = this.dataSource.filter(item => {
@@ -93,13 +93,67 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   }
 
+  reconcilition(feedingData) {
+    const materialSumation = this.materialSum(feedingData);
+    const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL : 0;
+    this.communicationService.sendToReconcilitionQty(value);
+  }
+
+
+  componentCalculation(feedingData) {
+    const distinctMaterialCodes = [...new Set(feedingData.map(material => material.materialCode))];
+
+    console.log("DistinctMaterialCOde", distinctMaterialCodes);
+
+    const formulas: any = {
+      // 'CRUSHEDLIMESTONE': "(materialFeederCalculation['CRUSHEDLIMESTONE']) - (materialFeederCalculation['DRYFIRECLAY']) - (materialFeederCalculation['DRYLIMESLUGE'])", // Example: double the quantity
+    };
+
+    const materialFeederCalculation = this.materialSum(feedingData);
+
+    const finalQuantity = Object.keys(materialFeederCalculation).reduce((acc, materialCode) => {
+
+      const formula = formulas[materialCode];
+
+      // const finalValue = eval(formula.replace(/\b(sum[A-Z])\b/g, match => materialFeederCalculation[match.slice(3) || 0])); //Replace SUMX with actual Value;
+      const finalValue = formula ? eval(formula) : materialFeederCalculation[materialCode]; //Replace SUMX with actual Value;
+
+      acc[materialCode] = finalValue;
+      return acc;
+
+    }, {});
+
+
+    console.log("materialFeederCalculation", materialFeederCalculation);
+    console.log("Final Calculated", finalQuantity);
+
+
+    return finalQuantity;
+
+  }
+
+
+  materialSum(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.materialCode]) {
+        acc[curr.materialCode] += curr.quantity;
+      }
+      else {
+        acc[curr.materialCode] = curr.quantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
+  }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
 
-  returnDataToBooking(){
+  returnDataToBooking() {
     return this.dataSource;
   }
 

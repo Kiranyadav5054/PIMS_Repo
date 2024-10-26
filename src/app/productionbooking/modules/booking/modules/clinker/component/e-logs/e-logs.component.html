@@ -25,11 +25,7 @@
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'quantity'">
-                        <input pInputText id="quantity" placeholder="Quantity" type="number"
-                        [(ngModel)]="data.quantity"
-                        (keyup.enter)="getCalculation(data)"
-                        [value]="data.quantity"
-                        [disabled]="data.isDisabled" />
+                        {{data.quantity}}
                     </ng-container>
 
                     <ng-container *ngSwitchDefault>
