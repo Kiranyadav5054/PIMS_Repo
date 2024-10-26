@@ -53,16 +53,15 @@ export class AppComponent implements OnInit {
     }
 
     checkLoggedInUser() {
-        if (this.globalService.getLoggedInUser() && this.globalService.getJwtToken()) {
+        if (this.globalService.getLoggedInUser()) {
 
             const user = this.globalService.getLoggedInUser();
 
             this.router.navigate(["home/dashboard/superadmin"]);
         }
         else {
-            this.globalService.removeJwtToken();
-            this.globalService.removeUser();
-
+           
+            this.globalService.clearUser()
             this.router.navigate(["auth"]);
         }
     }
@@ -72,7 +71,7 @@ export class AppComponent implements OnInit {
     }
 
     loadPermission() {
-        let permissions = this.globalService.getLoggedInUserPermission();
-        this.permissionsservice.loadPermissions(permissions);
+        // let permissions = this.globalService.getLoggedInUserPermission();
+        // this.permissionsservice.loadPermissions(permissions);
     }
 }

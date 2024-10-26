@@ -85,7 +85,7 @@ export class LoginComponent implements OnInit {
     }
 
     checkLoggedInUser() {
-        if (this.globalService.getLoggedInUser() && this.globalService.getJwtToken()) {
+        if (this.globalService.getLoggedInUser()) {
 
             const user = this.globalService.getLoggedInUser();
 
@@ -99,8 +99,6 @@ export class LoginComponent implements OnInit {
         }
         else {
             this.globalService.clearUser();
-            this.globalService.removeJwtToken();
-            this.globalService.removeUser();
             this.router.navigate([Routes.auth]);
         }
     }
@@ -199,14 +197,14 @@ export class LoginComponent implements OnInit {
 
     loginAzure() {
         try {
-            const userPromise = this.globalService.getUserId();
-            // Wait for all promises to resolve
-            Promise.all([userPromise]).then(([user]) => {
+            // const userPromise = this.globalService.getUserId();
+            // // Wait for all promises to resolve
+            // Promise.all([userPromise]).then(([user]) => {
 
-            }).catch(error => {
-                console.error('Error during loginAzure:', error);
-                // Handle the error appropriately, e.g., show a user-friendly message or log it.
-            });
+            // }).catch(error => {
+            //     console.error('Error during loginAzure:', error);
+            //     // Handle the error appropriately, e.g., show a user-friendly message or log it.
+            // });
         } catch (error) {
             console.error('Error during loginAzure:', error);
             // Handle the error appropriately, e.g., show a user-friendly message or log it.
