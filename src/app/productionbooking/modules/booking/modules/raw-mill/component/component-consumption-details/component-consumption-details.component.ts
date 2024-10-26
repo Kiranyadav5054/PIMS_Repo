@@ -82,15 +82,55 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((componentConsuptionDryLimeStone: any) => {
-        this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
-        const final = componentConsuptionDryLimeStone * (1 - (this.dataSource[0]['moisture'] / 100))
-        this.dataSource[0]['finalQuantity'] = final;
-        this.communicationService.sendProductionQuantity(final);
+      .subscribe((feederData: any) => {
+
+        console.log("Feeder Data", feederData);
+        const feeder = feederData;
+        //! Add all the Material Quantity and Final quanity reveived from the Elog Component
+        this.dataSource.map(componentData => {
+          const material = componentData['material']
+          const feederValue = feederData[componentData?.material];
+          const moisture = componentData['moisture']
+          if (feederValue) {
+            componentData['quantity'] = feederValue;
+            componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+          }
+
+          // For Mega Mix Calculation
+          if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
+            const mixCal = feederData['MEGAMIX'] / 2;
+            componentData['quantity'] = mixCal
+            componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
+          }
+        });
+
+        const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH'] + productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
+
+        const productionMap = this.dataSource.reduce((acc, material) => {
+          acc[material.material] = material.finalQuantity;
+          return acc;
+        }, {});
+
+        console.log("productionCalculation", productionMap);
+        const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
+
+        console.log("evaluateFormula", evaluateFormula);
+
+        console.log("EVAL", eval(evaluateFormula));
+
+
+        const finaProductionQuantity = eval(evaluateFormula);
+
+
+        console.log("finaProductionQuantity", finaProductionQuantity);
+
+        this.communicationService.sendProductionQuantity(finaProductionQuantity);
+
+
       });
   }
 
-  returnDataToBooking(){
+  returnDataToBooking() {
     return this.dataSource;
   }
 

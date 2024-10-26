@@ -70,7 +70,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  productionList:any;
+  productionList: any;
 
   @ViewChildren(ELogsComponent) dataFromMaterialFeeder: QueryList<ELogsComponent>;
   @ViewChildren(ComponentConsumptionDetailsComponent) dataFromComponentConsuption: QueryList<ComponentConsumptionDetailsComponent>;
@@ -89,13 +89,14 @@ export class BookingManagementComponent implements OnInit {
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
     private communicationService: CommunicationService
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
     this.initForm();
 
-    this.getMaster();
+    // this.getMaster();
+    this.getBookingDetails();
   }
 
   getSAPDataFromChild() {
@@ -283,28 +284,36 @@ export class BookingManagementComponent implements OnInit {
     });
   }
 
-  sendWorkCenter(data){
+  sendWorkCenter(data) {
     this.communicationService.sendWorkCenter(data?.work_ctr)
   }
 
 
   getBookingDetails() {
+    // let payload = {
+    //   plantId: this.selectedPlant,
+    //   materialId: this.registartionForm.value.materialId,
+    //   // sectionId: this.registartionForm.value.sectionId,
+    //   sectionId: this.section,
+    //   bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+    //   postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+    // }
+
     let payload = {
-      plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId,
-      // sectionId: this.registartionForm.value.sectionId,
-      sectionId: this.section,
-      bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+      plantId: 29,
+      materialId: 98,
+      sectionId: 2,
+      bookingDate: '2024-10-16',
+      postingDate: '2024-10-25',
     }
 
     this.getProductionVersion();
-   
+
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
-      
+
       if (result?.data?.length == 0) {
         this.dialog.warningDialog(result?.message);
       }
