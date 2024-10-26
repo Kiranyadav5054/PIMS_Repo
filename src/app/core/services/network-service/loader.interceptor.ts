@@ -24,7 +24,7 @@ import { LoaderService } from '../loader/loader.service';
 export class LoaderInterceptor implements HttpInterceptor {
   
   private excludeURL:string[] = [
-    
+    APIConstant.getProductionVersion
   ]
   constructor(private loaderService:LoaderService) {}
 

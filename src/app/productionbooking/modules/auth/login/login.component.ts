@@ -148,13 +148,14 @@ export class LoginComponent implements OnInit {
 
                         this.logginDisable = false;
                         this.isLoading = false;
+                        
                         if (res['result']?.['email_id']) {
                             let User = res['result'];
 
                             this.globalService.storeUserDataCookie(User);
                             this.globalService.setLoggedInUser(User);
                             this.globalService.setJwtToken(User['token']);
-
+                            this.globalService.setJwtAcessToken(User['token']);
                             this.navigate(Routes.dashboard);
                         }
                         else{
