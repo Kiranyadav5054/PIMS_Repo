@@ -5,7 +5,7 @@
         <h3>Migo </h3>
         <form [formGroup]="registartionForm" >
             <div class="p-fluid p-formgrid grid">
-                <div class="field col-4 md:col-4">
+                <div class="field col-3 md:col-3">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
                     appendTo="body" [(ngModel)]="bookingDate" [maxDate]="maxDate"/>
@@ -27,7 +27,7 @@
                     <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
+                <div class="field col-3 md:col-3">
                     <label htmlFor="docDate">Document Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="docDate" id="docDate" placeholder="Document Date"
                     appendTo="body" [(ngModel)]="docDate" [maxDate]="maxDate"/>
@@ -49,55 +49,55 @@
                     <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="mslip">Material Slip</label><span class="text-red"> *</span>
-                    <input pInputText id="mslip" placeholder="Material Slip" maxlength="25" formControlName="mslip"
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="grGislipno">Material Slip</label><span class="text-red"> *</span>
+                    <input pInputText id="grGislipno" placeholder="Material Slip" maxlength="25" formControlName="grGislipno"
                         type="text" />
                     <!-- Error Code Start -->
                     <span class="input-error"
-                        *ngIf="registartionForm.get('mslip').hasError('required') && registartionForm.get('mslip').touched">
+                        *ngIf="registartionForm.get('grGislipno').hasError('required') && registartionForm.get('grGislipno').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                     <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="header">Header Text</label><span class="text-red"> *</span>
-                    <input pInputText id="header" placeholder="Header Text" maxlength="25" formControlName="header"
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="headerTxt">Header Text</label><span class="text-red"> *</span>
+                    <input pInputText id="headerTxt" placeholder="Header Text" maxlength="25" formControlName="headerTxt"
                         type="text" />
                     <!-- Error Code Start -->
                     <span class="input-error"
-                        *ngIf="registartionForm.get('header').hasError('required') && registartionForm.get('header').touched">
+                        *ngIf="registartionForm.get('headerTxt').hasError('required') && registartionForm.get('headerTxt').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                     <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="movType">Select Movement Type<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="movType" [options]="plantMasterList" optionLabel="plant_code"
-                        placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="moveType">Select Movement Type<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="moveType" [options]="moveTypeList" optionLabel="name"
+                        placeholder="Click to view" [filter]="true" filterBy="name" filterFields ="name"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
+                        optionValue="id" appendTo="body" (onChange)="hideShowField($event.value)">
                         <ng-template let-item pTemplate="item">
-                            {{item.plant_code}} - {{item.plant_name}}
+                            {{item.name}}
                         </ng-template>
                     </p-dropdown>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
-                        *ngIf="registartionForm.get('movType').hasError('required') && registartionForm.get('movType').touched">
+                        *ngIf="registartionForm.get('moveType').hasError('required') && registartionForm.get('moveType').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                     <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
+                <div class="field col-3 md:col-3">
                     <label htmlFor="plantId">Select From Plant<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
+                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value)">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -111,33 +111,51 @@
                     <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
-                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" ></p-dropdown>
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="materialId">Select From Material<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="materialId" [options]="materialMasterList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
+                            filterPlaceholder="Search"
+                        optionValue="material_id" appendTo="body" >
+                        <ng-template let-item pTemplate="item">
+                            {{item.material_code}}
+                        </ng-template>
+                    </p-dropdown>
+
+                    <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+                    <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="storageLocation">Select From Storage Location <span class="text-red"> *</span></label>
-                    <input pInputText id="storageLocation" placeholder="Storage Location" type="text" maxlength="4"
-                        formControlName="storageLocation" />
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="storageLocation">Select From Storage Location<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="storageLocation" [options]="storageLocationList" optionLabel="lgort"
+                        placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
+                            filterPlaceholder="Search"
+                        optionValue="lgort" appendTo="body" >
+                        <ng-template let-item pTemplate="item">
+                            {{item.lgort}}
+                        </ng-template>
+                    </p-dropdown>
+
+                    <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+                    <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
+                <div class="field col-3 md:col-3">
                     <label htmlFor="dPlantId">Select Destination Plant<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="dPlantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
+                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value)" 
+                        [disabled]="mtypeId=='201'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -150,27 +168,130 @@
                     </span>
                     <!-- Error Code END -->
                 </div>  
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="dMaterialId">Select Destination Material<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="dMaterialId" [options]="materialMasterList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
+                            filterPlaceholder="Search"
+                        optionValue="material_id" appendTo="body" [disabled]="mtypeId=='201'||mtypeId=='501'">
+                        <ng-template let-item pTemplate="item">
+                            {{item.material_code}}
+                        </ng-template>
+                    </p-dropdown>
+
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('dMaterialId').hasError('required') && registartionForm.get('dMaterialId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
                 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="dStorageLocation">Select Destination Storage Location <span class="text-red"> *</span></label>
-                    <input pInputText id="dStorageLocation" placeholder="Storage Location" type="text" maxlength="4"
-                        formControlName="dStorageLocation" />
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="dStorageLocation">Select Destination Storage Location<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="dStorageLocation" [options]="storageLocationList" optionLabel="lgort"
+                        placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
+                            filterPlaceholder="Search"
+                        optionValue="lgort" appendTo="body" 
+                        [disabled]="mtypeId=='201'||mtypeId=='501'">
+                        <ng-template let-item pTemplate="item">
+                            {{item.lgort}}
+                        </ng-template>
+                    </p-dropdown>
+
+                    <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('dStorageLocation').hasError('required') && registartionForm.get('dStorageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+                    <!-- Error Code END -->
                 </div>
 
-                <div class="field col-4 md:col-4">
-                    <label htmlFor="costCenter">Select Cost Center</label><span class="text-red"> *</span>
-                    <input pInputText id="costCenter" placeholder="Select Cost Center" maxlength="25" formControlName="costCenter"
-                        type="text" />
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="costCenter">Select Cost Center<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="name"
+                        placeholder="Click to view" [filter]="true" filterBy="name" filterFields ="name"
+                            filterPlaceholder="Search"
+                        optionValue="id" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
+                        <ng-template let-item pTemplate="item">
+                            {{item.name}}
+                        </ng-template>
+                    </p-dropdown>
+
                     <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('costCenter').hasError('required') && registartionForm.get('costCenter').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                     <!-- Error Code END -->
+                </div>
+
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="entryQnt">Quantity</label><span class="text-red"> *</span>
+                    <input pInputText id="entryQnt" placeholder="Quantity" maxlength="25" formControlName="entryQnt"
+                        type="text" />
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('entryQnt').hasError('required') && registartionForm.get('entryQnt').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="uom">UOM</label><span class="text-red"> *</span>
+                    <input pInputText id="uom" placeholder="UOM" maxlength="25" formControlName="uom"
+                        type="text" />
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('uom').hasError('required') && registartionForm.get('uom').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="itemText">Item Text</label><span class="text-red"> *</span>
+                    <input pInputText id="itemText" placeholder="Item Text" maxlength="25" formControlName="itemText"
+                        type="text" />
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('itemText').hasError('required') && registartionForm.get('itemText').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="grRcpt">GR Rcpt</label><span class="text-red"> *</span>
+                    <input pInputText id="grRcpt" placeholder="GR Rcpt" maxlength="25" formControlName="grRcpt"
+                        type="text" />
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('grRcpt').hasError('required') && registartionForm.get('grRcpt').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+                
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="glAccount">GL Account</label><span class="text-red"> *</span>
+                    <input pInputText id="glAccount" placeholder="GL Account" maxlength="25" formControlName="glAccount"
+                        type="text" [disabled]="mtypeId=='309'"/>
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('glAccount').hasError('required') && registartionForm.get('glAccount').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+                <div class="field col-4 md:col-2">
+                    <button pButton pRipple type="button" label="Save" icon="pi pi-save"
+                        (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                        <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                    </button>
                 </div>
             </div>
         </form>
@@ -180,7 +301,7 @@
 <div class="col-12 pt-0">
     <div class="card">
 
-        <!-- <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
+        <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
             [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
             [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
             [rowsPerPageOptions]="[10, 15, 25]">
@@ -216,14 +337,7 @@
                             <ng-container *ngSwitchCase="'no'">
                                 {{i+1}}
                             </ng-container>
-                            <ng-container *ngSwitchCase="'quantity'">
-                                <input pInputText id="quantity" placeholder="Quantity" type="number"
-                                [(ngModel)]="data.quantity"
-                                (change)="getCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
-                                [value]="data.quantity"
-                                [disabled]="data.isDisabled" 
-                                />
-                            </ng-container>
+                            
                             <ng-container *ngSwitchCase="'status'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
@@ -247,7 +361,7 @@
                     <td colspan="8">Loading data. Please wait.</td>
                 </tr>
             </ng-template>
-        </p-table> -->
+        </p-table>
 
     </div>
 </div>

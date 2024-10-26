@@ -2,28 +2,33 @@ export interface GetAllMaterial {
 
 }
 export interface GetMigo {
-    "plantId": number,
-    "lineId": number,
-    "sectionId": number,
-    "bookingDate":string,
 }
 export interface AddMigo {
-    "plantId": number,
-    "sectionId": number,
-    "resourceId": number,
-    "quantity": number,
-    "uom": string,
-    "calculatedQuantity": number,
-    "error": number,
-    "postingDate":string,
+    "docDate":string,
+    "pstngDate":string,
+    "headerTxt":string,
+    "grGislipno":string,
+    // "item":Object,
+    "matnr":number,
+    "plant": number,
+    "stgeLoc":string,
+    "moveType":string,
+    "entryQnt": number,
+    "itemText":string,
+    "grRcpt":string,
+    "moveMat"?:number|string,
+    "movePlant"?:number|string,
+    "moveStloc":string,
+    "costcenter":string,
+    "glAccount":string,
 }
 
 export interface UpdateMapping {
-    "materialWeighingId":number,
-    "quantity": number,
+    "migoId":number,
+    "entryQnt": number,
     "calculatedQuantity": number,
 }
 
 export interface DeleteMapping {
-    "materialWeighingId": number
+    "migoId": number
 }
