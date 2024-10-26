@@ -10,6 +10,7 @@ export class APIConstant {
 
   //Auth
   public static login = 'api/v1/auth/authJWT';
+  public static ad_login = 'api/v1/auth/login';
   public static logout = 'auth-api/v1/logout';
 
   //Roles

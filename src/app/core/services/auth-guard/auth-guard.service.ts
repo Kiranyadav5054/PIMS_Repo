@@ -14,13 +14,13 @@ export class AuthGuardService {
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     // Check if user is logged in
 
-    if (this.authService.getLoggedInUser() && this.authService.getJwtToken()) {
+    if (this.authService.getLoggedInUser() && this.authService.getAccessToken()) {
       const user = this.authService.getLoggedInUser();
 
       if (!user) {
         // If not logged in, redirect to login page
-        this.authService.removeJwtToken();
-        this.authService.removeUser();
+
+        this.authService.clearUser();
 
         this.router.navigate(["auth"]);
         return false;
@@ -38,9 +38,7 @@ export class AuthGuardService {
       return true;
     }
     else {
-      this.authService.removeJwtToken();
-      this.authService.removeUser();
-
+      this.authService.clearUser();
       this.router.navigate(["auth"]);
       return false;
     }

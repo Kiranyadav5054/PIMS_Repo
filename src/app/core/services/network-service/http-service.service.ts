@@ -37,7 +37,7 @@ export class HttpServiceService {
       'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
       'Content-Type': 'application/json'
     });
-    return this.httpService.get<any>(this.baseUrlAuth + endPoint, { headers: headers }).pipe(timeout(60000), retry(1))
+    return this.httpService.get<any>(this.baseUrl + endPoint, { headers: headers }).pipe(timeout(60000), retry(1))
 
   }//end of getMethod.
 

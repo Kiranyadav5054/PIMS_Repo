@@ -47,7 +47,6 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
     this.destroy$.complete();
   }
   
-
   onGlobalFilter(table: Table, event: Event) {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }

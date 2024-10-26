@@ -6,6 +6,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
+import { SessionLoadingComponent } from './session-loading/session-loading.component';
+import { DialogModule } from 'primeng/dialog';
 
 
 @NgModule({
@@ -17,10 +19,13 @@ import { ToastModule } from 'primeng/toast';
         ReactiveFormsModule,
         InputTextModule,
         ButtonModule,
-        ToastModule
+        ToastModule,
+        DialogModule
 
     ],
     declarations: [
-    ]
+    
+    SessionLoadingComponent
+  ]
 })
 export class AuthModule { }

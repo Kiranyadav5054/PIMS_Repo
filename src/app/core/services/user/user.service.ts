@@ -33,7 +33,7 @@ export class UserService {
   }
 
   login_redirect(): Observable<any> {
-    return this.http.getCallAuth(APIConstant.login);
+    return this.http.getCallAuth(APIConstant.ad_login);
   }
 
   logout(data: any) {
