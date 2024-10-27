@@ -32,6 +32,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
+        let silo = bookingDetails['silo'];
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
             item['isDisabled'] = false;
@@ -48,15 +49,21 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.communicationService.sendToComponentTable(materialCalculation);
 
         //!Send to reconcilition
-        this.reconcilition(feederData);
+        this.reconcilition(feederData, silo);
 
       });
   }
 
-  reconcilition(feedingData) {
-    const materialSumation = this.materialSum(feedingData);
-    const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL : 0;
-    this.communicationService.sendToReconcilitionQty(value);
+  reconcilition(feedingData , silo) {    
+    const materialSumation:any = this.materialSum(feedingData);
+    
+    const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL + silo : 0;
+
+    const recon = {
+      reconcilation:value,
+      silo:silo
+    }
+    this.communicationService.sendToReconcilitionQty(recon);
   }
 
 

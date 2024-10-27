@@ -16,6 +16,8 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
   reconcilation = 0;
   runHr: any;
 
+  silo = 0;
+
   devation = 0
   prodcutionQty = 0;
 
@@ -25,7 +27,10 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.sendToReconcilitionQtyFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((qty: any) => {
-        this.reconcilation = qty;
+        console.log("Recon", qty);
+        
+        this.reconcilation = qty?.reconcilation;
+        this.silo = qty?.silo;
         this.devation = Math.round((this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100) ;
       });
 
@@ -37,7 +42,7 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { 'reconciliation': this.reconcilation, 'silo_level_diff': '', 'deviation': this.devation };
+    return { 'reconciliation': this.reconcilation, 'silo_level_diff': this.silo, 'deviation': this.devation };
   }
 
 
