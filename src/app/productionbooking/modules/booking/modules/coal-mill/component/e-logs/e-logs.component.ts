@@ -17,6 +17,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
     { label: 'Resource Name', def: 'resourceName' },
     { label: 'UOM', def: 'baseUOM' },
     { label: 'Qty', def: 'quantity' },
+    { label: 'Moisture', def: 'coalMoisture' },
+    { label: 'Dust Dilution', def: 'dustDilution' },
+    { label: 'Final Quantity', def: 'finalQuanity' },
   ];
 
   dataSource: any
@@ -32,8 +35,19 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
-       
+        let silo = bookingDetails['silo'];
+
         this.dataSource = feederData;
+
+        //!Calculate the Final Quanity for Dust Diluation
+        this.dataSource.map(item => {
+          if (item.materialCode == 'FINECOAL') {
+            item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
+          }
+          else {
+            item['finalQuanity'] = item['quantity'];
+          }
+        })
 
         // this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
 
@@ -42,9 +56,13 @@ export class ELogsComponent implements OnInit, OnDestroy {
         const materialCalculation = this.componentCalculation(feederData);
         this.communicationService.sendToComponentTable(materialCalculation);
 
+        //!Send to Production
+        this.production(feederData, silo);
         //!Send to reconcilition
-        this.reconcilition(feederData);
+        this.reconcilition(feederData, silo);
       });
+
+
   }
 
   getCalculation(data) {
@@ -93,12 +111,33 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   }
 
-  reconcilition(feedingData) {
-    const materialSumation = this.materialSum(feedingData);
-    const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL : 0;
-    this.communicationService.sendToReconcilitionQty(value);
+  reconcilition(feedingData, silo) {
+    const materialSumation: any = this.materialSum(feedingData);
+
+    let summationValue = 0;
+    const test = Object.keys(materialSumation).reduce((acc, curr) => {
+      console.log("Object.keys(materialSumation)", acc, curr);
+      if (curr !== 'FINECOAL') {
+        summationValue += materialSumation[curr];
+      }
+      return 0;
+    }, 0);
+
+    const value = summationValue ? (summationValue + silo) : 0;
+
+    const recon = {
+      reconcilation: value,
+      silo: silo
+    }
+    this.communicationService.sendToReconcilitionQty(recon);
   }
 
+  production(feedingData, silo) {
+    const materialSum = this.materialSum(feedingData);
+    const finaProductionQuantity = materialSum?.FINECOAL ? (materialSum?.FINECOAL + silo) : 0;
+
+    this.communicationService.sendProductionQuantity(finaProductionQuantity);
+  }
 
   componentCalculation(feedingData) {
     const distinctMaterialCodes = [...new Set(feedingData.map(material => material.materialCode))];
@@ -136,10 +175,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       if (acc[curr.materialCode]) {
-        acc[curr.materialCode] += curr.quantity;
+        acc[curr.materialCode] += curr.finalQuanity;
       }
       else {
-        acc[curr.materialCode] = curr.quantity;
+        acc[curr.materialCode] = curr.finalQuanity;
       }
       return acc;
     }, {});

@@ -104,27 +104,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         });
 
-        const prodcutionFormula = "productionMap['9902021']";
-
-        const productionMap = this.dataSource.reduce((acc, material) => {
-          acc[material.material] = material.finalQuantity;
-          return acc;
-        }, {});
-
-        console.log("productionCalculation", productionMap);
-        const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
-
-        console.log("evaluateFormula", evaluateFormula);
-
-        console.log("EVAL", eval(evaluateFormula));
-
-
-        const finaProductionQuantity = eval(evaluateFormula);
-
-
-        console.log("finaProductionQuantity", finaProductionQuantity);
-
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
+        //!Production Calculation for Coal Mill is on ELOGS;
 
       });
   }
