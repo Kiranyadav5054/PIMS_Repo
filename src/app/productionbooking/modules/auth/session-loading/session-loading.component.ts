@@ -27,10 +27,13 @@ export class SessionLoadingComponent implements OnInit{
     else
     {
       this.showMessageDialog = true;
-    }
+    }    
+  }
 
-    console.log("Logged In User",user);
-    
+  handleClose()
+  {
+    this.globalService.clearUser();
+    this.router.navigate([Routes.auth])
   }
 
 }
