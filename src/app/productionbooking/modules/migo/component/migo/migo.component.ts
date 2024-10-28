@@ -166,7 +166,7 @@ export class MigoComponent implements OnInit {
   }
   hideShowField(mtypeId){
     this.mtypeId = mtypeId;
-    console.log('abc',this.registartionForm.get('dPlantId').value)
+    console.log('abc',mtypeId)
     // this.registartionForm.get('dPlantId').validator(null)
     switch(this.mtypeId){
       case '201':
@@ -174,7 +174,9 @@ export class MigoComponent implements OnInit {
       case '501':
         this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);break;
       case '309':
-        this.updateValidation(['glAccount']);break;
+        this.updateValidation(['costCenter','glAccount']);
+        this.registartionForm.get('glAccount').disable();
+        break;
     }
   }
   get f() {
@@ -424,7 +426,7 @@ export class MigoComponent implements OnInit {
               this.registartionForm.reset();
               this.initForm();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-              // this.getData();
+              this.getData();
             }
           },
           error: (error) => {

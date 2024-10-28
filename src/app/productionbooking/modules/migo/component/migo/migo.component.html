@@ -214,7 +214,7 @@
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
                         placeholder="Click to view" [filter]="true" filterBy="cost_center" filterFields ="cost_center"
                             filterPlaceholder="Search"
-                        optionValue="formula_id" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
                             {{item.cost_center}}
                         </ng-template>
@@ -276,12 +276,16 @@
                     </span>
                     <!-- Error Code END -->
                 </div>
-                
                 <div class="field col-3 md:col-3">
                     <label htmlFor="glAccount">GL Account</label><span class="text-red"> *</span>
-                    <input pInputText id="glAccount" placeholder="GL Account" maxlength="25" formControlName="glAccount"
-                        type="text" [disabled]="mtypeId=='309'"/>
-                    <!-- Error Code Start -->
+                    <input 
+                        id="disabled-input"
+                        placeholder="GL Account"
+                        type="text"
+                        pInputText 
+                        formControlName="glAccount"
+                        [disabled]="mtypeId=='309'"  />
+                  
                     <span class="input-error"
                         *ngIf="registartionForm.get('glAccount').hasError('required') && registartionForm.get('glAccount').touched">
                         {{"validation.errormessage.mandatory" | translate}}
