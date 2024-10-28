@@ -8,7 +8,7 @@ import { AuthGuardService } from 'src/app/core/services/auth-guard/auth-guard.se
     imports: [RouterModule.forChild([
         { path: '', redirectTo: 'login', pathMatch: "full" },
         { path: 'login', loadChildren: () => import('./login/login.module').then(m => m.LoginModule) },
-        { path: 'session-loading', component: SessionLoadingComponent , canActivate: [AuthGuardService] },
+        { path: 'session-loading', component: SessionLoadingComponent  },
         { path: 'home', component: AppLayoutComponent },
         { path: 'error', loadChildren: () => import('./error/error.module').then(m => m.ErrorModule) },
         { path: 'access', loadChildren: () => import('./access/access.module').then(m => m.AccessModule) },
