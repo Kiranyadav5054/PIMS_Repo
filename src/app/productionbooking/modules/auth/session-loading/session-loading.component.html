@@ -5,9 +5,10 @@
     </div>
 </div>
 
-<p-dialog header="No Access" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
-    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-   <p>You have registered to the Dalmia Prodcution Application</p>
-   <p>But have not assigned any role</p>
-   <p>Please contact your Administrator</p>
+<p-dialog header="No Access" [modal]="false" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false" (visibleChange)="handleClose()">
+    <p>Congratulations! You have successfully registered. However, it appears that you do not currently have access to
+        the system.</p>
+
+    <p>To resolve this, please contact your administrator to assign the appropriate role and grant you access.</p>
 </p-dialog>
