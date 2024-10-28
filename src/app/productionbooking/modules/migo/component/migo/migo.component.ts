@@ -33,10 +33,13 @@ export class MigoComponent implements OnInit {
   sectionMasterList: any;
   plantMasterList: any;
   lineMasterList: any;
-  materialMasterList: any;
+  fromMaterialMasterList: any;
+  destMaterialMasterList: any;
   moveTypeList:any;
   resourceMasterList: any;
-  storageLocationList:any;
+  fromStorageLocationList:any;
+  destStorageLocationList:any;
+  migoQuantity:any;
   costCenterList:any;
   bookingDate = moment(new Date()).format('DD-MM-YY');
   docDate = moment(new Date()).format('DD-MM-YY');
@@ -88,14 +91,7 @@ export class MigoComponent implements OnInit {
   ngOnInit(): void {
     this.uom = 'TO';
     this.moveTypeList = [{id:'201',name:'201'},{id:'309',name:'309'},{id:'501',name:'501'}];
-    this.storageLocationList = [{lgort:'CL01',clabs:'6298.660'},{lgort:'CL02',clabs:'22225.980'}]
-    this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
-    // this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$))
-    //   .subscribe((bookingDetails: any) => {
-    //   this.storageLocationList = bookingDetails?.['sap_storage_location']?.['mstock'];
-    // });
-
-    // console.log('this',this.storageLocationList)
+    // this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
 
     this.getMaster();
     this.getData();
@@ -170,7 +166,7 @@ export class MigoComponent implements OnInit {
   }
   hideShowField(mtypeId){
     this.mtypeId = mtypeId;
-    console.log('abc',this.registartionForm.get('dPlantId').value)
+    console.log('abc',mtypeId)
     // this.registartionForm.get('dPlantId').validator(null)
     switch(this.mtypeId){
       case '201':
@@ -178,7 +174,9 @@ export class MigoComponent implements OnInit {
       case '501':
         this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);break;
       case '309':
-        this.updateValidation(['glAccount']);break;
+        this.updateValidation(['costCenter','glAccount']);
+        this.registartionForm.get('glAccount').disable();
+        break;
     }
   }
   get f() {
@@ -232,7 +230,8 @@ export class MigoComponent implements OnInit {
     this.materialAPI.getAllMaterialParams({}).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
-        this.materialMasterList = resultData;
+        this.fromMaterialMasterList = resultData;
+        this.destMaterialMasterList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -251,7 +250,7 @@ export class MigoComponent implements OnInit {
       }
     });
   }
-  getMaterial(plantId) {
+  getMaterial(plantId,fromOrDestMaterial) {
     let payload = {
       "fk_plant_id": plantId,
       "materialControl": 2
@@ -260,8 +259,28 @@ export class MigoComponent implements OnInit {
     this.materialAPI.getAllMaterialParams(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
-        this.materialMasterList = resultData;
-        console.log('this.materialMasterList',this.materialMasterList)
+        if(fromOrDestMaterial=='from'){
+          this.fromMaterialMasterList = resultData;
+        }else{
+          this.destMaterialMasterList = resultData;
+        }
+        console.log('this.materialMasterList',this.fromMaterialMasterList)
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
+  }
+  getMigoCostCenter(plantId) {
+    let payload = {
+      "plantId": plantId,
+    }
+
+    this.migoAPI.getMigoCostCenter(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result'];
+          this.costCenterList = resultData?resultData:[{formula_id:'1',cost_center:'1302178300'},{formula_id:'2',cost_center:'1302178311'}];
+        console.log('this.materialMasterList',this.fromMaterialMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -269,6 +288,57 @@ export class MigoComponent implements OnInit {
     })
   }
   
+  getStorageLocation(fromOrDestination){
+    try {
+        let payload = {
+          "materialId": fromOrDestination=='from'?this.registartionForm.value.materialId:this.registartionForm.value.dMaterialId,
+          "plantId": fromOrDestination=='from'?this.registartionForm.value.plantId:this.registartionForm.value.dPlantId,
+          "createdBy":1
+        }
+    this.migoAPI.getStorageLocation(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result'];
+        if(fromOrDestination=='from')
+        this.fromStorageLocationList = resultData;
+        else{
+          this.destStorageLocationList = resultData;
+        }
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
+  catch(e){
+    console.log(e)
+  }
+  }
+
+  getMigoQuantity(){
+    try {
+        let payload = {
+          "bookingDate": this.registartionForm.value.bookingDate,
+          "plantId": this.registartionForm.value.plantId,
+          "sectionId":1
+        }
+    this.migoAPI.getMigoQuantity(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result'];
+        this.migoQuantity = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
+  catch(e){
+    console.log(e)
+  }
+  }
+
+
 
   getData() {
     try {
@@ -356,7 +426,7 @@ export class MigoComponent implements OnInit {
               this.registartionForm.reset();
               this.initForm();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-              // this.getData();
+              this.getData();
             }
           },
           error: (error) => {

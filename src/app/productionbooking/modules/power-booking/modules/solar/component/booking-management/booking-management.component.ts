@@ -56,7 +56,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  sectionSolar = 2;
+  sectionSolar = 7;
 
   uom: any='TO';
 
@@ -256,11 +256,10 @@ export class BookingManagementComponent implements OnInit {
     let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
 
 
-    // console.log("materialFeederData", materialFeederData);
-    // console.log("componentConsuptionData", componentConsuptionData);
-    // console.log("outputDetailsData", outputDetailsData);
-    // console.log("powerConsuptionData", powerConsuptionData);
-    // console.log("productionDetailsData", productionDetailsData);
+    console.log("materialFeederData", materialFeederData);
+    console.log("componentConsuptionData", componentConsuptionData);
+    console.log("powerConsuptionData", powerConsuptionData);
+    console.log("productionDetailsData", productionDetailsData);
 
     let componentDetails = Array();
 
@@ -289,7 +288,7 @@ export class BookingManagementComponent implements OnInit {
       "plant":this.registartionForm.value.plantId,
       "planningPlant": this.registartionForm.value.plantId,
       "compPlant": this.registartionForm.value.plantId,
-      "productionVersion": productionVer?.production_version_id,
+      "productionVersion": productionVer,
       "details": componentDetails
     }
 

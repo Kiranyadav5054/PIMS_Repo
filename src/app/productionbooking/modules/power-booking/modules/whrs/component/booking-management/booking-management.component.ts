@@ -63,7 +63,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  sectionRawMill = 2;
+  sectionWHRS = 8;
 
   uom: any='TO';
 
@@ -188,7 +188,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionRawMill,
+      "fkSectionId": this.sectionWHRS,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -223,7 +223,7 @@ export class BookingManagementComponent implements OnInit {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
       // sectionId: this.registartionForm.value.sectionId,
-      sectionId: this.sectionRawMill,
+      sectionId: this.sectionWHRS,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
@@ -289,7 +289,7 @@ export class BookingManagementComponent implements OnInit {
       "plant":this.registartionForm.value.plantId,
       "planningPlant": this.registartionForm.value.plantId,
       "compPlant": this.registartionForm.value.plantId,
-      "productionVersion": productionVer?.production_version_id,
+      "productionVersion": productionVer,
       "details": componentDetails
     }
 

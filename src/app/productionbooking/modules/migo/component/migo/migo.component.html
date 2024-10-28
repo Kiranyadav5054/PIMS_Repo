@@ -97,7 +97,7 @@
                     <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value)">
+                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'from');getMigoCostCenter($event.value);getMigoQuantity()">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -113,10 +113,10 @@
 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="materialId">Select From Material<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="materialId" [options]="materialMasterList" optionLabel="material_code"
+                    <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" >
+                        optionValue="material_id" appendTo="body" (onChange)="getStorageLocation('from')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -132,7 +132,7 @@
 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="storageLocation">Select From Storage Location<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="storageLocation" [options]="storageLocationList" optionLabel="lgort"
+                    <p-dropdown formControlName="storageLocation" [options]="fromStorageLocationList" optionLabel="lgort"
                         placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
                             filterPlaceholder="Search"
                         optionValue="lgort" appendTo="body" >
@@ -154,7 +154,7 @@
                     <p-dropdown formControlName="dPlantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value)" 
+                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'dest');" 
                         [disabled]="mtypeId=='201'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
@@ -171,10 +171,11 @@
 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="dMaterialId">Select Destination Material<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="dMaterialId" [options]="materialMasterList" optionLabel="material_code"
+                    <p-dropdown formControlName="dMaterialId" [options]="destMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" [disabled]="mtypeId=='201'||mtypeId=='501'">
+                        optionValue="material_id" appendTo="body" [disabled]="mtypeId=='201'||mtypeId=='501'"
+                        (onChange)="getStorageLocation('dest')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -190,7 +191,7 @@
                 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="dStorageLocation">Select Destination Storage Location<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="dStorageLocation" [options]="storageLocationList" optionLabel="lgort"
+                    <p-dropdown formControlName="dStorageLocation" [options]="destStorageLocationList" optionLabel="lgort"
                         placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
                             filterPlaceholder="Search"
                         optionValue="lgort" appendTo="body" 
@@ -210,12 +211,12 @@
 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="costCenter">Select Cost Center<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="name"
-                        placeholder="Click to view" [filter]="true" filterBy="name" filterFields ="name"
+                    <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
+                        placeholder="Click to view" [filter]="true" filterBy="cost_center" filterFields ="cost_center"
                             filterPlaceholder="Search"
-                        optionValue="id" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
-                            {{item.name}}
+                            {{item.cost_center}}
                         </ng-template>
                     </p-dropdown>
 
@@ -231,7 +232,7 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="entryQnt">Quantity</label><span class="text-red"> *</span>
                     <input pInputText id="entryQnt" placeholder="Quantity" maxlength="25" formControlName="entryQnt"
-                        type="text" />
+                        type="text" [(ngModel)]="migoQuantity"/>
                     <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('entryQnt').hasError('required') && registartionForm.get('entryQnt').touched">
@@ -275,12 +276,16 @@
                     </span>
                     <!-- Error Code END -->
                 </div>
-                
                 <div class="field col-3 md:col-3">
                     <label htmlFor="glAccount">GL Account</label><span class="text-red"> *</span>
-                    <input pInputText id="glAccount" placeholder="GL Account" maxlength="25" formControlName="glAccount"
-                        type="text" [disabled]="mtypeId=='309'"/>
-                    <!-- Error Code Start -->
+                    <input 
+                        id="disabled-input"
+                        placeholder="GL Account"
+                        type="text"
+                        pInputText 
+                        formControlName="glAccount"
+                        [disabled]="mtypeId=='309'"  />
+                  
                     <span class="input-error"
                         *ngIf="registartionForm.get('glAccount').hasError('required') && registartionForm.get('glAccount').touched">
                         {{"validation.errormessage.mandatory" | translate}}

@@ -74,7 +74,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  sectionSolar = 6;
+  sectionCPP = 6;
   showMessageDialog = false;
   concatMessage: any;
 
@@ -194,7 +194,7 @@ export class BookingManagementComponent implements OnInit {
   getResource() {
     let payload = {
       "fkPlantId": this.selectedPlant,
-      "fkSectionId": this.sectionSolar,
+      "fkSectionId": this.sectionCPP,
     }
     this.resourcenAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
@@ -228,7 +228,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.sectionSolar,
+      sectionId: this.sectionCPP,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
@@ -258,7 +258,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId,
-      sectionId: this.sectionSolar,
+      sectionId: this.sectionCPP,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
       productionVersion:this.registartionForm.value.productionVersion,
