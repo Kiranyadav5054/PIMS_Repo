@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
-import { AddMigo, DeleteMapping, GetMigo, UpdateMapping } from '../model/migo.model';
+import { AddMigo, DeleteMapping, GetMigo, GetMigoCostCenter, GetMigoQuantity, GetStorageLocation, UpdateMapping } from '../model/migo.model';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +13,15 @@ export class MigoApiService {
 
   getAllMigo<T>(payload: GetMigo): Observable<T> {
     return this.http.getCallByParams(APIConstant.getAllMigo, payload);
+  }
+  getMigoQuantity<T>(payload: GetMigoQuantity): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getMigoQuantity, payload);
+  }
+  getMigoCostCenter<T>(payload: GetMigoCostCenter): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getMigoCostCenter, payload);
+  }
+  getStorageLocation<T>(payload: GetStorageLocation): Observable<T> {
+    return this.http.postMethod(APIConstant.getStorageLocation, payload);
   }
 
   addMigo<T>(payload: AddMigo): Observable<T> {

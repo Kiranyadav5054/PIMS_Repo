@@ -3,6 +3,19 @@ export interface GetAllMaterial {
 }
 export interface GetMigo {
 }
+export interface GetStorageLocation{
+    "materialId": number,
+    "plantId": number,
+    "createdBy":number
+}
+export interface GetMigoQuantity{
+    "bookingDate": string,
+    "plantId": number,
+    "sectionId":number
+}
+export interface GetMigoCostCenter{
+    "plantId": number,
+}
 export interface AddMigo {
     "docDate":string,
     "pstngDate":string,
