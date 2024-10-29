@@ -114,12 +114,12 @@ export class BookingManagementComponent implements OnInit {
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
       componentDetails.push({
-        "confirmQty": data?.quantity,
         "material": this.registartionForm.value.materialId?.['material_code'],
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": "",
         "componentMaterial": data?.material,
         "componentQty": data?.finalQuantity,
+        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.storageLocation,
         "batch": data?.batch,
         "runningHours": productionDetailsData?.[0]?.runHr,
