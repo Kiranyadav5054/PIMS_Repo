@@ -97,7 +97,7 @@
                     <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'from');getMigoCostCenter($event.value);getMigoQuantity()">
+                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'from');getMigoCostCenter($event.value)">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -116,7 +116,7 @@
                     <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" (onChange)="getStorageLocation('from')">
+                        optionValue="material_id" appendTo="body" (onChange)="getMigoQuantity();getStorageLocation('from')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -370,3 +370,12 @@
 
     </div>
 </div>
+
+<p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+    <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+        <b>Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+        ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+    </p>
+</p-dialog>
+

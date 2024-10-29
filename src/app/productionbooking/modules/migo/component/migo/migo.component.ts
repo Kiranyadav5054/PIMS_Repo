@@ -47,7 +47,7 @@ export class MigoComponent implements OnInit {
   docDate = moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
-  
+  sectionId:any=1;
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
@@ -74,6 +74,9 @@ export class MigoComponent implements OnInit {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  showMessageDialog = false;
+  concatMessage: any;
+
   private destroy$ = new Subject<void>();
 
   constructor(private fb: FormBuilder,
@@ -282,8 +285,9 @@ export class MigoComponent implements OnInit {
     this.migoAPI.getMigoCostCenter(payload).subscribe({
       next: (res) => {
         let resultData = res['result'];
-          this.costCenterList = resultData?resultData:[{formula_id:'1',cost_center:'1302178300'},{formula_id:'2',cost_center:'1302178311'}];
-        console.log('this.materialMasterList',this.fromMaterialMasterList)
+        this.costCenterList = resultData?resultData:[{formula_id:'1',cost_center:'1302178300'},{formula_id:'2',cost_center:'1302178311'}];
+        this.sectionId = resultData?.[0]?.fk_section_id;
+          console.log('this.materialMasterList',this.fromMaterialMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -325,13 +329,14 @@ export class MigoComponent implements OnInit {
         let payload = {
           "bookingDate": bookDate,
           "plantId": this.registartionForm.value.plantId,
-          "sectionId":1
+          "sectionId":this.sectionId
         }
     this.migoAPI.getMigoQuantity(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['allRecord'];
         this.migoQuantity = res['result']['totalCalculation']
         let plant_code = res['result']['plant_code']
+
         this.migoDetails = resultData;
         this.migoDetails.map(item=>{
           item['migo_posting_date'] = bookDate
@@ -405,6 +410,7 @@ export class MigoComponent implements OnInit {
       let docuDate = moment(new Date(this.registartionForm.value.docDate)).format('YYYY-MM-DD')
       console.log('this.registartionForm',this.registartionForm)
       this.registartionForm.markAllAsTouched();
+      let sectionID = this.registartionForm.value.costCenter;
       if (this.registartionForm.valid) {
         let payload = {
           "docDate":docuDate,
@@ -424,6 +430,8 @@ export class MigoComponent implements OnInit {
             "moveStloc":this.registartionForm.value.dStorageLocation,
             "costcenter":this.registartionForm.value.costCenter,
             "glAccount":this.registartionForm.value.glAccount,
+            "migoDetails":this.migoDetails,
+            "fk_section_id":this.sectionId
           // }]
         }
         console.log(payload)
@@ -439,6 +447,9 @@ export class MigoComponent implements OnInit {
               this.dialog.successDialog(GlobalConstants.addSuccess);
               this.getData();
             }
+            const sapResponse = res?.result?.['return'];
+            this.concatMessage = sapResponse;
+            this.showMessageDialog = true;
           },
           error: (error) => {
             // console.log( error?.error?.message);
