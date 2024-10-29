@@ -39,6 +39,31 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         let powerComponent = bookingDetails['powerComponent'];
 
+        const componentDatawithStorageLocation = bookingDetails['componentDetails'];
+        const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
+
+        //!This Function bind the existing Storage Location in SAP Array();
+        componentDatawithStorageLocation.map(item => {
+
+          if (item?.storageLocation) {
+            const existingstorageDetails = {
+              "charg": "",
+              "clabs": "",
+              "lgort": item.storageLocation
+            }
+
+
+            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
+            item['selectedStorage'] = existingstorageDetails?.lgort;
+          }
+          else {
+            item['storageLocation'] = storageLocationData;
+            item['selectedStorage'] = storageLocationData?.[0]?.lgort;
+
+          }
+        });
+        //!This Function bind the existing Storage Location in SAP Array();
+
         //!Calculate the Power 
         let powerQuantity = powerComponent.reduce((acc, curr, index) => {
           return acc + (curr?.quantity ?? 0)
@@ -62,7 +87,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
-  returnDataToBooking(){
+  returnDataToBooking() {
     return this.dataSource;
   }
 

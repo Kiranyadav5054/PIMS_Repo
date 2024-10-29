@@ -51,10 +51,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               "lgort": item.storageLocation
             }
 
-            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
+
+            item['storageLocation'] = [existingstorageDetails, ...storageLocationData] 
+            item['selectedStorage'] = existingstorageDetails?.lgort;
           }
           else {
-            item['storageLocation'] = storageLocationData
+            item['storageLocation'] = storageLocationData;
+            item['selectedStorage'] = storageLocationData?.[0]?.lgort;
+
           }
         });
         //!This Function bind the existing Storage Location in SAP Array();
