@@ -16,11 +16,13 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 import { CalendarModule } from 'primeng/calendar';
+import { MigoDetailsComponent } from './component/migo/migo-details/migo-details.component';
 
 
 @NgModule({
   declarations: [
-    MigoComponent
+    MigoComponent,
+    MigoDetailsComponent
   ],
   imports: [
     CommonModule,

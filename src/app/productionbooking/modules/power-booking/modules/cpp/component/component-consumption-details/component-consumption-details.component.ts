@@ -33,26 +33,52 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   }
   ngOnInit(): void {
+    
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        this.dataSource = bookingDetails['componentDetails'];
 
-        let powerComponent = bookingDetails['powerComponent'];
+        const componentDatawithStorageLocation = bookingDetails?.['componentDetails'];
+        const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
 
+        //!This Function bind the existing Storage Location in SAP Array();
+        componentDatawithStorageLocation.map(item => {
+
+          if (item?.storageLocation) {
+            const existingstorageDetails = {
+              "charg": "",
+              "clabs": "",
+              "lgort": item.storageLocation
+            }
+
+            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
+          }
+          else {
+            item['storageLocation'] = storageLocationData
+          }
+        });
+        //!This Function bind the existing Storage Location in SAP Array();
+
+
+        //!Add Data in Table
+        this.dataSource = componentDatawithStorageLocation;
+        //!Add Data in Table
+        
+        
         //!Calculate the Power 
-        let powerQuantity = powerComponent.reduce((acc, curr, index) => {
+        let powerComponent = bookingDetails?.['powerComponent'];
+        let powerQuantity = powerComponent?.reduce((acc, curr, index) => {
           return acc + (curr?.quantity ?? 0)
         }, 0)
 
         const finalPower = powerQuantity;
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-CPP');
-        if(getIndex!=-1){
-          this.dataSource[getIndex]['quantity'] = powerQuantity?powerQuantity:0;
-          this.dataSource[getIndex]['finalQuantity'] = finalPower?finalPower:0;
-        }
-        //!Calculate the Power 
 
-        //Initial
+        let getIndex = this.dataSource?.findIndex(element => element.material == 'POWER-CPP');
+        if(getIndex!=-1){
+          this.dataSource[getIndex]['quantity'] = powerQuantity;
+          this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        }
+
+        //!Calculate the Power  END
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))

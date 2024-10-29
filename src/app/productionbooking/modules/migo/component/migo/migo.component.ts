@@ -45,6 +45,9 @@ export class MigoComponent implements OnInit {
   docDate = moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
+  migoDetails:any={"bookingDate": this.bookingDate,
+    "plantId": '',
+    "sectionId":''}
   
   // ---------Table Content---------------
   displayedColumns = [
@@ -178,6 +181,11 @@ export class MigoComponent implements OnInit {
         this.registartionForm.get('glAccount').disable();
         break;
     }
+  }
+  getMigoDetails(){
+    this.migoDetails={"bookingDate": this.bookingDate,
+    "plantId": '',
+    "sectionId":''}
   }
   get f() {
     return this.registartionForm.controls;

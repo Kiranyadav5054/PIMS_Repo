@@ -13,7 +13,6 @@ import { Subject } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 import { ELogsComponent } from '../e-logs/e-logs.component';
-import { ComponentConsumptionDetailsComponent } from '../component-consumption-details/component-consumption-details.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
 
@@ -48,7 +47,6 @@ export class BookingManagementComponent implements OnInit {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   @ViewChildren(ELogsComponent) dataFromMaterialFeeder: QueryList<ELogsComponent>;
-  @ViewChildren(ComponentConsumptionDetailsComponent) dataFromComponentConsuption: QueryList<ComponentConsumptionDetailsComponent>;
   @ViewChildren(PowerConsumptionDetailsComponent) dataFromPowerConsuption: QueryList<PowerConsumptionDetailsComponent>;
   @ViewChildren(ProductionDetailsComponent) dataFromProductionDetails: QueryList<ProductionDetailsComponent>;
 
@@ -251,7 +249,6 @@ export class BookingManagementComponent implements OnInit {
 
   getSAPDataFromChild() {
     let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
-    let componentConsuptionData = this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
     let powerConsuptionData = this.dataFromPowerConsuption.map(data => data.returnDataToBooking());
     let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
 
@@ -266,21 +263,21 @@ export class BookingManagementComponent implements OnInit {
 
     const productionVer = this.registartionForm.value.productionVersion;
 
-    let components = componentConsuptionData?.[0];
-    for (let i = 0; i < components?.length; i++) {
-      const data = components[i];
-      componentDetails.push({
-        "confirmQty": data?.quantity,
-        "material": data?.material,
-        "storageLocation": this.registartionForm.value.storageLocation,
-        "productionLine": "",
-        "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
-        "compStorageLocation": data?.storageLocation,
-        "batch": data?.batch,
-        "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
-      })
-    }
+    // let components = componentConsuptionData?.[0];
+    // for (let i = 0; i < components?.length; i++) {
+    //   const data = components[i];
+    //   componentDetails.push({
+    //     "confirmQty": data?.quantity,
+    //     "material": data?.material,
+    //     "storageLocation": this.registartionForm.value.storageLocation,
+    //     "productionLine": "",
+    //     "componentMaterial": data?.material,
+    //     "componentQty": data?.finalQuantity,
+    //     "compStorageLocation": data?.storageLocation,
+    //     "batch": data?.batch,
+    //     "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+    //   })
+    // }
 
     let sapPayload = {
       "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
