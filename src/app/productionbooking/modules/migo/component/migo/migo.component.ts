@@ -74,6 +74,9 @@ export class MigoComponent implements OnInit {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  showMessageDialog = false;
+  concatMessage: any;
+
   private destroy$ = new Subject<void>();
 
   constructor(private fb: FormBuilder,
@@ -424,6 +427,7 @@ export class MigoComponent implements OnInit {
             "moveStloc":this.registartionForm.value.dStorageLocation,
             "costcenter":this.registartionForm.value.costCenter,
             "glAccount":this.registartionForm.value.glAccount,
+            "migoDetails":{...this.migoDetails}
           // }]
         }
         console.log(payload)
@@ -439,6 +443,9 @@ export class MigoComponent implements OnInit {
               this.dialog.successDialog(GlobalConstants.addSuccess);
               this.getData();
             }
+            const sapResponse = res?.result?.['return'];
+            this.concatMessage = sapResponse;
+            this.showMessageDialog = true;
           },
           error: (error) => {
             // console.log( error?.error?.message);
