@@ -115,7 +115,7 @@ export class BookingManagementComponent implements OnInit {
       const data = components[i];
       componentDetails.push({
         "confirmQty": data?.quantity,
-        "material": data?.material,
+        "material": this.registartionForm.value.materialId?.['material_code'],
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": "",
         "componentMaterial": data?.material,
@@ -275,7 +275,7 @@ export class BookingManagementComponent implements OnInit {
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId
+      materialId: this.registartionForm.value.materialId?.['material_id']
     }
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
@@ -291,7 +291,7 @@ export class BookingManagementComponent implements OnInit {
   getBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId,
+      materialId: this.registartionForm.value.materialId?.['material_id'],
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
