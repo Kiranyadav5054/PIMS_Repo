@@ -27,7 +27,7 @@
                     <ng-container *ngSwitchCase="'storageLocation'">
                         <!-- <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span> -->
                         <p-dropdown [options]="data.storageLocation" 
-                        optionLabel="lgort" optionValue="lgort"
+                        optionLabel="lgort" 
                         [(ngModel)]="data.selectedStorage"
                             appendTo="body" placeholder="select storage">
                             <ng-template let-item pTemplate="item">

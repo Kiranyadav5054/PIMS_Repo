@@ -44,6 +44,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
+          let component_storage_location = item['component_storage_location']?.['mstock'];
           if (item?.storageLocation) {
             const existingstorageDetails = {
               "charg": "",
@@ -52,12 +53,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             }
 
 
-            item['storageLocation'] = [existingstorageDetails, ...storageLocationData] 
+            item['storageLocation'] = [existingstorageDetails, ...component_storage_location] 
             item['selectedStorage'] = existingstorageDetails?.lgort;
           }
           else {
-            item['storageLocation'] = storageLocationData;
-            item['selectedStorage'] = storageLocationData?.[0]?.lgort;
+            item['storageLocation'] = [...component_storage_location];
+            item['selectedStorage'] = component_storage_location?.[0]?.lgort;
 
           }
         });
