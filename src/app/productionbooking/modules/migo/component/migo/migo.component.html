@@ -97,7 +97,7 @@
                     <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'from');getMigoCostCenter($event.value);getMigoQuantity()">
+                        optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'from');getMigoCostCenter($event.value)">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -116,7 +116,7 @@
                     <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" (onChange)="getStorageLocation('from')">
+                        optionValue="material_id" appendTo="body" (onChange)="getMigoQuantity();getStorageLocation('from')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
