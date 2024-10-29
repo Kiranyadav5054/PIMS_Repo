@@ -120,7 +120,7 @@ export class BookingManagementComponent implements OnInit {
       componentDetails.push({
         "material": this.registartionForm.value.materialId?.['material_code'],
         "storageLocation": this.registartionForm.value.storageLocation,
-        "productionLine": "",
+        "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
         "componentQty": data?.finalQuantity,
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
