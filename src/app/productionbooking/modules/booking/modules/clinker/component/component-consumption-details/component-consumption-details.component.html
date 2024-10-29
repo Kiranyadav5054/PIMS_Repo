@@ -28,7 +28,8 @@
                         <!-- <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span> -->
                         <p-dropdown [options]="data.storageLocation" 
                         optionLabel="lgort" optionValue="lgort"
-                            appendTo="body" placeholder="select strorage">
+                        [(ngModel)]="data.selectedStorage"
+                            appendTo="body" placeholder="select storage">
                             <ng-template let-item pTemplate="item">
                                 {{item.clabs}} - {{item.lgort}}
                             </ng-template>
