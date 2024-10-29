@@ -125,7 +125,7 @@ export class BookingManagementComponent implements OnInit {
         "componentQty": data?.finalQuantity,
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
-        "batch": data?.batch,
+        "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
         "runningHours": productionDetailsData?.[0]?.runHr,
       })
     }
