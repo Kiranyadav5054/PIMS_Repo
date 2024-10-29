@@ -48,9 +48,8 @@ export class MigoDetailsComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Posting Date', def: 'migo_posting_date' },
     { label: 'Plant', def: 'plant_code' },
-    { label: 'Cost Center', def: 'migo_cost_center' },
-    { label: 'Quantity', def: 'quantity' },//quantity,powerCategory,current,last
     { label: 'Power Category', def: 'powerCategory' },
+    { label: 'Quantity', def: 'quantity' },
     { label: 'UOM', def: 'uom' },
   ];
 
