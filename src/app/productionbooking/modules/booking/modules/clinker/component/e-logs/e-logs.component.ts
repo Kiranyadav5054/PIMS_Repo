@@ -34,7 +34,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let feederData = bookingDetails?.['eLog'];
         let factorData = bookingDetails?.['factor'];
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
-        let silo = bookingDetails['silo'];
+        let silo = bookingDetails?.['silo'];
+        const clinkerSilo = bookingDetails?.['siloClinker'];
 
         this.dataSource = feederData;
 
@@ -50,7 +51,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
 
         //!Send Calculated Data to Component Table
-        const materialCalculation = this.componentCalculation(feederData,factorData);
+        const materialCalculation = this.componentCalculation(feederData, factorData);
 
 
         this.communicationService.sendToComponentTable(materialCalculation);
@@ -59,7 +60,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
 
         //!Send to reconcilition
-        this.reconcilition(feederData, mb51, silo);
+        this.reconcilition(feederData, mb51, silo, clinkerSilo);
       });
   }
 
@@ -76,9 +77,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.sendProductionQuantity(finaProductionQuantity);
   }
 
-  reconcilition(feedingData, mb, silo) {
-    // const materialSumation = this.materialSum(feedingData);
-    // const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL : 0;
+  reconcilition(feedingData, mb, silo, clinkerSilo) {
+    const materialSumation = this.materialSum(feedingData);
+    const clinkerSummation = materialSumation?.CLINKER ? materialSumation?.CLINKER : 0;
     const mb51Data = mb?.['mb51'];
     const valuesOf261 = mb51Data?.findIndex(item => {
       item.bwart == '261';
@@ -91,10 +92,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const mb_261 = mb51Data?.[valuesOf261]?.['menge'] ? mb51Data?.[valuesOf261]?.['menge'] : 0;
     const mb_262 = mb51Data?.[valuesOf262]?.['menge'] ? mb51Data?.[valuesOf262]?.['menge'] : 0;
 
-    console.log("silo", silo, "mb_261", mb_261, "mb_262", mb_262);
+    console.log("clinkerSilo", clinkerSilo, "mb_261", mb_261, "mb_262", mb_262);
 
 
-    const reconcilation = (silo + mb_261) - mb_262;
+    const reconcilation = clinkerSummation + (clinkerSilo + mb_261) - mb_262;
 
     const recon = {
       reconcilation: reconcilation,
@@ -105,7 +106,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
 
 
-  componentCalculation(feedingData,factorData) {
+  componentCalculation(feedingData, factorData) {
     const distinctMaterialCodes = [...new Set(feedingData.map(material => material.materialCode))];
 
     console.log("DistinctMaterialCOde", distinctMaterialCodes);
