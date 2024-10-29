@@ -55,13 +55,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             }
 
 
-            item['storageLocation'] = [existingstorageDetails, ...component_storage_location] 
-            item['selectedStorage'] = existingstorageDetails?.lgort;
+            item['storageLocation'] = [existingstorageDetails, ...component_storage_location] ;            
+            item['selectedStorage'] = existingstorageDetails;
+            item['batch'] = existingstorageDetails?.charg;
           }
           else {
             item['storageLocation'] = [...component_storage_location];
-            item['selectedStorage'] = component_storage_location?.[0]?.lgort;
-
+            item['selectedStorage'] = component_storage_location?.[0];
+            item['batch'] = component_storage_location?.[0]?.charg;
           }
         });
         //!This Function bind the existing Storage Location in SAP Array();
@@ -87,6 +88,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.dataSource[0]['finalQuantity'] = final;
         this.communicationService.sendProductionQuantity(final);
       });
+  }
+
+  selectStorage(index,data)
+  {    
+    this.dataSource[index]['batch'] = data?.charg;
   }
 
   returnDataToBooking() {
