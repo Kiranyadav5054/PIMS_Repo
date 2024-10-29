@@ -103,7 +103,7 @@
                     <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" [(ngModel)]="selectedRole"
+                        appendTo="body" [(ngModel)]="selectedRole"
                         (onChange)="getBookingDetails()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
