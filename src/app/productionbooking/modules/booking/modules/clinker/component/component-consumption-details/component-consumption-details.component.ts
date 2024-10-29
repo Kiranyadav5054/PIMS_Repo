@@ -112,29 +112,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         });
 
-        const prodcutionFormula = "productionMap['RAWMEAL'] + productionMap['FINECOAL']";
-
-        const productionMap = this.dataSource.reduce((acc, material) => {
-          acc[material.material] = material.finalQuantity;
-          return acc;
-        }, {});
-
-        console.log("productionCalculation", productionMap);
-        const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
-
-        console.log("evaluateFormula", evaluateFormula);
-
-        console.log("EVAL", eval(evaluateFormula));
-
-
-        const finaProductionQuantity = eval(evaluateFormula);
-
-
-        console.log("finaProductionQuantity", finaProductionQuantity);
-
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
-
-
       });
   }
 
