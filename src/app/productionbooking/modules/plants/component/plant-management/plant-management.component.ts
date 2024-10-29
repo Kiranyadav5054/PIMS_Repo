@@ -6,6 +6,7 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
+import { PlantApiService } from '../../service/plant-api.service';
 
 @Component({
   selector: 'app-plant-management',
@@ -48,7 +49,7 @@ export class PlantManagementComponent implements OnInit {
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
-    private dialog: DialogService
+    private dialog: DialogService,public plantAPI:PlantApiService
   ) { }
 
 
@@ -141,19 +142,30 @@ export class PlantManagementComponent implements OnInit {
   }
 
   getData() {
-    try {
-      this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
+    // try {
+    //   this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
 
+    //     let resultData = res['result']['rows'];
+
+    //     this.dataSource = resultData;
+
+    //   }, err => {
+    //   });
+    // }
+    // catch (err) {
+
+    // }
+
+    this.plantAPI.getAllPlant().subscribe({
+      next: (res) => {
         let resultData = res['result']['rows'];
-
         this.dataSource = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
 
-      }, err => {
-      });
-    }
-    catch (err) {
-
-    }
   }
 
   prepareFormEdit(editRow) {

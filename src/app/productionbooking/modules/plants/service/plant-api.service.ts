@@ -3,16 +3,22 @@ import { HttpServiceService } from 'src/app/core/services/network-service/http-s
 import { AddPlant, AddPlantMapping, DeletePlant, DeletePlantMapping, UpdatePlant, UpdatePlantMapping } from '../model/plant.model';
 import { Observable } from 'rxjs';
 import { APIConstant } from 'src/app/core/constants/api.constants';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PlantApiService {
 
-  constructor(public http: HttpServiceService) { }
+  constructor(public http: HttpServiceService, public globalService:GlobalSharedService) { }
 
   getAllPlant<T>(): Observable<T> {
-    return this.http.getCall(APIConstant.getPlants);
+    let user = {
+      userId:this.globalService.getLoggedInUser()?.user_id
+    }
+    console.log("user",user);
+    
+    return this.http.getCallByParams(APIConstant.getPlants,user);
   }
 
   addPlant<T>(plant: AddPlant): Observable<T> {
