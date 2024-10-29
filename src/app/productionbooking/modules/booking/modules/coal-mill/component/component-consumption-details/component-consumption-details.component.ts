@@ -44,6 +44,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
+          let component_storage_location = item['component_storage_location']?.['mstock'];
           if (item?.storageLocation) {
             const existingstorageDetails = {
               "charg": "",
@@ -51,13 +52,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               "lgort": item.storageLocation
             }
 
-            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
-            item['selectedStorage'] = existingstorageDetails?.lgort;
+
+            item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
+            item['selectedStorage'] = existingstorageDetails;
+            item['batch'] = existingstorageDetails?.charg;
           }
           else {
-            item['storageLocation'] = storageLocationData;
-            item['selectedStorage'] = storageLocationData?.[0]?.lgort;
-
+            item['storageLocation'] = [...component_storage_location];
+            item['selectedStorage'] = component_storage_location?.[0];
+            item['batch'] = component_storage_location?.[0]?.charg;
           }
         });
         //!This Function bind the existing Storage Location in SAP Array();
@@ -110,6 +113,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //!Production Calculation for Coal Mill is on ELOGS;
 
       });
+  }
+
+  selectStorage(index, data) {
+    this.dataSource[index]['batch'] = data?.charg;
   }
 
   ngOnDestroy() {
