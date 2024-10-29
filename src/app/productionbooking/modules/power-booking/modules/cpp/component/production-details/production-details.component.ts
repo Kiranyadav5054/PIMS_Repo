@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
@@ -12,7 +12,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
 
   private destroy$ = new Subject<void>();
-
+  
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
@@ -24,9 +24,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        if(bookingDetails['emsDetails'].length>0){
-          this.calculatedProduction = bookingDetails['emsDetails'][0]['itemValue'];
-          this.runHr = moment.duration(bookingDetails['emsDetails'][1]['itemValue']).hours();
+        if(bookingDetails['productionDetails'].length>0){
+          this.calculatedProduction = bookingDetails['productionDetails'][0]['productionQuantity'];
+          this.runHr = moment.duration(bookingDetails['productionDetails'][0]['itemValue']).hours();
         }
       });
 

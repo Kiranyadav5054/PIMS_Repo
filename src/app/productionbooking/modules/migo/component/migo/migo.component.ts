@@ -40,6 +40,8 @@ export class MigoComponent implements OnInit {
   fromStorageLocationList:any;
   destStorageLocationList:any;
   migoQuantity:any;
+  migoDetails:any;
+  migoDetailsFlag:boolean=false;
   costCenterList:any;
   bookingDate = moment(new Date()).format('DD-MM-YY');
   docDate = moment(new Date()).format('DD-MM-YY');
@@ -179,6 +181,7 @@ export class MigoComponent implements OnInit {
         break;
     }
   }
+  
   get f() {
     return this.registartionForm.controls;
   }
@@ -317,15 +320,23 @@ export class MigoComponent implements OnInit {
 
   getMigoQuantity(){
     try {
+      this.migoDetailsFlag = true;
+      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
         let payload = {
-          "bookingDate": this.registartionForm.value.bookingDate,
+          "bookingDate": bookDate,
           "plantId": this.registartionForm.value.plantId,
           "sectionId":1
         }
     this.migoAPI.getMigoQuantity(payload).subscribe({
       next: (res) => {
-        let resultData = res['result'];
-        this.migoQuantity = resultData;
+        let resultData = res['result']['allRecord'];
+        this.migoQuantity = res['result']['totalCalculation']
+        let plant_code = res['result']['plant_code']
+        this.migoDetails = resultData;
+        this.migoDetails.map(item=>{
+          item['migo_posting_date'] = bookDate
+          item['plant_code']=plant_code;
+        })
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -444,7 +455,7 @@ export class MigoComponent implements OnInit {
       else {
         this.dialog.warningDialog(GlobalConstants.formFieldMissing)
       }
-
+      this.migoDetailsFlag =false;
     }
     catch (err) {
       console.log(GlobalConstants.functionError, err);

@@ -5,7 +5,6 @@ import { SolarRoutingModule } from './solar-routing.module';
 
 import { BookingManagementComponent } from './component/booking-management/booking-management.component';
 import { PowerConsumptionDetailsComponent } from './component/power-consumption-details/power-consumption-details.component';
-import { ComponentConsumptionDetailsComponent } from './component/component-consumption-details/component-consumption-details.component';
 import { ELogsComponent } from './component/e-logs/e-logs.component';
 import { ProductionDetailsComponent } from './component/production-details/production-details.component';
 import { PowerBookingSharedModule } from '../../shared-module/power-booking-shared.module';
@@ -18,7 +17,6 @@ import { PowerBookingSharedModule } from '../../shared-module/power-booking-shar
     BookingManagementComponent,
     PowerConsumptionDetailsComponent,
     ProductionDetailsComponent,
-    ComponentConsumptionDetailsComponent,
     ELogsComponent
   ],
   imports: [
