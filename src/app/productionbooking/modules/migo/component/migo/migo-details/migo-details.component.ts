@@ -49,7 +49,8 @@ export class MigoDetailsComponent implements OnInit {
     { label: 'Posting Date', def: 'migo_posting_date' },
     { label: 'Plant', def: 'plant_code' },
     { label: 'Cost Center', def: 'migo_cost_center' },
-    { label: 'Quantity', def: 'migo_entry_quantity' },//quantity,powerCategory,current,last
+    { label: 'Quantity', def: 'quantity' },//quantity,powerCategory,current,last
+    { label: 'Power Category', def: 'powerCategory' },
     { label: 'UOM', def: 'uom' },
   ];
 
@@ -68,7 +69,7 @@ export class MigoDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.uom = 'TO';
     console.log("migoDetails",this.migoDetails)
-    this.getData();
+    // this.getData();
     this.initForm();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
@@ -91,24 +92,24 @@ export class MigoDetailsComponent implements OnInit {
   
   // ----------------------------NetworkCall------------------------
 
-  getData() {
-    try {
-      this.migoAPI.getMigoQuantity(this.migoDetails).subscribe({
-        next: (res) => {
-          let resultData = res['result']['rows'];
-          this.dataSource = resultData;
-          this.dataSource.map(item=>{
-            item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
-          })
-        },
-        error: (error) => {
-          console.log(GlobalConstants.apiError, error);
-          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-        }
-      });
-    }
-    catch (err) {
-    }
-  }
+  // getData() {
+  //   try {
+  //     this.migoAPI.getMigoQuantity(this.migoDetails).subscribe({
+  //       next: (res) => {
+  //         let resultData = res['result']['rows'];
+  //         this.dataSource = resultData;
+  //         this.dataSource.map(item=>{
+  //           item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
+  //         })
+  //       },
+  //       error: (error) => {
+  //         console.log(GlobalConstants.apiError, error);
+  //         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+  //       }
+  //     });
+  //   }
+  //   catch (err) {
+  //   }
+  // }
 
 }

@@ -214,8 +214,7 @@
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
                         placeholder="Click to view" [filter]="true" filterBy="cost_center" filterFields ="cost_center"
                             filterPlaceholder="Search"
-                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'"
-                        onchange="getMigoDetails()">
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
                         <ng-template let-item pTemplate="item">
                             {{item.cost_center}}
                         </ng-template>

@@ -40,14 +40,12 @@ export class MigoComponent implements OnInit {
   fromStorageLocationList:any;
   destStorageLocationList:any;
   migoQuantity:any;
+  migoDetails:any;
   costCenterList:any;
   bookingDate = moment(new Date()).format('DD-MM-YY');
   docDate = moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
-  migoDetails:any={"bookingDate": this.bookingDate,
-    "plantId": '',
-    "sectionId":''}
   
   // ---------Table Content---------------
   displayedColumns = [
@@ -182,11 +180,7 @@ export class MigoComponent implements OnInit {
         break;
     }
   }
-  getMigoDetails(){
-    this.migoDetails={"bookingDate": this.bookingDate,
-    "plantId": '',
-    "sectionId":''}
-  }
+  
   get f() {
     return this.registartionForm.controls;
   }
@@ -325,15 +319,19 @@ export class MigoComponent implements OnInit {
 
   getMigoQuantity(){
     try {
+      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
         let payload = {
-          "bookingDate": this.registartionForm.value.bookingDate,
+          "bookingDate": bookDate,
           "plantId": this.registartionForm.value.plantId,
           "sectionId":1
         }
     this.migoAPI.getMigoQuantity(payload).subscribe({
       next: (res) => {
-        let resultData = res['result'];
-        this.migoQuantity = resultData;
+        let resultData = res['result']['allRecord'];
+        this.migoDetails = resultData;
+        this.migoDetails.map(item=>{
+          item['migo_posting_date'] = bookDate
+        })
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
