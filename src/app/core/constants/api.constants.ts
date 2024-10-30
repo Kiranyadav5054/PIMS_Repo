@@ -113,6 +113,7 @@ export class APIConstant {
 
 
   //Silo Level Elog
+  public static getAllSiloResource = 'api/v1/siloLevelElog/getAllSiloResource';
   public static getAllSiloLevelElog = 'api/v1/siloLevelElog/getAllSiloElog';
   public static addSiloLevelElog = 'api/v1/siloLevelElog/createSiloElog';
   public static updateSiloLevelElog = 'api/v1/siloLevelElog/updateSiloElog';
