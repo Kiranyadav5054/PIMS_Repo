@@ -16,6 +16,9 @@ export interface GetMigoQuantity{
 export interface GetMigoCostCenter{
     "plantId": number,
 }
+export interface GetSfgRawMaterial{
+    "fk_plant_id":number,
+}
 export interface AddMigo {
     "docDate":string,
     "pstngDate":string,

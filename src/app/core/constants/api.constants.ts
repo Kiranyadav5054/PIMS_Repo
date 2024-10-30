@@ -146,6 +146,7 @@ export class APIConstant {
   public static getStorageLocation = 'api/v1/sapMigo/getStorageLocation';
   public static getMigoQuantity = 'api/v1/sapMigo/getQuantity';
   public static getMigoCostCenter = 'api/v1/sapMigo/getCostCenter';
+  public static getSfgRawMaterial = 'api/v1/sapMigo/getSfgRawMaterial';
   
   public static getAllMigo = 'api/v1/sapMigo/getMigoDataSapResponse';
   public static addMigo201 = 'api/v1/sapMigo/sendMigoDataToSap/201';

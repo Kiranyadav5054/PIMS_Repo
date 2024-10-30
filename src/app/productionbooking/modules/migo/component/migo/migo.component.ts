@@ -259,12 +259,12 @@ export class MigoComponent implements OnInit {
   getMaterial(plantId,fromOrDestMaterial) {
     let payload = {
       "fk_plant_id": plantId,
-      "materialControl": 2
+      // "materialControl": 2
     }
 
-    this.materialAPI.getAllMaterialParams(payload).subscribe({
+    this.migoAPI.getSfgRawMaterial(payload).subscribe({
       next: (res) => {
-        let resultData = res['result']['rows'];
+        let resultData = res['result'];
         if(fromOrDestMaterial=='from'){
           this.fromMaterialMasterList = resultData;
         }else{
