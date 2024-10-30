@@ -53,7 +53,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             }
 
 
-            item['storageLocation'] = [existingstorageDetails, ...component_storage_location] ;            
+            item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
             item['selectedStorage'] = existingstorageDetails;
             item['batch'] = existingstorageDetails?.charg;
           }
@@ -110,7 +110,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         });
 
-        const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH'] + productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
+        const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] ? productionMap['CRUSHEDLIMESTONE'] :0 + productionMap['DRYFIRECLAY']?productionMap['DRYFIRECLAY'] :0 + productionMap['DRYSLAG']?productionMap['DRYSLAG']:0 + productionMap['DRYBLUEMETAL']?productionMap['DRYBLUEMETAL']:0 + productionMap['DRYWETFLYASH']?productionMap['DRYWETFLYASH']:0 + productionMap['DRYLIMESLUGE']?productionMap['DRYLIMESLUGE']:0 + productionMap['DRYGRANITEDUST']?productionMap['DRYGRANITEDUST']:0";
 
         const productionMap = this.dataSource.reduce((acc, material) => {
           acc[material.material] = material.finalQuantity;
@@ -136,8 +136,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
-  selectStorage(index,data)
-  {    
+  selectStorage(index, data) {
     this.dataSource[index]['batch'] = data?.charg;
   }
 
