@@ -15,6 +15,10 @@ export class SiloLevelElogApiService {
     return this.http.getCall(APIConstant.getAllSiloLevelElog);
   }
 
+  getAllResourceParams<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getAllSiloResource,payload);
+  }
+
   addSiloLevelElog<T>(payload: AddSiloLevelElog): Observable<T> {
     return this.http.postMethod(APIConstant.addSiloLevelElog, payload);
   }

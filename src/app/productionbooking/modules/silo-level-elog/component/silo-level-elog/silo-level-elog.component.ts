@@ -194,10 +194,11 @@ export class SiloLevelElogComponent implements OnInit {
       "plantId": this.registartionForm.value.plantId,
       "lineId": this.registartionForm.value.lineId,
       "sectionId": this.registartionForm.value.sectionId,
+      "resourceType":3
     }
-    this.resourceAPI.getAllResourceParams(payload).subscribe({
+    this.siloLevelElogAPI.getAllResourceParams(payload).subscribe({
       next: (res) => {
-        let resultData = res['result']['rows'];
+        let resultData = res['result'];
         this.resourceMasterList = resultData;
       },
       error: (error) => {
