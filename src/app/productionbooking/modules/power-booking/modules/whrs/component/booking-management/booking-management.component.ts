@@ -237,7 +237,8 @@ export class BookingManagementComponent implements OnInit {
         this.dialog.warningDialog(result?.message);
       }
       else {
-        this.uom = result['baseUom']
+        // this.uom = result['baseUom']
+        this.uom = result?.powerComponent?.[0]?.uom
         this.communicationService.sendbookingDetails(result);
       }
 
