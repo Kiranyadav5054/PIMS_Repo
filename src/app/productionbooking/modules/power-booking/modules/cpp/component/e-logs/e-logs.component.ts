@@ -25,6 +25,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  // formula : CrushedLim
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -41,59 +43,66 @@ export class ELogsComponent implements OnInit, OnDestroy {
           }
         })
         this.dataSource = bookingDetails['eLog'];
-
         this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
+
+        //!Send To Reconcilition
+        this.reconcilition();
+
+        //!Send To Component
+        this.sendToComponent();
+
       });
   }
 
-  returnDataToBooking(){
+  returnDataToBooking() {
     return this.dataSource;
   }
-  
-  getCalculation(data) {
 
-    console.log("Data", data);
-    if (data.materialCode == 'DRYLIMESTONERAW') 
-    {
-      const qty = data.quantity - data.moisture;
-      console.log("Qty", qty);
+  reconcilition() {
+    let data = this.dataSource.filter(item => {
+      return item.materialCode == "DRYLIMESTONERAW"
+    })?.[0];
+    console.log("reconcilition data", data);
 
-      this.communicationService.sendToReconcilitionQty(qty);
-      
-    }
-    else {
-      console.log("crushedLimeStoneQTY" , "crushedLimeStoneQTY");
-      
-      let crushedLimeStoneQTY = this.dataSource[0]['quantity'];
+    const qty = data.quantity * (1 - (data?.['moisture'] / 100));
+    console.log("Qty", qty);
 
-      let addadtiveData = this.dataSource.filter(item => {
-        if (item['resourceName'].includes('Addadtive')) {
-          return item;
-        }
-      })
+    this.communicationService.sendToReconcilitionQty(qty);
+  }
 
-      addadtiveData.map(item => {
-        item['quantity'] = item['quantity'] ? item['quantity'] : 0;
-      });
 
-      addadtiveData.sort((a, b) => b.quantity - a.quantity);
+  sendToComponent() {
 
-      // let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
-      //   return index === 0 ? curr.quantity : acc - (curr?.quantity ?? 0)
-      // }, 0)
 
-      let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
-        return acc + (curr?.quantity ?? 0)
-      }, 0)
+    console.log("crushedLimeStoneQTY", "crushedLimeStoneQTY");
 
-      const componentConsuptionDryLimeStone = crushedLimeStoneQTY - totalAddadtive;
+    const crushedLimeStone = this.dataSource.filter(item => {
+      return item.materialCode == 'CRUSHEDLIMESTONE';
+    })?.[0];
+    let crushedLimeStoneQTY = crushedLimeStone?.['quantity'];
 
-      console.log("componentConsuptionDryLimeStone", componentConsuptionDryLimeStone);
+    let addadtiveData = this.dataSource.filter(item => {
+      if (item['resourceName'].includes('Addadtive')) {
+        return item;
+      }
+    })
 
-      //send Final Calculation To Component
-      this.communicationService.sendToComponentTable(componentConsuptionDryLimeStone);
+    addadtiveData.map(item => {
+      item['quantity'] = item['quantity'] ? item['quantity'] : 0;
+    });
 
-    }
+    addadtiveData.sort((a, b) => b.quantity - a.quantity);
+
+    let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
+      return acc + (curr?.quantity ?? 0)
+    }, 0)
+
+    const componentConsuptionDryLimeStone = crushedLimeStoneQTY - totalAddadtive;
+
+    console.log("componentConsuptionDryLimeStone", componentConsuptionDryLimeStone);
+
+    //send Final Calculation To Component
+    this.communicationService.sendToComponentTable(componentConsuptionDryLimeStone);
 
   }
 

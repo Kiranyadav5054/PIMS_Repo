@@ -76,6 +76,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         if(getIndex!=-1){
           this.dataSource[getIndex]['quantity'] = powerQuantity;
           this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        }else{
+          this.dataSource[0]['quantity'] = powerQuantity;
+          this.dataSource[0]['finalQuantity'] = finalPower;
         }
 
         //!Calculate the Power  END
