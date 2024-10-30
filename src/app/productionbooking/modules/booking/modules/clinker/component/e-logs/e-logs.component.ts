@@ -81,21 +81,21 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const materialSumation = this.materialSum(feedingData);
     const clinkerSummation = materialSumation?.CLINKER ? materialSumation?.CLINKER : 0;
     const mb51Data = mb?.['mb51'];
-    const valuesOf261 = mb51Data?.findIndex(item => {
-      item.bwart == '261';
+    const valuesOf641 = mb51Data?.findIndex(item => {
+      item.bwart == '641';
     })
 
-    const valuesOf262 = mb51Data?.findIndex(item => {
-      item.bwart = '262';
+    const valuesOf601 = mb51Data?.findIndex(item => {
+      item.bwart = '601';
     })
 
-    const mb_261 = mb51Data?.[valuesOf261]?.['menge'] ? mb51Data?.[valuesOf261]?.['menge'] : 0;
-    const mb_262 = mb51Data?.[valuesOf262]?.['menge'] ? mb51Data?.[valuesOf262]?.['menge'] : 0;
+    const mb_641 = mb51Data?.[valuesOf641]?.['menge'] ? mb51Data?.[valuesOf641]?.['menge'] : 0;
+    const mb_601 = mb51Data?.[valuesOf601]?.['menge'] ? mb51Data?.[valuesOf601]?.['menge'] : 0;
 
-    console.log("clinkerSilo", clinkerSilo, "mb_261", mb_261, "mb_262", mb_262);
+    console.log("clinkerSilo", clinkerSilo, "mb_261", valuesOf641, "mb_262", mb_641);
 
 
-    const reconcilation = clinkerSummation + (clinkerSilo + mb_261) - mb_262;
+    const reconcilation = clinkerSummation + (clinkerSilo + mb_641 +  mb_601 );
 
     const recon = {
       reconcilation: reconcilation,
