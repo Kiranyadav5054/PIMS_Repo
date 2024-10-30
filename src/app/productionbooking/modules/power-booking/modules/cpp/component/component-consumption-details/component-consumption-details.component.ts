@@ -43,6 +43,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
+          let component_storage_location = item['component_storage_location']?.['mstock'];
           if (item?.storageLocation) {
             const existingstorageDetails = {
               "charg": "",
@@ -50,10 +51,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               "lgort": item.storageLocation
             }
 
-            item['storageLocation'] = [existingstorageDetails, ...storageLocationData]
+
+            item['storageLocation'] = [...component_storage_location];
+            item['selectedStorage'] = existingstorageDetails;
+            item['batch'] = existingstorageDetails?.charg;
           }
           else {
-            item['storageLocation'] = storageLocationData
+            item['storageLocation'] = [...component_storage_location];
+            item['selectedStorage'] = component_storage_location?.[0];
+            item['batch'] = component_storage_location?.[0]?.charg;
           }
         });
         //!This Function bind the existing Storage Location in SAP Array();
@@ -61,8 +67,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //!Add Data in Table
         this.dataSource = componentDatawithStorageLocation;
-        //!Add Data in Table
-        
+        //
         
         //!Calculate the Power 
         let powerComponent = bookingDetails?.['powerComponent'];
@@ -85,11 +90,23 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((componentConsuptionDryLimeStone: any) => {
-        this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
-        const final = componentConsuptionDryLimeStone * (1 - (this.dataSource[0]['moisture'] / 100))
-        this.dataSource[0]['finalQuantity'] = final;
-        this.communicationService.sendProductionQuantity(final);
+      .subscribe((feederData: any) => {
+        // this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
+        // const final = componentConsuptionDryLimeStone * (1 - (this.dataSource[0]['moisture'] / 100))
+        // this.dataSource[0]['finalQuantity'] = final;
+        // this.communicationService.sendProductionQuantity(final);
+        console.log("Feeder Data", feederData);
+        const feeder = feederData;
+        //! Add all the Material Quantity and Final quanity reveived from the Elog Component
+        this.dataSource.map(componentData => {
+          const material = componentData['material']
+          const feederValue = feederData[componentData?.material];
+          const moisture = componentData['moisture']
+          if (feederValue) {
+            componentData['quantity'] = feederValue;
+            componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+          }
+        });
       });
   }
 
@@ -106,4 +123,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
+  selectStorage(index, data) {
+    this.dataSource[index]['batch'] = data?.charg;
+  }
 }

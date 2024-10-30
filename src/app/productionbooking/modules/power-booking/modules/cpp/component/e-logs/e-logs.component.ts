@@ -43,17 +43,32 @@ export class ELogsComponent implements OnInit, OnDestroy {
           }
         })
         this.dataSource = bookingDetails['eLog'];
-        this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
+        // this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
 
         //!Send To Reconcilition
-        this.reconcilition();
+        // this.reconcilition();
 
         //!Send To Component
-        this.sendToComponent();
+        this.sendToComponent(data);
 
       });
   }
 
+  //
+  materialSum(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.materialCode]) {
+        acc[curr.materialCode] += curr.quantity;
+      }
+      else {
+        acc[curr.materialCode] = curr.quantity;
+      }
+      return acc;
+    }, {});
+ 
+    return materialFeederSumation;
+  }
+  //
   returnDataToBooking() {
     return this.dataSource;
   }
@@ -71,38 +86,11 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
 
 
-  sendToComponent() {
-
-
-    console.log("crushedLimeStoneQTY", "crushedLimeStoneQTY");
-
-    const crushedLimeStone = this.dataSource.filter(item => {
-      return item.materialCode == 'CRUSHEDLIMESTONE';
-    })?.[0];
-    let crushedLimeStoneQTY = crushedLimeStone?.['quantity'];
-
-    let addadtiveData = this.dataSource.filter(item => {
-      if (item['resourceName'].includes('Addadtive')) {
-        return item;
-      }
-    })
-
-    addadtiveData.map(item => {
-      item['quantity'] = item['quantity'] ? item['quantity'] : 0;
-    });
-
-    addadtiveData.sort((a, b) => b.quantity - a.quantity);
-
-    let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
-      return acc + (curr?.quantity ?? 0)
-    }, 0)
-
-    const componentConsuptionDryLimeStone = crushedLimeStoneQTY - totalAddadtive;
-
-    console.log("componentConsuptionDryLimeStone", componentConsuptionDryLimeStone);
-
+  sendToComponent(feederData) {
+    const calculatedFeederData = this.materialSum(feederData)
+    console.log('calculatedFeederData',calculatedFeederData);
     //send Final Calculation To Component
-    this.communicationService.sendToComponentTable(componentConsuptionDryLimeStone);
+    this.communicationService.sendToComponentTable(calculatedFeederData);
 
   }
 
