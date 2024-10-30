@@ -304,15 +304,24 @@ export class BookingManagementComponent implements OnInit {
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
       componentDetails.push({
-        "confirmQty": data?.quantity,
-        "material": data?.material,
+        "material": this.registartionForm.value.materialId?.['material_code'],
         "storageLocation": this.registartionForm.value.storageLocation,
-        "productionLine": "",
+        "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
         "componentQty": data?.finalQuantity,
-        "compStorageLocation": data?.storageLocation,
-        "batch": data?.batch,
-        "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+        "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
+        "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
+        "runningHours": productionDetailsData?.[0]?.runHr,
+        // "confirmQty": data?.quantity,
+        // "material": data?.material,
+        // "storageLocation": this.registartionForm.value.storageLocation,
+        // "productionLine": "",
+        // "componentMaterial": data?.material,
+        // "componentQty": data?.finalQuantity,
+        // "compStorageLocation": data?.storageLocation,
+        // "batch": data?.batch,
+        // "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
       })
     }
 
