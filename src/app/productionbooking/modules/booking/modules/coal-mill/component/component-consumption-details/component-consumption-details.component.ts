@@ -45,6 +45,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         componentDatawithStorageLocation.map(item => {
 
           let component_storage_location = item['component_storage_location']?.['mstock'];
+          // if (item?.storageLocation) {
+          //   const existingstorageDetails = {
+          //     "charg": "",
+          //     "clabs": "",
+          //     "lgort": item.storageLocation
+          //   }
+
+
+          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
+          //   item['selectedStorage'] = existingstorageDetails;
+          //   item['batch'] = existingstorageDetails?.charg;
+          // }
+          // else {
+          //   item['storageLocation'] = [...component_storage_location];
+          //   item['selectedStorage'] = component_storage_location?.[0];
+          //   item['batch'] = component_storage_location?.[0]?.charg;
+          // }
+
           if (item?.storageLocation) {
             const existingstorageDetails = {
               "charg": "",
