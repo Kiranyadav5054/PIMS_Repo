@@ -35,6 +35,10 @@ export class RoleManagementComponent implements OnInit {
 
   addFormVisible = false;
 
+  showAccess = false;
+
+  selectedRole:number;
+
   constructor(private fb: FormBuilder,
     // private httpService: HttpServiceService,
     private dialog: DialogService,
@@ -94,13 +98,24 @@ export class RoleManagementComponent implements OnInit {
     this.addFormVisible = this.addFormVisible == true ? false : true;
   }
 
-
-  // ----------------------------NetworkCall------------------------
-
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
   }
+
+  closeAccessDialog() {
+    this.showAccess = false;
+  }
+
+  openAccess(data){
+    this.showAccess = !this.showAccess
+    this.selectedRole = data.role_id;
+  }
+
+
+  // ----------------------------NetworkCall------------------------
+
+ 
 
   getRoles() {
     try {

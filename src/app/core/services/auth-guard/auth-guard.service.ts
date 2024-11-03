@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { GlobalSharedService } from '../globalShared.service';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
+import { NgxPermissionsService } from 'ngx-permissions';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuardService {
 
-  constructor(private authService: GlobalSharedService, private router: Router) {
+  constructor(private authService: GlobalSharedService, private router: Router, public permission: NgxPermissionsService) {
 
   }
 
@@ -16,9 +17,30 @@ export class AuthGuardService {
 
     if (this.authService.getLoggedInUser() && this.authService.getAccessToken()) {
       const user = this.authService.getLoggedInUser();
+      const user_role = user?.role;
 
-      if (!user) {
-        // If not logged in, redirect to login page
+
+
+      if (user && user_role) {
+        // If User Detaisl and Role Is available
+
+        // Check if user's role matches the required role for the route
+        const requiredAccess = route.data.access;
+
+        console.log("requiredAccess", requiredAccess);
+
+
+        this.permission.hasPermission(requiredAccess).then(hasPermission => {
+          if (hasPermission) {
+            return true;
+          } else {
+            this.router.navigate(['auth/access']);
+            return false;
+          }
+        });
+
+      }
+      else {
 
         this.authService.clearUser();
 
@@ -26,16 +48,9 @@ export class AuthGuardService {
         return false;
       }
 
-      // Check if user's role matches the required role for the route
-      // const requiredRole = route.data.role;
-      // const userRole = user['accesscontrol'];
-      // if (userRole !== requiredRole) {
-      //   // If roles don't match, redirect to unauthorized page or show an error message
-      //   this.router.navigate(['/session-loading']);
-      //   return false;
-      // }
 
-      return true;
+
+
     }
     else {
       this.authService.clearUser();

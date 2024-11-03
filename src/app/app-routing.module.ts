@@ -11,27 +11,124 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
             {
                 path: 'home', component: AppLayoutComponent,
                 children: [
-                    { path: 'dashboard', loadChildren: () => import('./productionbooking/modules/dashboard/dashboard.module').then(m => m.DashboardModule) , canActivate: [AuthGuardService]},
-                    { path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule),canActivate: [AuthGuardService] },
-                    { path: 'user', loadChildren: () => import('./productionbooking/modules/user/user.module').then(m => m.UserModule),canActivate: [AuthGuardService] },
-                    { path: 'location', loadChildren: () => import('./productionbooking/modules/location/location.module').then(m => m.LocationModule),canActivate: [AuthGuardService] },
-                    { path: 'plant', loadChildren: () => import('./productionbooking/modules/plants/plants.module').then(m => m.PlantsModule),canActivate: [AuthGuardService] },
-                    { path: 'line', loadChildren: () => import('./productionbooking/modules/line/line.module').then(m => m.LineModule),canActivate: [AuthGuardService] },
-                    { path: 'section', loadChildren: () => import('./productionbooking/modules/section/section.module').then(m => m.SectionModule),canActivate: [AuthGuardService] },
-                    { path: 'resource', loadChildren: () => import('./productionbooking/modules/resource/resource.module').then(m => m.ResourceModule),canActivate: [AuthGuardService] },
-                    { path: 'material', loadChildren: () => import('./productionbooking/modules/material/material.module').then(m => m.MaterialModule),canActivate: [AuthGuardService] },
-                    { path: 'material-mapping', loadChildren: () => import('./productionbooking/modules/material-mapping/material-mapping.module').then(m => m.MaterialMappingModule),canActivate: [AuthGuardService] },
-                    { path: 'bom', loadChildren: () => import('./productionbooking/modules/bom/bom.module').then(m => m.BomModule),canActivate: [AuthGuardService] },
-                    { path: 'factor', loadChildren: () => import('./productionbooking/modules/factor/factor.module').then(m => m.FactorModule),canActivate: [AuthGuardService] },
-                    { path: 'material-mix', loadChildren: () => import('./productionbooking/modules/material-mix/material-mix.module').then(m => m.MaterialMixModule),canActivate: [AuthGuardService] },
-                    { path: 'stoppage-tph', loadChildren: () => import('./productionbooking/modules/stoppage-tph/stoppage-tph.module').then(m => m.StoppageTphModule),canActivate: [AuthGuardService] },
-                    { path: 'silo-level-elog', loadChildren: () => import('./productionbooking/modules/silo-level-elog/silo-level-elog.module').then(m => m.SiloLevelElogModule),canActivate: [AuthGuardService] },
-                    { path: 'quality-elog', loadChildren: () => import('./productionbooking/modules/quality-elog/quality-elog.module').then(m => m.QualityElogModule),canActivate: [AuthGuardService] },
-                    { path: 'booking', loadChildren: () => import('./productionbooking/modules/booking/booking.module').then(m => m.BookingModule),canActivate: [AuthGuardService] },
-                    { path: 'material-weighing-elog', loadChildren: () => import('./productionbooking/modules/material-weighing-elog/material-weighing-elog.module').then(m => m.MaterialWeighingElogModule),canActivate: [AuthGuardService] },
-                    { path: 'power-booking', loadChildren: () => import('./productionbooking/modules/power-booking/power-booking.module').then(m => m.PowerBookingModule),canActivate: [AuthGuardService] },
-                    { path: 'migo', loadChildren: () => import('./productionbooking/modules/migo/migo.module').then(m => m.MigoModule),canActivate: [AuthGuardService] },
-                    
+                    {
+                        path: 'dashboard', loadChildren: () => import('./productionbooking/modules/dashboard/dashboard.module').then(m => m.DashboardModule),
+                        canActivate: [AuthGuardService], data: { access: 'DASHBOARD' }
+                    },
+                    {
+                        path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule), canActivate: [AuthGuardService],
+                        data: {
+                            access: 'ROLE_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'user', loadChildren: () => import('./productionbooking/modules/user/user.module').then(m => m.UserModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MANAGE_USER'
+                        }
+                    },
+                    {
+                        path: 'location', loadChildren: () => import('./productionbooking/modules/location/location.module').then(m => m.LocationModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'LOCATION_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'plant', loadChildren: () => import('./productionbooking/modules/plants/plants.module').then(m => m.PlantsModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'PLANT_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'line', loadChildren: () => import('./productionbooking/modules/line/line.module').then(m => m.LineModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'LINE_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'section', loadChildren: () => import('./productionbooking/modules/section/section.module').then(m => m.SectionModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'SECTION_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'resource', loadChildren: () => import('./productionbooking/modules/resource/resource.module').then(m => m.ResourceModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'RESOURCE_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'material', loadChildren: () => import('./productionbooking/modules/material/material.module').then(m => m.MaterialModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MATERIAL_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'material-mapping', loadChildren: () => import('./productionbooking/modules/material-mapping/material-mapping.module').then(m => m.MaterialMappingModule), canActivate: [AuthGuardService], data: {
+                            access: 'MATERIAL_MAPPING'
+                        }
+                    },
+                    {
+                        path: 'bom', loadChildren: () => import('./productionbooking/modules/bom/bom.module').then(m => m.BomModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'BOM_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'factor', loadChildren: () => import('./productionbooking/modules/factor/factor.module').then(m => m.FactorModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'DEVIATION_FACTOR_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'material-mix', loadChildren: () => import('./productionbooking/modules/material-mix/material-mix.module').then(m => m.MaterialMixModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MATERIAL_MIX_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'stoppage-tph', loadChildren: () => import('./productionbooking/modules/stoppage-tph/stoppage-tph.module').then(m => m.StoppageTphModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'STOPPAGE_TPH_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'silo-level-elog', loadChildren: () => import('./productionbooking/modules/silo-level-elog/silo-level-elog.module').then(m => m.SiloLevelElogModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'SILO_LEVEL_ELOG'
+                        }
+                    },
+                    {
+                        path: 'quality-elog', loadChildren: () => import('./productionbooking/modules/quality-elog/quality-elog.module').then(m => m.QualityElogModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'QUALITY_ELOG'
+                        }
+                    },
+                    {
+                        path: 'booking', loadChildren: () => import('./productionbooking/modules/booking/booking.module').then(m => m.BookingModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'BOOKING'
+                        }
+                    },
+                    {
+                        path: 'material-weighing-elog', loadChildren: () => import('./productionbooking/modules/material-weighing-elog/material-weighing-elog.module').then(m => m.MaterialWeighingElogModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MATERIAL_WEIGHING_ELOG'
+                        }
+                    },
+                    {
+                        path: 'power-booking', loadChildren: () => import('./productionbooking/modules/power-booking/power-booking.module').then(m => m.PowerBookingModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'POWER_BOOKING'
+                        }
+                    },
+                    {
+                        path: 'migo', loadChildren: () => import('./productionbooking/modules/migo/migo.module').then(m => m.MigoModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MIGO'
+                        }
+                    },
+
                 ]
             },
             { path: '**', redirectTo: '/notfound' },

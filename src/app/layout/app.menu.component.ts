@@ -9,6 +9,7 @@ import { HttpServiceService } from '../core/services/network-service/http-servic
 import { ProjectHandlingService } from '../core/services/project/project-handling.service';
 import { ConfirmationService } from 'primeng/api';
 import { Router } from '@angular/router';
+import { NgxPermissionsService } from 'ngx-permissions';
 
 
 @Component({
@@ -20,14 +21,17 @@ export class AppMenuComponent implements OnInit {
     model: any[] = [];
     currentMode = 2;
 
-    constructor(public layoutService: LayoutService) { }
+    permission:any;
 
-    ngOnInit() {
+    constructor(public layoutService: LayoutService,public permissionService:NgxPermissionsService) { }
+
+    async ngOnInit() {
+        
         this.model = [
             {
                 label: 'Menu',
                 items: [
-                    { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/home/dashboard'] }
+                    { label: 'Dashboard', visible: await this.permissionService.hasPermission('DASHBOARD'), icon: 'pi pi-fw pi-home', routerLink: ['/home/dashboard'] }
                 ]
             },
             {
@@ -38,11 +42,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'Production',
                         icon: 'pi pi-book',
                         items: [
-                            { label: 'Booking', icon: 'pi pi-discord', routerLink: ['/home/booking/manage/crusher'] },
-                            { label: 'Material Mapping', icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
-                            { label: 'Silo Level Elog', icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
-                            { label: 'Quality Elog', icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
-                            { label: 'Material Weighing Elog', icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
+                            { label: 'Booking',visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/booking/manage/crusher'] },
+                            { label: 'Material Mapping',visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
+                            { label: 'Silo Level Elog',visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
+                            { label: 'Quality Elog',visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
+                            { label: 'Material Weighing Elog',visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
                         ]
                     }
 
@@ -56,8 +60,8 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-power-off',
                         items:
                             [
-                                { label: 'Power Booking', icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
-                                { label: 'Migo', icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
+                                { label: 'Power Booking',visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
+                                { label: 'Migo',visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
                             ]
                     }
 
@@ -68,20 +72,20 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     {
                         label: 'Configuration',
-                        icon:'pi pi-cog',
+                        icon: 'pi pi-cog',
                         items: [
-                            { label: 'Role', icon: 'pi pi-fw pi-id-card', routerLink: ['/home/role/manage'] },
-                            { label: 'Manage User', icon: 'pi pi-users', routerLink: ['/home/user/manage'] },
-                            { label: 'Location Master', icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
-                            { label: 'Plants', icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
-                            { label: 'Line Master', icon: 'pi pi-discord', routerLink: ['/home/line/manage'] },
-                            { label: 'Section', icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
-                            { label: 'Resource', icon: 'pi pi-th-large', routerLink: ['/home/resource/manage-resource'] },
-                            { label: 'Material', icon: 'pi pi-th-large', routerLink: ['/home/material/manage-material'] },
-                            { label: 'Bom Master', icon: 'pi pi-discord', routerLink: ['/home/bom/manage'] },
-                            { label: 'Deviation & Factor Master', icon: 'pi pi-discord', routerLink: ['/home/factor/manage'] },
-                            { label: 'Material Mix', icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
-                            { label: 'Stoppage TPH', icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] }
+                            { label: 'Role',visible: await this.permissionService.hasPermission('ROLE_MANAGE'), icon: 'pi pi-fw pi-id-card', routerLink: ['/home/role/manage'] },
+                            { label: 'Manage User',visible: await this.permissionService.hasPermission('MANAGE_USER'), icon: 'pi pi-users', routerLink: ['/home/user/manage'] },
+                            { label: 'Location Master',visible: await this.permissionService.hasPermission('LOCATION_MANAGE'), icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
+                            { label: 'Plants',visible: await this.permissionService.hasPermission('PLANT_MANAGE'), icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
+                            { label: 'Line Master',visible: await this.permissionService.hasPermission('LINE_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/line/manage'] },
+                            { label: 'Section',visible: await this.permissionService.hasPermission('SECTION_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
+                            { label: 'Resource',visible: await this.permissionService.hasPermission('RESOURCE_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/resource/manage-resource'] },
+                            { label: 'Material',visible: await this.permissionService.hasPermission('MATERIAL_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/material/manage-material'] },
+                            { label: 'Bom Master',visible: await this.permissionService.hasPermission('BOM_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/bom/manage'] },
+                            { label: 'Deviation & Factor Master',visible: await this.permissionService.hasPermission('DEVIATION_FACTOR_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/factor/manage'] },
+                            { label: 'Material Mix',visible: await this.permissionService.hasPermission('MATERIAL_MIX_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
+                            { label: 'Stoppage TPH',visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] }
                         ]
                     },
 

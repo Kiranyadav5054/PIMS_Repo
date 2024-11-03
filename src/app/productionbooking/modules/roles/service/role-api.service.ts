@@ -17,6 +17,11 @@ export class RoleApiService {
     return this.http.getCall(APIConstant.getRole);
   }
 
+  getRoleAccess<GetRole>(params):Observable<GetRole>
+  {
+    return this.http.getCallByParams(APIConstant.getAccess,params);
+  }
+
   add<T>(role:AddRole):Observable<T>
   {
     return this.http.postMethod(APIConstant.addRole,role);
@@ -24,6 +29,10 @@ export class RoleApiService {
 
   update<T>(role:UpdateRole):Observable<T>{
     return this.http.putMethod(APIConstant.updateRole,role);
+  }
+
+  updateAccess<T>(access):Observable<T>{
+    return this.http.postMethod(APIConstant.manageAccess,access);
   }
 
   delete<T>(role:DeleteRole):Observable<T>{
