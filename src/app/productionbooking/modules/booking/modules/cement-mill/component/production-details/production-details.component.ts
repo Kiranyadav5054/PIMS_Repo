@@ -20,12 +20,22 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   constructor(private communicationService: CommunicationService) {
 
   }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
-        this.calculatedProduction = bookingDetails?.['productionDetails']?.[0]?.['itemValue'];
-        this.runHr = moment.duration(bookingDetails['productionDetails']?.[1]?.['itemValue']).hours();
-        
+      .subscribe((bookingDetail: any) => {
+
+        let productionDetail = bookingDetail['productionDetails'];
+
+        this.calculatedProduction = productionDetail[0]['itemValue'];
+
+        let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
+
+        this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
+
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -34,14 +44,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((workCenter: any) => {
-      this.workCenter = workCenter;
-    });
-  }
-
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
+      .subscribe((workCenter: any) => {
+        this.workCenter = workCenter;
+      });
   }
 
   returnDataToBooking() {

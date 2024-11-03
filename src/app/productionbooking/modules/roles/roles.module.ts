@@ -14,11 +14,13 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { RoleManagementComponent } from './component/role-management/role-management.component';
 import { TooltipModule } from 'primeng/tooltip';
 import { DialogModule } from 'primeng/dialog';
+import { AccessManagementComponent } from './component/access-management/access-management.component';
 
 
 @NgModule({
   declarations: [
-    RoleManagementComponent
+    RoleManagementComponent,
+    AccessManagementComponent
   ],
   imports: [
     CommonModule,
@@ -35,7 +37,8 @@ import { DialogModule } from 'primeng/dialog';
     CheckboxModule,
     ToastModule,
     TooltipModule,
-    DialogModule
+    DialogModule,
+    CheckboxModule
   ]
 })
 export class RolesModule { }

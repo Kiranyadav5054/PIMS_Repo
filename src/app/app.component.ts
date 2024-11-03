@@ -35,6 +35,7 @@ export class AppComponent implements OnInit {
         this.primengConfig.ripple = true;
 
         this.getUserDetails();
+        this.loadPermission();
 
         this.router.events.subscribe(event => {
             if (event instanceof NavigationEnd) {
@@ -69,7 +70,9 @@ export class AppComponent implements OnInit {
     }
 
     loadPermission() {
-        // let permissions = this.globalService.getLoggedInUserPermission();
-        // this.permissionsservice.loadPermissions(permissions);
+        console.log("Load Permission called");
+        
+        const access = this.globalService.getLoggedInUser()?.access;
+        this.permissionsservice.loadPermissions(access);        
     }
 }

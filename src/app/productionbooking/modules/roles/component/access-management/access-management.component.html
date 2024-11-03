@@ -1,0 +1,49 @@
+<div class="d-flex justify-content-between">
+    <div>
+
+    </div>
+    <div>
+        <button pButton pRipple type="button" label="Save" icon="pi pi-save" class="p-button-primary" (click)="save()">
+        </button>
+    </div>
+</div>
+
+<p-table #dt1 [value]="this.dataSource" dataKey="id" [resizableColumns]="true" [autoLayout]="true" [rowHover]="true"
+    styleClass="p-datatable-striped" responsiveLayout="scroll" [showCurrentPageReport]="true" class="mt-2">
+    <ng-template pTemplate="header">
+        <tr>
+            <th *ngFor="let header of displayedColumns">
+                <div class="flex align-items-center">
+                    {{header.label}}
+                    <p-checkbox class="ml-2" [(ngModel)]="allSelection" 
+                    (onChange)="selectAllCheckbox()"
+                    *ngIf="header.def == 'has_role_access'" binary="true" />
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-i="rowIndex">
+        <tr>
+            <td *ngFor="let columnData of displayedColumns">
+
+                <ng-container [ngSwitch]="columnData.def">
+
+                    <ng-container *ngSwitchCase="'no'">
+                        {{i+1}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'has_role_access'">
+                        <p-checkbox [(ngModel)]="data.has_role_access" binary="true" />
+                    </ng-container>
+
+                    <ng-container *ngSwitchDefault>
+                        {{data[columnData?.def]}}
+                    </ng-container>
+
+                </ng-container>
+
+            </td>
+        </tr>
+
+    </ng-template>
+</p-table>

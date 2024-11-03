@@ -118,12 +118,12 @@ export class BookingManagementComponent implements OnInit {
       componentDetails.push({
         "material": this.registartionForm.value.materialId?.['material_code'],
         "storageLocation": this.registartionForm.value.storageLocation,
-        "productionLine": "",
+        "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
         "componentQty": data?.finalQuantity,
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
-        "compStorageLocation": data?.storageLocation,
-        "batch": data?.batch,
+        "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
+        "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
         "runningHours": productionDetailsData?.[0]?.runHr,
       })
     }
@@ -299,6 +299,14 @@ export class BookingManagementComponent implements OnInit {
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
+
+    // let payload = {
+    //   plantId: 29,
+    //   materialId: 797, //PPC
+    //   sectionId: 5,
+    //   bookingDate: '2024-10-16',
+    //   postingDate: '2024-10-29',
+    // }
 
     this.getProductionVersion();
 

@@ -142,6 +142,10 @@
                             <i class="pi pi-pencil table-icon-css"  pTooltip="Edit" (click)="prepareFormEdit(data)"></i>
                             <i class="pi pi-trash table-icon-css table-icon-css-left-margin"
                             pTooltip="Delete" (click)="deleteConfirm(data)"></i>
+                            <i class="pi pi-check-square table-icon-css table-icon-css-left-margin" pTooltip="Access"
+                            (click)="openAccess(data)">
+
+                            </i>
                         </td>
                     </tr>
 
@@ -161,3 +165,8 @@
         </div>
     </div>
 </div>
+ 
+<p-dialog header="Manage Access" [style]="{ width: '70rem' }"
+[breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [modal]="true" [draggable]="false" [(visible)]="showAccess">
+<app-access-management [roleId]="selectedRole" (close)="closeAccessDialog()" *ngIf="showAccess"></app-access-management>
+</p-dialog>
