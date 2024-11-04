@@ -58,7 +58,7 @@ export class GlobalSharedService {
     setJwtToken(token) {
         if (token)
             sessionStorage.setItem(this.currentURL + "_JWTToken", "" + token);
-        this.cookie.put("token", token)
+        this.cookie.put("access_token", token)
 
     } //end of 'setJwtToken'
 
@@ -70,7 +70,7 @@ export class GlobalSharedService {
     } //end of 'setJwtToken'
 
     getJwtToken() {
-        return (this.cookie.get("token"));
+        return (this.cookie.get("access_token"));
     } //end of 'getJwtToken'
 
     getAccessToken() {
