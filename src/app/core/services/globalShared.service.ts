@@ -42,6 +42,22 @@ export class GlobalSharedService {
 
     } //end of 'getLoggedInUser'
 
+    getUserAccess() {
+
+        //!Worked with AD and JWT
+        // let userDetails = "user";        
+        try {
+            return this.cookie.hasKey('access')
+                ? JSON.parse(this.cookie.get('access'))
+                : null;
+        }
+        catch {
+            return null;
+        }
+
+
+    } //end of 'getLoggedInUser'
+
 
     storeUserDataCookie(userdata) {
         this.cookie.put("user", JSON.stringify(userdata))
@@ -54,6 +70,9 @@ export class GlobalSharedService {
         this.cookie.put("user", JSON.stringify(user))
     } //end of 'setLoggedInUser'
 
+    setUserAccess(access){
+        this.cookie.put("access", JSON.stringify(access));
+    }
 
     setJwtToken(token) {
         if (token)

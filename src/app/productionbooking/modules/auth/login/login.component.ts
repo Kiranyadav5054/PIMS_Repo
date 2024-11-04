@@ -62,7 +62,7 @@ export class LoginComponent implements OnInit {
         this.checkLoggedInUser();
         this.createForm();
 
-       
+
     }
 
     showClearCacheBox() {
@@ -130,7 +130,7 @@ export class LoginComponent implements OnInit {
 
     //! This Function will Validate Is SuperAdmin is registered into the System
     //! If Yes -> User can Login If No -> Super Admin has to be registered.
-   
+
     auth() {
         try {
             this.loginForm.markAllAsTouched();
@@ -148,7 +148,7 @@ export class LoginComponent implements OnInit {
 
                         this.logginDisable = false;
                         this.isLoading = false;
-                        
+
                         if (res['result']?.['email_id']) {
                             let User = res['result'];
 
@@ -156,9 +156,13 @@ export class LoginComponent implements OnInit {
                             this.globalService.setLoggedInUser(User);
                             this.globalService.setJwtToken(User['token']);
                             this.globalService.setJwtAcessToken(User['token']);
+
+                            const access = User?.access;
+                            this.globalService.setUserAccess(access ? access : []);
+                            this.loadPermissions(access);
                             this.navigate(Routes.dashboard);
                         }
-                        else{
+                        else {
                             this.dialog.warningDialog(res.result)
                         }
 
@@ -184,7 +188,7 @@ export class LoginComponent implements OnInit {
     redirectLogin(): void {
         this.userService.login_redirect().subscribe({
             next: (value) => {
-              
+
                 // Handle the response if needed
             },
             error: (err) => {
