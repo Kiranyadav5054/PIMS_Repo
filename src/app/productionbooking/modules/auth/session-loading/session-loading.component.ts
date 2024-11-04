@@ -20,14 +20,22 @@ export class SessionLoadingComponent implements OnInit{
   {
     const user = this.globalService.getLoggedInUser();
 
-    if(user?.role)
+    if(user)
     {
-      this.router.navigate([Routes.dashboard]);
+      if(user?.role)
+        {
+          this.router.navigate([Routes.dashboard]);
+        }
+        else
+        {
+          this.showMessageDialog = true;
+        }    
     }
     else
     {
-      this.showMessageDialog = true;
-    }    
+      this.handleClose();
+    }
+    
   }
 
   handleClose()

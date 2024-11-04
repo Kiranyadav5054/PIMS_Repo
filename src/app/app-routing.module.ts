@@ -13,7 +13,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                 children: [
                     {
                         path: 'dashboard', loadChildren: () => import('./productionbooking/modules/dashboard/dashboard.module').then(m => m.DashboardModule),
-                        canActivate: [AuthGuardService], data: { access: 'DASHBOARD' }
+                        canActivate: [AuthGuardService]
                     },
                     {
                         path: 'role', loadChildren: () => import('./productionbooking/modules/roles/roles.module').then(m => m.RolesModule), canActivate: [AuthGuardService],

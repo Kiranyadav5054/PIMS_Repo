@@ -30,10 +30,15 @@ export class GlobalSharedService {
 
         //!Worked with AD and JWT
         // let userDetails = "user";        
+        try {
+            return this.cookie.hasKey(this.USERDETAILS)
+                ? JSON.parse(this.cookie.get(this.USERDETAILS))
+                : null;
+        }
+        catch {
+            return null;
+        }
 
-        return this.cookie.hasKey(this.USERDETAILS)
-            ? JSON.parse(this.cookie.get(this.USERDETAILS))
-            : null;
 
     } //end of 'getLoggedInUser'
 
