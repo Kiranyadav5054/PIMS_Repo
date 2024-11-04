@@ -26,18 +26,19 @@ export class AuthGuardService {
 
         // Check if user's role matches the required role for the route
         const requiredAccess = route.data.access;
+        if (requiredAccess) {
+          this.permission.hasPermission(requiredAccess).then(hasPermission => {
+            if (hasPermission) {
+              return true;
+            } else {
+              this.router.navigate(['auth/access']);
+              return false;
+            }
+          });
+        }
 
-        console.log("requiredAccess", requiredAccess);
+        return true;
 
-
-        this.permission.hasPermission(requiredAccess).then(hasPermission => {
-          if (hasPermission) {
-            return true;
-          } else {
-            this.router.navigate(['auth/access']);
-            return false;
-          }
-        });
 
       }
       else {

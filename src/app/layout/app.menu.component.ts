@@ -31,7 +31,7 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Menu',
                 items: [
-                    { label: 'Dashboard', visible: await this.permissionService.hasPermission('DASHBOARD'), icon: 'pi pi-fw pi-home', routerLink: ['/home/dashboard'] }
+                    { label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/home/dashboard'] }
                 ]
             },
             {
