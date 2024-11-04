@@ -73,6 +73,8 @@ export class AppComponent implements OnInit {
         console.log("Load Permission called");
         
         const access = this.globalService.getLoggedInUser()?.access;
-        this.permissionsservice.loadPermissions(access);        
+        if(access){
+            this.permissionsservice.loadPermissions(access);        
+        }
     }
 }
