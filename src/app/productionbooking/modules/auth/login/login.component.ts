@@ -158,6 +158,7 @@ export class LoginComponent implements OnInit {
                             this.globalService.setJwtAcessToken(User['token']);
 
                             const access = User?.access;
+                            this.globalService.setUserAccess(access ? access : []);
                             this.loadPermissions(access);
                             this.navigate(Routes.dashboard);
                         }
