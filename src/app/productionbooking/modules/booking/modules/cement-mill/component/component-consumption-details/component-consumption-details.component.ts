@@ -119,30 +119,42 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           
         });
 
-        const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] ? productionMap['CRUSHEDLIMESTONE'] :0 + productionMap['DRYFIRECLAY']?productionMap['DRYFIRECLAY'] :0 + productionMap['DRYSLAG']?productionMap['DRYSLAG']:0 + productionMap['DRYBLUEMETAL']?productionMap['DRYBLUEMETAL']:0 + productionMap['DRYWETFLYASH']?productionMap['DRYWETFLYASH']:0 + productionMap['DRYLIMESLUGE']?productionMap['DRYLIMESLUGE']:0 + productionMap['DRYGRANITEDUST']?productionMap['DRYGRANITEDUST']:0";
-
-        const productionMap = this.dataSource.reduce((acc, material) => {
-          acc[material.material] = material.finalQuantity;
-          return acc;
-        }, {});
-
-        console.log("productionCalculation", productionMap);
-        const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
-
-        console.log("evaluateFormula", evaluateFormula);
-
-        console.log("EVAL", eval(evaluateFormula));
-
-
-        const finaProductionQuantity = eval(evaluateFormula);
-
-
-        console.log("finaProductionQuantity", finaProductionQuantity);
-
+       
+        const componentSum = this.materialSum(this.dataSource);
+        const finaProductionQuantity = this.sumObject(componentSum);
         this.communicationService.sendProductionQuantity(finaProductionQuantity);
 
 
       });
+  }
+
+  materialSum(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.quantity;
+      }
+      else {
+        acc[curr.material] = curr.quantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
+  }
+
+  sumObject(data) {
+
+    console.log("sumObject", data);
+    
+    let summation = 0;
+    Object?.keys(data)?.reduce((acc, curr) => {      
+      if(curr !== 'FINECOAL' && curr !== 'POWER-COMMON'){
+        summation += data[curr];
+      }
+      return 0;
+    }, 0);
+
+    return summation;
   }
 
   calculationClinker(feederData) {
