@@ -98,7 +98,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("Feeder Data", feederData);
         const feeder = feederData;
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
-        this.dataSource.map(componentData => {
+        this.dataSource?.map(componentData => {
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
           const moisture = componentData['moisture']

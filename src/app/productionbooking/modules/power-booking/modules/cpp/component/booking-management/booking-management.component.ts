@@ -210,7 +210,7 @@ export class BookingManagementComponent implements OnInit {
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId
+      materialId: this.registartionForm.value.materialId?.['material_id']
     }
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
@@ -226,7 +226,7 @@ export class BookingManagementComponent implements OnInit {
   async getBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId,
+      materialId: this.registartionForm.value.materialId?.['material_id'],
       sectionId: this.sectionCPP,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
@@ -256,7 +256,7 @@ export class BookingManagementComponent implements OnInit {
   async getPowerBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId,
+      materialId: this.registartionForm.value.materialId?.['material_id'],
       sectionId: this.sectionCPP,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
@@ -312,16 +312,7 @@ export class BookingManagementComponent implements OnInit {
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-        "runningHours": productionDetailsData?.[0]?.runHr,
-        // "confirmQty": data?.quantity,
-        // "material": data?.material,
-        // "storageLocation": this.registartionForm.value.storageLocation,
-        // "productionLine": "",
-        // "componentMaterial": data?.material,
-        // "componentQty": data?.finalQuantity,
-        // "compStorageLocation": data?.storageLocation,
-        // "batch": data?.batch,
-        // "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+        "runningHours": productionDetailsData?.[0]?.runHr
       })
     }
 
