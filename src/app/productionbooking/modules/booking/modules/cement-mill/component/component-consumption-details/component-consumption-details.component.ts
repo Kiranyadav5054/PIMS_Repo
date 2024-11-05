@@ -33,7 +33,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   constructor(private communicationService: CommunicationService) {
 
   }
-  
+
 
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -94,10 +94,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("Feeder Data", feederData);
         const feeder = feederData;
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
+
         this.dataSource.map(componentData => {
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
           const moisture = componentData['moisture']
+
+          if (material == 'CLINKER') {
+            this.calculationClinker(feederData);
+          }
+
           if (feederValue) {
             componentData['quantity'] = feederValue;
             componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
@@ -109,6 +115,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             componentData['quantity'] = mixCal
             componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
           }
+
+          
         });
 
         const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] ? productionMap['CRUSHEDLIMESTONE'] :0 + productionMap['DRYFIRECLAY']?productionMap['DRYFIRECLAY'] :0 + productionMap['DRYSLAG']?productionMap['DRYSLAG']:0 + productionMap['DRYBLUEMETAL']?productionMap['DRYBLUEMETAL']:0 + productionMap['DRYWETFLYASH']?productionMap['DRYWETFLYASH']:0 + productionMap['DRYLIMESLUGE']?productionMap['DRYLIMESLUGE']:0 + productionMap['DRYGRANITEDUST']?productionMap['DRYGRANITEDUST']:0";
@@ -137,6 +145,42 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
+  calculationClinker(feederData) {
+
+    if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
+
+    }
+    else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
+      const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+      this.updateQuantity('CLINKER', qty);
+    }
+    else {
+      if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
+        const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0;
+        this.updateQuantity('CLINKER', qty);
+      }
+
+      if (!this.isMaterialCodeAvailable('RAWMEAL')) {
+        const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+        this.updateQuantity('CLINKER', qty);
+      }
+    }
+
+
+  }
+
+  isMaterialCodeAvailable(value) {
+    return this.dataSource?.some(item => item.materialCode === value);
+  }
+
+  updateQuantity(materialCode, newQty) {
+    this.dataSource.forEach(item => {
+      if (item.materialCode === materialCode) {
+        item.qty = newQty;
+      }
+    });
+  }
+
   selectStorage(index, data) {
     this.dataSource[index]['batch'] = data?.charg;
   }
@@ -145,13 +189,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return this.dataSource;
   }
 
-
-
   onGlobalFilter(table: Table, event: Event) {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
-  ngOnDestroy(): void { 
+  ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
