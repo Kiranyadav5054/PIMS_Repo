@@ -202,7 +202,7 @@ export class BookingManagementComponent implements OnInit {
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId
+      materialId:this.registartionForm.value.materialId?.['material_id']
     }
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
@@ -218,7 +218,7 @@ export class BookingManagementComponent implements OnInit {
   getBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId,
+      materialId: this.registartionForm.value.materialId?.['material_id'],
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.sectionSolar,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
