@@ -290,10 +290,11 @@ export class BookingManagementComponent implements OnInit {
   }
 
 
-  getBookingDetails() {
+  getBookingDetails(data) {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
+      workCenter: data?.work_ctr,
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
@@ -308,10 +309,9 @@ export class BookingManagementComponent implements OnInit {
     //   postingDate: '2024-10-29',
     // }
 
-    this.getProductionVersion();
+    
 
-
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    this.httpService.getCallByParams(APIConstant.bookingCement, payload).subscribe(res => {
 
       let result = res['result'];
 
