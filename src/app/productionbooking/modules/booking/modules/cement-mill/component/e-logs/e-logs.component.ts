@@ -35,6 +35,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];
+        let mb51 = bookingDetails?.['mb51']?.['mb51'];
+        const cementSilo = bookingDetails?.['siloCement'];
+
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
             item['isDisabled'] = false;
@@ -51,19 +54,49 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.communicationService.sendToComponentTable(materialCalculation);
 
         //!Send to reconcilition
-        this.reconcilition(feederData, silo);
+        this.reconcilition(feederData, mb51, silo, cementSilo);
 
       });
   }
 
-  reconcilition(feedingData , silo) {    
-    const materialSumation:any = this.materialSum(feedingData);
+  reconcilition(feedingData, mb, silo, cementSilo) {
+    const materialSumation = this.materialSum(feedingData);
+
+    console.log("materialSumation" , materialSumation);
     
-    const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL + silo : 0;
+
+    const arrayAfterRemoveSilo = this.removeSilofromMaterial(materialSumation, cementSilo ?? 0);
+    
+    console.log("arrayAfterRemoveSilo" , arrayAfterRemoveSilo);
+    
+    
+    const totalSummation = this.sumObject(arrayAfterRemoveSilo);
+
+    console.log("totalSummation" , totalSummation);
+
+
+    const mb51Data = mb?.['mb51'];
+    const valuesOf261 = mb51Data?.findIndex(item => {
+      item.bwart == '261';
+    })
+
+    const valuesOf262 = mb51Data?.findIndex(item => {
+      item.bwart = '262';
+    })
+
+    const mb_261 = mb51Data?.[valuesOf261]?.['menge'] ? mb51Data?.[valuesOf261]?.['menge'] : 0;
+    const mb_262 = mb51Data?.[valuesOf262]?.['menge'] ? mb51Data?.[valuesOf262]?.['menge'] : 0;
+
+    console.log("cementSilo", cementSilo, "mb_261", mb_261, "mb_262", mb_262);
+
+    // Material wise Silo Difference + MB51 API for 261(+) and 262 (-) for that Material
+
+
+    const reconcilation = totalSummation + (mb_261 ?? 0 + mb_262 ?? 0);
 
     const recon = {
-      reconcilation:value,
-      silo:silo
+      reconcilation: reconcilation,
+      silo: silo
     }
     this.communicationService.sendToReconcilitionQty(recon);
   }
@@ -116,6 +149,26 @@ export class ELogsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
+  sumObject(data) {
+
+    let summation = 0;
+    Object?.keys(data)?.reduce((acc, curr) => {
+      summation += data[curr];
+      return 0;
+    }, 0);
+
+    return summation;
+  }
+
+  removeSilofromMaterial(obj, silo) {
+    const result = {};
+    for (const key in obj) {
+      if (obj.hasOwnProperty(key)) {
+        result[key] = obj[key] - silo;
+      }
+    }
+    return result;
+  }
 
   ngOnDestroy() {
     this.destroy$.next();
