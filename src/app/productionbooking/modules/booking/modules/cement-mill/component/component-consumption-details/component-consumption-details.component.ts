@@ -35,7 +35,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
@@ -89,20 +89,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((feederData: any) => {
+      .subscribe(async(feederData: any) => {
 
         console.log("Feeder Data", feederData);
         const feeder = feederData;
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
-        this.dataSource.map(componentData => {
+        this.dataSource.map(async componentData => {
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
           const moisture = componentData['moisture']
-
-          if (material == 'CLINKER') {
-            this.calculationClinker(feederData);
-          }
 
           if (feederValue) {
             componentData['quantity'] = feederValue;
@@ -116,10 +112,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
           }
 
-          
+          if (material == 'CLINKER') {
+            await this.calculationClinker(feederData);
+            componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
+          }
+
+
         });
 
-       
+
         const componentSum = this.materialSum(this.dataSource);
         const finaProductionQuantity = this.sumObject(componentSum);
         this.communicationService.sendProductionQuantity(finaProductionQuantity);
@@ -145,10 +146,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   sumObject(data) {
 
     console.log("sumObject", data);
-    
+
     let summation = 0;
-    Object?.keys(data)?.reduce((acc, curr) => {      
-      if(curr !== 'FINECOAL' && curr !== 'POWER-COMMON'){
+    Object?.keys(data)?.reduce((acc, curr) => {
+      if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
         summation += data[curr];
       }
       return 0;
@@ -157,24 +158,31 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return summation;
   }
 
-  calculationClinker(feederData) {
+  async calculationClinker(feederData) {
+
+    console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')" ,this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
+    
 
     if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
 
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-      const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-      this.updateQuantity('CLINKER', qty);
+      const qty = (feederData?.CLINKER ?? 0) + (feederData?.CRUSHEDLIMESTONE ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+      console.log("qty" ,qty);
+      console.log("qty feederData"   ,feederData , "feederData?.CRUSHEDLIMESTONE" , feederData?.CRUSHEDLIMESTONE ?? 0);
+      
+      await this.updateQuantity('CLINKER', qty);
     }
     else {
       if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
+
         const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0;
-        this.updateQuantity('CLINKER', qty);
+        await this.updateQuantity('CLINKER', qty);
       }
 
       if (!this.isMaterialCodeAvailable('RAWMEAL')) {
         const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-        this.updateQuantity('CLINKER', qty);
+        await this.updateQuantity('CLINKER', qty);
       }
     }
 
@@ -182,13 +190,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   isMaterialCodeAvailable(value) {
-    return this.dataSource?.some(item => item.materialCode === value);
+    return this.dataSource?.some(item => item.material === value);
   }
 
-  updateQuantity(materialCode, newQty) {
+  async updateQuantity(materialCode, newQty) {
     this.dataSource.forEach(item => {
-      if (item.materialCode === materialCode) {
-        item.qty = newQty;
+
+      if (item.material === materialCode) {        
+        item.quantity = newQty;
       }
     });
   }
