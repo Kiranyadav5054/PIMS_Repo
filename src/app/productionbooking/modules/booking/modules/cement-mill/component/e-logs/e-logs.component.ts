@@ -108,7 +108,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     console.log("DistinctMaterialCOde", distinctMaterialCodes);
 
     const formulas: any = {
-      'CRUSHEDLIMESTONE': "(materialFeederCalculation['CRUSHEDLIMESTONE']) - (materialFeederCalculation['DRYFIRECLAY']) - (materialFeederCalculation['DRYLIMESLUGE'])", // Example: double the quantity
+      // 'CRUSHEDLIMESTONE': "(materialFeederCalculation['CRUSHEDLIMESTONE']) - (materialFeederCalculation['DRYFIRECLAY']) - (materialFeederCalculation['DRYLIMESLUGE'])", // Example: double the quantity
     };
 
     const materialFeederCalculation = this.materialSum(feedingData);
