@@ -49,7 +49,7 @@ export class SiloLevelElogComponent implements OnInit {
     { label: 'Silo Name', def: 'resource_name' },
     { label: 'Date', def: 'elog_date' },
     { label: 'Quantity', def: 'quantity' },
-    { label: 'Uom', def: 'uom' },
+    { label: 'UOM', def: 'uom' },
     { label: 'Action', def: 'action' }
   ];
 
