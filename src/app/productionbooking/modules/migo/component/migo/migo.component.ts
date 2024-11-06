@@ -14,6 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-migo',
@@ -43,8 +44,8 @@ export class MigoComponent implements OnInit {
   migoDetails:any;
   migoDetailsFlag:boolean=false;
   costCenterList:any;
-  bookingDate = moment(new Date()).format('DD-MM-YY');
-  docDate = moment(new Date()).format('DD-MM-YY');
+  bookingDate:Date = new Date(); //= moment(new Date()).format('DD-MM-YY');
+  docDate: Date = new Date();//= moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
   sectionId:any=1;
@@ -67,7 +68,7 @@ export class MigoComponent implements OnInit {
     { label: 'Item Text', def: 'migo_item_text' },
     { label: 'GR Rcpt', def: 'migo_gr_receipt' },
     { label: 'GL Account', def: 'migo_gl_account' },
-    { label: 'SAP Response', def: 'response' },
+    // { label: 'SAP Response', def: 'response' },
     // { label: 'Action', def: 'action' }
   ];
 
@@ -99,8 +100,9 @@ export class MigoComponent implements OnInit {
     // this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
 
     this.getMaster();
-    this.getData();
     this.initForm();
+    // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
+    this.getData();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -108,6 +110,7 @@ export class MigoComponent implements OnInit {
   }
 
   initForm() {
+    this.bookingDate.setDate(this.bookingDate.getDate() - 1);
     this.registartionForm = this.fb.group({
       bookingDate: ['', [
         Validators.required,
@@ -161,6 +164,8 @@ export class MigoComponent implements OnInit {
         Validators.required
       ]],
     });
+    this.updateValidation(['uom']);
+    this.registartionForm.get('uom').disable();
   }
 
   updateValidation(controls){
@@ -335,9 +340,14 @@ export class MigoComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['allRecord'];
         this.migoQuantity = res['result']['totalCalculation']
+        if(this.migoQuantity>0){
+          this.updateValidation(['entryQnt']);
+          this.registartionForm.get('entryQnt').disable();
+        }
         let plant_code = res['result']['plant_code']
 
         this.migoDetails = resultData;
+        this.uom = resultData?.[0]['uom']
         this.migoDetails.map(item=>{
           item['migo_posting_date'] = bookDate
           item['plant_code']=plant_code;
@@ -358,7 +368,11 @@ export class MigoComponent implements OnInit {
 
   getData() {
     try {
-      this.migoAPI.getAllMigo({}).subscribe({
+      // if(!postingDate){
+        let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
+        // let postingDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+      // }
+      this.migoAPI.getAllMigo({postingDate:postingDate}).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;
@@ -366,6 +380,7 @@ export class MigoComponent implements OnInit {
             item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
             item.document_date = moment(new Date(item.document_date)).format('DD-MM-YYYY')
           })
+          this.dataSource.filter(item=>item.migo_posting_date == this.bookingDate)
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -442,10 +457,11 @@ export class MigoComponent implements OnInit {
               this.dialog.warningDialog(res.result.message);
             }
             else {
-              this.registartionForm.reset();
-              this.initForm();
+              // this.registartionForm.reset();
+              // this.ngOnInit();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-              this.getData();
+              // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
+              // this.getData();
             }
             const sapResponse = res?.result?.['return'];
             this.concatMessage = sapResponse;
