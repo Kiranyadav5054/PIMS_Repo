@@ -88,7 +88,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.dataSource[0]['finalQuantity'] = final;
         this.communicationService.sendProductionQuantity(final);
 
-        // this.createBatchWiseSplitComponent(this.dataSource);
+        this.createBatchWiseSplitComponent(this.dataSource);
       });
   }
 

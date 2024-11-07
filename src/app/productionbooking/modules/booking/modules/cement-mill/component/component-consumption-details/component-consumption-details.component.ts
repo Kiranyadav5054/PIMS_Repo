@@ -46,23 +46,23 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         componentDatawithStorageLocation.map(item => {
 
           let component_storage_location = item['component_storage_location']?.['mstock'];
-          if (item?.storageLocation) {
-            const existingstorageDetails = {
-              "charg": "",
-              "clabs": "",
-              "lgort": item.storageLocation
-            }
+          // if (item?.storageLocation) {
+          //   const existingstorageDetails = {
+          //     "charg": "",
+          //     "clabs": "",
+          //     "lgort": item.storageLocation
+          //   }
 
 
-            item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
-            item['selectedStorage'] = existingstorageDetails;
-            item['batch'] = existingstorageDetails?.charg;
-          }
-          else {
+          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
+          //   item['selectedStorage'] = existingstorageDetails;
+          //   item['batch'] = existingstorageDetails?.charg;
+          // }
+          // else {
             item['storageLocation'] = [...component_storage_location];
             item['selectedStorage'] = component_storage_location?.[0];
             item['batch'] = component_storage_location?.[0]?.charg;
-          }
+          // }
         });
         //!This Function bind the existing Storage Location in SAP Array();
 
@@ -124,6 +124,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentSum = this.materialSum(this.dataSource);
         const finaProductionQuantity = this.sumObject(componentSum);
         this.communicationService.sendProductionQuantity(finaProductionQuantity);
+
+        this.createBatchWiseSplitComponent(this.dataSource);
 
 
       });
@@ -217,6 +219,60 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  createBatchWiseSplitComponent(componentData) {
+    // let remainingQty = data.qty;
+    let newStock = [];
+
+    for (let i = 0; i < componentData.length; i++) {
+      let stockBatchArray = componentData?.[i]?.component_storage_location?.mstock;
+      let finalQuantity = componentData?.[i]?.finalQuantity;
+      let material = componentData?.[i]?.material;
+
+      let batchSumation = 0
+
+      let haveBatch = this.hasBatchWithValue(stockBatchArray);
+      if (haveBatch) {
+        for (let j = 0; j < stockBatchArray.length; j++) {
+
+          if (stockBatchArray?.[j]?.charg) {
+            const batchQuantity = stockBatchArray?.[j].clabs;
+            if (batchQuantity > finalQuantity) {
+              let newItem = { ...componentData[i] };
+              const last = finalQuantity - batchSumation;
+
+              newItem.quantity = last;
+              newItem.selectedStorage = stockBatchArray[j];
+              newItem.batch = stockBatchArray?.[j]?.charg;
+              newItem.finalQuantity = last;
+              newStock.push(newItem);
+              break;
+            }
+            else {
+              let newItem = { ...componentData[i] };
+              newItem.quantity = batchQuantity;
+              newItem.selectedStorage = stockBatchArray[j];
+              newItem.batch = stockBatchArray?.[j]?.charg;
+              newItem.finalQuantity = batchQuantity;
+              newStock.push(newItem);
+              batchSumation += batchQuantity;
+            }
+          }
+        }
+      }
+      else {
+        let newItem = { ...componentData[i] };
+        newStock.push(newItem);
+      }
+    }
+
+    this.dataSource = newStock;
+    console.log("New Stock---------------", newStock);
+  }
+
+  hasBatchWithValue(dataArray) {    
+    return dataArray.some(stockItem => stockItem.charg.trim() !== "");
   }
 
 }
