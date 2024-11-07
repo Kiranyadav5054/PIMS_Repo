@@ -100,6 +100,7 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+    // this.getBookingDetails();
   }
 
   getSAPDataFromChild() {
@@ -303,6 +304,14 @@ export class BookingManagementComponent implements OnInit {
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
+
+    // let payload = {
+    //   plantId: 29,
+    //   materialId: 51,
+    //   sectionId: 1,
+    //   bookingDate:"2024-10-16",
+    //   postingDate: '2024-11-06',
+    // }
 
     this.getProductionVersion();
 
