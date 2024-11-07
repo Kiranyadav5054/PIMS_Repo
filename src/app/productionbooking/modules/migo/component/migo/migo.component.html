@@ -117,7 +117,7 @@
                     <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['material_code']" [filterFields] ="['material_code']"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" (onChange)="getMigoQuantity();getStorageLocation('from')">
+                        optionValue="material_id" appendTo="body" (onChange)="moveTypeQtyCall()">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -215,7 +215,8 @@
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
                         placeholder="Click to view" [filter]="true" [filterBy]="['cost_center']" [filterFields] ="['cost_center']"
                             filterPlaceholder="Search"
-                        optionValue="fk_section_id" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'"
+                        (onChange)="getMigoQuantity();">
                         <ng-template let-item pTemplate="item">
                             {{item.cost_center}}
                         </ng-template>

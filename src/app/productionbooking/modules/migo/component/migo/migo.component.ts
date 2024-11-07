@@ -48,7 +48,7 @@ export class MigoComponent implements OnInit {
   docDate: Date = new Date();//= moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
-  sectionId:any=1;
+  cost_center:any;
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
@@ -170,6 +170,7 @@ export class MigoComponent implements OnInit {
 
   updateValidation(controls){
     controls.map(control=>{
+      this.registartionForm.get(control).reset();//controls['costCenter'].reset()
       this.registartionForm.get(control).clearValidators();//201,501
       this.registartionForm.get(control).updateValueAndValidity();
     })
@@ -182,7 +183,8 @@ export class MigoComponent implements OnInit {
       case '201':
         this.updateValidation(['dPlantId','dMaterialId','dStorageLocation']);break;
       case '501':
-        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);break;
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);
+        break;
       case '309':
         this.updateValidation(['costCenter','glAccount']);
         this.registartionForm.get('glAccount').disable();
@@ -290,8 +292,8 @@ export class MigoComponent implements OnInit {
     this.migoAPI.getMigoCostCenter(payload).subscribe({
       next: (res) => {
         let resultData = res['result'];
-        this.costCenterList = resultData?resultData:[{formula_id:'1',cost_center:'1302178300'},{formula_id:'2',cost_center:'1302178311'}];
-        this.sectionId = resultData?.[0]?.fk_section_id;
+        this.costCenterList = resultData?resultData:[{cost_center:'1302178300'},{cost_center:'1302178311'}];
+        this.cost_center = resultData?.[0]?.cost_center;
           console.log('this.materialMasterList',this.fromMaterialMasterList)
       },
       error: (error) => {
@@ -326,7 +328,12 @@ export class MigoComponent implements OnInit {
     console.log(e)
   }
   }
-
+  moveTypeQtyCall(){
+    this.getStorageLocation('from')
+    if(this.registartionForm.value.moveType!='201'){
+      this.getMigoQuantity();
+    }
+  }
   getMigoQuantity(){
     try {
       this.migoDetailsFlag = true;
@@ -334,7 +341,9 @@ export class MigoComponent implements OnInit {
         let payload = {
           "bookingDate": bookDate,
           "plantId": this.registartionForm.value.plantId,
-          "sectionId":this.sectionId
+          "cost_center":this.registartionForm.value.moveType=='201'?this.registartionForm.value.costCenter:null,
+          "moveType":this.registartionForm.value.moveType,
+          "materialId":this.registartionForm.value.materialId,
         }
     this.migoAPI.getMigoQuantity(payload).subscribe({
       next: (res) => {
@@ -347,7 +356,7 @@ export class MigoComponent implements OnInit {
         let plant_code = res['result']['plant_code']
 
         this.migoDetails = resultData;
-        this.uom = resultData?.[0]['uom']
+        this.uom = resultData?.[0]?.['uom']
         this.migoDetails.map(item=>{
           item['migo_posting_date'] = bookDate
           item['plant_code']=plant_code;
@@ -400,7 +409,7 @@ export class MigoComponent implements OnInit {
   //   this.registartionForm.setValue({
   //     "bookingDate":'',
   //     "plantId": editRow.fk_plant_id,
-  //     "sectionId": editRow.fk_section_id,
+  //     "cost_center": editRow.fk_section_id,
   //     "resourceId": editRow.fk_resource_id,
   //     "materialId": editRow.fk_material_id,
   //     "uom": editRow.uom,
@@ -446,7 +455,7 @@ export class MigoComponent implements OnInit {
             "costcenter":this.registartionForm.value.costCenter,
             "glAccount":this.registartionForm.value.glAccount,
             "migoDetails":this.migoDetails,
-            "fk_section_id":this.sectionId
+            // "fk_section_id":this.sectionId
           // }]
         }
         console.log(payload)

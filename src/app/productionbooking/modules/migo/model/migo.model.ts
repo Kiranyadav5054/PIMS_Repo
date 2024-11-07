@@ -11,7 +11,8 @@ export interface GetStorageLocation{
 export interface GetMigoQuantity{
     "bookingDate": string,
     "plantId": number,
-    "sectionId":number
+    // "sectionId":number,
+    "cost_center":number,
 }
 export interface GetMigoCostCenter{
     "plantId": number,
