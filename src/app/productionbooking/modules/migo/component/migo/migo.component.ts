@@ -168,10 +168,23 @@ export class MigoComponent implements OnInit {
     this.registartionForm.get('uom').disable();
   }
   resetForm(){
+    let bookingDateTemp:Date = this.bookingDate;
+    let docDateTemp = this.docDate;
+    let moveTypeTemp = this.registartionForm.value.moveType;
+    let plantIdTemp = this.registartionForm.value.plantId;
+    let dPlantIdTemp = this.registartionForm.value.dPlantId;
     this.registartionForm.reset();
     this.bookingDate = new Date();
-    this.docDate=new Date(Date.now());
-    this.bookingDate.setDate(this.docDate.getDate() - 1);
+    this.docDate = new Date();
+    // this.docDate=new Date(Date.now());
+    // this.bookingDate.setDate(this.docDate.getDate() - 1);
+    this.bookingDate.setDate(bookingDateTemp.getDate())
+    this.docDate.setDate(docDateTemp.getDate())
+    this.registartionForm.controls['moveType'].setValue(moveTypeTemp)
+    this.registartionForm.controls['plantId'].setValue(plantIdTemp)
+    this.registartionForm.controls['dPlantId'].setValue(dPlantIdTemp)
+    this.hideShowField(moveTypeTemp)
+    this.getData();
   }
 
   updateValidation(controls){
@@ -321,10 +334,13 @@ export class MigoComponent implements OnInit {
     this.migoAPI.getStorageLocation(payload).subscribe({
       next: (res) => {
         let resultData = res['result'];
-        if(fromOrDestination=='from')
-        this.fromStorageLocationList = resultData;
+        if(fromOrDestination=='from'){
+          this.fromStorageLocationList = resultData;
+          this.registartionForm.controls['storageLocation'].setValue(resultData?.[0]?.lgort)
+        }
         else{
           this.destStorageLocationList = resultData;
+          this.registartionForm.controls['dStorageLocation'].setValue(resultData?.[0]?.lgort)
         }
       },
       error: (error) => {
