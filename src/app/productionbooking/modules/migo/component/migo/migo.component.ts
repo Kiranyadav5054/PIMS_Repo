@@ -167,6 +167,12 @@ export class MigoComponent implements OnInit {
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();
   }
+  resetForm(){
+    this.registartionForm.reset();
+    this.bookingDate = new Date();
+    this.docDate=new Date(Date.now());
+    this.bookingDate.setDate(this.docDate.getDate() - 1);
+  }
 
   updateValidation(controls){
     controls.map(control=>{
@@ -469,9 +475,11 @@ export class MigoComponent implements OnInit {
               this.dialog.warningDialog(res.result.message);
             }
             else {
-              // this.registartionForm.reset();
               // this.ngOnInit();
+              // this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.resetForm();
+              // this.initForm();
               // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
               // this.getData();
             }
