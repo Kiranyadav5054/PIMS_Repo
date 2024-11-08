@@ -208,7 +208,6 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
-    // this.getBookingDetails();
 
   }
 
