@@ -376,6 +376,7 @@ export class MigoComponent implements OnInit {
         this.migoQuantity = res['result']['totalCalculation']
         if(this.migoQuantity>0){
           this.updateValidation(['entryQnt']);
+          this.migoQuantity = res['result']['totalCalculation']
           this.registartionForm.get('entryQnt').disable();
         }
         let plant_code = res['result']['plant_code']
