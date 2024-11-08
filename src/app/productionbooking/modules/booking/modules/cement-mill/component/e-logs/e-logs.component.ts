@@ -62,17 +62,17 @@ export class ELogsComponent implements OnInit, OnDestroy {
   reconcilition(feedingData, mb, silo, cementSilo) {
     const materialSumation = this.materialSum(feedingData);
 
-    console.log("materialSumation" , materialSumation);
+    console.log("materialSumation Reconsilation" , materialSumation);
     
 
     const arrayAfterRemoveSilo = this.removeSilofromMaterial(materialSumation, cementSilo ?? 0);
     
-    console.log("arrayAfterRemoveSilo" , arrayAfterRemoveSilo);
+    console.log("arrayAfterRemoveSilo Reconsilation" , arrayAfterRemoveSilo);
     
     
     const totalSummation = this.sumObject(arrayAfterRemoveSilo);
 
-    console.log("totalSummation" , totalSummation);
+    console.log("totalSummation Reconsilation" , totalSummation);
 
 
     const mb51Data = mb?.['mb51'];
@@ -87,12 +87,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const mb_261 = mb51Data?.[valuesOf261]?.['menge'] ? mb51Data?.[valuesOf261]?.['menge'] : 0;
     const mb_262 = mb51Data?.[valuesOf262]?.['menge'] ? mb51Data?.[valuesOf262]?.['menge'] : 0;
 
-    console.log("cementSilo", cementSilo, "mb_261", mb_261, "mb_262", mb_262);
+    console.log("mb_261", mb_261, "mb_262", mb_262);
 
     // Material wise Silo Difference + MB51 API for 261(+) and 262 (-) for that Material
 
 
-    const reconcilation = totalSummation + (mb_261 ?? 0 + mb_262 ?? 0);
+    const reconcilation = cementSilo + (mb_261 ?? 0 - mb_262 ?? 0);
 
     const recon = {
       reconcilation: reconcilation,
