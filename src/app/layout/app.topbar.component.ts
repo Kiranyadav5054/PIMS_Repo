@@ -33,7 +33,7 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
 
     this.items = [
-      { label: 'Setting', icon: 'pi pi-sliders-h' },
+      // { label: 'Setting', icon: 'pi pi-sliders-h' },
       {
         label: 'Logout', icon: 'pi pi-sign-out', command: () => {
           this.signOut();
