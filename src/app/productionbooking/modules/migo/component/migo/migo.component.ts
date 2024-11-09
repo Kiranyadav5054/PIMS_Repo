@@ -377,13 +377,9 @@ export class MigoComponent implements OnInit {
         }
     this.migoAPI.getMigoQuantity(payload).subscribe({
       next: (res) => {
+        this.updateValidation(['entryQnt']);
         let resultData = res['result']['allRecord'];
         this.migoQuantity = res['result']['totalCalculation']
-        if(this.migoQuantity>0){
-          this.updateValidation(['entryQnt']);
-          this.migoQuantity = res['result']['totalCalculation']
-          // this.registartionForm.get('entryQnt').disable();
-        }
         let plant_code = res['result']['plant_code']
 
         this.migoDetails = resultData;
@@ -477,14 +473,14 @@ export class MigoComponent implements OnInit {
             "plant": this.registartionForm.value.plantId,
             "stgeLoc":this.registartionForm.value.storageLocation,
             "moveType":this.registartionForm.value.moveType,
-            "entryQnt": this.registartionForm.value.entryQnt,
+            "entryQnt": this.registartionForm.value.entryQnt?this.registartionForm.value.entryQnt:this.migoQuantity,
             "itemText":this.registartionForm.value.itemText,
             "grRcpt":this.registartionForm.value.grRcpt,
             "moveMat":this.registartionForm.value.dMaterialId?this.registartionForm.value.dMaterialId:0,
             "movePlant":this.registartionForm.value.dPlantId?this.registartionForm.value.dPlantId:0,
             "moveStloc":this.registartionForm.value.dStorageLocation,
             "costcenter":this.registartionForm.value.costCenter,
-            "glAccount":this.registartionForm.value.glAccount,
+            "glAccount":this.registartionForm.value.glAccount?this.registartionForm.value.glAccount:'',
             "migoDetails":this.migoDetails,
             // "fk_section_id":this.sectionId
           // }]
