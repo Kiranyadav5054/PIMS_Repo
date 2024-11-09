@@ -20,12 +20,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     { label: 'UOM', def: 'baseUom' },
     { label: 'Qty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Qty', def: 'finalQuantity' }
+    { label: 'Final Qty', def: 'finalQuantity' },
+    { label: 'Proportion', def: 'proportion' },
+    { label: 'Qty to be consume', def: 'tobeConsumed' }
   ];
 
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+
+  advanceBookedQty: any;
 
   private destroy$ = new Subject<void>();
 
@@ -41,28 +45,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
+        this.advanceBookedQty = bookingDetails?.advanceBookedQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
           let component_storage_location = item['component_storage_location']?.['mstock'];
-          // if (item?.storageLocation) {
-          //   const existingstorageDetails = {
-          //     "charg": "",
-          //     "clabs": "",
-          //     "lgort": item.storageLocation
-          //   }
 
-
-          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
-          //   item['selectedStorage'] = existingstorageDetails;
-          //   item['batch'] = existingstorageDetails?.charg;
-          // }
-          // else {
-            item['storageLocation'] = [...component_storage_location];
-            item['selectedStorage'] = component_storage_location?.[0];
-            item['batch'] = component_storage_location?.[0]?.charg;
-          // }
+          item['storageLocation'] = [...component_storage_location];
+          item['selectedStorage'] = component_storage_location?.[0];
+          item['batch'] = component_storage_location?.[0]?.charg;
         });
         //!This Function bind the existing Storage Location in SAP Array();
 
@@ -89,13 +81,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe(async(feederData: any) => {
+      .subscribe(async (feederData: any) => {
 
         console.log("Feeder Data", feederData);
         const feeder = feederData;
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
-        this.dataSource.map(async componentData => {
+        await this.dataSource.map(async componentData => {
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
           const moisture = componentData['moisture']
@@ -115,6 +107,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           if (material == 'CLINKER') {
             await this.calculationClinker(feederData);
             componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
+            console.log("componentData['finalQuantity']" , componentData['finalQuantity']);
+            
           }
 
 
@@ -122,7 +116,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
         const componentSum = this.materialSum(this.dataSource);
-        const finaProductionQuantity = this.sumObject(componentSum);
+        const finaProductionQuantity = await this.sumObject(componentSum);
+
+        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+        //Calculate Proportion
+        await this.dataSource.map(item => {
+          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(2);
+          item['tobeConsumed'] = (item['proportion'] * quantityToBeBooked).toFixed(2);
+        });
+
+
         this.communicationService.sendProductionQuantity(finaProductionQuantity);
 
         this.createBatchWiseSplitComponent(this.dataSource);
@@ -162,17 +165,17 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   async calculationClinker(feederData) {
 
-    console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')" ,this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
-    
+    console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
+
 
     if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
 
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
       const qty = (feederData?.CLINKER ?? 0) + (feederData?.CRUSHEDLIMESTONE ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
-      console.log("qty" ,qty);
-      console.log("qty feederData"   ,feederData , "feederData?.CRUSHEDLIMESTONE" , feederData?.CRUSHEDLIMESTONE ?? 0);
-      
+      console.log("qty", qty);
+      console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", feederData?.CRUSHEDLIMESTONE ?? 0);
+
       await this.updateQuantity('CLINKER', qty);
     }
     else {
@@ -198,7 +201,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async updateQuantity(materialCode, newQty) {
     this.dataSource.forEach(item => {
 
-      if (item.material === materialCode) {        
+      if (item.material === materialCode) {
         item.quantity = newQty;
       }
     });
@@ -234,6 +237,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
+        
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
@@ -271,7 +275,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     console.log("New Stock---------------", newStock);
   }
 
-  hasBatchWithValue(dataArray) {    
+  hasBatchWithValue(dataArray) {
     return dataArray.some(stockItem => stockItem.charg.trim() !== "");
   }
 
