@@ -479,7 +479,7 @@ export class MigoComponent implements OnInit {
             "moveMat":this.registartionForm.value.dMaterialId?this.registartionForm.value.dMaterialId:0,
             "movePlant":this.registartionForm.value.dPlantId?this.registartionForm.value.dPlantId:0,
             "moveStloc":this.registartionForm.value.dStorageLocation,
-            "costcenter":this.registartionForm.value.costCenter,
+            "costcenter":this.registartionForm.value.costCenter?this.registartionForm.value.costCenter:'',
             "glAccount":this.registartionForm.value.glAccount?this.registartionForm.value.glAccount:'',
             "migoDetails":this.migoDetails,
             // "fk_section_id":this.sectionId
