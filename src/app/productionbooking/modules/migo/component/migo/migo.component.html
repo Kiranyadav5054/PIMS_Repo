@@ -234,7 +234,7 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="entryQnt">Quantity</label><span class="text-red"> *</span>
                     <input pInputText id="entryQnt" placeholder="Quantity" maxlength="25" formControlName="entryQnt"
-                        type="text" [(ngModel)]="migoQuantity" [disabled]="true"/>
+                        type="number" [(ngModel)]="migoQuantity" [disabled]="true"/>
                     <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('entryQnt').hasError('required') && registartionForm.get('entryQnt').touched">
@@ -304,7 +304,7 @@
         </form>
     </div>
 </div>
-<app-migo-details *ngIf="migoDetailsFlag" [migoDetails]="migoDetails"></app-migo-details>
+<app-migo-details *ngIf="migoDetailsFlag" [migoDetails]="migoDetails" (newItemEvent)="addItem($event)"></app-migo-details>
 <div class="col-12 pt-0">
     <div class="card">
 
