@@ -18,13 +18,14 @@
 
     <div #topbarmenu class="layout-topbar-menu"
         [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-        <button class="p-link layout-topbar-button">
+        <button class="p-link layout-topbar-button" style="margin-right:20px">
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
         </button>
-        <button class="p-link layout-topbar-button" (click)="menu.toggle($event)">
-            <i class="pi pi-user"></i>
-            <span>Profile</span>
+        <button class="p-link layout-topbar-button" style="margin-right:20px" (click)="menu.toggle($event)">
+            Welcome {{userName}}
+            <i class="pi pi-user" style="margin-left:5px"></i>
+            <span>Profile</span> 
         </button>
         <p-menu #menu [popup]="true" [model]="items"></p-menu>
         <!-- <button class="p-link layout-topbar-button" [routerLink]="'/documentation'">

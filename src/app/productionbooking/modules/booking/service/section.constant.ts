@@ -3,7 +3,8 @@ export enum SectionConstant {
     RAWMILL = 2,
     COALMILL = 3,
     CLINKER = 4,
-    CEMENTMILL = 5
+    CEMENTMILL = 5,
+    CEMENT_BLACKFLUSHING = 6
 }
 
 

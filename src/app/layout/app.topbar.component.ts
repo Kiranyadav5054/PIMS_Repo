@@ -10,16 +10,23 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-topbar',
   templateUrl: './app.topbar.component.html',
+  styles: [
+    `.layout-topbar-menu{
+      
+    }`
+  ]
 
 })
 export class AppTopBarComponent implements OnInit, OnDestroy {
   items!: MenuItem[];
+  userInfo: any;
 
   @ViewChild('menubutton') menuButton!: ElementRef;
 
   @ViewChild('topbarmenubutton') topbarMenuButton!: ElementRef;
 
   @ViewChild('topbarmenu') menu!: ElementRef;
+  userName: any;
 
 
   constructor(public layoutService: LayoutService,public router:Router,
@@ -35,6 +42,9 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
         }
       }
     ];
+    this.userInfo = this.globalService.getLoggedInUser();
+    this.userName = this.userInfo.first_name;
+    //console.log('userInfo in top barr',this.userInfo);
   }
   ngOnDestroy(): void {
   }
