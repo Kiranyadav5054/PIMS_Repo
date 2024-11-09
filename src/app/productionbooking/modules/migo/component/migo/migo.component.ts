@@ -166,6 +166,7 @@ export class MigoComponent implements OnInit {
     });
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();
+    this.registartionForm.get('entryQnt').disable();
   }
   resetForm(){
     let bookingDateTemp:Date = this.bookingDate;
@@ -359,6 +360,10 @@ export class MigoComponent implements OnInit {
       this.getMigoQuantity();
     }
   }
+  addItem(migoDetailsEvent){
+    this.migoQuantity=migoDetailsEvent.reduce((total, obj) => parseFloat(obj.quantity) + parseFloat(total),0.0)
+    this.migoQuantity = Number.parseFloat(this.migoQuantity).toFixed(2);
+  }
   getMigoQuantity(){
     try {
       this.migoDetailsFlag = true;
@@ -377,7 +382,7 @@ export class MigoComponent implements OnInit {
         if(this.migoQuantity>0){
           this.updateValidation(['entryQnt']);
           this.migoQuantity = res['result']['totalCalculation']
-          this.registartionForm.get('entryQnt').disable();
+          // this.registartionForm.get('entryQnt').disable();
         }
         let plant_code = res['result']['plant_code']
 

@@ -1,19 +1,6 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { DialogService } from 'src/app/core/services/dialog/dialog.service';
-import { MigoApiService } from '../../../service/migo-api.service';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Table } from 'primeng/table';
-import { GlobalConstants } from 'src/app/core/constants/global.constants';
-import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
-import { PlantApiService } from '../../../../plants/service/plant-api.service';
-import { LineApiService } from '../../../../line/service/line-api.service';
-import { SectionApiService } from '../../../../section/service/section-api.service';
-import { ResourceApiService } from '../../../../resource/service/resource-api.service';
-// import { MaterialApiService } from '../../../migo/service/migo-api.service';
-import { CommunicationService } from '../../../service/communication.service';
-import * as moment from 'moment';
-import { MaterialApiService } from '../../../../material/service/material-api.service';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-migo-details',
@@ -21,27 +8,11 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
   styleUrl: './migo-details.component.scss'
 })
 export class MigoDetailsComponent implements OnInit {
-  editableId: any;
-  isLoading = false;
-  buttonDisable = false;
   filterColumn: any;
-  uom:string='TO';  
-  sectionMasterList: any;
-  plantMasterList: any;
-  lineMasterList: any;
-  fromMaterialMasterList: any;
-  destMaterialMasterList: any;
-  moveTypeList:any;
-  resourceMasterList: any;
-  fromStorageLocationList:any;
-  destStorageLocationList:any;
-  migoQuantity:any;
-  costCenterList:any;
-  bookingDate = moment(new Date()).format('DD-MM-YY');
-  docDate = moment(new Date()).format('DD-MM-YY');
-  maxDate = new Date();
-  mtypeId:any;
+  migoDetailsQty:any=[];
   @Input() migoDetails:any;
+  // @Input() migoQuantity:any;
+  dfsgdjfshkdgf:any;
   
   // ---------Table Content---------------
   displayedColumns = [
@@ -56,28 +27,23 @@ export class MigoDetailsComponent implements OnInit {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  @Output() newItemEvent = new EventEmitter<any>();
 
   constructor(private fb: FormBuilder,
-    private dialog: DialogService,
-    private migoAPI: MigoApiService,
+    // private dialog: DialogService,
+    // private migoAPI: MigoApiService,
   ) {
-    console.log(this.moveTypeList)
-
+    this.dfsgdjfshkdgf = this.migoDetails;
+    console.log("migoDetails c  ",this.dfsgdjfshkdgf)
   }
 
   ngOnInit(): void {
-    this.uom = 'TO';
-    console.log("migoDetails",this.migoDetails)
-    // this.getData();
-    this.initForm();
-    this.filterColumn = this.displayedColumns.map(item => {
+    console.log('---',this.migoDetails)
+    this.filterColumn = this.displayedColumns.map((item,i) => {
+      this.migoDetailsQty.push('');
       return item.def
     });
   }
-
-  initForm() {
-  }
-
 
   clear(table: Table) {
     table.clear();
@@ -88,27 +54,17 @@ export class MigoDetailsComponent implements OnInit {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
-  
-  // ----------------------------NetworkCall------------------------
+  updateCalculatedQty(migoDetailsQty,i){
+    this.migoDetails[i]['quantity']=migoDetailsQty
+    // this.migoDetailsQty[i]=migoDetailsQty;
+    // this.dfsgdjfshkdgf = this.migoDetails;
+    // console.log("migoDetails up  ",this.dfsgdjfshkdgf)
+    // let migoDetailsQtysend = [migoDetailsQty,i]
+    // this.migoQuantity=this.migoDetails.reduce((total, obj) => obj.quantity + total,0)
+    console.log('this.migoDetails1',this.migoDetails)
+    this.newItemEvent.emit(this.migoDetails );
+  }
 
-  // getData() {
-  //   try {
-  //     this.migoAPI.getMigoQuantity(this.migoDetails).subscribe({
-  //       next: (res) => {
-  //         let resultData = res['result']['rows'];
-  //         this.dataSource = resultData;
-  //         this.dataSource.map(item=>{
-  //           item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
-  //         })
-  //       },
-  //       error: (error) => {
-  //         console.log(GlobalConstants.apiError, error);
-  //         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-  //       }
-  //     });
-  //   }
-  //   catch (err) {
-  //   }
-  // }
+  
 
 }

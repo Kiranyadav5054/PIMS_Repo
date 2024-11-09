@@ -43,7 +43,7 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
     this.notifications = [
       { label: 'No 1', icon: 'pi pi-sliders-h' },
       {
-        label: 'No 2', icon: 'pi pi-sign-out'
+        label: 'No 2', icon: 'pi pi-sliders-h'
         // command: () => {
           // this.signOut();
         // }
