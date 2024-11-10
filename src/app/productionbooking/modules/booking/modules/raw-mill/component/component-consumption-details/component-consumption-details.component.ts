@@ -92,6 +92,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("Feeder Data", feederData);
         const feeder = feederData;
+
+        //Split Date Batch Wise;
+
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         await this.dataSource.map(componentData => {
           const material = componentData['material']
@@ -99,42 +102,48 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           const moisture = componentData['moisture']
           if (feederValue) {
             componentData['quantity'] = feederValue;
-            componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            componentData['finalQuantity'] = feederValue;
           }
 
           // For Mega Mix Calculation
           if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
             const mixCal = feederData['MEGAMIX'] ? feederData['MEGAMIX'] / 2 : 0;
             componentData['quantity'] = mixCal
-            componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
+            // componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
+            componentData['finalQuantity'] = mixCal;
           }
         });
 
-        const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] ? productionMap['CRUSHEDLIMESTONE'] :0 + productionMap['DRYFIRECLAY']?productionMap['DRYFIRECLAY'] :0 + productionMap['DRYSLAG']?productionMap['DRYSLAG']:0 + productionMap['DRYBLUEMETAL']?productionMap['DRYBLUEMETAL']:0 + productionMap['DRYWETFLYASH']?productionMap['DRYWETFLYASH']:0 + productionMap['DRYLIMESLUGE']?productionMap['DRYLIMESLUGE']:0 + productionMap['DRYGRANITEDUST']?productionMap['DRYGRANITEDUST']:0";
-
-        const productionMap = this.dataSource.reduce((acc, material) => {
-          acc[material.material] = material.finalQuantity;
-          return acc;
-        }, {});
-
-        console.log("productionCalculation", productionMap);
-        const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
-
-        console.log("evaluateFormula", evaluateFormula);
-
-        console.log("EVAL", eval(evaluateFormula));
-
-
-        const finaProductionQuantity = eval(evaluateFormula);
-
-
-        console.log("finaProductionQuantity", finaProductionQuantity);
-
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
-
-        await this.createBatchWiseSplitComponent(this.dataSource);
-
+        this.sendToProduction();
       });
+
+  }
+
+  async sendToProduction() {
+    await this.createBatchWiseSplitComponent(this.dataSource);
+
+    const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] ? productionMap['CRUSHEDLIMESTONE'] :0 + productionMap['DRYFIRECLAY']?productionMap['DRYFIRECLAY'] :0 + productionMap['DRYSLAG']?productionMap['DRYSLAG']:0 + productionMap['DRYBLUEMETAL']?productionMap['DRYBLUEMETAL']:0 + productionMap['DRYWETFLYASH']?productionMap['DRYWETFLYASH']:0 + productionMap['DRYLIMESLUGE']?productionMap['DRYLIMESLUGE']:0 + productionMap['DRYGRANITEDUST']?productionMap['DRYGRANITEDUST']:0";
+
+    const productionMap = this.dataSource.reduce((acc, material) => {
+      acc[material.material] = material.finalQuantity;
+      return acc;
+    }, {});
+
+    console.log("productionCalculation", productionMap);
+    const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
+
+    console.log("evaluateFormula", evaluateFormula);
+
+    console.log("EVAL", eval(evaluateFormula));
+
+
+    const finaProductionQuantity = eval(evaluateFormula);
+
+
+    console.log("finaProductionQuantity", finaProductionQuantity);
+
+    this.communicationService.sendProductionQuantity(finaProductionQuantity);
   }
 
   selectStorage(index, data) {
@@ -164,19 +173,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let stockBatchArray = componentData?.[i]?.component_storage_location?.mstock;
       let finalQuantity = componentData?.[i]?.finalQuantity;
       let material = componentData?.[i]?.material;
+      let moisture = componentData?.[i]?.moisture;
 
       let batchSumation = 0
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
         console.log("stock :- I am In Batch");
-
+        
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
-
+            
             const batchQuantity = stockBatchArray?.[j].clabs;
-
+            
 
             if (batchQuantity > finalQuantity) {
               let newItem = { ...componentData[i] };
@@ -186,7 +196,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = last;
-              newItem.finalQuantity = last * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = last * (1 - (moisture / 100));
               newStock.push(newItem);
               // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
 
@@ -199,7 +209,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = batchQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
               // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
             }
@@ -207,10 +217,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       }
       else {
-        const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
-
+        const getBatchIndex = await this.getGreaterBatch(stockBatchArray,finalQuantity);
+        
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
+        newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
         newItem.selectedStorage = stockBatchArray[getBatchIndex];
       }
     }

@@ -86,10 +86,27 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
         const final = componentConsuptionDryLimeStone;
         this.dataSource[0]['finalQuantity'] = final;
-        this.communicationService.sendProductionQuantity(final);
-
         await this.createBatchWiseSplitComponent(this.dataSource);
+
+        const finalProd = await this.materialSum(this.dataSource);
+        console.log("finalProd" , finalProd);
+        
+        this.communicationService.sendProductionQuantity(finalProd?.DRYLIMESTONERAW??0);
       });
+  }
+
+  materialSum(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.finalQuantity;
+      }
+      else {
+        acc[curr.material] = curr.finalQuantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
   }
 
   selectStorage(index, data) {

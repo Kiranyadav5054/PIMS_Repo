@@ -117,14 +117,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           const moisture = componentData['moisture']
           if (feederValue) {
             componentData['quantity'] = feederValue;
-            componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            componentData['finalQuantity'] = feederValue;
           }
 
           // For Mega Mix Calculation
           if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
             const mixCal = feederData['MEGAMIX'] / 2;
             componentData['quantity'] = mixCal
-            componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
+            // componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
+            componentData['finalQuantity'] = mixCal;
           }
         });
 
@@ -161,6 +163,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let stockBatchArray = componentData?.[i]?.component_storage_location?.mstock;
       let finalQuantity = componentData?.[i]?.finalQuantity;
       let material = componentData?.[i]?.material;
+      let moisture = componentData?.[i]?.moisture;
 
       let batchSumation = 0
 
@@ -183,7 +186,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = last;
-              newItem.finalQuantity = last * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = last * (1 - (moisture / 100));
               newStock.push(newItem);
               // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
 
@@ -196,7 +199,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = batchQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
               // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
             }
@@ -208,6 +211,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
+        newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
         newItem.selectedStorage = stockBatchArray[getBatchIndex];
       }
     }
