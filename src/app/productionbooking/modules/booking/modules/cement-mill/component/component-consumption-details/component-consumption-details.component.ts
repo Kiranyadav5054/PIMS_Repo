@@ -107,8 +107,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           if (material == 'CLINKER') {
             await this.calculationClinker(feederData);
             componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            console.log("componentData['finalQuantity']" , componentData['finalQuantity']);
-            
+            console.log("componentData['finalQuantity']", componentData['finalQuantity']);
+
           }
 
 
@@ -122,7 +122,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(2);
-          item['tobeConsumed'] = (item['proportion'] * quantityToBeBooked).toFixed(2);
+          item['tobeConsumed'] = quantityToBeBooked == 0 ? (item['proportion'] * quantityToBeBooked).toFixed(2) : 0;
         });
 
 
@@ -237,7 +237,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
-        
+
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
