@@ -45,7 +45,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
-        this.advanceBookedQty = bookingDetails?.advanceBookedQty;
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -119,10 +119,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const finaProductionQuantity = await this.sumObject(componentSum);
 
         const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+        console.log("quantityToBeBooked", quantityToBeBooked);
+        console.log("finaProductionQuantity", finaProductionQuantity);
+        console.log("advanceBookedQty", this.advanceBookedQty);
+        console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
+
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(2);
-          item['tobeConsumed'] = quantityToBeBooked == 0 ? (item['proportion'] * quantityToBeBooked).toFixed(2) : 0;
+          item['tobeConsumed'] = quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked).toFixed(2) : 0;
         });
 
 
@@ -148,7 +153,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
-  sumObject(data) {
+  async sumObject(data) {
 
     console.log("sumObject", data);
 
