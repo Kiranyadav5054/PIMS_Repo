@@ -11,17 +11,38 @@
 
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
+            Already Booked Qty
+        </div>
+        <div class="w-100 border p-2">
+            {{advanceBookedQty | number:'1.2-2'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Qty to be Booked
+        </div>
+        <div class="w-100 border p-2">
+            {{qtytobebooked | number:'1.2-2'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
             Run Hr.
         </div>
         <div class="w-100 border p-2">
             {{runHr}}
         </div>
-        <!-- <div class="w-100 border p-2">
-            UOM
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Run Hr to be Booked.
         </div>
         <div class="w-100 border p-2">
-            TO
-        </div> -->
+            {{runHrtobebooked | number:'1.2-2'}}
+        </div>
     </div>
 
     <div class="d-flex w-100 border">

@@ -98,6 +98,7 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+    // this.getBookingDetails('');
   }
 
   getSAPDataFromChild() {
@@ -120,7 +121,7 @@ export class BookingManagementComponent implements OnInit {
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
+        "componentQty": Number(data?.tobeConsumed),
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
@@ -203,7 +204,6 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
-    // this.getBookingDetails();
 
   }
 
@@ -303,10 +303,11 @@ export class BookingManagementComponent implements OnInit {
 
     // let payload = {
     //   plantId: 29,
-    //   materialId: 797, //PPC
+    //   materialId: 826,
+    //   workCenter: 'T50VRM12',
     //   sectionId: 5,
-    //   bookingDate: '2024-10-16',
-    //   postingDate: '2024-10-29',
+    //   bookingDate: '2024-11-08',
+    //   postingDate: '2024-11-08'
     // }
 
     
