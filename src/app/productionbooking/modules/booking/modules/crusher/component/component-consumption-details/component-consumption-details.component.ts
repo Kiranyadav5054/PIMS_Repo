@@ -34,7 +34,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
+      .subscribe(async (bookingDetails: any) => {
         this.dataSource = bookingDetails['componentDetails'];
 
         let powerComponent = bookingDetails['powerComponent'];
@@ -82,13 +82,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((componentConsuptionDryLimeStone: any) => {
+      .subscribe(async (componentConsuptionDryLimeStone: any) => {
         this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
-        const final = componentConsuptionDryLimeStone * (1 - (this.dataSource[0]['moisture'] / 100))
+        const final = componentConsuptionDryLimeStone;
         this.dataSource[0]['finalQuantity'] = final;
         this.communicationService.sendProductionQuantity(final);
 
-        this.createBatchWiseSplitComponent(this.dataSource);
+        await this.createBatchWiseSplitComponent(this.dataSource);
       });
   }
 
@@ -111,7 +111,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
 
-  createBatchWiseSplitComponent(componentData) {
+  async createBatchWiseSplitComponent(componentData) {
     // let remainingQty = data.qty;
     let newStock = [];
 
@@ -124,10 +124,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
+        console.log("stock :- I am In Batch");
+
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
+
             const batchQuantity = stockBatchArray?.[j].clabs;
+
+
             if (batchQuantity > finalQuantity) {
               let newItem = { ...componentData[i] };
               const last = finalQuantity - batchSumation;
@@ -135,25 +140,33 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.quantity = last;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              newItem.finalQuantity = last;
+              // newItem.finalQuantity = last;
+              newItem.finalQuantity = last * (1 - (this.dataSource[0]['moisture'] / 100));
               newStock.push(newItem);
+              // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
+
               break;
             }
             else {
+              batchSumation += batchQuantity;
               let newItem = { ...componentData[i] };
               newItem.quantity = batchQuantity;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              newItem.finalQuantity = batchQuantity;
+              // newItem.finalQuantity = batchQuantity;
+              newItem.finalQuantity = batchQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
               newStock.push(newItem);
-              batchSumation += batchQuantity;
+              // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
             }
           }
         }
       }
       else {
+        const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
+
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
+        newItem.selectedStorage = stockBatchArray[getBatchIndex];
       }
     }
 
@@ -161,8 +174,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     console.log("New Stock---------------", newStock);
   }
 
-  hasBatchWithValue(dataArray) {    
+  hasBatchWithValue(dataArray) {
     return dataArray.some(stockItem => stockItem.charg.trim() !== "");
+  }
+
+  async getGreaterBatch(stock, finalQty) {
+    return stock.findIndex(item => item?.clabs >= finalQty);
   }
 
 }

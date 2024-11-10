@@ -99,11 +99,11 @@ export class BookingManagementComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
 
-    this.getMaster();
-    // this.getBookingDetails();
+    // this.getMaster();
+    this.getBookingDetails();
   }
 
-  getSAPDataFromChild() {
+  async getSAPDataFromChild() {
     let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
     let componentConsuptionData = this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
     let outputDetailsData = this.dataFromOutputDetails.map(data => data.returnDataToBooking());
@@ -142,9 +142,51 @@ export class BookingManagementComponent implements OnInit {
       "details": componentDetails
     }
 
-    this.sendDataTOSAP(sapPayload);
+    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details);
+    
+    if (checkAnyNegative) {
+      this.sendDataTOSAP(sapPayload);
+    }
+    
     // console.log("SAP PAYLOAD", sapPayload);
   }
+
+  async checkAnyNegative(data) {
+    // data.forEach(item => {
+    //   if (item.componentQty < 0 && item.confirmQty < 0) {
+    //     this.dialog.infoDialog("Component Quantity and Production Quanity should not be negative");
+    //     return false;
+    //   } else if (item.componentQty < 0) {
+    //     this.dialog.infoDialog("Component Quantity should not be negative");
+    //     return false;
+    //   } else if (item.confirmQty < 0) {
+    //     this.dialog.infoDialog("Production Quantity should not be negative");
+    //     return false;
+    //   } else {
+    //     // console.log(`${item.name}: Both qty and prodqty are non-negative.`);
+    //     return true;
+    //   }
+    // });
+
+    // return false;
+    for (const item of data) {
+      if (item.componentQty < 0 && item.confirmQty < 0) {
+        await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
+        return false;
+      } else if (item.componentQty < 0) {
+        await this.dialog.infoDialog("Component Quantity should not be negative");
+        return false;
+      } else if (item.confirmQty < 0) {
+        await this.dialog.infoDialog("Production Quantity should not be negative");
+        return false;
+      } else {
+        console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
+      }
+    }
+  
+    return true;
+  }
+
 
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
@@ -296,21 +338,21 @@ export class BookingManagementComponent implements OnInit {
 
 
   async getBookingDetails() {
-    let payload = {
-      plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId?.['material_id'],
-      sectionId: this.section,
-      bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-    }
-
     // let payload = {
-    //   plantId: 29,
-    //   materialId: 51,
-    //   sectionId: 1,
-    //   bookingDate:"2024-10-16",
-    //   postingDate: '2024-11-06',
+    //   plantId: this.selectedPlant,
+    //   materialId: this.registartionForm.value.materialId?.['material_id'],
+    //   sectionId: this.section,
+    //   bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+    //   postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     // }
+
+    let payload = {
+      plantId: 29,
+      materialId: 51,
+      sectionId: 1,
+      bookingDate:"2024-11-01",
+      postingDate: '2024-11-01',
+    }
 
     this.getProductionVersion();
 
