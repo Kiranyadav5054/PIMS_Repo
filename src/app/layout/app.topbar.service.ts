@@ -14,10 +14,9 @@ export class AppTopBarApiService {
   getAllNotification<T>(): Observable<T> {
     return this.http.getCall(APIConstant.getAllNotification);
   }
-  
 
-//   updateNote<T>(payload: UpdateMapping): Observable<T> {
-//     return this.http.putMethod(APIConstant.updateNote, payload);
-//   }
+  notificationRead<T>(payload): Observable<T> {
+    return this.http.putMethod(APIConstant.notificationRead, payload);
+  }
 
 }

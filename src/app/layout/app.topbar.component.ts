@@ -5,6 +5,7 @@ import { DialogService } from '../core/services/dialog/dialog.service';
 import { GlobalSharedService } from '../core/services/globalShared.service';
 import { Router } from '@angular/router';
 import { AppTopBarApiService } from './app.topbar.service';
+import { GlobalConstants } from '../core/constants/global.constants';
 
 
 
@@ -55,6 +56,29 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
     ];
     this.getUserDetails();
     this.getAllNotification();
+  }
+  notificationRead(id){
+    try {
+        let payload = {
+          "notificationId": id,
+        }
+    this.appTopBarService.notificationRead(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result'];
+        this.getAllNotification();
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialogService.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
+  catch(e){
+    console.log(e)
+  }
+  }
+  getRejected(){
+    console.log('Rejected')
   }
   getApproved(){
     console.log('Approved')
