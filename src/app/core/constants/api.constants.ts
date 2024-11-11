@@ -161,4 +161,9 @@ export class APIConstant {
   public static updateMigo = 'api/v1/materialWeighingElog/updateMigos';
   public static deleteMigo= 'api/v1/materialWeighingElog/deleteMigos';
 
+  //notification API
+  public static getAllNotification = 'api/v1/notification/getAllNotification';
+  public static newNotification = 'api/v1/notification/newNotification';
+  public static notificationRead = 'api/v1/notification/notificationRead';
+
 } //end of 'api' block

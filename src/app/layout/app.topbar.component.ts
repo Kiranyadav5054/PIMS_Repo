@@ -4,6 +4,7 @@ import { LayoutService } from "./service/app.layout.service";
 import { DialogService } from '../core/services/dialog/dialog.service';
 import { GlobalSharedService } from '../core/services/globalShared.service';
 import { Router } from '@angular/router';
+import { AppTopBarApiService } from './app.topbar.service';
 
 
 
@@ -26,7 +27,10 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
 
 
   constructor(public layoutService: LayoutService,public router:Router,
-    public dialogService: DialogService,public globalService: GlobalSharedService) {
+    public dialogService: DialogService,
+    public globalService: GlobalSharedService,
+    public appTopBarService: AppTopBarApiService,
+  ) {
         
      }
 
@@ -41,15 +45,37 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
       }
     ];
     this.notifications = [
-      { label: 'No 1', icon: 'pi pi-sliders-h' },
+      { id: 'No 1', notification: 'pi pi-sliders-h' },
       {
-        label: 'No 2', icon: 'pi pi-sliders-h'
+        id: 'No 2', notification: 'pi pi-sliders-h'
         // command: () => {
           // this.signOut();
         // }
       }
     ];
-    this.getUserDetails()
+    this.getUserDetails();
+    this.getAllNotification();
+  }
+  getApproved(){
+    console.log('Approved')
+  }
+  getAllNotification() {
+    try {
+      this.appTopBarService.getAllNotification().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          if(resultData.length>0){
+            this.notifications = resultData;
+          }
+        },
+        error: (error) => {
+          console.log( error);
+        }
+      });
+    }
+    catch (err) {
+
+    }
   }
   getUserDetails(){
     this.currentURL = window.location.href;

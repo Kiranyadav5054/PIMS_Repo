@@ -22,13 +22,38 @@
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
         </button> -->
-        <button class="p-link layout-topbar-button" (click)="menuNote.toggle($event)">
-            <i class="pi pi-bell"  pTooltip="Notification" 
-            tooltipPosition="bottom" ></i>
-            <span class="topbar-badge" >5</span>
-            <span>Note</span>
-        </button>
-        <p-menu #menuNote [popup]="true" [model]="notifications"></p-menu>
+        <a tabindex="0" pstyleclass="@next" enterclass="hidden" enteractiveclass="scalein" 
+        leavetoclass="hidden" leaveactiveclass="fadeout" class="p-element"
+        style="color:white;padding:10px"
+        (click)="notificationPanel.toggle($event)">
+            <i class="pi pi-bell text-3xl"></i>
+            <span class="topbar-badge">{{notifications.length}}</span>
+        </a>
+            <p-overlayPanel  #notificationPanel>
+                <div class="flex flex-column gap-3 w-25rem">
+                    <div>
+                        <span class="font-medium text-900 block mb-2">Notification</span>
+                        <ul class="list-none p-0 m-0 flex flex-column gap-3">
+                            <li *ngFor="let note of notifications" class="flex align-items-center gap-2">
+                                <div class="flex align-items-center gap-2 text-color-secondary ml-auto text-sm">
+                                    <span>{{ note.notification }}</span>
+                                </div>
+                                <div>
+                                    <button pButton pRipple type="button" label="Approve" icon="pi pi-save"
+                                        (click)="getApproved()" class="p-button-primary mr-2 mt-5">
+                                    </button>
+                                </div>
+                                <div>
+                                    <button pButton pRipple type="button" label="Approve" icon="pi pi-save"
+                                        (click)="getApproved()" class="p-button-warning mr-2 mt-5">
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </p-overlayPanel>
+        
         <span style="padding: 10px; color:white;">
             Welcome {{userDetails?.first_name }}{{' '}}{{userDetails?.last_name }}
         </span>
