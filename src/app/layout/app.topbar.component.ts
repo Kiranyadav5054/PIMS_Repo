@@ -45,15 +45,7 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
         }
       }
     ];
-    this.notifications = [
-      { id: 'No 1', notification: 'pi pi-sliders-h' },
-      {
-        id: 'No 2', notification: 'pi pi-sliders-h'
-        // command: () => {
-          // this.signOut();
-        // }
-      }
-    ];
+    this.notifications = [];
     this.getUserDetails();
     this.getAllNotification();
   }
@@ -77,11 +69,37 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
     console.log(e)
   }
   }
-  getRejected(){
-    console.log('Rejected')
+  getRejected(id){
+    try {
+      let payload = {"id": id}
+      this.appTopBarService.rejectNotification(payload).subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          this.getAllNotification()
+          this.dialogService.successDialog(GlobalConstants.editSuccess)
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialogService.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    catch (err) {}
   }
-  getApproved(){
-    console.log('Approved')
+  getApproved(id){
+    try {
+      let payload = {"id": id}
+      this.appTopBarService.approveNotification(payload).subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          this.getAllNotification();
+        },
+        error: (error) => {
+          console.log( error);
+        }
+      });
+    }
+    catch (err) {}
   }
   getAllNotification() {
     try {
@@ -97,9 +115,7 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
         }
       });
     }
-    catch (err) {
-
-    }
+    catch (err) {}
   }
   getUserDetails(){
     this.currentURL = window.location.href;

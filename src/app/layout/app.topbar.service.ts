@@ -19,4 +19,11 @@ export class AppTopBarApiService {
     return this.http.putMethod(APIConstant.notificationRead, payload);
   }
 
+  approveNotification<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.approveNotification,payload);
+  }
+  rejectNotification<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.rejectNotification,payload);
+  }
+
 }
