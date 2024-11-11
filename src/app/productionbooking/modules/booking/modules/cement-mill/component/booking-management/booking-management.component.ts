@@ -98,9 +98,10 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+    // this.getBookingDetails('');
   }
 
-  getSAPDataFromChild() {
+  async getSAPDataFromChild() {
     let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
     let componentConsuptionData = this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
     let outputDetailsData = this.dataFromOutputDetails.map(data => data.returnDataToBooking());
@@ -120,7 +121,7 @@ export class BookingManagementComponent implements OnInit {
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
+        "componentQty": Number(data?.tobeConsumed),
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
@@ -139,9 +140,34 @@ export class BookingManagementComponent implements OnInit {
       "details": componentDetails
     }
 
-    this.sendDataTOSAP(sapPayload);
+    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details);
+
+    if (checkAnyNegative) {
+      this.sendDataTOSAP(sapPayload);
+    }
+
     // console.log("SAP PAYLOAD", sapPayload);
   }
+
+  async checkAnyNegative(data) {
+    for (const item of data) {
+      if (item.componentQty < 0 && item.confirmQty < 0) {
+        await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
+        return false;
+      } else if (item.componentQty < 0) {
+        await this.dialog.infoDialog("Component Quantity should not be negative");
+        return false;
+      } else if (item.confirmQty < 0) {
+        await this.dialog.infoDialog("Production Quantity should not be negative");
+        return false;
+      } else {
+        console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
+      }
+    }
+
+    return true;
+  }
+
 
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
@@ -203,7 +229,6 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
-    // this.getBookingDetails();
 
   }
 
@@ -303,13 +328,14 @@ export class BookingManagementComponent implements OnInit {
 
     // let payload = {
     //   plantId: 29,
-    //   materialId: 797, //PPC
+    //   materialId: 826,
+    //   workCenter: 'T50VRM12',
     //   sectionId: 5,
-    //   bookingDate: '2024-10-16',
-    //   postingDate: '2024-10-29',
+    //   bookingDate: '2024-11-08',
+    //   postingDate: '2024-11-08'
     // }
 
-    
+
 
     this.httpService.getCallByParams(APIConstant.bookingCement, payload).subscribe(res => {
 
@@ -321,6 +347,7 @@ export class BookingManagementComponent implements OnInit {
       else {
         this.uom = result['baseUom']
         this.communicationService.sendbookingDetails(result);
+
       }
 
     }, err => {
