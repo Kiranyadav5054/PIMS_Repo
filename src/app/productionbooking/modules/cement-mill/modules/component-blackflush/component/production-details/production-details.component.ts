@@ -73,10 +73,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       //this.runHr = this.productionDataActivityFlushing;
       return { 'calculatedProduction': this.calculatedProduction, 'workCenter': this.workCenter };
     }
-
-
     if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
       this.totalQuantity = this.productionQuantity + this.calculatedProduction;
+      return { 'calculatedProduction' : this.calculatedProduction }
     }
    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
   }
