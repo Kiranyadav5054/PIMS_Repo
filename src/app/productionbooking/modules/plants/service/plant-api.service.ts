@@ -21,12 +21,23 @@ export class PlantApiService {
     return this.http.getCallByParams(APIConstant.getPlants,user);
   }
 
+  getAllPlantByParams<T>(data): Observable<T> {
+    
+    
+    return this.http.getCallByParams(APIConstant.getPlants,data);
+  }
+
+
   addPlant<T>(plant: AddPlant): Observable<T> {
     return this.http.postMethod(APIConstant.addPlant, plant);
   }
 
   updatePlant<T>(plant: UpdatePlant): Observable<T> {
     return this.http.putMethod(APIConstant.updatePlant, plant);
+  }
+
+  updatePlantSelection<T>(data): Observable<T> {
+    return this.http.putMethod(APIConstant.updatePlantSelection, data);
   }
 
   deletePlant<T>(plant: DeletePlant): Observable<T> {

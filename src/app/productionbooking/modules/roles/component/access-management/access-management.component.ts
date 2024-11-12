@@ -14,9 +14,11 @@ export class AccessManagementComponent implements OnInit {
   dataSource: any;
   @Output() close = new EventEmitter<void>();
 
-  displayedColumns = [{ label: 'No', def: 'no' },
-  { label: 'Access Name', def: 'access' },
-  { label: 'Has Access', def: 'has_role_access' }]
+  displayedColumns = [
+    { label: 'No', def: 'no' },
+    // { label: 'Section', def: 'section' },
+    { label: 'Access Name', def: 'label' },
+    { label: 'Has Access', def: 'has_role_access' }]
 
   @Input() roleId: number;
 
@@ -64,12 +66,12 @@ export class AccessManagementComponent implements OnInit {
     })
   }
 
-  selectAllCheckbox(){
+  selectAllCheckbox() {
 
-    this.dataSource.map(item=>{
+    this.dataSource.map(item => {
       item['has_role_access'] = this.allSelection;
     })
-    
+
   }
 
   areAllAccessTrue(array) {
