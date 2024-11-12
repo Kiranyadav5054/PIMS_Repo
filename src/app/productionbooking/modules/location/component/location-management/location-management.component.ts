@@ -25,7 +25,7 @@ export class LocationManagementComponent implements OnInit{
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Location Name',def:'location_name'}, {label:'Location Description',def:'description'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Region Name',def:'location_name'}, {label:'Region Description',def:'description'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
   filterColumn:any;
   dataSource: any
   loading = false;

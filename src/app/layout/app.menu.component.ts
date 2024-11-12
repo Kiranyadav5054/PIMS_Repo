@@ -76,7 +76,7 @@ export class AppMenuComponent implements OnInit {
                         items: [
                             { label: 'Role',visible: await this.permissionService.hasPermission('ROLE_MANAGE'), icon: 'pi pi-fw pi-id-card', routerLink: ['/home/role/manage'] },
                             { label: 'Manage User',visible: await this.permissionService.hasPermission('MANAGE_USER'), icon: 'pi pi-users', routerLink: ['/home/user/manage'] },
-                            { label: 'Location Master',visible: await this.permissionService.hasPermission('LOCATION_MANAGE'), icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
+                            { label: 'Region Master',visible: await this.permissionService.hasPermission('LOCATION_MANAGE'), icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
                             { label: 'Plants',visible: await this.permissionService.hasPermission('PLANT_MANAGE'), icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
                             { label: 'Line Master',visible: await this.permissionService.hasPermission('LINE_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/line/manage'] },
                             { label: 'Section',visible: await this.permissionService.hasPermission('SECTION_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
