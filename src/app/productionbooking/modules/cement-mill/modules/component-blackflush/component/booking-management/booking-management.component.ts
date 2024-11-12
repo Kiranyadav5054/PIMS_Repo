@@ -475,6 +475,7 @@ workCenterCompBckFlush:any;
               this.activityFlush.activityRunHrs = hrs;
               this.activityFlush.prodQty = result.dayAdvancedBookQty
               this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
+              this.activityFlush.runHrsOfDay = ( this.activityFlush?.activityRunHrs / this.activityFlush?.componentBackFlushQty ) * this.activityFlush?.prodQty;
   
               //console.log('activity blackflush', this.runHrs)
             }
