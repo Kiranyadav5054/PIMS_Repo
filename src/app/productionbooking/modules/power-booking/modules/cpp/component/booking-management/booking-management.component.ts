@@ -40,13 +40,9 @@ export class BookingManagementComponent implements OnInit {
   resourceList: any;
   bomVerison: any;
   locationList: any;
-
   plantIdForMappingList: any;
-
   productionList: any;
-
   selectedRole: any;
-
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
@@ -57,7 +53,6 @@ export class BookingManagementComponent implements OnInit {
 
 
   addFormVisible = false;
-
 
   selectedPlant: any;
   selectedSection: any;
@@ -77,6 +72,7 @@ export class BookingManagementComponent implements OnInit {
   sectionCPP = 6;
   showMessageDialog = false;
   concatMessage: any;
+  sendToSAPDisable:boolean = false;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -244,6 +240,10 @@ export class BookingManagementComponent implements OnInit {
       }
       else {
         this.uom = result?.powerComponent?.[0]?.uom
+        if(result?.productionDetails?.[0]?.productionQuantity<0 || result?.componentDetails?.[0]?.quantity<0
+        || result?.componentDetails?.[0]?.quantity<0||result?.powerComponent?.[0]?.quantity<0 ){
+          this.sendToSAPDisable  = true;
+        }
         this.communicationService.sendbookingDetails(result);
       }
 
@@ -291,10 +291,10 @@ export class BookingManagementComponent implements OnInit {
 
 
     // console.log("materialFeederData", materialFeederData);
-    // console.log("componentConsuptionData", componentConsuptionData);
+    console.log("componentConsuptionData", componentConsuptionData);
     // console.log("outputDetailsData", outputDetailsData);
     // console.log("powerConsuptionData", powerConsuptionData);
-    // console.log("productionDetailsData", productionDetailsData);
+    console.log("productionDetailsData", productionDetailsData);
 
     let componentDetails = Array();
 

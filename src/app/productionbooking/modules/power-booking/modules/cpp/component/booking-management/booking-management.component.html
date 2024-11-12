@@ -12,7 +12,7 @@
                 </div> -->
 
                 <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" class="p-button-primary"
-                (click)="getSAPDataFromChild()">
+                (click)="getSAPDataFromChild()" [disabled]="sendToSAPDisable">
                 </button>
             </div>
         </div>
