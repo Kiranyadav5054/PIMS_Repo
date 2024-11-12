@@ -325,7 +325,8 @@ export class BookingManagementComponent implements OnInit {
       "compPlant": this.registartionForm.value.plantId,
       "productionVersion": productionVer?.production_version_id,
       "details": componentDetails,
-      "runningHours":productionDetailsData?.[0]?.runHr
+      "runningHours":productionDetailsData?.[0]?.runHr,
+      "productionLine": productionDetailsData?.[0]?.workCenter,
     }
 
     this.sendDataTOSAP(sapPayload);
