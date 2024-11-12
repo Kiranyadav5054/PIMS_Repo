@@ -9,6 +9,7 @@ import { AddFactor, DeleteFactor, UpdateFactor, GetFactor } from '../../model/fa
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { LineApiService } from '../../../line/service/line-api.service';
+import { PlantApiService } from '../../../plants/service/plant-api.service';
 
 @Component({
   selector: 'app-factor-management',
@@ -47,6 +48,7 @@ export class FactorManagementComponent {
     private dialog: DialogService,
     private factorAPI: FactorApiService,
     private lineAPI: LineApiService,
+    private plantAPI: PlantApiService
   ) { }
 
 
@@ -69,8 +71,9 @@ export class FactorManagementComponent {
       ]],
       factorValue:['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
+        Validators.pattern("^[0-9]*$"), 
+        Validators.min(1), 
+        Validators.max(100000),
         UsernameValidator.noWhitespaceValidator
       ]],
       uom: ['', [
@@ -146,13 +149,15 @@ export class FactorManagementComponent {
   }
   getPlants() {
     try {
-      this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
-        let resultData = res['result']['rows'];
-        console.log('resultData',resultData)
-        this.plantList = resultData;
-      }, err => {
-        console.log(err)
-      });
+      this.plantAPI.getAllPlant().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.plantList = resultData;
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+        }
+      })
     }
     catch (err) {
       console.log(err)
@@ -241,6 +246,7 @@ export class FactorManagementComponent {
             }
             else {
               this.dialog.successDialog(GlobalConstants.addSuccess);
+              location.reload();
             }
             this.formVisibleState();
           },
@@ -278,6 +284,7 @@ export class FactorManagementComponent {
           }
           else {
             this.dialog.successDialog(GlobalConstants.editSuccess)
+            location.reload();
           }
           this.formVisibleState();
         },

@@ -147,13 +147,6 @@ export class LineManagementComponent {
           console.log(GlobalConstants.apiError, error);
         }
       })
-      // this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
-      //   let resultData = res['result']['rows'];
-      //   console.log('resultData',resultData)
-      //   this.plantList = resultData;
-      // }, err => {
-      //   console.log(err)
-      // });
     }
     catch (err) {
       console.log(err)

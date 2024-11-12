@@ -75,8 +75,9 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
       this.appTopBarService.rejectNotification(payload).subscribe({
         next: (res) => {
           let resultData = res['result'];
-          this.getAllNotification()
+          // this.getAllNotification()
           this.dialogService.successDialog(GlobalConstants.editSuccess)
+          location.reload();
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -92,7 +93,8 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
       this.appTopBarService.approveNotification(payload).subscribe({
         next: (res) => {
           let resultData = res['result'];
-          this.getAllNotification();
+          // this.getAllNotification();
+          location.reload();
         },
         error: (error) => {
           console.log( error);
