@@ -29,7 +29,7 @@
             <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity">
         </div> -->
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
-            {{this.runHrsOfDay | number:'1.2-2'}}
+            {{productionDataActivityFlushing.prodQty | number:'1.2-2'}}
              <!-- <input type="text"> -->
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
@@ -88,7 +88,7 @@
              0.01
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
-            {{productionDataActivityFlushing.activityRunHrs}}
+            {{runHrsOfDay}}
              <!-- 0.01 -->
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">

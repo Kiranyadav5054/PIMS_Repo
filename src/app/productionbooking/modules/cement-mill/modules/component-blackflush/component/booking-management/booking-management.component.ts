@@ -473,7 +473,7 @@ workCenterCompBckFlush:any;
               // this.activityFlush.activityRunHrs = this.activityRunHrs;
               // this.activityFlush.activityProductionQty = result.productionDetails[0].productionQty;
               this.activityFlush.activityRunHrs = hrs;
-              this.activityFlush.prodQty = result.productionQuantity
+              this.activityFlush.prodQty = result.dayAdvancedBookQty
               this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
   
               //console.log('activity blackflush', this.runHrs)
