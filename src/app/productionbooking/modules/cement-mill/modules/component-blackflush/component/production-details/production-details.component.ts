@@ -22,6 +22,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   workCenter: any;
   productionQuantity: any;
   totalQuantity;
+  runHrsOfDay:any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -43,6 +44,12 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
         if(this.cementBlackFlushing === 'ACTIVITY_BLACKFUSH'){
           this.runHr = 0;
+          // this.productionDataActivityFlushing.activityRunHrs;
+          // this.productionDataActivityFlushing.prodQty;
+          // this.productionDataActivityFlushing.componentBackFlushQty;
+          this.runHrsOfDay = ( this.productionDataActivityFlushing?.activityRunHrs / this.productionDataActivityFlushing?.componentBackFlushQty ) * this.productionDataActivityFlushing?.prodQty;
+
+
         }else{
           this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
         }
@@ -65,7 +72,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   returnDataToBooking() {
     if(this.cementBlackFlushing==='ADVANCE_BOOKING'){
-      this.runHr = 0.01;
+      this.runHr = 0.001;
       console.log('written production',this.productionQuantity,this.runHr);
       return { 'WrittenProduction': this.productionQuantity, 'runHr': this.runHr, 'workCenter': this.workCenter}
     }

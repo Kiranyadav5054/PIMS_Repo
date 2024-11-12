@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
@@ -28,6 +28,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  @Input() dataFromBooking : any
 
   advanceBookedQty: any;
 
@@ -40,6 +41,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
   ngOnInit() {
+
+    console.log('data from get api of consumption',this.dataFromBooking);
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
@@ -121,8 +124,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentSum = this.materialSum(this.dataSource);
         const finaProductionQuantity = await this.sumObject(componentSum);
 
-        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
-        console.log("quantityToBeBooked", quantityToBeBooked);
+        //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+       // console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
@@ -130,8 +133,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) : 
-          quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+          item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
+          // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
 

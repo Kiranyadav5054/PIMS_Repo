@@ -93,6 +93,9 @@ cementBlackFlushing:any;
 
 activityFlush:any = {}
 componentFlush:any = {};
+elogComponent:any = {};
+powerConsumptionComp:any = {};
+componentConsumptionDetails:any = {};
 
 
 activityRunHrs:any;
@@ -150,7 +153,7 @@ workCenterCompBckFlush:any;
         // "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
         "componentQty": data?.finalQuantity,
-        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+        "confirmQty": data?.tobeConsumed,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
         // "runningHours": productionDetailsData?.[0]?.runHr,
@@ -465,11 +468,13 @@ workCenterCompBckFlush:any;
               //console.log('bdmsccactivity blackflush',result['productionDetails']);
               let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
               console.log(hrs,'hours in millissceonds');
+              //this.communicationService.sendbookingDetails(result);
               // this.activityRunHrs = hrs;
               // this.activityFlush.activityRunHrs = this.activityRunHrs;
               // this.activityFlush.activityProductionQty = result.productionDetails[0].productionQty;
               this.activityFlush.activityRunHrs = hrs;
               this.activityFlush.prodQty = result.productionQuantity
+              this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
   
               //console.log('activity blackflush', this.runHrs)
             }
@@ -497,6 +502,7 @@ workCenterCompBckFlush:any;
             }else{
               let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
               this.componentFlush.runHrs = hrs;
+              this.communicationService.sendbookingDetails(result);
               // let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
               // let data = dataForBooking?.[0];
               // for(let i =0; i<= data?.length;i++){
@@ -510,6 +516,10 @@ workCenterCompBckFlush:any;
                 this.componentFlush.prodQty = productionQty;
               })
               this.componentFlush.totalQuantity = result.dayAdvanceBookQuantity;
+              // this.elogComponent = result.eLog;
+              // this.powerConsumptionComp = result.powerComponent;
+              // this.componentConsumptionDetails = result.componentDetails;
+
               
        
               console.log('component Flush production qty',this.componentFlush.prodQty);  

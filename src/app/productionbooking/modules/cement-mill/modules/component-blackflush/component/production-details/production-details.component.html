@@ -2,14 +2,34 @@
     <span>Production Details</span>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
-            Production Qty
+            Production Day Total Qty
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ADVANCE_BOOKING'">
             <!-- {{calculatedProduction | number:'1.2-2'}} -->
             <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity">
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
-            {{productionDataActivityFlushing.prodQty | number:'1.2-2'}}
+            {{productionDataActivityFlushing.componentBackFlushQty | number:'1.2-2'}}
+             <!-- <input type="text"> -->
+        </div>
+        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
+            {{componentProductiondata.prodQty | number:'1.2-2'}}
+             <!-- <input type="text"> -->
+        </div>
+
+        
+    </div>
+
+    <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
+        <div class="w-100 border p-2">
+            Day Adv Booking Qty 
+        </div>
+        <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ADVANCE_BOOKING'">
+            {{calculatedProduction | number:'1.2-2'}}
+            <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity">
+        </div> -->
+        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
+            {{this.runHrsOfDay | number:'1.2-2'}}
              <!-- <input type="text"> -->
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
@@ -22,7 +42,7 @@
 
     <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
         <div class="w-100 border p-2">
-            Production Day Total Qty
+            Day Adv Booking Qty 
         </div>
         <div class="w-100 border p-2">
              {{componentProductiondata.totalQuantity | number:'1.2-2'}}
@@ -36,7 +56,32 @@
 
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
-            Run Hr.
+            Run Hr. Day Total
+        </div>
+        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ADVANCE_BOOKING'">
+            <!-- {{runHr}} -->
+             0.001
+        </div>
+        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
+            {{productionDataActivityFlushing.activityRunHrs}}
+             <!-- 0.01 -->
+        </div>
+        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
+            {{componentProductiondata.runHrs}}
+             <!-- 0.01 -->
+        </div>
+
+        <!-- <div class="w-100 border p-2">
+            UOM
+        </div>
+        <div class="w-100 border p-2">
+            TO
+        </div> -->
+    </div>
+
+    <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
+        <div class="w-100 border p-2">
+            Run Hrs. To Be Booked
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ADVANCE_BOOKING'">
             <!-- {{runHr}} -->
@@ -58,6 +103,8 @@
             TO
         </div> -->
     </div>
+
+
 
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">

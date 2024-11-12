@@ -6,11 +6,13 @@
                 <p-radioButton class="mx-3"  [(ngModel)]="isActive" name="menu3Mode" value="ADVANCE_BOOKING" inputId="mode3" (ngModelChange)="isSelected($event)"></p-radioButton>
                 <label>Advance Booking</label>
 
+                <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="menu1Mode" value="COMPONENT_BLACKFLUSH" inputId="mode1" (ngModelChange)="isSelected($event)"></p-radioButton>
+                <label for="mode1" class="pt-5">Component Backflush</label>
+
                 <p-radioButton class="mx-3" [(ngModel)]="isActive" name="menu2Mode" value="ACTIVITY_BLACKFLUSH" inputId="mode2" (ngModelChange)="isSelected($event)"></p-radioButton>
                 <label>Activity Backflush</label>
 
-                <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="menu1Mode" value="COMPONENT_BLACKFLUSH" inputId="mode1" (ngModelChange)="isSelected($event)"></p-radioButton>
-                <label for="mode1" class="pt-5">Component Backflush</label>
+               
 
                 
                <!-- {{isActive}} -->
@@ -138,7 +140,7 @@
                     <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
-                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();getBookingDetails($event.value)">
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
                         <ng-template let-item pTemplate="item">
                             {{item.production_version_text}} - {{item.description}}
                         </ng-template>
