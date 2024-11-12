@@ -8,6 +8,7 @@ import { LineApiService } from '../../service/line-api.service';
 import { AddLine, DeleteLine, UpdateLine, GetLine } from '../../model/line.model';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
+import { PlantApiService } from '../../../plants/service/plant-api.service';
 
 @Component({
   selector: 'app-line-management',
@@ -30,7 +31,7 @@ export class LineManagementComponent {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Line Name',def:'line_name'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Plant Display Name',def:'display_name'},{label:'Location Name',def:'location_name'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Line Name',def:'line_name'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Plant Display Name',def:'display_name'},{label:'Region Name',def:'location_name'}, {label:'Status',def:'is_active'},{label:'Action',def:'action'} ];
 
   filterColumn :any;
   dataSource: any
@@ -40,7 +41,8 @@ export class LineManagementComponent {
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
-    private lineAPI: LineApiService
+    private lineAPI: LineApiService,
+    private plantAPI: PlantApiService
   ) { }
 
 
@@ -136,13 +138,22 @@ export class LineManagementComponent {
   }
   getPlants() {
     try {
-      this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
-        let resultData = res['result']['rows'];
-        console.log('resultData',resultData)
-        this.plantList = resultData;
-      }, err => {
-        console.log(err)
-      });
+      this.plantAPI.getAllPlant().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          this.plantList = resultData;
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+        }
+      })
+      // this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
+      //   let resultData = res['result']['rows'];
+      //   console.log('resultData',resultData)
+      //   this.plantList = resultData;
+      // }, err => {
+      //   console.log(err)
+      // });
     }
     catch (err) {
       console.log(err)
