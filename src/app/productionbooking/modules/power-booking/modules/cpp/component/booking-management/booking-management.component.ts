@@ -326,7 +326,7 @@ export class BookingManagementComponent implements OnInit {
       "productionVersion": productionVer?.production_version_id,
       "details": componentDetails,
       "runningHours":productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
-      "productionLine": productionDetailsData?.[0]?.workCenter?productionDetailsData?.[0]?.workCenter:null,
+      // "productionLine": productionDetailsData?.[0]?.workCenter?productionDetailsData?.[0]?.workCenter:null,
     }
 
     this.sendDataTOSAP(sapPayload);
