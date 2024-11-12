@@ -47,7 +47,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
           // this.productionDataActivityFlushing.activityRunHrs;
           // this.productionDataActivityFlushing.prodQty;
           // this.productionDataActivityFlushing.componentBackFlushQty;
-          this.runHrsOfDay = ( this.productionDataActivityFlushing?.activityRunHrs / this.productionDataActivityFlushing?.componentBackFlushQty ) * this.productionDataActivityFlushing?.prodQty;
+          // this.runHrsOfDay = ( this.productionDataActivityFlushing?.activityRunHrs / this.productionDataActivityFlushing?.componentBackFlushQty ) * this.productionDataActivityFlushing?.prodQty;
 
 
         }else{

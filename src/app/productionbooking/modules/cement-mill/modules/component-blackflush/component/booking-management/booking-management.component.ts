@@ -219,7 +219,7 @@ workCenterCompBckFlush:any;
       // "details": componentDetails
         "materialId": this.registartionForm.value.materialId?.['material_id'],
         "material" : this.registartionForm.value.materialId?.['material_code'],
-        "runningHours" : this.activityFlush.activityRunHrs,
+        "runningHours" : this.activityFlush.runHrsOfDay,
         "productionQty" : this.activityFlush.prodQty,
         "workCenter" : productionDetailsData?.[0]?.workCenter,
         "sectionId" : this.section
