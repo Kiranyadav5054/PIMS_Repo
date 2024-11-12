@@ -140,7 +140,7 @@ export class BookingManagementComponent implements OnInit {
       "details": componentDetails
     }
 
-    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details);
+    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details,components);
 
     if (checkAnyNegative) {
       this.sendDataTOSAP(sapPayload);
@@ -149,7 +149,9 @@ export class BookingManagementComponent implements OnInit {
     // console.log("SAP PAYLOAD", sapPayload);
   }
 
-  async checkAnyNegative(data) {
+  async checkAnyNegative(data, componentData) {
+
+    // return false;
     for (const item of data) {
       if (item.componentQty < 0 && item.confirmQty < 0) {
         await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
@@ -163,6 +165,18 @@ export class BookingManagementComponent implements OnInit {
       } else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
       }
+    }
+
+    for (const item of componentData) {
+      // if (item?.material != 'POWER-COMMON') {
+        const storage = item?.selectedStorage?.clabs;
+        const qty = item.quantity
+        if (storage < qty) {
+          await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
+          return false;
+        }
+      // }
+
     }
 
     return true;
