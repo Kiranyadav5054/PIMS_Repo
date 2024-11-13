@@ -27,8 +27,25 @@
                                 [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                         </ng-container>
     
-                        <ng-container *ngSwitchCase="'quantity'">
+                        <!-- <ng-container *ngSwitchCase="'quantity'">
                             {{data[columnData?.def] | number:'1.2-2'}}
+                            <input pInputText id="quantity" placeholder="Quantity" type="number"
+                            [(ngModel)]="data.quantity"
+                            (change)="updateCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
+                            [value]="data.quantity"
+                            [disabled]="data.isDisabled" 
+                            />
+                        </ng-container> -->
+                        <ng-container *ngSwitchCase="'quantity'">
+                            <span *ngIf="data[columnData?.def] >0">
+                                {{data[columnData?.def] | number:'1.2-2'}}
+                            </span>
+                            <input *ngIf="data[columnData?.def] <=0" id="quantity" placeholder="Quantity" type="number"
+                            (blur)="updateCalculatedQty($event.target.value,i)"
+                            [value]="this.migoDetails[i]['quantity']"
+                            />
+                            <!-- [(ngModel)]="this.migoDetails[i]['quantity']" -->
+                            <!-- [disabled]="migoDetailsQty[i]>0"  -->
                         </ng-container>
     
                         <ng-container *ngSwitchDefault>

@@ -100,7 +100,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const recon = {
       reconcilation: reconcilation,
-      silo: silo
+      silo: clinkerSilo
     }
     this.communicationService.sendToReconcilitionQty(recon);
 

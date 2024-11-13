@@ -35,7 +35,7 @@ export class FactorManagementComponent {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{label:'No',def:'no'},{label:'Factor Name',def:'factor_name'},{label:'Factor Value',def:'factor_value'},{label:'Uom',def:'uom'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Line Name',def:'line_name'}, {label:'Action',def:'action'} ];
+  displayedColumns = [{label:'No',def:'no'},{label:'Factor Name',def:'factor_name'},{label:'Factor Value',def:'factor_value'},{label:'UOM',def:'uom'},{label:'Plant Code',def:'plant_code'},{label:'Plant Name',def:'plant_name'},{label:'Line Name',def:'line_name'}, {label:'Action',def:'action'} ];
 
   filterColumn :any;
   dataSource: any

@@ -12,7 +12,8 @@ const routes: Routes = [
       // { path: 'coal-mill', loadChildren: () => import('./modules/coal-mill/coal-mill.module').then(m => m.CoalMillModule)},
       // { path: 'clinker', loadChildren: () => import('./modules/clinker/clinker.module').then(m => m.ClinkerModule)},
       { path: 'cement-mill', loadChildren: () => import('./modules/cement-mill/cement-mill.module').then(m => m.CementMillModule)},
-      { path: 'cement-blackflushing', loadChildren: () => import('./modules/component-blackflush/component-blackflush.module').then(m => m.ComponentBlackflushModule)}
+      { path: 'cement-blackflushing', loadChildren: () => import('./modules/component-blackflush/component-blackflush.module').then(m => m.ComponentBlackflushModule)},
+      { path: 'cement-flushing', loadChildren: () => import('./modules/cement-flushing/cement-flushing.module').then(m => m.CementFlushingModule)},
     ]
   }
 ];

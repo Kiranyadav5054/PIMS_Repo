@@ -8,7 +8,8 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                    appendTo="body" [(ngModel)]="bookingDate" [maxDate]="maxDate"/>
+                    appendTo="body" [dateFormat]="'dd/mm/yy'" [(ngModel)]="bookingDate" [maxDate]="maxDate"
+                    (onSelect)="getData()"/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -30,7 +31,7 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="docDate">Document Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="docDate" id="docDate" placeholder="Document Date"
-                    appendTo="body" [(ngModel)]="docDate" [maxDate]="maxDate"/>
+                    appendTo="body" [dateFormat]="'dd/mm/yy'" [(ngModel)]="docDate" [maxDate]="maxDate"/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -114,9 +115,9 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="materialId">Select From Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
-                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
+                        placeholder="Click to view" [filter]="true" [filterBy]="['material_code']" [filterFields] ="['material_code']"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" (onChange)="getMigoQuantity();getStorageLocation('from')">
+                        optionValue="material_id" appendTo="body" (onChange)="moveTypeQtyCall()">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -172,7 +173,7 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="dMaterialId">Select Destination Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="dMaterialId" [options]="destMaterialMasterList" optionLabel="material_code"
-                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterFields ="material_code"
+                        placeholder="Click to view" [filter]="true" [filterBy]="['material_code']" [filterFields] ="['material_code']"
                             filterPlaceholder="Search"
                         optionValue="material_id" appendTo="body" [disabled]="mtypeId=='201'||mtypeId=='501'"
                         (onChange)="getStorageLocation('dest')">
@@ -192,7 +193,7 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="dStorageLocation">Select Destination Storage Location<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="dStorageLocation" [options]="destStorageLocationList" optionLabel="lgort"
-                        placeholder="Click to view" [filter]="true" filterBy="lgort" filterFields ="lgort"
+                        placeholder="Click to view" [filter]="true" [filterBy]="['lgort']" [filterFields] ="['lgort']"
                             filterPlaceholder="Search"
                         optionValue="lgort" appendTo="body" 
                         [disabled]="mtypeId=='201'||mtypeId=='501'">
@@ -212,9 +213,10 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="costCenter">Select Cost Center<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
-                        placeholder="Click to view" [filter]="true" filterBy="cost_center" filterFields ="cost_center"
+                        placeholder="Click to view" [filter]="true" [filterBy]="['cost_center']" [filterFields] ="['cost_center']"
                             filterPlaceholder="Search"
-                        optionValue="fk_section_id" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'">
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'"
+                        (onChange)="getMigoQuantity();">
                         <ng-template let-item pTemplate="item">
                             {{item.cost_center}}
                         </ng-template>
@@ -232,7 +234,7 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="entryQnt">Quantity</label><span class="text-red"> *</span>
                     <input pInputText id="entryQnt" placeholder="Quantity" maxlength="25" formControlName="entryQnt"
-                        type="text" [(ngModel)]="migoQuantity"/>
+                        type="number" [(ngModel)]="migoQuantity" [disabled]="true"/>
                     <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('entryQnt').hasError('required') && registartionForm.get('entryQnt').touched">
@@ -243,7 +245,7 @@
 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="uom">UOM</label><span class="text-red"> *</span>
-                    <input pInputText id="uom" placeholder="UOM" maxlength="25" formControlName="uom"
+                    <input pInputText id="uom" placeholder="UOM" maxlength="25" formControlName="uom" [(ngModel)]="uom"
                         type="text" />
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -293,7 +295,7 @@
                     <!-- Error Code END -->
                 </div>
                 <div class="field col-4 md:col-2">
-                    <button pButton pRipple type="button" label="Save" icon="pi pi-save"
+                    <button pButton pRipple type="button" label="SEND to SAP" icon="pi pi-save"
                         (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
                         <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                     </button>
@@ -302,7 +304,7 @@
         </form>
     </div>
 </div>
-<app-migo-details *ngIf="migoDetailsFlag" [migoDetails]="migoDetails"></app-migo-details>
+<app-migo-details *ngIf="migoDetailsFlag" [migoDetails]="migoDetails" (newItemEvent)="addItem($event)"></app-migo-details>
 <div class="col-12 pt-0">
     <div class="card">
 
@@ -372,10 +374,19 @@
 </div>
 
 <p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
-    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-    <p style="font-size: 16px;" *ngFor="let message of concatMessage">
-        <b>Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
-        ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true" *ngFor="let message of concatMessage">
+    <p [style]="{'font-size':'16px'}" >
+        <b [style]="{ color: 'green' }">{{message?.type=="S"?" Success - ":''}}</b>
+        <span [ngClass]="{'failed': message?.type!='S', 'success' : message?.type=='S' }">
+            <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </span>
     </p>
+    <!-- <p   >
+        {{message?.type!="S"?<span><b [style]="{ color: 'red' }">Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+        ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}</span>:
+        <span><b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}</span>}}
+    </p> -->
 </p-dialog>
 

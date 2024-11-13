@@ -14,6 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-migo',
@@ -43,11 +44,11 @@ export class MigoComponent implements OnInit {
   migoDetails:any;
   migoDetailsFlag:boolean=false;
   costCenterList:any;
-  bookingDate = moment(new Date()).format('DD-MM-YY');
-  docDate = moment(new Date()).format('DD-MM-YY');
+  bookingDate:Date = new Date(); //= moment(new Date()).format('DD-MM-YY');
+  docDate: Date = new Date();//= moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
-  sectionId:any=1;
+  cost_center:any;
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
@@ -67,7 +68,7 @@ export class MigoComponent implements OnInit {
     { label: 'Item Text', def: 'migo_item_text' },
     { label: 'GR Rcpt', def: 'migo_gr_receipt' },
     { label: 'GL Account', def: 'migo_gl_account' },
-    { label: 'SAP Response', def: 'response' },
+    // { label: 'SAP Response', def: 'response' },
     // { label: 'Action', def: 'action' }
   ];
 
@@ -99,8 +100,9 @@ export class MigoComponent implements OnInit {
     // this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
 
     this.getMaster();
-    this.getData();
     this.initForm();
+    // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
+    this.getData();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -108,6 +110,7 @@ export class MigoComponent implements OnInit {
   }
 
   initForm() {
+    this.bookingDate.setDate(this.bookingDate.getDate() - 1);
     this.registartionForm = this.fb.group({
       bookingDate: ['', [
         Validators.required,
@@ -161,10 +164,33 @@ export class MigoComponent implements OnInit {
         Validators.required
       ]],
     });
+    this.updateValidation(['uom']);
+    this.registartionForm.get('uom').disable();
+    this.registartionForm.get('entryQnt').disable();
+  }
+  resetForm(){
+    let bookingDateTemp:Date = this.bookingDate;
+    let docDateTemp = this.docDate;
+    let moveTypeTemp = this.registartionForm.value.moveType;
+    let plantIdTemp = this.registartionForm.value.plantId;
+    let dPlantIdTemp = this.registartionForm.value.dPlantId;
+    this.registartionForm.reset();
+    this.bookingDate = new Date();
+    this.docDate = new Date();
+    // this.docDate=new Date(Date.now());
+    // this.bookingDate.setDate(this.docDate.getDate() - 1);
+    this.bookingDate.setDate(bookingDateTemp.getDate())
+    this.docDate.setDate(docDateTemp.getDate())
+    this.registartionForm.controls['moveType'].setValue(moveTypeTemp)
+    this.registartionForm.controls['plantId'].setValue(plantIdTemp)
+    this.registartionForm.controls['dPlantId'].setValue(dPlantIdTemp)
+    this.hideShowField(moveTypeTemp)
+    this.getData();
   }
 
   updateValidation(controls){
     controls.map(control=>{
+      this.registartionForm.get(control).reset();//controls['costCenter'].reset()
       this.registartionForm.get(control).clearValidators();//201,501
       this.registartionForm.get(control).updateValueAndValidity();
     })
@@ -175,9 +201,13 @@ export class MigoComponent implements OnInit {
     // this.registartionForm.get('dPlantId').validator(null)
     switch(this.mtypeId){
       case '201':
-        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation']);break;
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation']);
+        this.registartionForm.get('glAccount').enable();
+        break;
       case '501':
-        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);break;
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);
+        this.registartionForm.get('glAccount').enable();
+        break;
       case '309':
         this.updateValidation(['costCenter','glAccount']);
         this.registartionForm.get('glAccount').disable();
@@ -285,8 +315,8 @@ export class MigoComponent implements OnInit {
     this.migoAPI.getMigoCostCenter(payload).subscribe({
       next: (res) => {
         let resultData = res['result'];
-        this.costCenterList = resultData?resultData:[{formula_id:'1',cost_center:'1302178300'},{formula_id:'2',cost_center:'1302178311'}];
-        this.sectionId = resultData?.[0]?.fk_section_id;
+        this.costCenterList = resultData?resultData:[{cost_center:'1302178300'},{cost_center:'1302178311'}];
+        this.cost_center = resultData?.[0]?.cost_center;
           console.log('this.materialMasterList',this.fromMaterialMasterList)
       },
       error: (error) => {
@@ -305,10 +335,13 @@ export class MigoComponent implements OnInit {
     this.migoAPI.getStorageLocation(payload).subscribe({
       next: (res) => {
         let resultData = res['result'];
-        if(fromOrDestination=='from')
-        this.fromStorageLocationList = resultData;
+        if(fromOrDestination=='from'){
+          this.fromStorageLocationList = resultData;
+          this.registartionForm.controls['storageLocation'].setValue(resultData?.[0]?.lgort)
+        }
         else{
           this.destStorageLocationList = resultData;
+          this.registartionForm.controls['dStorageLocation'].setValue(resultData?.[0]?.lgort)
         }
       },
       error: (error) => {
@@ -321,7 +354,16 @@ export class MigoComponent implements OnInit {
     console.log(e)
   }
   }
-
+  moveTypeQtyCall(){
+    this.getStorageLocation('from')
+    if(this.registartionForm.value.moveType!='201'){
+      this.getMigoQuantity();
+    }
+  }
+  addItem(migoDetailsEvent){
+    this.migoQuantity=migoDetailsEvent.reduce((total, obj) => parseFloat(obj.quantity) + parseFloat(total),0.0)
+    this.migoQuantity = Number.parseFloat(this.migoQuantity).toFixed(2);
+  }
   getMigoQuantity(){
     try {
       this.migoDetailsFlag = true;
@@ -329,15 +371,19 @@ export class MigoComponent implements OnInit {
         let payload = {
           "bookingDate": bookDate,
           "plantId": this.registartionForm.value.plantId,
-          "sectionId":this.sectionId
+          "cost_center":this.registartionForm.value.moveType=='201'?this.registartionForm.value.costCenter:null,
+          "moveType":this.registartionForm.value.moveType,
+          "materialId":this.registartionForm.value.materialId,
         }
     this.migoAPI.getMigoQuantity(payload).subscribe({
       next: (res) => {
+        this.updateValidation(['entryQnt']);
         let resultData = res['result']['allRecord'];
         this.migoQuantity = res['result']['totalCalculation']
         let plant_code = res['result']['plant_code']
 
         this.migoDetails = resultData;
+        this.uom = resultData?.[0]?.['uom']
         this.migoDetails.map(item=>{
           item['migo_posting_date'] = bookDate
           item['plant_code']=plant_code;
@@ -358,7 +404,11 @@ export class MigoComponent implements OnInit {
 
   getData() {
     try {
-      this.migoAPI.getAllMigo({}).subscribe({
+      // if(!postingDate){
+        let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
+        // let postingDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+      // }
+      this.migoAPI.getAllMigo({postingDate:postingDate}).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;
@@ -366,6 +416,7 @@ export class MigoComponent implements OnInit {
             item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
             item.document_date = moment(new Date(item.document_date)).format('DD-MM-YYYY')
           })
+          this.dataSource.filter(item=>item.migo_posting_date == this.bookingDate)
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -385,7 +436,7 @@ export class MigoComponent implements OnInit {
   //   this.registartionForm.setValue({
   //     "bookingDate":'',
   //     "plantId": editRow.fk_plant_id,
-  //     "sectionId": editRow.fk_section_id,
+  //     "cost_center": editRow.fk_section_id,
   //     "resourceId": editRow.fk_resource_id,
   //     "materialId": editRow.fk_material_id,
   //     "uom": editRow.uom,
@@ -422,16 +473,16 @@ export class MigoComponent implements OnInit {
             "plant": this.registartionForm.value.plantId,
             "stgeLoc":this.registartionForm.value.storageLocation,
             "moveType":this.registartionForm.value.moveType,
-            "entryQnt": this.registartionForm.value.entryQnt,
+            "entryQnt": this.registartionForm.value.entryQnt?this.registartionForm.value.entryQnt:this.migoQuantity,
             "itemText":this.registartionForm.value.itemText,
             "grRcpt":this.registartionForm.value.grRcpt,
             "moveMat":this.registartionForm.value.dMaterialId?this.registartionForm.value.dMaterialId:0,
             "movePlant":this.registartionForm.value.dPlantId?this.registartionForm.value.dPlantId:0,
             "moveStloc":this.registartionForm.value.dStorageLocation,
             "costcenter":this.registartionForm.value.costCenter,
-            "glAccount":this.registartionForm.value.glAccount,
+            "glAccount":this.registartionForm.value.glAccount?this.registartionForm.value.glAccount:'',
             "migoDetails":this.migoDetails,
-            "fk_section_id":this.sectionId
+            // "fk_section_id":this.sectionId
           // }]
         }
         console.log(payload)
@@ -442,10 +493,13 @@ export class MigoComponent implements OnInit {
               this.dialog.warningDialog(res.result.message);
             }
             else {
-              this.registartionForm.reset();
-              this.initForm();
+              // this.ngOnInit();
+              // this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-              this.getData();
+              this.resetForm();
+              // this.initForm();
+              // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
+              // this.getData();
             }
             const sapResponse = res?.result?.['return'];
             this.concatMessage = sapResponse;

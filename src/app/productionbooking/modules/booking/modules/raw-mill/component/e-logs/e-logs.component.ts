@@ -57,7 +57,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
   reconcilition(feedingData , silo) {    
     const materialSumation:any = this.materialSum(feedingData);
     
-    const value = materialSumation?.RAWMEAL ? materialSumation?.RAWMEAL + silo : 0;
+    const rawMeal = materialSumation?.RAWMEAL ?? 0;
+
+    const value = rawMeal + (silo);
 
     const recon = {
       reconcilation:value,

@@ -18,14 +18,24 @@
 
     <div #topbarmenu class="layout-topbar-menu"
         [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
-        <button class="p-link layout-topbar-button" style="margin-right:20px">
+        <button class="p-link layout-topbar-button" style="margin-right:20px"></button>
+        <!-- <button class="p-link layout-topbar-button">
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
+        </button> -->
+        <button class="p-link layout-topbar-button" (click)="menuNote.toggle($event)">
+            <i class="pi pi-bell"  pTooltip="Notification" 
+            tooltipPosition="bottom" ></i>
+            <span class="topbar-badge" >5</span>
+            <span>Note</span>
         </button>
-        <button class="p-link layout-topbar-button" style="margin-right:20px" (click)="menu.toggle($event)">
-            Welcome {{userName}}
-            <i class="pi pi-user" style="margin-left:5px"></i>
-            <span>Profile</span> 
+        <p-menu #menuNote [popup]="true" [model]="notifications"></p-menu>
+        <span style="padding: 10px; color:white;">
+            Welcome {{userDetails?.first_name }}{{' '}}{{userDetails?.last_name }}
+        </span>
+        <button class="p-link layout-topbar-button" (click)="menu.toggle($event)">
+            <i class="pi pi-user"></i>
+            <span>Profile</span>
         </button>
         <p-menu #menu [popup]="true" [model]="items"></p-menu>
         <!-- <button class="p-link layout-topbar-button" [routerLink]="'/documentation'">

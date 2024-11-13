@@ -185,6 +185,8 @@ export class PlantMappingComponent implements OnInit {
     this.editableId = editRow.plant_user_mapping_id;
 
     this.handleRole(editRow.fk_user_id);
+    
+    this.selectedRole = editRow.fk_role_id;
 
     this.registartionForm.setValue({
       userId: editRow.fk_user_id,

@@ -43,8 +43,12 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  returnDataToBooking(){
-    return this.dataSource;
+  // returnDataToBooking(){
+  //   return this.dataSource;
+  // }
+
+  returnDataToBooking() {
+    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
   }
 
   ngOnDestroy() {

@@ -25,8 +25,13 @@ export class TabComponent {
         } 
       },
       {
-        label: 'Cement Backflushing', command:()=>{
+        label: 'Advance Booking', command:()=>{
            this.router.navigate(['/home/cement-booking/manage/cement-blackflushing']);
+        }
+      },
+      {
+        label: 'Cement Flushing', command:()=>{
+           this.router.navigate(['/home/cement-booking/manage/cement-flushing']);
         }
       }
     ]

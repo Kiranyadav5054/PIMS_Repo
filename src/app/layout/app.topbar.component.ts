@@ -21,21 +21,27 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
   items!: MenuItem[];
   userInfo: any;
 
+  notifications!:MenuItem[];
+  userDetails:any;
+  currentURL:any;
   @ViewChild('menubutton') menuButton!: ElementRef;
 
   @ViewChild('topbarmenubutton') topbarMenuButton!: ElementRef;
 
   @ViewChild('topbarmenu') menu!: ElementRef;
   userName: any;
+  @ViewChild('topbarmenu') menuNote!: ElementRef;
 
 
   constructor(public layoutService: LayoutService,public router:Router,
-    public dialogService: DialogService,public globalService: GlobalSharedService) { }
+    public dialogService: DialogService,public globalService: GlobalSharedService) {
+        
+     }
 
   ngOnInit(): void {
 
     this.items = [
-      { label: 'Setting', icon: 'pi pi-sliders-h' },
+      // { label: 'Setting', icon: 'pi pi-sliders-h' },
       {
         label: 'Logout', icon: 'pi pi-sign-out', command: () => {
           this.signOut();
@@ -45,6 +51,28 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
     this.userInfo = this.globalService.getLoggedInUser();
     this.userName = this.userInfo.first_name;
     //console.log('userInfo in top barr',this.userInfo);
+    this.notifications = [
+      { label: 'No 1', icon: 'pi pi-sliders-h' },
+      {
+        label: 'No 2', icon: 'pi pi-sliders-h'
+        // command: () => {
+          // this.signOut();
+        // }
+      }
+    ];
+    this.getUserDetails()
+  }
+  getUserDetails(){
+    this.currentURL = window.location.href;
+    console.log('this.currentURL==',this.currentURL)
+    if (this.currentURL) {
+      let urlSplitArray = this.currentURL.split("/");
+      this.currentURL = urlSplitArray[2];
+    } 
+    let userDetailsPropertyName = this.currentURL + "_userDetails";
+    this.userDetails= JSON.parse(sessionStorage.getItem(userDetailsPropertyName));
+    console.log('this.userDetails==',this.userDetails)
+
   }
   ngOnDestroy(): void {
   }

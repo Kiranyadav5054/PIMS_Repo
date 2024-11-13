@@ -53,15 +53,23 @@ body {
     /* Enable horizontal scrolling if needed */
 }
 
-.grid{
+.grid {
     margin-left: 0rem !important;
 }
 
-.table-icon-css{
+.table-icon-css {
     font-size: 16px;
     cursor: pointer;
 }
 
-.table-icon-css-left-margin{
-    margin-left:12px
+.table-icon-css-left-margin {
+    margin-left: 12px
+}
+
+.highlighted-row {
+    background-color: #ffcccc;
+    /* Light red background */
+    color: #b30000;
+    /* Dark red text */
+    font-weight: bold;
 }

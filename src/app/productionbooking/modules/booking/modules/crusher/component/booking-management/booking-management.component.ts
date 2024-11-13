@@ -100,9 +100,10 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+    // this.getBookingDetails();
   }
 
-  getSAPDataFromChild() {
+  async getSAPDataFromChild() {
     let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
     let componentConsuptionData = this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
     let outputDetailsData = this.dataFromOutputDetails.map(data => data.returnDataToBooking());
@@ -141,9 +142,49 @@ export class BookingManagementComponent implements OnInit {
       "details": componentDetails
     }
 
-    this.sendDataTOSAP(sapPayload);
+    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
+
+    if (checkAnyNegative) {
+      this.sendDataTOSAP(sapPayload);
+    }
+
     // console.log("SAP PAYLOAD", sapPayload);
   }
+
+  async checkAnyNegative(data, componentData) {
+
+    // return false;
+    for (const item of data) {
+      if (item.componentQty < 0 && item.confirmQty < 0) {
+        await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
+        return false;
+      } else if (item.componentQty < 0) {
+        await this.dialog.infoDialog("Component Quantity should not be negative");
+        return false;
+      } else if (item.confirmQty < 0) {
+        await this.dialog.infoDialog("Production Quantity should not be negative");
+        return false;
+      } else {
+        console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
+      }
+    }
+
+    for (const item of componentData) {
+      // if (item?.material != 'POWER-COMMON') {
+        const storage = item?.selectedStorage?.clabs;
+        const qty = item.quantity
+        // console.log(storage, " ", qty, "storage < qty", storage < qty);
+        if (storage < qty) {
+          await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
+          return false;
+        }
+      // }
+
+    }
+
+    return true;
+  }
+
 
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
@@ -207,7 +248,6 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
-    // this.getBookingDetails();
 
   }
 
@@ -303,6 +343,14 @@ export class BookingManagementComponent implements OnInit {
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
     }
+
+    // let payload = {
+    //   plantId: 29,
+    //   materialId: 51,
+    //   sectionId: 1,
+    //   bookingDate:"2024-11-01",
+    //   postingDate: '2024-11-01',
+    // }
 
     this.getProductionVersion();
 

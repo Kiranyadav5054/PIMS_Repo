@@ -21,6 +21,7 @@ export class APIConstant {
 
   //Access
   public static getAccess = 'api/v1/auth/access/getAccessList';
+  public static getPlantWiseAccess ='api/v1/auth/access/getPlantUserAccess'
   public static manageAccess = 'api/v1/auth/access/updateAccessList';
 
 
@@ -34,6 +35,7 @@ export class APIConstant {
   public static getPlants = 'api/v1/plant/getAllPlants';
   public static addPlant = 'api/v1/plant/createPlant';
   public static updatePlant = 'api/v1/plant/updatePlant';
+  public static updatePlantSelection = 'api/v1/plant/updatePlantSelection';
   public static deletePlant = 'api/v1/plant/deletePlant';
 
   public static getPlantsMapping = 'api/v1/plantUserMapping/getAllPlantUserMapping';
@@ -112,6 +114,7 @@ export class APIConstant {
   //Booking
   public static booking= 'api/v1/booking';
   public static bookingCement= 'api/v1/booking/cement/getBooking';
+
 
   //Booking
   public static powerBooking= 'api/v1/power/booking';

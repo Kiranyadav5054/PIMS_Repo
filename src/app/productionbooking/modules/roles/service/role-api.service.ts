@@ -22,6 +22,11 @@ export class RoleApiService {
     return this.http.getCallByParams(APIConstant.getAccess,params);
   }
 
+  getPlantWiseAccess<GetRole>(params):Observable<GetRole>
+  {
+    return this.http.getCallByParams(APIConstant.getPlantWiseAccess,params);
+  }
+
   add<T>(role:AddRole):Observable<T>
   {
     return this.http.postMethod(APIConstant.addRole,role);
