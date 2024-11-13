@@ -21,6 +21,7 @@ export class APIConstant {
 
   //Access
   public static getAccess = 'api/v1/auth/access/getAccessList';
+  public static getPlantWiseAccess ='api/v1/auth/access/getPlantUserAccess'
   public static manageAccess = 'api/v1/auth/access/updateAccessList';
 
 
@@ -34,6 +35,7 @@ export class APIConstant {
   public static getPlants = 'api/v1/plant/getAllPlants';
   public static addPlant = 'api/v1/plant/createPlant';
   public static updatePlant = 'api/v1/plant/updatePlant';
+  public static updatePlantSelection = 'api/v1/plant/updatePlantSelection';
   public static deletePlant = 'api/v1/plant/deletePlant';
 
   public static getPlantsMapping = 'api/v1/plantUserMapping/getAllPlantUserMapping';
@@ -143,6 +145,15 @@ export class APIConstant {
 
   //SEND TO SAP
   public static sendtoSAP = 'api/v1/booking/save';
+  public static sendCementToSAP = 'api/v1/cement/saveAdvanceBooking';
+
+  //GET DATA (ACTIVITY FLUSHING)
+  public static getAllProductionData = 'api/v1/cement/getActivityBackFlush';
+  public static sendActDataToSAP = 'api/v1/cement/saveActivityBackFlush';
+
+  //GET DATA (COMPONENT FLUSHING)
+  public static getAllProdData =  'api/v1/cement/getComponentBackFlush';
+  public static sendCompDataToSAP = 'api/v1/cement/saveComponentBackflush';
 
   //SEND TO SAP Power booking
   public static sendtoSAPPower = 'api/v1/power/booking/save';

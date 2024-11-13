@@ -35,6 +35,7 @@ export class AppComponent implements OnInit {
         this.primengConfig.ripple = true;
 
         this.getUserDetails();
+        
         this.loadPermission();
 
         this.router.events.subscribe(event => {
@@ -45,8 +46,9 @@ export class AppComponent implements OnInit {
         });
     }
 
-    getUserPermission(id) {
-        
+    getUserPermission(id) 
+    {
+            
     }
 
     getUserDetails() {
@@ -74,6 +76,8 @@ export class AppComponent implements OnInit {
         
         const access = this.globalService.getUserAccess();
         if(access){
+            console.log("Now In App.ts loading access" , access);
+            
             this.permissionsservice.loadPermissions(access);        
         }
     }

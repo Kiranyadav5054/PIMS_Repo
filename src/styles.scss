@@ -26,6 +26,9 @@ body {
 // -------------------Login CSS Start---------------------
 .login_bg {
     background: url("./assets/images/loginBg.png") no-repeat;
+    max-width: 100%;
+    // object-fit: fill;
+    background-size: cover;
 }
 
 .login_logo {

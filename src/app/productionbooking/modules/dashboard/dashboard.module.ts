@@ -7,6 +7,8 @@ import { TableModule } from 'primeng/table';
 import { MenuModule } from 'primeng/menu';
 import { ButtonModule } from 'primeng/button';
 import {ChartModule} from 'primeng/chart';
+import { DropdownModule } from 'primeng/dropdown';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -19,7 +21,10 @@ import {ChartModule} from 'primeng/chart';
     TableModule,
     MenuModule,
     ButtonModule,
-    ChartModule
+    ChartModule,
+    DropdownModule,
+    ReactiveFormsModule,
+    FormsModule
   ]
 })
 export class DashboardModule { }
