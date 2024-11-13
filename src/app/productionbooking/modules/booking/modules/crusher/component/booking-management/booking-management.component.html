@@ -18,7 +18,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" />
+                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -31,7 +31,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="documentDate" id="documentDate" placeholder="Document Date"
-                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" />
+                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"

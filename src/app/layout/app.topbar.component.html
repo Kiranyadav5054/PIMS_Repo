@@ -22,13 +22,44 @@
             <i class="pi pi-calendar"></i>
             <span>Calendar</span>
         </button> -->
-        <button class="p-link layout-topbar-button" (click)="menuNote.toggle($event)">
-            <i class="pi pi-bell"  pTooltip="Notification" 
-            tooltipPosition="bottom" ></i>
-            <span class="topbar-badge" >5</span>
-            <span>Note</span>
-        </button>
-        <p-menu #menuNote [popup]="true" [model]="notifications"></p-menu>
+        <a tabindex="0" pstyleclass="@next" enterclass="hidden" enteractiveclass="scalein" 
+        leavetoclass="hidden" leaveactiveclass="fadeout" class="p-element"
+        pTooltip="Notification" 
+        tooltipPosition="right" 
+        style="color:white;padding:10px"
+        (click)="notificationPanel.toggle($event)">
+            <i class="pi pi-bell text-3xl"></i>
+            <span class="topbar-badge">{{notifications.length}}</span>
+        </a>
+            <p-overlayPanel  #notificationPanel >
+                <div class="flex flex-column gap-3 w-25rem">
+                    <div>
+                        <span class="font-medium text-900 block mb-2">Notification</span>
+                        <span class="font-medium text-900 block mb-2" *ngIf="notifications.length<= 0">Empty</span>
+                        <ul class="list-none p-0 m-0 flex flex-column gap-2" style="width: fit-content;" *ngIf="notifications.length>0">
+                            <li *ngFor="let note of notifications" (click)="notificationRead(note.notification_id)" class="flex align-items-center gap-2 border-round"
+                            [ngStyle]="{'border': '1px solid black','padding': '5px',
+                            'background-color': (note.is_read==0) ? '':'#e8e8e8'}"
+                            >
+                                <div class="flex align-items-center gap-2 text-color-secondary ml-auto text-sm">
+                                    <span>{{ note.notification }}</span>
+                                </div>
+                                <div class="flex align-items-center" *ngIf="note.action_required==1">
+                                    <button pButton pRipple type="button" label="" icon="pi pi-check"
+                                        (click)="getApproved(note.inserted_hash)" class="p-button-success mr-2 ">
+                                    </button>
+                                </div>
+                                <div class="flex align-items-center" style="text-align: center;" *ngIf="note.action_required==1">
+                                    <button pButton pRipple type="button" label="" icon="pi pi-times"
+                                        (click)="getRejected(note.inserted_hash)" class="p-button-warning mr-2 ">
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </p-overlayPanel>
+        
         <span style="padding: 10px; color:white;">
             Welcome {{userDetails?.first_name }}{{' '}}{{userDetails?.last_name }}
         </span>
