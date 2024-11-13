@@ -1,0 +1,58 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommunicationService } from '../../service/communication.service';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
+import * as moment from 'moment';
+
+@Component({
+  selector: 'app-production-details-cement-mill',
+  templateUrl: './production-details.component.html',
+  styleUrl: './production-details.component.scss'
+})
+export class ProductionDetailsComponent implements OnInit, OnDestroy {
+
+
+  private destroy$ = new Subject<void>();
+
+  calculatedProduction = 0;
+  runHr: any;
+  workCenter: any;
+
+  constructor(private communicationService: CommunicationService) {
+
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  ngOnInit(): void {
+    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((bookingDetail: any) => {
+
+        let productionDetail = bookingDetail['productionDetails'];
+
+        this.calculatedProduction = productionDetail[0]['itemValue'];
+
+        let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
+
+        this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
+
+      });
+
+    this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((finalQty: any) => {
+        this.calculatedProduction = finalQty;
+      });
+
+    this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((workCenter: any) => {
+        this.workCenter = workCenter;
+      });
+  }
+
+  returnDataToBooking() {
+    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+  }
+
+
+
+}

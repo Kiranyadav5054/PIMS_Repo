@@ -12,10 +12,17 @@ import { GlobalConstants } from '../core/constants/global.constants';
 @Component({
   selector: 'app-topbar',
   templateUrl: './app.topbar.component.html',
+  styles: [
+    `.layout-topbar-menu{
+      
+    }`
+  ]
 
 })
 export class AppTopBarComponent implements OnInit, OnDestroy {
   items!: MenuItem[];
+  userInfo: any;
+
   notifications!:MenuItem[];
   userDetails:any;
   currentURL:any;
@@ -24,6 +31,7 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
   @ViewChild('topbarmenubutton') topbarMenuButton!: ElementRef;
 
   @ViewChild('topbarmenu') menu!: ElementRef;
+  userName: any;
   @ViewChild('topbarmenu') menuNote!: ElementRef;
 
 

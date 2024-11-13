@@ -128,6 +128,14 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                             access: 'MIGO'
                         }
                     },
+                    {
+                        path: 'cement-booking', loadChildren: () => import('./productionbooking/modules/cement-mill/cement.module').then(m => m.CementModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'BOOKING'
+                        }
+                    },
+                    
+                    
 
                 ]
             },
