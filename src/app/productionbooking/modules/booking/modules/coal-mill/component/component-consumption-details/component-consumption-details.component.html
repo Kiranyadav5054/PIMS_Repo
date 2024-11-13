@@ -33,7 +33,7 @@
                             [(ngModel)]="data.selectedStorage" (onChange)="selectStorage(i,data.selectedStorage)"
                             appendTo="body" placeholder="select storage">
                             <ng-template let-item pTemplate="item">
-                                {{item.charg}} - {{item.clabs}} - {{item.lgort}}
+                                {{item?.charg}} - {{item?.clabs}} - {{item?.lgort}} - {{item?.ersda}}
                             </ng-template>
                         </p-dropdown>
                     </ng-container>
