@@ -83,9 +83,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe(async (componentConsuptionDryLimeStone: any) => {
-        this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
-        const final = componentConsuptionDryLimeStone;
-        this.dataSource[0]['finalQuantity'] = final;
+
+
+        this.dataSource.map(item=>{
+          if(item.material == 'DRYLIMESTONERAW'){
+            item['quantity'] = componentConsuptionDryLimeStone;
+            item['finalQuantity'] = componentConsuptionDryLimeStone
+          }
+        })
+
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const finalProd = await this.materialSum(this.dataSource);
