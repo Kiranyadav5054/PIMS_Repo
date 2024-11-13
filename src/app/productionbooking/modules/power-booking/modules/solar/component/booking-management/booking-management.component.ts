@@ -48,17 +48,13 @@ export class BookingManagementComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
 
   addFormVisible = false;
-
-
   selectedPlant: any;
   selectedSection: any;
 
   private destroy$ = new Subject<void>();
 
   sectionSolar = 7;
-
   uom: any='TO';
-
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
   defaultDocumentDateMoment = moment().subtract(1, 'days').format();
 
@@ -74,6 +70,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
+  sendToSAPDisable:boolean = false;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -238,6 +235,10 @@ export class BookingManagementComponent implements OnInit {
       else {
         // this.uom = result['baseUom']
         this.uom = result?.powerComponent?.[0]?.uom
+        if(result?.productionDetails?.[0]?.productionQuantity<0 || result?.componentDetails?.[0]?.quantity<0
+          || result?.componentDetails?.[0]?.quantity<0||result?.powerComponent?.[0]?.quantity<0 ){
+            this.sendToSAPDisable  = true;
+        }
         this.communicationService.sendbookingDetails(result);
       }
 
@@ -285,7 +286,9 @@ export class BookingManagementComponent implements OnInit {
       "planningPlant": this.registartionForm.value.plantId,
       "compPlant": this.registartionForm.value.plantId,
       "productionVersion": productionVer,
-      "details": componentDetails
+      "details": componentDetails,
+      "runningHours":productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+      // "productionLine": productionDetailsData?.[0]?.workCenter?productionDetailsData?.[0]?.workCenter:null,
     }
 
     this.sendDataTOSAP(sapPayload);

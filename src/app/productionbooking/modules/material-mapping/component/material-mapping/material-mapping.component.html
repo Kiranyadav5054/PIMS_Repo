@@ -122,7 +122,8 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="fromDate">From Date<span class="text-red"> *</span></label>
                         <p-calendar formControlName="fromDate" id="fromDate" placeholder="From Date"
-                            appendTo="body" [hourFormat]="12" [showTime]="true" [(ngModel)]="defaultFromDate"/>
+                            appendTo="body" [hourFormat]="12" [showTime]="true" [(ngModel)]="defaultFromDate"
+                            dateFormat="dd/mm/yy"/>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -144,7 +145,8 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="toDate">To Date<span class="text-red"> *</span></label>
                         <p-calendar formControlName="toDate" id="toDate" placeholder="To Date"
-                        appendTo="body" [hourFormat]="12" [showTime]="true" [(ngModel)]="defaultToDate"/>
+                        appendTo="body" [hourFormat]="12" [showTime]="true" [(ngModel)]="defaultToDate"
+                        dateFormat="dd/mm/yy"/>
 
                         <!-- Error Code Start -->
                         <span class="input-error"

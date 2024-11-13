@@ -4,6 +4,8 @@ import { LayoutService } from "./service/app.layout.service";
 import { DialogService } from '../core/services/dialog/dialog.service';
 import { GlobalSharedService } from '../core/services/globalShared.service';
 import { Router } from '@angular/router';
+import { AppTopBarApiService } from './app.topbar.service';
+import { GlobalConstants } from '../core/constants/global.constants';
 
 
 
@@ -34,7 +36,10 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
 
 
   constructor(public layoutService: LayoutService,public router:Router,
-    public dialogService: DialogService,public globalService: GlobalSharedService) {
+    public dialogService: DialogService,
+    public globalService: GlobalSharedService,
+    public appTopBarService: AppTopBarApiService,
+  ) {
         
      }
 
@@ -48,19 +53,79 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
         }
       }
     ];
-    this.userInfo = this.globalService.getLoggedInUser();
-    this.userName = this.userInfo.first_name;
-    //console.log('userInfo in top barr',this.userInfo);
-    this.notifications = [
-      { label: 'No 1', icon: 'pi pi-sliders-h' },
-      {
-        label: 'No 2', icon: 'pi pi-sliders-h'
-        // command: () => {
-          // this.signOut();
-        // }
+    this.notifications = [];
+    this.getUserDetails();
+    this.getAllNotification();
+  }
+  notificationRead(id){
+    try {
+        let payload = {
+          "notificationId": id,
+        }
+    this.appTopBarService.notificationRead(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result'];
+        this.getAllNotification();
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialogService.warningDialog(GlobalConstants.somethingWentWrong);
       }
-    ];
-    this.getUserDetails()
+    });
+  }
+  catch(e){
+    console.log(e)
+  }
+  }
+  getRejected(id){
+    try {
+      let payload = {"id": id}
+      this.appTopBarService.rejectNotification(payload).subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          // this.getAllNotification()
+          this.dialogService.successDialog(GlobalConstants.editSuccess)
+          location.reload();
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialogService.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    catch (err) {}
+  }
+  getApproved(id){
+    try {
+      let payload = {"id": id}
+      this.appTopBarService.approveNotification(payload).subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          // this.getAllNotification();
+          location.reload();
+        },
+        error: (error) => {
+          console.log( error);
+        }
+      });
+    }
+    catch (err) {}
+  }
+  getAllNotification() {
+    try {
+      this.appTopBarService.getAllNotification().subscribe({
+        next: (res) => {
+          let resultData = res['result']['rows'];
+          if(resultData.length>0){
+            this.notifications = resultData;
+          }
+        },
+        error: (error) => {
+          console.log( error);
+        }
+      });
+    }
+    catch (err) {}
   }
   getUserDetails(){
     this.currentURL = window.location.href;
