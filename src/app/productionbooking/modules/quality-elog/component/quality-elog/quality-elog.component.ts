@@ -101,31 +101,9 @@ export class QualityElogComponent implements OnInit {
       lineId: ['', [
         Validators.nullValidator
       ]],
-      sectionId: ['', [
-        Validators.required
-      ]],
-      resourceId: ['', [
-        Validators.required
-      ]],
-      materialId: ['', [
-        Validators.required
-      ]],
-      runStopTag: ['', [
-        Validators.required
-      ]],
-      workCenter: ['', [
-        Validators.required,
-      ]],
-      tphTag: ['', [
-        Validators.required
-      ]],
-      relatedTph: ['', [
-        Validators.required
-      ]],
-      tphTheashold:['', [
-        Validators.required
-      ]],
-
+      // sectionId: ['', [
+      //   Validators.required
+      // ]],
     });
   }
 
@@ -261,7 +239,7 @@ export class QualityElogComponent implements OnInit {
     this.registartionForm.setValue({
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
-      "sectionId": editRow.fk_section_id,
+      // "sectionId": editRow.fk_section_id,
     })
 
   }
