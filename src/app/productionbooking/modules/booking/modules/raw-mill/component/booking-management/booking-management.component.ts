@@ -346,7 +346,7 @@ export class BookingManagementComponent implements OnInit {
     //   postingDate: '2024-10-25',
     // }
 
-    // this.getProductionVersion();
+    this.getProductionVersion();
 
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
