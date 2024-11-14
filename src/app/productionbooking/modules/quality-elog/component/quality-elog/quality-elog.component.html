@@ -34,9 +34,10 @@
                             chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
                         </div>
                         <div class="field col-3 md:col-3">
-                            <button pButton label="Download Template" class="p-button-outlined mb-2"
-                             icon="pi pi-download" style="font-size: 1.5rem"
-                            (click)="downloadCoalTemplate()"></button>
+                            <a href="http://localhost:3000/downloadMaterialTemplate" target="_self"
+                                pButton label="Download Material Template" class="p-button-outlined mb-2"
+                                icon="pi pi-download" style="font-size: 1.5rem">
+                            </a>
                         </div>
                         
                         <div class="field col-7 md:col-7">
@@ -45,9 +46,10 @@
                             chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
                         </div>
                         <div class="field col-3 md:col-3">
-                            <button pButton label="Download Template" class="p-button-outlined mb-2" 
-                            icon="pi pi-download" style="font-size: 1.5rem"
-                            (click)="downloadMaterialTemplate()"></button>
+                            <a href="http://localhost:3000/downloadCoalTemplate" target="_self"
+                                pButton label="Download Coal Template" class="p-button-outlined mb-2"
+                                icon="pi pi-download" style="font-size: 1.5rem">
+                            </a>
                         </div>
     
                     </div>
@@ -102,10 +104,10 @@
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                             </ng-container>
 
-                            <ng-container *ngSwitchCase="'action'">
+                            <!-- <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-pencil table-icon-css" pTooltip="Edit"
                                     (click)="prepareFormEdit(data)"></i>
-                            </ng-container>
+                            </ng-container> -->
 
                             <ng-container *ngSwitchDefault>
                                 {{data[columnData?.def]}}
@@ -175,10 +177,10 @@
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                             </ng-container>
 
-                            <ng-container *ngSwitchCase="'action'">
+                            <!-- <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-pencil table-icon-css" pTooltip="Edit"
                                     (click)="prepareFormEdit(data)"></i>
-                            </ng-container>
+                            </ng-container> -->
 
                             <ng-container *ngSwitchDefault>
                                 {{data[columnData?.def]}}
