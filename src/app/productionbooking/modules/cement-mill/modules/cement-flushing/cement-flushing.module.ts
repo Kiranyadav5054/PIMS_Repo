@@ -23,6 +23,10 @@ import { ProductionDetailsComponent } from './component/production-details/produ
 import { OutputDetailsComponent } from './component/output-details/output-details.component';
 import { ComponentConsumptionDetailsComponent } from './component/component-consumption-details/component-consumption-details.component';
 import { ELogsComponent } from './component/e-logs/e-logs.component';
+import { ProductionToMaterialComponent } from './component/production-to-material/production-to-material.component';
+import { ELogsToMaterialComponent } from './component/e-logs-to-material/e-logs-to-material.component';
+import { PowerConsumptionDetailsToMaterialComponent } from './component/power-consumption-details-to-material/power-consumption-details-to-material.component';
+import { ComponentConsumptionDetailsToMaterialComponent } from './component/component-consumption-details-to-material/component-consumption-details-to-material.component';
 
 
 @NgModule({
@@ -32,7 +36,13 @@ import { ELogsComponent } from './component/e-logs/e-logs.component';
     ProductionDetailsComponent,
     OutputDetailsComponent,
     ComponentConsumptionDetailsComponent,
-    ELogsComponent
+    ELogsComponent,
+    ProductionToMaterialComponent,
+    ELogsToMaterialComponent,
+    PowerConsumptionDetailsToMaterialComponent,
+    ComponentConsumptionDetailsToMaterialComponent,
+    ProductionToMaterialComponent,
+    
   ],
   imports: [
     CommonModule,
