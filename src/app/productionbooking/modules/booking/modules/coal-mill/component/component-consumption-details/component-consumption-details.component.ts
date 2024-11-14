@@ -149,29 +149,18 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
-  async checkMaterialWeigingDataHaveMix(feederDate) {
+  async checkMaterialWeigingDataHaveMix(feederData) {
     const mixData = this.mixData;
 
-    // const componentMix = {};
-    // for (let i = 0; i < mixData.length; i++) {
-    //   let indexData = mixData[i];
-
-    //   const proportion = indexData['proportion']
-    //   if (feederDate.hasOwnProperty(indexData.mix_name)) {
-    //     const calculation = (feederDate[indexData.mix_name] * proportion) / 100;
-    //     componentMix[indexData['material_code']] = calculation;
-    //   }
-    // }
-
     const componentMix = mixData?.reduce((acc, curr) => {
-      if(feederDate.hasOwnProperty(curr.mix_name))
+      if(feederData.hasOwnProperty(curr.mix_name))
       {
-        const calculation = (feederDate[curr.mix_name] * curr.proportion) / 100;
+        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
         }
         else {
-          acc[curr.material_code] = calculation;
+          acc[curr.material_code] = calculation + feederData[curr.material_code];
         }
       }
       

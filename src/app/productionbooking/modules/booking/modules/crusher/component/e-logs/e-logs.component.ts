@@ -51,7 +51,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.reconcilition(feederData);
 
         //!Send To Component
-        this.sendToComponent();
+        this.sendToComponent(feederData);
 
       });
   }
@@ -80,7 +80,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
 
 
-  sendToComponent() {
+  async sendToComponent(feederData) {
 
 
     console.log("crushedLimeStoneQTY", "crushedLimeStoneQTY");
@@ -111,7 +111,16 @@ export class ELogsComponent implements OnInit, OnDestroy {
     console.log("componentConsuptionDryLimeStone", componentConsuptionDryLimeStone);
 
     //send Final Calculation To Component
-    this.communicationService.sendToComponentTable(componentConsuptionDryLimeStone);
+
+    let feeding = await this.materialSum(feederData);
+
+    feeding['DRYLIMESTONERAW'] = componentConsuptionDryLimeStone;
+
+    // let feedingData = {
+    //   feeder: await this.materialSum(feederData),
+    //   componentConsuptionDryLimeStone:componentConsuptionDryLimeStone,
+    // }
+    this.communicationService.sendToComponentTable(feeding);
 
   }
 
