@@ -282,7 +282,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       "fk_plant_id": this.selectedPlant,
       "materialControl": 2,
-      "section_id":5
+      "section_id":this.section
     }
 
 
