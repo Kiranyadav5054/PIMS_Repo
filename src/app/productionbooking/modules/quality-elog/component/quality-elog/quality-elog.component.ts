@@ -9,6 +9,7 @@ import { LineApiService } from '../../../line/service/line-api.service';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
+import { APIConstant } from '../../../../../../../src/app/core/constants/api.constants';
 import * as moment from 'moment';
 
 @Component({
@@ -23,7 +24,7 @@ export class QualityElogComponent implements OnInit {
 
   isLoading = false;
   buttonDisable = false;
-
+  baseURL = APIConstant.baseUrl;
   filterColumn: any;
   filterColumn1: any;
 
