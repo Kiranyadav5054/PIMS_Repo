@@ -25,12 +25,15 @@
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'quantity'">
-                        {{data.quantity}}
-                        <!-- <input pInputText id="quantity" placeholder="Quantity" type="number"
-                        [(ngModel)]="data.quantity"
-                        (keyup.enter)="getCalculation(data)"
-                        [value]="data.quantity"
-                        [disabled]="data.isDisabled" /> -->
+                        {{data.quantity | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'quantityinit'">
+                        {{data.quantityinit | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'finalQuanity'">
+                        {{data.finalQuanity | number:'1.3-3'}}
                     </ng-container>
 
                     <ng-container *ngSwitchDefault>

@@ -29,6 +29,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  mixData: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -40,6 +41,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
+
+        this.mixData = bookingDetails?.['mixData'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -99,6 +102,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("Feeder Data", feederData);
         const feeder = feederData;
+
+        const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         await this.dataSource.map(componentData => {
           const material = componentData['material']
@@ -110,16 +115,43 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           // For Mega Mix Calculation
-          if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
-            const mixCal = feederData['MEGAMIX'] / 2;
-            componentData['quantity'] = mixCal
-            componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
-          }
+          if (Object.keys(componentMix).length != 0) 
+            {
+              if(componentMix.hasOwnProperty(material))
+              {
+                componentData['quantity'] = componentMix[material];
+                componentData['finalQuantity'] = componentMix[material];
+              }
+            }
         });
 
         await this.createBatchWiseSplitComponent(this.dataSource);
 
       });
+  }
+
+  async checkMaterialWeigingDataHaveMix(feederData) {
+    const mixData = this.mixData;
+
+
+    const componentMix = mixData?.reduce((acc, curr) => {
+      if(feederData.hasOwnProperty(curr.mix_name))
+      {
+        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        if (acc[curr.material_code]) {
+          acc[curr.material_code] += calculation;
+        }
+        else {
+          acc[curr.material_code] = calculation + feederData[curr.material_code];
+        }
+      }
+      
+      return acc;
+    }, {});
+    console.log("componentMix", componentMix);
+
+    return componentMix;
+
   }
 
   selectStorage(index, data) {

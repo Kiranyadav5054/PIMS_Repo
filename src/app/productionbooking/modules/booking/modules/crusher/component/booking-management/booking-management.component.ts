@@ -19,6 +19,7 @@ import { ComponentConsumptionDetailsComponent } from '../component-consumption-d
 import { OutputDetailsComponent } from '../output-details/output-details.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
+import { LabelConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-booking-management-crusher',
@@ -156,13 +157,13 @@ export class BookingManagementComponent implements OnInit {
     // return false;
     for (const item of data) {
       if (item.componentQty < 0 && item.confirmQty < 0) {
-        await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_AND_PRODUCTION_QTY_NEGATIVE);
         return false;
       } else if (item.componentQty < 0) {
-        await this.dialog.infoDialog("Component Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_NEGATIVE);
         return false;
       } else if (item.confirmQty < 0) {
-        await this.dialog.infoDialog("Production Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.PRODUCTION_NEGATIVE);
         return false;
       } else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
@@ -175,7 +176,7 @@ export class BookingManagementComponent implements OnInit {
         const qty = item.quantity
         // console.log(storage, " ", qty, "storage < qty", storage < qty);
         if (storage < qty) {
-          await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
+          await this.dialog.infoDialog(LabelConstant.COMP_LESS_STOARGE);
           return false;
         }
       // }

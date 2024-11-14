@@ -16,7 +16,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
     { label: 'Material Code', def: 'materialCode' },
     { label: 'Resource Name', def: 'resourceName' },
     { label: 'UOM', def: 'baseUOM' },
-    { label: 'Qty', def: 'quantity' },
+    { label: 'Qty', def: 'quantityinit' },
+    { label: '% Error', def: 'percent_error' },
+    { label: 'Final Qty', def: 'quantity' },
   ];
 
   dataSource: any
@@ -33,8 +35,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        let data = bookingDetails['eLog'];
-        data.map(item => {
+        let feederData = bookingDetails['eLog'];
+        feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
             item['isDisabled'] = false;
           }
@@ -46,10 +48,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.communicationService.sendToComponentTable(this.dataSource[0]['quantity']);
 
         //!Send To Reconcilition
-        this.reconcilition();
+        this.reconcilition(feederData);
 
         //!Send To Component
-        this.sendToComponent();
+        this.sendToComponent(feederData);
 
       });
   }
@@ -58,20 +60,27 @@ export class ELogsComponent implements OnInit, OnDestroy {
     return this.dataSource;
   }
 
-  reconcilition() {
-    let data = this.dataSource.filter(item => {
-      return item.materialCode == "DRYLIMESTONERAW"
-    })?.[0];
-    console.log("reconcilition data", data);
+  async reconcilition(feederData) {
+    // let data = this.dataSource.filter(item => {
+    //   return item.materialCode == "DRYLIMESTONERAW"
+    // })?.[0];
 
-    const qty = data.quantity * (1 - (data?.['moisture'] / 100));
+    const materialSum = await this.materialSum(feederData);
+
+    console.log("materialSum", materialSum);
+
+    const dry = materialSum?.['DRYLIMESTONERAW'];
+
+    console.log("reconcilition data", dry);
+
+    const qty = dry * (1 - (feederData?.[0]?.['moisture'] / 100));
     console.log("Qty", qty);
 
     this.communicationService.sendToReconcilitionQty(qty);
   }
 
 
-  sendToComponent() {
+  async sendToComponent(feederData) {
 
 
     console.log("crushedLimeStoneQTY", "crushedLimeStoneQTY");
@@ -102,8 +111,31 @@ export class ELogsComponent implements OnInit, OnDestroy {
     console.log("componentConsuptionDryLimeStone", componentConsuptionDryLimeStone);
 
     //send Final Calculation To Component
-    this.communicationService.sendToComponentTable(componentConsuptionDryLimeStone);
 
+    let feeding = await this.materialSum(feederData);
+
+    feeding['DRYLIMESTONERAW'] = componentConsuptionDryLimeStone;
+
+    // let feedingData = {
+    //   feeder: await this.materialSum(feederData),
+    //   componentConsuptionDryLimeStone:componentConsuptionDryLimeStone,
+    // }
+    this.communicationService.sendToComponentTable(feeding);
+
+  }
+
+  materialSum(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.materialCode]) {
+        acc[curr.materialCode] += curr.quantity;
+      }
+      else {
+        acc[curr.materialCode] = curr.quantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
   }
 
   ngOnDestroy() {

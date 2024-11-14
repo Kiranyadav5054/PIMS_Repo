@@ -28,7 +28,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
         let getIndex = productionDetail?.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
-        this.runHr = moment.duration(productionDetail?.[getIndex]?.['itemValue']).hours();
+        this.runHr = moment.duration(productionDetail?.[getIndex]?.['itemValue']).asHours().toFixed(3);
 
       });
 

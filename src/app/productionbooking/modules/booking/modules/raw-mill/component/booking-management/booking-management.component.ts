@@ -96,6 +96,7 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+    // this.getBookingDetails();
   }
 
   async getSAPDataFromChild() {
@@ -242,8 +243,6 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
-    // this.getBookingDetails();
-
   }
 
   get f() {
@@ -347,7 +346,7 @@ export class BookingManagementComponent implements OnInit {
     //   postingDate: '2024-10-25',
     // }
 
-    this.getProductionVersion();
+    // this.getProductionVersion();
 
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {

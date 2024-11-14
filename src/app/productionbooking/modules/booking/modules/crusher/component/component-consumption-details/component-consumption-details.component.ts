@@ -29,6 +29,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  mixData: any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -37,6 +39,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       .subscribe(async (bookingDetails: any) => {
         this.dataSource = bookingDetails['componentDetails'];
 
+        this.mixData = bookingDetails?.['mixData'];
         let powerComponent = bookingDetails['powerComponent'];
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
@@ -47,23 +50,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
           let component_storage_location = item['component_storage_location']?.['mstock'];
 
-          // if (item?.storageLocation) {
-          //   // const existingstorageDetails = {
-          //   //   "charg": "",
-          //   //   "clabs": "",
-          //   //   "lgort": item.storageLocation
-          //   // }
 
-
-          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
-          //   item['selectedStorage'] = existingstorageDetails;
-          //   item['batch'] = existingstorageDetails?.charg;
-          // }
-          // else {
           item['storageLocation'] = [...component_storage_location];
           item['selectedStorage'] = component_storage_location?.[0];
           item['batch'] = component_storage_location?.[0]?.charg;
-          // }
         });
         //!This Function bind the existing Storage Location in SAP Array();
 
@@ -82,17 +72,71 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe(async (componentConsuptionDryLimeStone: any) => {
-        this.dataSource[0]['quantity'] = componentConsuptionDryLimeStone;
-        const final = componentConsuptionDryLimeStone;
-        this.dataSource[0]['finalQuantity'] = final;
+      .subscribe(async (data: any) => {
+
+        const feederData = data;
+
+        console.log("Crusher Feeding Data",feederData);
+        
+        // const componentConsuptionDryLimeStone = data?.componentConsuptionDryLimeStone;
+
+        const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
+
+        this.dataSource.map(componentData => {
+          const material = componentData['material']
+          const feederValue = feederData[componentData?.material];
+
+          if (feederValue) {
+            componentData['quantity'] = feederValue;
+            componentData['finalQuantity'] = feederValue;
+          }
+          
+          // For Mega Mix Calculation
+          if (Object.keys(componentMix).length != 0) {
+            if (componentMix.hasOwnProperty(material)) {
+              componentData['quantity'] = componentMix[material];
+              componentData['finalQuantity'] = componentMix[material];
+            }
+          }
+
+
+        })
+
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const finalProd = await this.materialSum(this.dataSource);
-        console.log("finalProd" , finalProd);
-        
-        this.communicationService.sendProductionQuantity(finalProd?.DRYLIMESTONERAW??0);
+        console.log("finalProd", finalProd);
+
+        this.communicationService.sendProductionQuantity(finalProd?.DRYLIMESTONERAW ?? 0);
       });
+  }
+
+  async checkMaterialWeigingDataHaveMix(feederData) {
+    const mixData = this.mixData;
+
+    console.log("checkMaterialWeigingDataHaveMix" , feederData);
+    console.log("mixData" , mixData);
+    
+
+    const componentMix = mixData?.reduce((acc, curr) => {
+      if (feederData.hasOwnProperty(curr.mix_name)) {
+        console.log("feederDate[curr.mix_name]" ,curr.mix_name, feederData[curr.mix_name]);
+        
+        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        if (acc[curr.material_code]) {
+          acc[curr.material_code] += calculation;
+        }
+        else {          
+          acc[curr.material_code] = calculation + feederData[curr.material_code];
+        }
+      }
+
+      return acc;
+    }, {});
+    console.log("componentMix", componentMix);
+
+    return componentMix;
+
   }
 
   materialSum(feedingData) {
