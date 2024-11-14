@@ -67,11 +67,13 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const materialSum = await this.materialSum(feederData);
 
+    console.log("materialSum", materialSum);
+
     const dry = materialSum?.['DRYLIMESTONERAW'];
-    
+
     console.log("reconcilition data", dry);
 
-    const qty = dry * (1 - (dry?.['moisture'] / 100));
+    const qty = dry * (1 - (feederData?.[0]?.['moisture'] / 100));
     console.log("Qty", qty);
 
     this.communicationService.sendToReconcilitionQty(qty);
