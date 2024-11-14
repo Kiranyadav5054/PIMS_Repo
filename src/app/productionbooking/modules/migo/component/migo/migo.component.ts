@@ -161,9 +161,7 @@ export class MigoComponent implements OnInit {
       grRcpt:['', [
         Validators.required
       ]],
-      // glAccount:['', [
-      //   Validators.required
-      // ]],
+      glAccount:['', ],
     });
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();
