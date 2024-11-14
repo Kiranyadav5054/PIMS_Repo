@@ -127,7 +127,40 @@ export class QualityElogComponent implements OnInit {
     this.editableId = null;
     this.registartionForm.reset();
   }
-
+  downloadCoalTemplate(){
+    this.qualityElog.downloadCoalTemplate().subscribe({
+      next: (res: any) => {
+        if (res?.warning) {
+          this.dialog.warningDialog(res?.message);
+        }
+        else {
+          this.registartionForm.reset();
+          this.dialog.successDialog(res?.message);
+        }
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
+  downloadMaterialTemplate(){
+    this.qualityElog.downloadMaterialTemplate().subscribe({
+      next: (res: any) => {
+        if (res?.warning) {
+          this.dialog.warningDialog(res?.message);
+        }
+        else {
+          this.registartionForm.reset();
+          this.dialog.successDialog(res?.message);
+        }
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
   uploadQualityElogMaterial(event,filetype) {
     console.log('event.target',event.files)
     let fileList: FileList = event.files;

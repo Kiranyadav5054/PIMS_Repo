@@ -31,13 +31,23 @@
                         <div class="field col-7 md:col-7">
                             <p-fileUpload name="materialFile[]" customUpload="true" multiple="multiple" 
                             (uploadHandler)="uploadQualityElogMaterial($event,'material')" 
-                             chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
+                            chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
+                        </div>
+                        <div class="field col-3 md:col-3">
+                            <button pButton label="Download Template" class="p-button-outlined mb-2"
+                             icon="pi pi-download" style="font-size: 1.5rem"
+                            (click)="downloadCoalTemplate()"></button>
                         </div>
                         
                         <div class="field col-7 md:col-7">
                             <p-fileUpload name="coalFile[]" customUpload="true" multiple="multiple" 
                             (uploadHandler)="uploadQualityElogMaterial($event,'coal')" 
-                             chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
+                            chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
+                        </div>
+                        <div class="field col-3 md:col-3">
+                            <button pButton label="Download Template" class="p-button-outlined mb-2" 
+                            icon="pi pi-download" style="font-size: 1.5rem"
+                            (click)="downloadMaterialTemplate()"></button>
                         </div>
     
                     </div>

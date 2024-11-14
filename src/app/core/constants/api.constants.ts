@@ -132,6 +132,8 @@ export class APIConstant {
   public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
   public static getAllCoalMoistureData = 'api/v1/qualityElog/getAllCoalMoistureData';
   public static getAllMaterialMoistureData = 'api/v1/qualityElog/getAllMaterialMoistureData';
+  public static downloadMaterialTemplate = 'downloadMaterialTemplate';
+  public static downloadCoalTemplate = 'downloadCoalTemplate';
 
   //Material Weighing Elog
   // public static getAllMaterialWeighingElog = 'api/v1/materialWeighingElog/getAllWeighingElogs';
