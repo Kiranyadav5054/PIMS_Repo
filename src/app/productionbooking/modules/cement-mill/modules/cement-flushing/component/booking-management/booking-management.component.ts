@@ -48,6 +48,7 @@ export class BookingManagementComponent implements OnInit {
   plantIdForMappingList: any;
 
   selectedRole: any;
+  toselectedRole:any
 
   dataSource: any
   loading = false;
@@ -101,6 +102,12 @@ componentConsumptionDetails:any = {};
 
 activityRunHrs:any;
 workCenterCompBckFlush:any;
+  productionToMaterialList: any;
+  materialToList: any;
+flushing_qty: any;
+flushingQty: any;
+  workCenterFromMaterial: any;
+  workCenterTomaterial: any;
 
 
   constructor(private fb: FormBuilder,
@@ -315,10 +322,16 @@ workCenterCompBckFlush:any;
       materialId: ['', [
         Validators.required
       ]],
+      materialToId: ['', [
+        Validators.required
+      ]],
       // resourceId: ['', [
       //   Validators.required
       // ]],
       productionVersion: ['', [
+        Validators.required
+      ]],
+      productionVersionToMaterial:['',[
         Validators.required
       ]],
       storageLocation: ['', [
@@ -373,6 +386,7 @@ workCenterCompBckFlush:any;
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialList = resultData;
+        this.materialToList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -407,10 +421,30 @@ workCenterCompBckFlush:any;
       this.productionList = res['result']['rows'];
     });
   }
+  
+  async getProductionVersionToMaterial(){
+    let productionVersionPayload = {
+      plantId: this.selectedPlant,
+      materialId: this.registartionForm.value.materialToId?.['material_id']
+    }
+    await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
+      this.productionToMaterialList = res['result']['rows'];
+    });
+    
+  }
+
+  
 
   sendWorkCenter(data) {
-    this.communicationService.sendWorkCenter(data?.work_ctr)
-    this.workCenterCompBckFlush = data?.work_ctr
+    this.communicationService.sendWorkCenter(data?.work_ctr);
+    //this.workCenterCompBckFlush = data?.work_ctr
+    this.workCenterFromMaterial = data?.work_ctr;
+  }
+
+  sendWorkCenterToMaterial(data) {
+    this.communicationService.sendWorkCenterToMaterial(data?.work_ctr);
+    //this.workCenterCompBckFlush = data?.work_ctr
+    this.workCenterTomaterial = data?.work_ctr;
   }
 
 
@@ -446,97 +480,123 @@ workCenterCompBckFlush:any;
     })
   }
 
+
   isAllFormSelected(){
-    //if(this.registartionForm.valid ){
-      console.log("form is valid", )
-      if(this.isActive === 'ACTIVITY_BLACKFLUSH'){
-        let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
-        let payload = {
-          plantId: this.selectedPlant,
-          materialId: this.registartionForm.value.materialId?.['material_id'],
-          sectionId: this.section,
-          postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-          documentDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-          workCenter : this.workCenterCompBckFlush
-        }
-        //console.log('payload for Activity blackflushing', payload);
-        if(payload.workCenter!=undefined){
-          this.httpService.getCallByParams(APIConstant.getAllProductionData, payload).subscribe(res=>{
-            let result = res['result'];
+    let materialData = [];
+    materialData.push(this.registartionForm.value.materialId?.['material_id']);
+    materialData.push(this.registartionForm.value.materialToId?.['material_id']);
+    // if(this.selectedRole){
+      let payloadtoFromMaterial = {
+        plantId: this.selectedPlant,
+        materialId:materialData,
+        // materialToId: this.registartionForm.value.materialToId?.['material_id'],
+        sectionId: this.section,
+        postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+        bookingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+        workCenter : this.workCenterFromMaterial
+      }
+      this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payloadtoFromMaterial).subscribe(res=>{
+        let result = res['result'];
             if (result?.data?.length == 0) {
               this.dialog.warningDialog(result?.message);
             }else{
-              //console.log('bdmsccactivity blackflush',result['productionDetails']);
-              let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
-              console.log(hrs,'hours in millissceonds');
-              //this.communicationService.sendbookingDetails(result);
-              // this.activityRunHrs = hrs;
-              // this.activityFlush.activityRunHrs = this.activityRunHrs;
-              // this.activityFlush.activityProductionQty = result.productionDetails[0].productionQty;
-              this.activityFlush.activityRunHrs = hrs;
-              this.activityFlush.prodQty = result.dayAdvancedBookQty
-              this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
-              this.activityFlush.runHrsOfDay = ( this.activityFlush?.activityRunHrs / this.activityFlush?.componentBackFlushQty ) * this.activityFlush?.prodQty;
-  
-              //console.log('activity blackflush', this.runHrs)
+              console.log(result['productionDetails']);
             }
-          });
-        }
+      })
+
+    // }
+  }
+  // isAllFormSelected(){
+  //   if(this.registartionForm.valid ){
+  //     console.log("form is valid", )
+  //     if(this.isActive === 'ACTIVITY_BLACKFLUSH'){
+  //       let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+  //       let payload = {
+  //         plantId: this.selectedPlant,
+  //         materialId: this.registartionForm.value.materialId?.['material_id'],
+  //         sectionId: this.section,
+  //         postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+  //         documentDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+  //         workCenter : this.workCenterCompBckFlush
+  //       }
+  //       console.log('payload for Activity blackflushing', payload);
+  //       if(payload.workCenter!=undefined){
+  //         this.httpService.getCallByParams(APIConstant.getAllProductionData, payload).subscribe(res=>{
+  //           let result = res['result'];
+  //           if (result?.data?.length == 0) {
+  //             this.dialog.warningDialog(result?.message);
+  //           }else{
+  //             console.log('bdmsccactivity blackflush',result['productionDetails']);
+  //             let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
+  //             console.log(hrs,'hours in millissceonds');
+  //             this.communicationService.sendbookingDetails(result);
+  //             this.activityRunHrs = hrs;
+  //             this.activityFlush.activityRunHrs = this.activityRunHrs;
+  //             this.activityFlush.activityProductionQty = result.productionDetails[0].productionQty;
+  //             this.activityFlush.activityRunHrs = hrs;
+  //             this.activityFlush.prodQty = result.dayAdvancedBookQty
+  //             this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
+  //             this.activityFlush.runHrsOfDay = ( this.activityFlush?.activityRunHrs / this.activityFlush?.componentBackFlushQty ) * this.activityFlush?.prodQty;
+  
+  //             console.log('activity blackflush', this.runHrs)
+  //           }
+  //         });
+  //       }
       
-      }else if(this.isActive === 'COMPONENT_BLACKFLUSH'){
-        //console.log(this.registartionForm.value);
-        //let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
-        let payload = {
-          plantId: this.selectedPlant,
-          materialId: this.registartionForm.value.materialId?.['material_id'],
-          sectionId: this.section,
-          postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-          documentDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-          // workCenter : productionDetailsData?.[0]?.workCenter
-          workCenter : this.workCenterCompBckFlush
-        }
-        console.log('payload for Component blackflushing', payload);
-        if(payload.workCenter!=undefined){
-          this.httpService.getCallByParams(APIConstant.getAllProdData, payload).subscribe(res=>{
-            let result = res['result'];
-            if (result?.data?.length == 0) {
-              this.dialog.warningDialog(result?.message);
-            }else{
-              let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
-              this.componentFlush.runHrs = hrs;
-              this.communicationService.sendbookingDetails(result);
-              // let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
-              // let data = dataForBooking?.[0];
-              // for(let i =0; i<= data?.length;i++){
-              //   const dat = data[i];
+  //     }else if(this.isActive === 'COMPONENT_BLACKFLUSH'){
+  //       console.log(this.registartionForm.value);
+  //       let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+  //       let payload = {
+  //         plantId: this.selectedPlant,
+  //         materialId: this.registartionForm.value.materialId?.['material_id'],
+  //         sectionId: this.section,
+  //         postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+  //         documentDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+  //         workCenter : productionDetailsData?.[0]?.workCenter
+  //         workCenter : this.workCenterCompBckFlush
+  //       }
+  //       console.log('payload for Component blackflushing', payload);
+  //       if(payload.workCenter!=undefined){
+  //         this.httpService.getCallByParams(APIConstant.getAllProdData, payload).subscribe(res=>{
+  //           let result = res['result'];
+  //           if (result?.data?.length == 0) {
+  //             this.dialog.warningDialog(result?.message);
+  //           }else{
+  //             let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
+  //             this.componentFlush.runHrs = hrs;
+  //             this.communicationService.sendbookingDetails(result);
+  //             let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
+  //             let data = dataForBooking?.[0];
+  //             for(let i =0; i<= data?.length;i++){
+  //               const dat = data[i];
                 
-              // }
-              //this.componentFlush.prodQty = dataForBooking?.[0]
-              //console.log('Data for booking ', dataForBooking?.[0]);
-              //this.communicationService.sendToProductionQtySubject.subscribe((data)=>)
-              this.communicationService.sendToProductionQtySubject.subscribe((productionQty: any) => {
-                this.componentFlush.prodQty = productionQty;
-              })
-              this.componentFlush.totalQuantity = result.dayAdvanceBookQuantity;
-              // this.elogComponent = result.eLog;
-              // this.powerConsumptionComp = result.powerComponent;
-              // this.componentConsumptionDetails = result.componentDetails;
+  //             }
+  //             this.componentFlush.prodQty = dataForBooking?.[0]
+  //             console.log('Data for booking ', dataForBooking?.[0]);
+  //             this.communicationService.sendToProductionQtySubject.subscribe((data)=>)
+  //             this.communicationService.sendToProductionQtySubject.subscribe((productionQty: any) => {
+  //               this.componentFlush.prodQty = productionQty;
+  //             })
+  //             this.componentFlush.totalQuantity = result.dayAdvanceBookQuantity;
+  //             this.elogComponent = result.eLog;
+  //             this.powerConsumptionComp = result.powerComponent;
+  //             this.componentConsumptionDetails = result.componentDetails;
 
               
        
-              console.log('component Flush production qty',this.componentFlush.prodQty);  
+  //             console.log('component Flush production qty',this.componentFlush.prodQty);  
               
              
-            }
-          });
-        }
+  //           }
+  //         });
+  //       }
        
-      }
+  //     }
       
-    // }else{
-    //   console.log("invalid form")
-    // }
-  }
+  //   }else{
+  //     console.log("invalid form")
+  //   }
+  // }
 
   isSelected(event: any) {
     //throw new Error('Method not implemented.');

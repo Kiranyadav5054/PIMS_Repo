@@ -142,7 +142,8 @@
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
                         <ng-template let-item pTemplate="item">
-                            {{item.production_version_text}} - {{item.description}}
+                            <!-- {{item.production_version_text}} - {{item.description}} -->
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
                         </ng-template>
                     </p-dropdown>
                     <span class="input-error"

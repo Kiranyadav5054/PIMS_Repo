@@ -19,11 +19,11 @@ export class TabComponent {
 
   ngOnInit(){
     this.tabs = [
-      {
-        label: 'Cement Mill', command:()=>{
-          this.router.navigate(['/home/cement-booking/manage/cement-mill']);
-        } 
-      },
+      // {
+      //   label: 'Cement Mill', command:()=>{
+      //     this.router.navigate(['/home/cement-booking/manage/cement-mill']);
+      //   } 
+      // },
       {
         label: 'Advance Booking', command:()=>{
            this.router.navigate(['/home/cement-booking/manage/cement-blackflushing']);
