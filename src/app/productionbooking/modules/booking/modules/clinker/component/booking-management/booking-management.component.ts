@@ -279,11 +279,12 @@ export class BookingManagementComponent implements OnInit {
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl": 2
+      "materialControl": 2,
+      "section_id":4
     }
 
 
-    this.materialAPI.getAllMaterialParams(payload).subscribe({
+    this.materialAPI.getAllMaterialBySectionParams(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialList = resultData;

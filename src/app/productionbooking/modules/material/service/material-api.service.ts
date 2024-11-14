@@ -34,4 +34,8 @@ export class MaterialApiService {
   deleteMaterial<T>(section: DeleteMaterial): Observable<T> {
     return this.http.deleteMethod(APIConstant.deleteMaterial, section);
   }
+
+  getAllMaterialBySectionParams<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getMaterialBySectionId,payload);
+  }
 }
