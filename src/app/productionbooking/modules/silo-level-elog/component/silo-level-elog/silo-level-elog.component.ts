@@ -261,9 +261,12 @@ export class SiloLevelElogComponent implements OnInit {
   prepareFormEdit(editRow) {
     this.editableId = editRow.silo_elog_id;
     console.log('editRow',editRow);
-    this.bookingDate = new Date(editRow.elog_date)
+    // let bookDate = moment(new Date(editRow.elog_date)).format('YYYY-MM-DD')
+    const bookDate =  moment(editRow.elog_date,'DD-MM-YYYY').format('MM-DD-YYYY');
+    this.bookingDate = new Date(bookDate)
+
     this.registartionForm.setValue({
-      "bookingDate":new Date(editRow.elog_date),
+      "bookingDate":new Date(bookDate),
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
       "sectionId": editRow.fk_section_id,
