@@ -160,7 +160,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           acc[curr.material_code] += calculation;
         }
         else {
-          acc[curr.material_code] = calculation + feederData[curr.material_code];
+          acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
         }
       }
       

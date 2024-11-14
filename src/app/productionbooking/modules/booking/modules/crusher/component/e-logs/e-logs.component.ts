@@ -91,7 +91,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     let crushedLimeStoneQTY = crushedLimeStone?.['quantity'];
 
     let addadtiveData = this.dataSource.filter(item => {
-      if (item['resourceName'].includes('Addadtive')) {
+      if (item['resourceName'].includes('Additive')) {
         return item;
       }
     })
