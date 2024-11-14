@@ -33,7 +33,7 @@ export class SiloLevelElogComponent implements OnInit {
   lineMasterList: any;
   resourceMasterList: any;
   // defaultFromDateMoment = 
-  bookingDate = moment(new Date()).format('DD-MM-YY');
+  bookingDate:Date = new Date();
   materialMasterList: any;
   
 
@@ -261,9 +261,9 @@ export class SiloLevelElogComponent implements OnInit {
   prepareFormEdit(editRow) {
     this.editableId = editRow.silo_elog_id;
     console.log('editRow',editRow);
-    // this.bookingDate = new Date(editRow.elog_date);
+    this.bookingDate = new Date(editRow.elog_date)
     this.registartionForm.setValue({
-      "bookingDate":'',
+      "bookingDate":new Date(editRow.elog_date),
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
       "sectionId": editRow.fk_section_id,
