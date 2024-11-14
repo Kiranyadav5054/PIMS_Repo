@@ -29,6 +29,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  mixData: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -40,28 +41,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
+        this.mixData = bookingDetails?.['mixData'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
           let component_storage_location = item['component_storage_location']?.['mstock'];
-          // if (item?.storageLocation) {
-          //   const existingstorageDetails = {
-          //     "charg": "",
-          //     "clabs": "",
-          //     "lgort": item.storageLocation
-          //   }
 
-
-          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
-          //   item['selectedStorage'] = existingstorageDetails;
-          //   item['batch'] = existingstorageDetails?.charg;
-          // }
-          // else {
           item['storageLocation'] = [...component_storage_location];
           item['selectedStorage'] = component_storage_location?.[0];
           item['batch'] = component_storage_location?.[0]?.charg;
-          // }
         });
         //!This Function bind the existing Storage Location in SAP Array();
 
@@ -95,6 +84,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //Split Date Batch Wise;
 
+        const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
+
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         await this.dataSource.map(componentData => {
           const material = componentData['material']
@@ -107,16 +98,42 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           // For Mega Mix Calculation
-          if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
-            const mixCal = feederData['MEGAMIX'] ? feederData['MEGAMIX'] / 2 : 0;
-            componentData['quantity'] = mixCal
-            // componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
-            componentData['finalQuantity'] = mixCal;
+          if (Object.keys(componentMix).length != 0) 
+          {
+            if(componentMix.hasOwnProperty(material))
+            {
+              componentData['quantity'] = componentMix[material];
+              componentData['finalQuantity'] = componentMix[material];
+            }
           }
+
         });
 
         this.sendToProduction();
       });
+
+  }
+
+  async checkMaterialWeigingDataHaveMix(feederData) {
+    const mixData = this.mixData;
+
+    const componentMix = mixData?.reduce((acc, curr) => {
+      if(feederData.hasOwnProperty(curr.mix_name))
+      {
+        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        if (acc[curr.material_code]) {
+          acc[curr.material_code] += calculation;
+        }
+        else {
+          acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
+        }
+      }
+      
+      return acc;
+    }, {});
+    console.log("componentMix", componentMix);
+
+    return componentMix;
 
   }
 
@@ -180,13 +197,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
         console.log("stock :- I am In Batch");
-        
+
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
-            
+
             const batchQuantity = stockBatchArray?.[j].clabs;
-            
+
 
             if (batchQuantity > finalQuantity) {
               let newItem = { ...componentData[i] };
@@ -217,15 +234,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       }
       else {
-        const getBatchIndex = await this.getGreaterBatch(stockBatchArray,finalQuantity);
-        
+        const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
+
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
         newItem.selectedStorage = stockBatchArray[getBatchIndex];
       }
     }
-    
+
     this.dataSource = newStock;
     console.log("New Stock---------------", newStock);
   }

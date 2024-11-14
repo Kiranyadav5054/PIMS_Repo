@@ -96,6 +96,7 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+    // this.getBookingDetails();
   }
 
   async getSAPDataFromChild() {
@@ -241,8 +242,6 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]]
     });
-
-    // this.getBookingDetails();
 
   }
 
