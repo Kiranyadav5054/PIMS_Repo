@@ -121,7 +121,7 @@ export class BookingManagementComponent implements OnInit {
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
+        "componentQty": Number(data?.tobeConsumed),
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',

@@ -35,7 +35,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
+      .subscribe(async(bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];
 
@@ -56,12 +56,19 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Send Calculated Data to Component Table
         const materialCalculation = this.componentCalculation(feederData);
-        this.communicationService.sendToComponentTable(materialCalculation);
+        
 
         //!Send to Production
-        this.production(feederData, silo);
+        const prductionQuantity = await this.production(feederData, silo);
         //!Send to reconcilition
         this.reconcilition(feederData, silo);
+
+        const data = {
+          feederData:materialCalculation,
+          prductionQuantity:prductionQuantity
+        }
+        //!send to Material
+        this.communicationService.sendToComponentTable(data);
       });
 
 
@@ -125,7 +132,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
       return 0;
     }, 0);
 
-    const value = summationValue ? (summationValue + silo) : 0;
+    // const value = summationValue ? (summationValue + silo) : 0;
+    const value = summationValue ? (summationValue) : 0;
 
     const recon = {
       reconcilation: value,
@@ -134,11 +142,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.sendToReconcilitionQty(recon);
   }
 
-  production(feedingData, silo) {
-    const materialSum = this.materialSum(feedingData);
+  async production(feedingData, silo) {
+    const materialSum = await this.materialSum(feedingData);
     const finaProductionQuantity = materialSum?.FINECOAL ? (materialSum?.FINECOAL + silo) : 0;
 
     this.communicationService.sendProductionQuantity(finaProductionQuantity);
+    return finaProductionQuantity;
   }
 
   componentCalculation(feedingData) {
