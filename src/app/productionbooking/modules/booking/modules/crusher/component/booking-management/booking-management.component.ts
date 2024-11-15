@@ -124,7 +124,7 @@ export class BookingManagementComponent implements OnInit {
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
+        "componentQty": Number(data?.tobeConsumed),
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
@@ -250,6 +250,16 @@ export class BookingManagementComponent implements OnInit {
     });
 
 
+  }
+
+  loadHeaderText()
+  {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if(materialCode && bookingDate){
+      const headerTxt=bookingDate+' '+materialCode;
+      this.registartionForm.patchValue({header:headerTxt})
+    }
   }
 
   get f() {
