@@ -1,5 +1,5 @@
 <div class="d-flex w-100 flex-column p-2">
-    <span>Reconciliation Details</span>
+    <span><b>Reconciliation Details</b></span>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
             Reconciliation Qty
@@ -24,6 +24,27 @@
         </div>
         <div class="w-100 border p-2">
             {{devation}} %
+        </div>
+    </div>
+</div>
+
+<div class="d-flex w-100 flex-column p-2">
+    <span><b>Factor</b></span>
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Clinker Factor
+        </div>
+        <div class="w-100 border p-2">
+            {{clinkerFactor | number:'1.3-3'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Raw Mill Factor
+        </div>
+        <div class="w-100 border p-2">
+            {{rawMillFactor | number:'1.3-3'}}
         </div>
     </div>
 </div>

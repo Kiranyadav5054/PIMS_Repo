@@ -78,7 +78,7 @@ export class ResourceManagementComponent implements OnInit {
     this.registartionForm = this.fb.group({
       resourceName: ['', [
         Validators.required,
-        Validators.maxLength(32),
+        Validators.maxLength(100),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],

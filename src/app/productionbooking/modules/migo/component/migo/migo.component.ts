@@ -77,6 +77,7 @@ export class MigoComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
   showMessageDialog = false;
   concatMessage: any;
+  successMessageNumber: any = [0,186,188,191,193];
 
   private destroy$ = new Subject<void>();
 
@@ -160,9 +161,7 @@ export class MigoComponent implements OnInit {
       grRcpt:['', [
         Validators.required
       ]],
-      glAccount:['', [
-        Validators.required
-      ]],
+      glAccount:['', ],
     });
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();

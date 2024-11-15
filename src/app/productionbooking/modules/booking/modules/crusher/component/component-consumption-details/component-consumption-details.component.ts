@@ -20,7 +20,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     { label: 'UOM', def: 'baseUom' },
     { label: 'Qty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Qty', def: 'finalQuantity' }
+    { label: 'Final Qty', def: 'finalQuantity' },
+    { label: 'Proportion', def: 'proportion' },
+    { label: 'Qty to be consume', def: 'tobeConsumed' }
   ];
 
   dataSource: any
@@ -31,6 +33,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   mixData: any;
 
+  advanceBookedQty: any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -40,6 +44,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.dataSource = bookingDetails['componentDetails'];
 
         this.mixData = bookingDetails?.['mixData'];
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
         let powerComponent = bookingDetails['powerComponent'];
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
@@ -76,8 +81,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const feederData = data;
 
-        console.log("Crusher Feeding Data",feederData);
-        
+        console.log("Crusher Feeding Data", feederData);
+
         // const componentConsuptionDryLimeStone = data?.componentConsuptionDryLimeStone;
 
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
@@ -90,7 +95,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             componentData['quantity'] = feederValue;
             componentData['finalQuantity'] = feederValue;
           }
-          
+
           // For Mega Mix Calculation
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
@@ -107,26 +112,44 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const finalProd = await this.materialSum(this.dataSource);
         console.log("finalProd", finalProd);
 
-        this.communicationService.sendProductionQuantity(finalProd?.DRYLIMESTONERAW ?? 0);
+        //! --------------------------------Advance Quantity & Consume Code ----------------
+        const finaProductionQuantity = finalProd?.DRYLIMESTONERAW ?? 0
+
+        const quantityToBeBooked = (finaProductionQuantity) - (this.advanceBookedQty ?? 0);
+
+        console.log("quantityToBeBooked", quantityToBeBooked);
+        console.log("finaProductionQuantity", finaProductionQuantity);
+        console.log("advanceBookedQty", this.advanceBookedQty);
+        console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
+
+        await this.dataSource.map(item => {
+          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+            quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+        });
+        //! --------------------------------Advance Quantity & Consume Code ----------------
+
+
+        this.communicationService.sendProductionQuantity(finaProductionQuantity);
       });
   }
 
   async checkMaterialWeigingDataHaveMix(feederData) {
     const mixData = this.mixData;
 
-    console.log("checkMaterialWeigingDataHaveMix" , feederData);
-    console.log("mixData" , mixData);
-    
+    console.log("checkMaterialWeigingDataHaveMix", feederData);
+    console.log("mixData", mixData);
+
 
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
-        console.log("feederDate[curr.mix_name]" ,curr.mix_name, feederData[curr.mix_name]);
-        
+        console.log("feederDate[curr.mix_name]", curr.mix_name, feederData[curr.mix_name]);
+
         const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
         }
-        else {          
+        else {
           acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
         }
       }

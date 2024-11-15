@@ -175,8 +175,15 @@
 
 <p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
     [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-    <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+    <!-- <p style="font-size: 16px;" *ngFor="let message of concatMessage">
         <b>Number - {{message?.number}}</b>, Message {{message?.messageV1}}
         ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+    </p> -->
+    <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
+        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+        <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
+            <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </span>
     </p>
 </p-dialog>

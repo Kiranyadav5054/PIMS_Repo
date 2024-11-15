@@ -18,6 +18,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
+                    (onSelect)="loadHeaderText()"
                         appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
 
                     <!-- Error Code Start -->
@@ -76,7 +77,7 @@
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                          appendTo="body" [(ngModel)]="selectedRole"
-                        (onChange)="getBookingDetails()"></p-dropdown>
+                        (onChange)="getBookingDetails();loadHeaderText()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
@@ -137,12 +138,12 @@
 
             <div class="d-flex w-100 h-100 flex-column">
                 <div class="p-2 mt-2 h-50" style="margin-top: 10px;">
-                    <span>Material Weighing Details</span>
+                    <span><b>Material Weighing Details</b></span>
                     <app-e-logs-crusher></app-e-logs-crusher>
                 </div>
 
                 <div class="p-2 mt-2 h-50" style="margin-top: 10px;">
-                    <span>Power Consumption Details</span>
+                    <span><b>Power Consumption Details</b></span>
                     <app-power-consumption-details-crusher></app-power-consumption-details-crusher>
                 </div>
             </div>
@@ -150,7 +151,7 @@
 
         <div class="d-flex w-100">
             <div class="p-2 w-100">
-                <span>Component Consumption Details</span>
+                <span><b>Component Consumption Details</b></span>
                 <app-component-consumption-details-crusher class="mt-2"></app-component-consumption-details-crusher>
             </div>
         </div>
@@ -165,7 +166,14 @@
     [style]="{ width: '70rem' }" 
     [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" 
     [maximizable]="true">
-        <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+        <!-- <p style="font-size: 16px;" *ngFor="let message of concatMessage">
             <b>Number - {{message?.number}}</b>, Message {{message?.messageV1}} ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </p> -->
+        <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
+            <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+            <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
+                <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+                ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+            </span>
         </p>
 </p-dialog>

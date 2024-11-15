@@ -3,10 +3,10 @@
     <div class="card">
         <div class="flex justify-content-between flex-column sm:flex-row">
             <h3>
-                <!-- <p-radioButton class="mx-3"  [(ngModel)]="isActive" name="menu3Mode" value="ADVANCE_BOOKING" inputId="mode3" (ngModelChange)="isSelected($event)"></p-radioButton>
-                <label>From Material</label>
+                 <!-- <p-radioButton class="mx-3"  [(ngModel)]="isActive" name="menu3Mode" value="ADVANCE_BOOKING" inputId="mode3" (ngModelChange)="isSelected($event)"></p-radioButton> -->
+                <!-- <label>From Material</label> -->
 
-                <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="menu1Mode" value="COMPONENT_BLACKFLUSH" inputId="mode1" (ngModelChange)="isSelected($event)"></p-radioButton>
+                <!-- <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="menu1Mode" value="COMPONENT_BLACKFLUSH" inputId="mode1" (ngModelChange)="isSelected($event)"></p-radioButton>
                 <label for="mode1" class="pt-5">To Material</label> -->
 
                 <!-- <p-radioButton class="mx-3" [(ngModel)]="isActive" name="menu2Mode" value="ACTIVITY_BLACKFLUSH" inputId="mode2" (ngModelChange)="isSelected($event)"></p-radioButton>
@@ -114,13 +114,60 @@
                 </div> -->
 
                 <div class="field col-2 md:col-2">
-                    <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
+                    <label htmlFor="materialId">Select From Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
                         (onChange)="getProductionVersion();isAllFormSelected()"></p-dropdown>
                     <span class="input-error"
-                        *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
+                        *ngIf="registartionForm.get('materialToId').hasError('required') && registartionForm.get('materialToId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+
+                
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="productionVersion">Production Version<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
+                        optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
+                        <ng-template let-item pTemplate="item">
+                            <!-- {{item.production_version_text}} - {{item.description}} -->
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
+                        </ng-template>
+                    </p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('productionVersion').hasError('required') && registartionForm.get('productionVersion').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="materialId">Select To Material<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="materialToId" [options]="materialToList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
+                        appendTo="body" [(ngModel)]="toselectedRole"
+                        (onChange)="getProductionVersionToMaterial();isAllFormSelected()"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('materialToId').hasError('required') && registartionForm.get('materialToId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="productionVersion">Production To Version<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="productionVersionToMaterial" placeholder="Click to view" [options]="productionToMaterialList"
+                        optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenterToMaterial($event.value);isAllFormSelected();">
+                        <ng-template let-item pTemplate="item">
+                            <!-- {{item.production_version_text}} - {{item.description}} -->
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
+                        </ng-template>
+                    </p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('productionVersionToMaterial').hasError('required') && registartionForm.get('productionVersionToMaterial').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                 </div>
@@ -136,8 +183,8 @@
                     </span>
                 </div> -->
 
-                <div class="field col-2 md:col-2">
-                    <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
+                <!-- <div class="field col-2 md:col-2">
+                    <label htmlFor="productionVersion">Production Version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
@@ -149,7 +196,7 @@
                         *ngIf="registartionForm.get('productionVersion').hasError('required') && registartionForm.get('productionVersion').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
-                </div>
+                </div> -->
 
                 <!-- <div class="field col-2 md:col-2">
                     <label htmlFor="storageLocation">Storage Location<span class="text-red"> *</span></label>
@@ -176,6 +223,10 @@
                     <label htmlFor="displayName">UOM</label>
                     <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" disabled />
                 </div>
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="displayName">Flushing Quantity</label>
+                    <input pInputText id="displayName" placeholder="Flushing Qty" [value]="flushingQty" type="text" />
+                </div>
 
             </div>
 
@@ -189,33 +240,76 @@
         <div class="d-flex w-100 h-100">
             <div class="d-flex w-100 h-100 flex-column">
                 <div class="h-50">
-                    <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill>
+                    <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill> 
                 </div>
                 <div class="mt-2 h-50" style="margin-top: 10px;">
                     <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
-                </div>
-            </div>
-
-            <div class="d-flex w-100 h-100 flex-column">
-                <div class="p-2 mt-2 h-50" style="margin-top: 10px;" *ngIf="isActive==='COMPONENT_BLACKFLUSH'">
                     <span>Material Weighing Details</span>
                     <app-e-logs-cement-mill></app-e-logs-cement-mill>
                 </div>
-
-                <div class="p-2 mt-2 h-50" style="margin-top: 10px;" *ngIf="isActive==='COMPONENT_BLACKFLUSH'">
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <!-- <span>Material Weighing Details</span>
+                    <app-e-logs-cement-mill></app-e-logs-cement-mill> -->
                     <span>Power Consumption Details</span>
                     <app-power-consumption-details-cement-mill></app-power-consumption-details-cement-mill>
                 </div>
+                <div class="mt-2 h-50 w-50" style="margin-top: 10px;">
+                    <span>Component Consumption Details</span>
+                    <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill>
+                </div>
+                
             </div>
+
+            <div class="d-flex ml-4 w-100 h-100 flex-column">
+                <div class="h-50">
+                    <!-- <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill>  -->
+                     <app-production-to-material></app-production-to-material>
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <span>Material Weighing Details</span>
+                    <!-- <app-e-logs-cement-mill></app-e-logs-cement-mill> -->
+                     <app-e-logs-to-material></app-e-logs-to-material>
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <!-- <span>Material Weighing Details</span>
+                    <app-e-logs-cement-mill></app-e-logs-cement-mill> -->
+                    <span>Power Consumption Details</span>
+                    <!-- <app-power-consumption-details-cement-mill></app-power-consumption-details-cement-mill> -->
+                     <app-power-consumption-details-to-material></app-power-consumption-details-to-material>
+                </div>
+                <div class="mt-2 h-50 w-50" style="margin-top: 10px;">
+                    <span>Component Consumption Details</span>
+                    <!-- <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill> -->
+                     <app-component-consumption-details-to-material></app-component-consumption-details-to-material>
+                </div>
+                
+            </div>
+
+            <!-- <div class="d-flex w-100 h-100 flex-column">
+                <div class="h-50" >
+                    <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill>  
+                </div>
+
+                <div class="p-2 mt-2 h-50" style="margin-top: 10px;" >
+                   
+                </div>
+            </div> -->
         </div>
 
-        <div class="d-flex w-100" *ngIf="isActive==='COMPONENT_BLACKFLUSH'">
+        <!-- <div class="d-flex w-100" >
             <div class="p-2 w-100">
                 <span>Component Consumption Details</span>
                 <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill>
             </div>
-        </div>
+        </div> -->
     </div>
+
+   
+
+  
 
 
 
@@ -224,8 +318,15 @@
 
 <p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
     [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
-    <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+    <!-- <p style="font-size: 16px;" *ngFor="let message of concatMessage">
         <b>Number - {{message?.number}}</b>, Message {{message?.messageV1}}
         ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+    </p> -->
+    <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
+        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+        <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
+            <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </span>
     </p>
 </p-dialog>
