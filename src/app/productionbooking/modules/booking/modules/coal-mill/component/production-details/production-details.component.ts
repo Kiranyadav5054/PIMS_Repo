@@ -16,6 +16,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
+  advanceBookedQty = 0;
+  qtytobebooked = 0;
+  runHrtobebooked = 0;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -25,6 +28,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
         let productionDetail = bookingDetails?.['productionDetails'];
         this.calculatedProduction = productionDetail?.[0]?.['itemValue'];
+        this.advanceBookedQty = bookingDetails?.['advancedBookQty'];
 
         let getIndex = productionDetail?.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
@@ -35,6 +39,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+        this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -44,7 +49,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHr, 'workCenter': this.workCenter };
   }
 
 

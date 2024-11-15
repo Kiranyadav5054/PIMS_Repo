@@ -121,7 +121,7 @@ export class BookingManagementComponent implements OnInit {
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
+        "componentQty": Number(data?.tobeConsumed),
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
@@ -290,11 +290,12 @@ export class BookingManagementComponent implements OnInit {
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl": 2
+      "materialControl": 2,
+      "section_id":this.section
     }
 
 
-    this.materialAPI.getAllMaterialParams(payload).subscribe({
+    this.materialAPI.getAllMaterialBySectionParams(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialList = resultData;

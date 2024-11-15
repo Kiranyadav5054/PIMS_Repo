@@ -20,7 +20,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     { label: 'UOM', def: 'baseUom' },
     { label: 'Qty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Qty', def: 'finalQuantity' }
+    { label: 'Final Qty', def: 'finalQuantity' },
+    { label: 'Proportion', def: 'proportion' },
+    { label: 'Qty to be consume', def: 'tobeConsumed' }
   ];
 
   dataSource: any
@@ -30,7 +32,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   mixData: any;
-
+  advanceBookedQty: any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -42,46 +44,17 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.mixData = bookingDetails?.['mixData'];
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
           let component_storage_location = item['component_storage_location']?.['mstock'];
-          // if (item?.storageLocation) {
-          //   const existingstorageDetails = {
-          //     "charg": "",
-          //     "clabs": "",
-          //     "lgort": item.storageLocation
-          //   }
 
+          item['storageLocation'] = [...component_storage_location];
+          item['selectedStorage'] = component_storage_location?.[0];
+          item['batch'] = component_storage_location?.[0]?.charg;
 
-          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
-          //   item['selectedStorage'] = existingstorageDetails;
-          //   item['batch'] = existingstorageDetails?.charg;
-          // }
-          // else {
-          //   item['storageLocation'] = [...component_storage_location];
-          //   item['selectedStorage'] = component_storage_location?.[0];
-          //   item['batch'] = component_storage_location?.[0]?.charg;
-          // }
-
-          // if (item?.storageLocation) {
-          //   const existingstorageDetails = {
-          //     "charg": "",
-          //     "clabs": "",
-          //     "lgort": item.storageLocation
-          //   }
-
-
-          //   item['storageLocation'] = [existingstorageDetails, ...component_storage_location];
-          //   item['selectedStorage'] = existingstorageDetails;
-          //   item['batch'] = existingstorageDetails?.charg;
-          // }
-          // else {
-            item['storageLocation'] = [...component_storage_location];
-            item['selectedStorage'] = component_storage_location?.[0];
-            item['batch'] = component_storage_location?.[0]?.charg;
-          // }
         });
         //!This Function bind the existing Storage Location in SAP Array();
 
@@ -108,12 +81,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe(async(feederData: any) => {
+      .subscribe(async (data: any) => {
 
-        console.log("Feeder Data", feederData);
-        const feeder = feederData;
+        console.log("Feeder Data", data);
+        // const feeder = feederData;
+        const feederData = data?.feederData
+        const finaProductionQuantity = data?.productionQuantity;
+
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
-        const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
+        const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
         this.dataSource.map(componentData => {
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
@@ -132,19 +108,34 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           //   componentData['finalQuantity'] = mixCal;
           // }
           // For Mega Mix Calculation
-          if (Object.keys(componentMix).length != 0) 
-            {
-              if(componentMix.hasOwnProperty(material))
-              {
-                componentData['quantity'] = componentMix[material];
-                componentData['finalQuantity'] = componentMix[material];
-              }
+          if (Object.keys(componentMix).length != 0) {
+            if (componentMix.hasOwnProperty(material)) {
+              componentData['quantity'] = componentMix[material];
+              componentData['finalQuantity'] = componentMix[material];
             }
+          }
         });
 
-        //!Production Calculation for Coal Mill is on ELOGS;
-
         await this.createBatchWiseSplitComponent(this.dataSource);
+
+        // ----------------------Quanity To Be Consume Calculation------------------
+        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+
+        console.log("quantityToBeBooked", quantityToBeBooked);
+        console.log("finaProductionQuantity", finaProductionQuantity);
+        console.log("advanceBookedQty", this.advanceBookedQty);
+        console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
+
+        await this.dataSource.map(item => {
+          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+            quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+        });
+
+        // ----------------------Quanity To Be Comsume Calculation------------------
+
+
+        //!Production Calculation for Coal Mill is on ELOGS;
 
       });
   }
@@ -153,8 +144,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const mixData = this.mixData;
 
     const componentMix = mixData?.reduce((acc, curr) => {
-      if(feederData.hasOwnProperty(curr.mix_name))
-      {
+      if (feederData.hasOwnProperty(curr.mix_name)) {
         const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
@@ -163,7 +153,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
         }
       }
-      
+
       return acc;
     }, {});
     console.log("componentMix", componentMix);
@@ -205,13 +195,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
         console.log("stock :- I am In Batch");
-        
+
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
-            
+
             const batchQuantity = stockBatchArray?.[j].clabs;
-            
+
 
             if (batchQuantity > finalQuantity) {
               let newItem = { ...componentData[i] };
@@ -242,8 +232,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       }
       else {
-        const getBatchIndex = await this.getGreaterBatch(stockBatchArray,finalQuantity);
-        
+        const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
+
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
@@ -259,9 +249,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return dataArray.some(stockItem => stockItem.charg.trim() !== "");
   }
 
-  async getGreaterBatch(stock,finalQty)
-  {    
-    return stock.findIndex(item=> item?.clabs >= finalQty );
+  async getGreaterBatch(stock, finalQty) {
+    return stock.findIndex(item => item?.clabs >= finalQty);
   }
 
 }
