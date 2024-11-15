@@ -65,7 +65,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         const data = {
           feederData:materialCalculation,
-          prductionQuantity:prductionQuantity
+          productionQuantity:prductionQuantity
         }
         //!send to Material
         this.communicationService.sendToComponentTable(data);

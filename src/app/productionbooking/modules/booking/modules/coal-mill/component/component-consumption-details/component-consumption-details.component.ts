@@ -86,7 +86,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("Feeder Data", data);
         // const feeder = feederData;
         const feederData = data?.feederData
-        const finaProductionQuantity = data?.prductionQuantity;
+        const finaProductionQuantity = data?.productionQuantity;
 
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
@@ -116,6 +116,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         });
 
+        await this.createBatchWiseSplitComponent(this.dataSource);
 
         // ----------------------Quanity To Be Consume Calculation------------------
         const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
@@ -135,8 +136,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
         //!Production Calculation for Coal Mill is on ELOGS;
-
-        await this.createBatchWiseSplitComponent(this.dataSource);
 
       });
   }
