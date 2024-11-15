@@ -63,7 +63,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
 
         //!Send to reconcilition
-        this.reconcilition(feederData, mb51, silo, clinkerSilo);
+        this.reconcilition(feederData, mb51, silo, clinkerSilo,factorData);
       });
   }
 
@@ -80,7 +80,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.sendProductionQuantity(finaProductionQuantity);
   }
 
-  reconcilition(feedingData, mb, silo, clinkerSilo) {
+  reconcilition(feedingData, mb, silo, clinkerSilo,factorData) {
     const materialSumation = this.materialSum(feedingData);
     const clinkerSummation = materialSumation?.CLINKER ? materialSumation?.CLINKER : 0;
     const mb51Data = mb?.['mb51'];
@@ -102,7 +102,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const recon = {
       reconcilation: reconcilation,
-      silo: clinkerSilo
+      silo: clinkerSilo,
+      factor:factorData
     }
     this.communicationService.sendToReconcilitionQty(recon);
 

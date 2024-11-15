@@ -18,6 +18,7 @@ import { ComponentConsumptionDetailsComponent } from '../component-consumption-d
 import { OutputDetailsComponent } from '../output-details/output-details.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
+import { LabelConstant } from '../../../../service/label.constant';
 
 
 @Component({
@@ -152,13 +153,13 @@ export class BookingManagementComponent implements OnInit {
     // return false;
     for (const item of data) {
       if (item.componentQty < 0 && item.confirmQty < 0) {
-        await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_AND_PRODUCTION_QTY_NEGATIVE);
         return false;
       } else if (item.componentQty < 0) {
-        await this.dialog.infoDialog("Component Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_NEGATIVE);
         return false;
       } else if (item.confirmQty < 0) {
-        await this.dialog.infoDialog("Production Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.PRODUCTION_NEGATIVE);
         return false;
       } else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
@@ -242,6 +243,16 @@ export class BookingManagementComponent implements OnInit {
 
     // this.getBookingDetails();
 
+  }
+
+  loadHeaderText()
+  {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if(materialCode && bookingDate){
+      const headerTxt=bookingDate+' '+materialCode;
+      this.registartionForm.patchValue({header:headerTxt})
+    }
   }
 
   get f() {

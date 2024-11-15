@@ -21,6 +21,9 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
 
   silo = 0;
 
+  clinkerFactor = 0;
+  rawMillFactor = 0;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -28,9 +31,17 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.sendToReconcilitionQtyFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((qty: any) => {
 
-       this.reconcilation = qty?.reconcilation;
-       this.silo = qty?.silo;
-        
+        this.reconcilation = qty?.reconcilation;
+        this.silo = qty?.silo;
+        let factorData = qty?.factor
+
+        let getIndexClinkerFactor = factorData?.findIndex(element => element.factor_name.includes('Clinker Factor'));
+        let getIndexRawMillFactor = factorData?.findIndex(element => element.factor_name.includes('Raw Mill Factor'));
+
+        this.clinkerFactor = factorData?.[getIndexClinkerFactor]?.['factor_value'] ? factorData?.[getIndexClinkerFactor]?.['factor_value'] : 0;
+        this.rawMillFactor = factorData?.[getIndexRawMillFactor]?.['factor_value'] ? factorData?.[getIndexRawMillFactor]?.['factor_value'] : 0;
+
+
         this.devation = Math.round((this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100);
       });
 
