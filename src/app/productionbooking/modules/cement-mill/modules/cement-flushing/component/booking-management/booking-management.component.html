@@ -221,11 +221,11 @@
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="displayName">UOM</label>
-                    <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" disabled />
+                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" />
                 </div>
                 <div class="field col-2 md:col-2">
-                    <label htmlFor="displayName">Flushing Quantity</label>
-                    <input pInputText id="displayName" placeholder="Flushing Qty" [value]="flushingQty" type="text" />
+                    <label htmlFor="flushingQty">Flushing Quantity</label>
+                    <input pInputText id="flushingQty" formControlName="flushingQty" name="flushingQty" placeholder="Flushing Qty" [(ngModel)]="flushingQty" type="number" (input)="isAllFormSelected()"/>
                 </div>
 
             </div>
@@ -240,7 +240,7 @@
         <div class="d-flex w-100 h-100">
             <div class="d-flex w-100 h-100 flex-column">
                 <div class="h-50">
-                    <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill> 
+                    <app-production-details-cement-mill [flushingQty]="flushingQty"></app-production-details-cement-mill> 
                 </div>
                 <div class="mt-2 h-50" style="margin-top: 10px;">
                     <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
@@ -264,7 +264,7 @@
             <div class="d-flex ml-4 w-100 h-100 flex-column">
                 <div class="h-50">
                     <!-- <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill>  -->
-                     <app-production-to-material></app-production-to-material>
+                     <app-production-to-material [flushingQty]="flushingQty"></app-production-to-material>
                 </div>
                 <div class="mt-2 h-50" style="margin-top: 10px;">
                     <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->

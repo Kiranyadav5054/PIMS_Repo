@@ -33,7 +33,8 @@ export class PowerConsumptionDetailsComponent implements OnInit , OnDestroy
   ngOnInit(): void 
   {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((bookingDetails: any) => {
+    .subscribe((fromBookingDetails: any) => {
+      const bookingDetails = fromBookingDetails?.['cementFlushFromMaterial']?.[0];
       this.dataSource = bookingDetails['powerComponent'];
     });
   }

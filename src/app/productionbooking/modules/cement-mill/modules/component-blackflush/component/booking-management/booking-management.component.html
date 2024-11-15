@@ -118,7 +118,7 @@
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
-                        (onChange)="getProductionVersion();isAllFormSelected()"></p-dropdown>
+                        (onChange)="getProductionVersion();isAllFormSelected();"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
@@ -140,7 +140,7 @@
                     <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
-                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();getBookingDetails($event.value)">
                         <ng-template let-item pTemplate="item">
                             <!-- {{item.production_version_text}} - {{item.description}} -->
                             {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
@@ -175,7 +175,7 @@
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="displayName">UOM</label>
-                    <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" disabled />
+                    <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text"  />
                 </div>
 
             </div>

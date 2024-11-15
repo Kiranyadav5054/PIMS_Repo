@@ -1,7 +1,7 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, takeLast, takeUntil } from 'rxjs';
 @Component({
   selector: 'app-component-consumption-details-to-material',
   templateUrl: './component-consumption-details-to-material.component.html',
@@ -44,11 +44,12 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
     console.log('data from get api of consumption',this.dataFromBooking);
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
+      .subscribe((toBookingDetails: any) => {
 
+        const bookingDetails = toBookingDetails?.['cementFlushToMaterial']?.[0];
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
-        this.advanceBookedQty = bookingDetails?.dayAdvanceBookQuantity;
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -144,6 +145,13 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
 
       });
+
+      // this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$),debounceTime(300))
+      //   .subscribe((bookingDetails:any)=>{
+      //     console.log('booking details from to api',bookingDetails);
+
+
+      //   })
   }
 
   materialSum(feedingData) {
@@ -308,5 +316,4 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   async getGreaterBatch(stock, finalQty) {
     return stock.findIndex(item => item?.clabs >= finalQty);
   }
-
 }

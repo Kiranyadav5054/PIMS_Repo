@@ -20,6 +20,8 @@ import { OutputDetailsComponent } from '../output-details/output-details.compone
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
 import { SectionConstant } from 'src/app/productionbooking/modules/booking/service/section.constant';
+import { ComponentConsumptionDetailsToMaterialComponent } from '../component-consumption-details-to-material/component-consumption-details-to-material.component';
+import { ProductionToMaterialComponent } from '../production-to-material/production-to-material.component';
 
 
 @Component({
@@ -78,9 +80,11 @@ export class BookingManagementComponent implements OnInit {
 
   @ViewChildren(ELogsComponent) dataFromMaterialFeeder: QueryList<ELogsComponent>;
   @ViewChildren(ComponentConsumptionDetailsComponent) dataFromComponentConsuption: QueryList<ComponentConsumptionDetailsComponent>;
+  @ViewChildren(ComponentConsumptionDetailsToMaterialComponent) dataFromComponentConsumptionToMaterial: QueryList<ComponentConsumptionDetailsToMaterialComponent>;
   @ViewChildren(OutputDetailsComponent) dataFromOutputDetails: QueryList<OutputDetailsComponent>;
   @ViewChildren(PowerConsumptionDetailsComponent) dataFromPowerConsuption: QueryList<PowerConsumptionDetailsComponent>;
   @ViewChildren(ProductionDetailsComponent) dataFromProductionDetails: QueryList<ProductionDetailsComponent>;
+  @ViewChildren(ProductionToMaterialComponent) dataFromProductionToMaterialDetails : QueryList<ProductionToMaterialComponent>
 
   showMessageDialog = false;
   concatMessage: any;
@@ -107,6 +111,9 @@ flushing_qty: any;
 flushingQty: any;
   workCenterFromMaterial: any;
   workCenterTomaterial: any;
+  cementFromMaterial: any;
+  cementToMaterial: any;
+  payloadtoFromMaterial: { plantId: any; materialId: string; sectionId: SectionConstant; postingDate: string; bookingDate: string; workCenter: any; };
 
 
   constructor(private fb: FormBuilder,
@@ -140,13 +147,16 @@ flushingQty: any;
   getSAPDataFromChild() {
     let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
     let componentConsuptionData = this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
+    let componentConsumptionToData = this.dataFromComponentConsumptionToMaterial.map(data => data.returnDataToBooking())
     let outputDetailsData = this.dataFromOutputDetails.map(data => data.returnDataToBooking());
     let powerConsuptionData = this.dataFromPowerConsuption.map(data => data.returnDataToBooking());
 
     let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+    let productionDetailsToData: any = this.dataFromProductionToMaterialDetails.map(data => data.returnDataToBooking());
 
 
-    let componentDetails = Array();
+    let cementFlushFromMaterial = Array();
+    let cementFlushToMaterial = Array();
 
     const productionVer = this.registartionForm.value.productionVersion;
     const storageLocation = this.registartionForm.value.storageLocation;
@@ -154,86 +164,109 @@ flushingQty: any;
     let components = componentConsuptionData?.[0];
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
-      componentDetails.push({
-        // "material": this.registartionForm.value.materialId?.['material_code'],
-        // "storageLocation": this.registartionForm.value.storageLocation,
-        // "productionLine": productionDetailsData?.[0]?.workCenter,
+      cementFlushFromMaterial.push({
+        "material": this.registartionForm.value.materialId?.['material_code'],
+        "storageLocation": this.registartionForm.value.storageLocation,
+        "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
         "componentQty": data?.finalQuantity,
         "confirmQty": data?.tobeConsumed,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-        // "runningHours": productionDetailsData?.[0]?.runHr,
+        "runningHours": productionDetailsData?.[0]?.runHr,
       })
     }
 
-    if(this.isActive==='ADVANCE_BOOKING'){
+    let componentsTo = componentConsumptionToData?.[0];
+    for(let i =0;i < componentsTo?.length;i++){
+      const data = componentsTo[i];
+      cementFlushToMaterial.push({
+        "material":this.registartionForm.value.materiaTolId?.['material_code'],
+        "storageLocation": this.registartionForm.value.storageLocation,
+        "productionLine":productionDetailsToData?.[0]?.workCenter,
+        "componentMaterial":data?.material,
+        "componentQty": data?.finalQuantity,
+        "confirmQty": data?.tobeConsumed,
+        "compStorageLocation":data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
+        "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
+        "runningHours": productionDetailsToData?.[0]?.runHr
+      })
+    }
+    
+
+    //if(this.isActive==='ADVANCE_BOOKING'){
       let sapPayload = {
         "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
         "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
         "headerDesp": this.registartionForm.value.header,
         "plant": this.registartionForm.value.plantId,
         "planningPlant": this.registartionForm.value.plantId,
-        "storageLocation": storageLocation,
+        //"storageLocation": storageLocation,
         "compPlant": this.registartionForm.value.plantId,
-        "productionVersion": productionVer?.production_version_id,
-        "backflushType": this.isActive,
+        //"productionVersion": productionVer?.production_version_id,
+        //"backflushType": this.isActive,
         // "details": componentDetails
-        "materialId": this.registartionForm.value.materialId?.['material_id'],
-        "material" : this.registartionForm.value.materialId?.['material_code'],
-        "runningHours" : productionDetailsData?.[0]?.runHr,
-        "productionQty" : productionDetailsData?.[0]?.WrittenProduction,
+        "fromMaterialId": this.registartionForm.value.materialId?.['material_id'],
+        "fromMaterial" : this.registartionForm.value.materialId?.['material_code'],
+        "toMaterialId" :  this.registartionForm.value.materialToId?.['material_id'],
+        "toMaterial":this.registartionForm.value.materialToId?.['material_code'],
+        //"runningHours" : productionDetailsData?.[0]?.runHr,
+        //"productionQty" : productionDetailsData?.[0]?.WrittenProduction,
         "workCenter" : productionDetailsData?.[0]?.workCenter,
-        "sectionId" : this.section
+        "sectionId" : this.section,
+        "flushingQuantity":this.flushingQty,
+        "uom":this.uom,
+        "cementFlushFromMaterial":Object.assign({},cementFlushFromMaterial),
+        "cementFlushToMaterial":Object.assign({},cementFlushToMaterial)
       }
-      console.log("payload send to ", sapPayload);
+      //console.log("payload send to ", sapPayload);
   
       this.sendDataTOSAP(sapPayload);
-    }else if(this.isActive === 'COMPONENT_BLACKFLUSH'){
-      let sapPayload = {
-        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-        "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-        "headerDesp": this.registartionForm.value.header,
-        "plant": this.registartionForm.value.plantId,
-        "planningPlant": this.registartionForm.value.plantId,
-        "storageLocation": storageLocation,
-        "compPlant": this.registartionForm.value.plantId,
-        "productionVersion": productionVer?.production_version_id,
-        "backflushType": this.isActive,
-        // "details": componentDetails
-        "materialId": this.registartionForm.value.materialId?.['material_id'],
-        "material" : this.registartionForm.value.materialId?.['material_code'],
-        "runningHours" : this.componentFlush.runHrs,
-        "productionQty" : this.componentFlush.prodQty,
-        "workCenter" : this.workCenterCompBckFlush,
-        "sectionId" : this.section,
-        "dayAdvanceBookQty" :this.componentFlush.totalQuantity,
-        "details": componentDetails
-      }
-      this.sendDataTOSAP(sapPayload);
+    // }else if(this.isActive === 'COMPONENT_BLACKFLUSH'){
+    //   let sapPayload = {
+    //     "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+    //     "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+    //     "headerDesp": this.registartionForm.value.header,
+    //     "plant": this.registartionForm.value.plantId,
+    //     "planningPlant": this.registartionForm.value.plantId,
+    //     "storageLocation": storageLocation,
+    //     "compPlant": this.registartionForm.value.plantId,
+    //     "productionVersion": productionVer?.production_version_id,
+    //     "backflushType": this.isActive,
+    //     // "details": componentDetails
+    //     "materialId": this.registartionForm.value.materialId?.['material_id'],
+    //     "material" : this.registartionForm.value.materialId?.['material_code'],
+    //     "runningHours" : this.componentFlush.runHrs,
+    //     "productionQty" : this.componentFlush.prodQty,
+    //     "workCenter" : this.workCenterCompBckFlush,
+    //     "sectionId" : this.section,
+    //     "dayAdvanceBookQty" :this.componentFlush.totalQuantity,
+    //     "details": componentDetails
+    //   }
+    //   this.sendDataTOSAP(sapPayload);
 
-    }else if(this.isActive === 'ACTIVITY_BLACKFLUSH'){
-      let sapPayload = {
-        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-        "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-        "headerDesp": this.registartionForm.value.header,
-        "plant": this.registartionForm.value.plantId,
-        "planningPlant": this.registartionForm.value.plantId,
-        "storageLocation": storageLocation,
-        "compPlant": this.registartionForm.value.plantId,
-        "productionVersion": productionVer?.production_version_id,
-        "backflushType": this.isActive,
-      // "details": componentDetails
-        "materialId": this.registartionForm.value.materialId?.['material_id'],
-        "material" : this.registartionForm.value.materialId?.['material_code'],
-        "runningHours" : this.activityFlush.runHrsOfDay.toFixed(3),
-        "productionQty" : this.activityFlush.prodQty,
-        "workCenter" : productionDetailsData?.[0]?.workCenter,
-        "sectionId" : this.section
-      }
+    // }else if(this.isActive === 'ACTIVITY_BLACKFLUSH'){
+    //   let sapPayload = {
+    //     "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+    //     "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+    //     "headerDesp": this.registartionForm.value.header,
+    //     "plant": this.registartionForm.value.plantId,
+    //     "planningPlant": this.registartionForm.value.plantId,
+    //     "storageLocation": storageLocation,
+    //     "compPlant": this.registartionForm.value.plantId,
+    //     "productionVersion": productionVer?.production_version_id,
+    //     "backflushType": this.isActive,
+    //   // "details": componentDetails
+    //     "materialId": this.registartionForm.value.materialId?.['material_id'],
+    //     "material" : this.registartionForm.value.materialId?.['material_code'],
+    //     "runningHours" : this.activityFlush.runHrsOfDay.toFixed(3),
+    //     "productionQty" : this.activityFlush.prodQty,
+    //     "workCenter" : productionDetailsData?.[0]?.workCenter,
+    //     "sectionId" : this.section
+    //   }
       
-      this.sendDataTOSAP(sapPayload);
-    }
+    //   this.sendDataTOSAP(sapPayload);
+    // }
 
 
    
@@ -243,8 +276,8 @@ flushingQty: any;
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
-      if(this.isActive==='ADVANCE_BOOKING'){
-        this.httpService.postMethod(APIConstant.sendCementToSAP, payload).subscribe(res => {
+      //if(this.isActive==='ADVANCE_BOOKING'){
+        this.httpService.postMethod(APIConstant.sendAllDataToSAP, payload).subscribe(res => {
           this.dialog.successDialog("Data Send.")
           const sapResponse = res?.['result']?.['return'];
   
@@ -257,37 +290,36 @@ flushingQty: any;
           console.log("sendDataTOSAP", err);
   
         });
-      }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
-        this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
-          this.dialog.successDialog("Data Send.")
-          const sapResponse = res?.['result']?.['return'];
+      // }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
+      //   this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
+      //     this.dialog.successDialog("Data Send.")
+      //     const sapResponse = res?.['result']?.['return'];
   
-          this.concatMessage = sapResponse;
-          this.showMessageDialog = true;
-          this.registartionForm.reset();
+      //     this.concatMessage = sapResponse;
+      //     this.showMessageDialog = true;
+      //     this.registartionForm.reset();
   
-        }, err => {
-          this.dialog.warningDialog(GlobalConstants.apiError);
-          console.log("sendDataTOSAP", err);
+      //   }, err => {
+      //     this.dialog.warningDialog(GlobalConstants.apiError);
+      //     console.log("sendDataTOSAP", err);
   
-        });
+      //   });
 
-      }else if(this.isActive==='COMPONENT_BLACKFLUSH'){
-        this.httpService.postMethod(APIConstant.sendCompDataToSAP, payload).subscribe(res => {
-          this.dialog.successDialog("Data Send.")
-          const sapResponse = res?.['result']?.['return'];
+      // }else if(this.isActive==='COMPONENT_BLACKFLUSH'){
+      //   this.httpService.postMethod(APIConstant.sendCompDataToSAP, payload).subscribe(res => {
+      //     this.dialog.successDialog("Data Send.")
+      //     const sapResponse = res?.['result']?.['return'];
   
-          this.concatMessage = sapResponse;
-          this.showMessageDialog = true;
-          this.registartionForm.reset();
+      //     this.concatMessage = sapResponse;
+      //     this.showMessageDialog = true;
+      //     this.registartionForm.reset();
   
-        }, err => {
-          this.dialog.warningDialog(GlobalConstants.apiError);
-          console.log("sendDataTOSAP", err);
+      //   }, err => {
+      //     this.dialog.warningDialog(GlobalConstants.apiError);
+      //     console.log("sendDataTOSAP", err);
   
-        });
-      }
-      
+      //   });
+      // } 
     }
     else {
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);
@@ -334,6 +366,9 @@ flushingQty: any;
         Validators.required
       ]],
       storageLocation: ['', [
+        Validators.required
+      ]],
+      flushingQty:['',[
         Validators.required
       ]]
     });
@@ -484,26 +519,31 @@ flushingQty: any;
     let materialData = [];
     materialData.push(this.registartionForm.value.materialId?.['material_id']);
     materialData.push(this.registartionForm.value.materialToId?.['material_id']);
-    // if(this.selectedRole){
-      let payloadtoFromMaterial = {
+    if(this.registartionForm.controls['materialId'].valid && this.registartionForm.controls['materialToId'].valid){
+      this.payloadtoFromMaterial = {
         plantId: this.selectedPlant,
-        materialId:materialData,
-        // materialToId: this.registartionForm.value.materialToId?.['material_id'],
+        materialId:JSON.stringify(materialData),
         sectionId: this.section,
         postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
         bookingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
         workCenter : this.workCenterFromMaterial
       }
-      this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payloadtoFromMaterial).subscribe(res=>{
+    }
+    //if(this.registartionForm.controls['materialId'].valid && this.registartionForm.controls['materialToId'].valid){
+
+    if(this.registartionForm.controls['materialId'].valid && this.registartionForm.controls['materialToId'].valid && this.registartionForm.controls['productionVersionToMaterial'].valid && this.registartionForm.controls['flushingQty'].valid) {
+      this.httpService.postMethod(APIConstant.getDataFromMaterial, this.payloadtoFromMaterial).subscribe(res=>{
         let result = res['result'];
             if (result?.data?.length == 0) {
               this.dialog.warningDialog(result?.message);
             }else{
-              console.log(result['productionDetails']);
-            }
+              this.uom = result.cementFlushFromMaterial[0].baseUom;
+              this.communicationService.sendbookingDetailsFromMaterial( result.cementFlushFromMaterial[0]);
+              this.communicationService.sendBookingDetailsToMaterial( result.cementFlushToMaterial[0]);
+              this.communicationService.sendbookingDetails(result);
+          }
       })
-
-    // }
+    }
   }
   // isAllFormSelected(){
   //   if(this.registartionForm.valid ){

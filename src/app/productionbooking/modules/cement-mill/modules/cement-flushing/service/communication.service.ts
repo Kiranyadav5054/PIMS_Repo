@@ -10,6 +10,9 @@ export class CommunicationService {
   public bookingFunction = this.bookingSubject.asObservable();
 
 
+  public bookingFromSubject = new Subject<void>();
+  public bookingFromFunction = this.bookingFromSubject.asObservable();
+
   public sendToComponentTableSubject = new Subject<void>();
   public sendToComponentTableFunction = this.sendToComponentTableSubject.asObservable();
 
@@ -28,11 +31,23 @@ export class CommunicationService {
   public workCenterSubjectToMaterial = new Subject<void>();
   public workCenterSubjectToMaterialFunction = this.workCenterSubjectToMaterial.asObservable();
 
+  public bookToSubject = new Subject<void>();
+  public bookingToFunction = this.bookToSubject.asObservable();
+
+
   constructor() { }
 
   sendbookingDetails(data)
   {
     this.bookingSubject.next(data);
+  }
+
+  sendbookingDetailsFromMaterial(data){
+    this.bookingFromSubject.next(data);
+  }
+
+  sendBookingDetailsToMaterial(data){
+    this.bookToSubject.next(data);
   }
 
 

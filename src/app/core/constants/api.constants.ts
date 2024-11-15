@@ -147,6 +147,9 @@ export class APIConstant {
   public static sendtoSAP = 'api/v1/booking/save';
   public static sendCementToSAP = 'api/v1/cement/saveAdvanceBooking';
 
+  //SEND TO SAP FOR CEMENT FLUSHING
+  public static sendAllDataToSAP = 'api/v1/cement/saveCementFlushing';
+
   //GET DATA (ACTIVITY FLUSHING)
   public static getAllProductionData = 'api/v1/cement/getActivityBackFlush';
   public static sendActDataToSAP = 'api/v1/cement/saveActivityBackFlush';

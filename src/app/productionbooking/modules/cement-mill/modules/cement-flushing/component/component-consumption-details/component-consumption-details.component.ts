@@ -44,11 +44,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     console.log('data from get api of consumption',this.dataFromBooking);
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
+      .subscribe((fromBookingDetails: any) => {
 
+        const bookingDetails = fromBookingDetails?.['cementFlushFromMaterial']?.[0]; 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
-        this.advanceBookedQty = bookingDetails?.dayAdvanceBookQuantity;
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -144,6 +145,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
       });
+
+    // this.communicationService.bookingFromFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    // .subscribe((bookingDetails:any)=>{
+    //   console.log('data from material ', bookingDetails);
+    // })  
   }
 
   materialSum(feedingData) {
