@@ -15,7 +15,7 @@ export class PowerConsumptionDetailsToMaterialComponent {
     { label: 'Item No', def: 'itemNo' },
     { label: 'Power Category', def: 'powerCategory' },
     { label: 'UOM', def: 'uom' },
-    { label: 'Qty', def: 'quantity' },
+    { label: 'Units', def: 'quantity' },
   ];
 
   dataSource: any
