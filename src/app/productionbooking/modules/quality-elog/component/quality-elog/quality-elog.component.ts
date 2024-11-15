@@ -9,6 +9,7 @@ import { LineApiService } from '../../../line/service/line-api.service';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
+import { APIConstant } from '../../../../../../../src/app/core/constants/api.constants';
 import * as moment from 'moment';
 
 @Component({
@@ -23,7 +24,7 @@ export class QualityElogComponent implements OnInit {
 
   isLoading = false;
   buttonDisable = false;
-
+  baseURL = APIConstant.baseUrl;
   filterColumn: any;
   filterColumn1: any;
 
@@ -46,7 +47,7 @@ export class QualityElogComponent implements OnInit {
     { label: 'Line Name', def: 'line_name' },
     { label: 'Material Code', def: 'material_code' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Action', def: 'action' }
+    // { label: 'Action', def: 'action' }
   ];
   displayedColumns1 = [
     { label: 'No', def: 'no' },
@@ -57,7 +58,7 @@ export class QualityElogComponent implements OnInit {
     { label: 'Resource', def: 'resource_name' },
     { label: 'IM', def: 'moisture' },
     { label: 'DustDilution', def: 'dust_dilution' },
-    { label: 'Action', def: 'action' }
+    // { label: 'Action', def: 'action' }
   ];
 
   dataSource: any
@@ -101,31 +102,9 @@ export class QualityElogComponent implements OnInit {
       lineId: ['', [
         Validators.nullValidator
       ]],
-      sectionId: ['', [
-        Validators.required
-      ]],
-      resourceId: ['', [
-        Validators.required
-      ]],
-      materialId: ['', [
-        Validators.required
-      ]],
-      runStopTag: ['', [
-        Validators.required
-      ]],
-      workCenter: ['', [
-        Validators.required,
-      ]],
-      tphTag: ['', [
-        Validators.required
-      ]],
-      relatedTph: ['', [
-        Validators.required
-      ]],
-      tphTheashold:['', [
-        Validators.required
-      ]],
-
+      // sectionId: ['', [
+      //   Validators.required
+      // ]],
     });
   }
 
@@ -149,7 +128,7 @@ export class QualityElogComponent implements OnInit {
     this.editableId = null;
     this.registartionForm.reset();
   }
-
+  
   uploadQualityElogMaterial(event,filetype) {
     console.log('event.target',event.files)
     let fileList: FileList = event.files;
@@ -261,7 +240,7 @@ export class QualityElogComponent implements OnInit {
     this.registartionForm.setValue({
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
-      "sectionId": editRow.fk_section_id,
+      // "sectionId": editRow.fk_section_id,
     })
 
   }
