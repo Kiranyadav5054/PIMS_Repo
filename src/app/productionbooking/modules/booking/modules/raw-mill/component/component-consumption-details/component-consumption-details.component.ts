@@ -20,7 +20,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     { label: 'UOM', def: 'baseUom' },
     { label: 'Qty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Qty', def: 'finalQuantity' }
+    { label: 'Final Qty', def: 'finalQuantity' },
+    { label: 'Proportion', def: 'proportion' },
+    { label: 'Qty to be consume', def: 'tobeConsumed' }
   ];
 
   dataSource: any
@@ -30,6 +32,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   mixData: any;
+
+  advanceBookedQty: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -42,6 +46,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.mixData = bookingDetails?.['mixData'];
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -140,7 +145,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async sendToProduction() {
     await this.createBatchWiseSplitComponent(this.dataSource);
 
-    const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] ? productionMap['CRUSHEDLIMESTONE'] :0 + productionMap['DRYFIRECLAY']?productionMap['DRYFIRECLAY'] :0 + productionMap['DRYSLAG']?productionMap['DRYSLAG']:0 + productionMap['DRYBLUEMETAL']?productionMap['DRYBLUEMETAL']:0 + productionMap['DRYWETFLYASH']?productionMap['DRYWETFLYASH']:0 + productionMap['DRYLIMESLUGE']?productionMap['DRYLIMESLUGE']:0 + productionMap['DRYGRANITEDUST']?productionMap['DRYGRANITEDUST']:0";
+    const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
+    // const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY']";
 
     const productionMap = this.dataSource.reduce((acc, material) => {
       acc[material.material] = material.finalQuantity;
@@ -148,9 +154,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }, {});
 
     console.log("productionCalculation", productionMap);
-    const evaluateFormula = prodcutionFormula.replace(/\b[a-z]\b/g, match => productionMap[match] || 0);
+    const evaluateFormula = prodcutionFormula.replace(/productionMap\['(.*?)'\]/g, (match, p1) => productionMap[p1] || 0);
 
     console.log("evaluateFormula", evaluateFormula);
+    console.log("prodcutionFormula", prodcutionFormula);
 
     console.log("EVAL", eval(evaluateFormula));
 
@@ -159,6 +166,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
     console.log("finaProductionQuantity", finaProductionQuantity);
+
+
+    const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+
+    console.log("quantityToBeBooked", quantityToBeBooked);
+    console.log("finaProductionQuantity", finaProductionQuantity);
+    console.log("advanceBookedQty", this.advanceBookedQty);
+    console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
+
+    await this.dataSource.map(item => {
+      item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+      item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) : 
+      quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+    });
 
     this.communicationService.sendProductionQuantity(finaProductionQuantity);
   }

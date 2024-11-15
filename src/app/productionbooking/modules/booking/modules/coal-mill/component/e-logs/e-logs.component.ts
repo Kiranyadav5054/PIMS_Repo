@@ -16,7 +16,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     { label: 'Material Code', def: 'materialCode' },
     { label: 'Resource Name', def: 'resourceName' },
     { label: 'UOM', def: 'baseUOM' },
-    { label: 'Qty', def: 'quantityinit'},
+    { label: 'Qty', def: 'quantityinit' },
     { label: '% Error', def: 'percent_error' },
     { label: 'Calculated Qty', def: 'quantity' },
     { label: 'Moisture', def: 'coalMoisture' },
@@ -44,7 +44,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
           if (item.materialCode == 'FINECOAL') {
-            item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
+            item['finalQuanity'] = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
           }
           else {
             item['finalQuanity'] = item['quantity'];
