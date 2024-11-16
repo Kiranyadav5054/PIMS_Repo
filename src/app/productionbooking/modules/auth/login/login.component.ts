@@ -46,7 +46,6 @@ export class LoginComponent implements OnInit {
         private translateService: TranslateService,
         private globalService: GlobalSharedService,
         private userService: UserService,
-        private permissionservice: NgxPermissionsService,
         private route: ActivatedRoute,
         private httpService: HttpServiceService, private Location: LocationStrategy,
         private dialog: DialogService,
@@ -104,12 +103,6 @@ export class LoginComponent implements OnInit {
     }
 
 
-
-
-    loadPermissions(permissions) {
-        this.permissionservice.loadPermissions(permissions);
-    }
-
     createForm() {
         this.loginForm = this.fb.group({
             username: ['', [Validators.required]],
@@ -159,7 +152,7 @@ export class LoginComponent implements OnInit {
 
                             const access = User?.access;
                             this.globalService.setUserAccess(access ? access : []);
-                            this.loadPermissions(access);
+                            this.globalService.loadUserAccess();
                             this.navigate(Routes.dashboard);
                         }
                         else {
