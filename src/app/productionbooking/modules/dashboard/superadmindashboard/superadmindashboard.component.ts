@@ -60,7 +60,6 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
 
                 this.selectedPlant = selected?.length > 0 ? selected?.[0] : this.allPlants?.length == 0 ? [] : this.allPlants?.[0];
 
-                console.log("Selected Plant", this.selectedPlant);
                 const selectedPlantId = { plant_id: this.selectedPlant?.plant_id };
                 await this.updatePlantSelection(selectedPlantId, false);
             },
@@ -75,10 +74,9 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             next: async (res) => {
                 this.dialogService.successDialog("Plant Selection Change.");
                 await this.getPlantUserAccess(plant?.plant_id);
-                // if (autoReload) {
-                //     // this.location.go(this.location.path());
-                //     window.location.reload();
-                // }
+                if (autoReload) {
+                    // this.location.go(this.location.path());
+                }
             },
             error: (error) => {
                 console.log(GlobalConstants.apiError, error);
@@ -91,9 +89,8 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             next: async (res) => {
                 // this.dialogService.successDialog(res);
                 const access = res['result']['access'];
-                console.log("Current access", access);
                 await this.globalService.setUserAccess(access ? access : []);
-                this.permissionsservice.loadPermissions(access);
+                this.globalService.loadUserAccess();
 
             },
             error: (error) => {

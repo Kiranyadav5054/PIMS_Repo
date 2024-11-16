@@ -34,7 +34,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
-        this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).asHours().toFixed(3);
+        this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).asHours().toFixed(2);
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
