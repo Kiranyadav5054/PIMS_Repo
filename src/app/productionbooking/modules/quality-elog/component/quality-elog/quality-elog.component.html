@@ -31,6 +31,7 @@
                         <div class="field col-7 md:col-7">
                             <p-fileUpload name="materialFile[]" customUpload="true" multiple="multiple" 
                             (uploadHandler)="uploadQualityElogMaterial($event,'material')" 
+                            accept=".xlsx" 
                             chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
                         </div>
                         <div class="field col-3 md:col-3">
@@ -43,6 +44,7 @@
                         <div class="field col-7 md:col-7">
                             <p-fileUpload name="coalFile[]" customUpload="true" multiple="multiple" 
                             (uploadHandler)="uploadQualityElogMaterial($event,'coal')" 
+                            accept=".xlsx" 
                             chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
                         </div>
                         <div class="field col-3 md:col-3">

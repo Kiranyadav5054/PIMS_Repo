@@ -9,6 +9,9 @@ import { APIConstant } from './core/constants/api.constants';
 import { Role } from './core/constants/role.constant';
 import { UserService } from './core/services/user/user.service';
 
+// import * as CryptoJS from 'crypto-js';
+
+
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html'
@@ -21,7 +24,6 @@ export class AppComponent implements OnInit {
 
     constructor(private primengConfig: PrimeNGConfig,
         private translateService: TranslateService,
-        private permissionsservice: NgxPermissionsService,
         private httpService: HttpServiceService,
         private router: Router,
         private userService: UserService,
@@ -35,7 +37,7 @@ export class AppComponent implements OnInit {
         this.primengConfig.ripple = true;
 
         this.getUserDetails();
-        
+
         this.loadPermission();
 
         this.router.events.subscribe(event => {
@@ -46,13 +48,12 @@ export class AppComponent implements OnInit {
         });
     }
 
-    getUserPermission(id) 
-    {
-            
+    getUserPermission(id) {
+
     }
 
     getUserDetails() {
-       
+
     }
 
     checkLoggedInUser() {
@@ -61,7 +62,7 @@ export class AppComponent implements OnInit {
             const user = this.globalService.getLoggedInUser();
         }
         else {
-           
+
             this.globalService.clearUser()
             this.router.navigate(["auth"]);
         }
@@ -73,12 +74,6 @@ export class AppComponent implements OnInit {
 
     loadPermission() {
         console.log("Load Permission called");
-        
-        const access = this.globalService.getUserAccess();
-        if(access){
-            console.log("Now In App.ts loading access" , access);
-            
-            this.permissionsservice.loadPermissions(access);        
-        }
+        this.globalService.loadUserAccess();
     }
 }
