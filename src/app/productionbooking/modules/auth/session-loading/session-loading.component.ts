@@ -12,6 +12,9 @@ export class SessionLoadingComponent implements OnInit{
 
   showMessageDialog= false;
 
+  msg1 = true;
+  msg2 = false;
+
   constructor(public globalService:GlobalSharedService,private router: Router)
   {
 
@@ -29,11 +32,18 @@ export class SessionLoadingComponent implements OnInit{
         else
         {
           this.showMessageDialog = true;
+          if(user?.status == 0 && user?.deleted == 1){
+            this.msg2 = true;
+            this.msg1 = false;
+          }
+          else{
+            this.msg1 = true;
+          }
         }    
     }
     else
     {
-      this.handleClose();
+      // this.handleClose();
     }
     
   }

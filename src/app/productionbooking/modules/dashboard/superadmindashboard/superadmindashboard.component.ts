@@ -74,10 +74,9 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             next: async (res) => {
                 this.dialogService.successDialog("Plant Selection Change.");
                 await this.getPlantUserAccess(plant?.plant_id);
-                // if (autoReload) {
-                //     // this.location.go(this.location.path());
-                //     window.location.reload();
-                // }
+                if (autoReload) {
+                    // this.location.go(this.location.path());
+                }
             },
             error: (error) => {
                 console.log(GlobalConstants.apiError, error);
