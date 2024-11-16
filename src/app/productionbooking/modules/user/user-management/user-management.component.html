@@ -21,33 +21,32 @@
                     <div class="p-fluid p-formgrid grid">
     
                         <div class="field col-4 md:col-4">
-                            <label htmlFor="firstName">First Name<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="firstName" id="firstName" placeholder="Enter First Name"
-                                type="text" />
+                            <label htmlFor="fullname">Name<span class="text-red"> *</span></label>
+                            <input pInputText formControlName="fullname" id="fullname" placeholder="Enter First Name"
+                                type="text"/>
     
                             <!-- Error Code Start -->
                             <span class="input-error"
-                                *ngIf="registartionForm.get('firstName').hasError('required') && registartionForm.get('firstName').touched">
+                                *ngIf="registartionForm.get('fullname').hasError('required') && registartionForm.get('fullname').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['firstName'].errors?.['minlength']">
+                            <span class="input-error" *ngIf="f['fullname'].errors?.['minlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['firstName'].errors?.['maxlength']">
+                            <span class="input-error" *ngIf="f['fullname'].errors?.['maxlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['firstName'].errors?.['pattern']">
+                            <span class="input-error" *ngIf="f['fullname'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
     
-                        <div class="field col-4 md:col-4">
+                        <!-- <div class="field col-4 md:col-4">
                             <label htmlFor="lastName">Last Name<span class="text-red"> *</span></label>
                             <input pInputText formControlName="lastName" id="lastName" placeholder="Enter Last Name"
                                 type="text" />
     
-                            <!-- Error Code Start -->
                             <span class="input-error"
                                 *ngIf="registartionForm.get('lastName').hasError('required') && registartionForm.get('lastName').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
@@ -61,8 +60,7 @@
                             <span class="input-error" *ngIf="f['lastName'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
                             </span>
-                            <!-- Error Code END -->
-                        </div>
+                        </div> -->
     
                         <div class="field col-4 md:col-4">
                             <label htmlFor="email">Email Id<span class="text-red"> *</span></label>
@@ -155,7 +153,7 @@
                             {{i+1}}
                         </td>
                         <td>
-                            {{data.first_name}} {{data.last_name}}
+                            {{data.first_name}}
                         </td>
 
                         <td>
