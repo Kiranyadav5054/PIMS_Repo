@@ -29,7 +29,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
         this.advanceBookedQty = bookingDetails?.['advancedBookQty'];
 
-        this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).asHours().toFixed(3);
+        this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).asHours().toFixed(2);
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
