@@ -7,6 +7,14 @@ import * as _ from 'lodash';
 })
 export class ProjectHandlingService {
 
+  public permissionSubject = new Subject<void>();
+  public permissionFunction = this.permissionSubject.asObservable();
+
   constructor() { }
+
+
+  refreshPermission(){
+    this.permissionSubject.next();
+  }
 
 }
