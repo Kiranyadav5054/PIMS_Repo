@@ -24,7 +24,7 @@ export class UserManagementComponent implements OnInit {
 
 
   // ---------Table Content---------------
-  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' },  { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
+  displayedColumns = [{ label: 'No', def: 'no' }, { label: 'Name', def: 'first_name' }, { label: 'Email', def: 'email_id' }, { label: 'Status', def: '' }, { label: 'Action', def: 'action' }];
   // { label: 'Role', def: 'role_name' },
   filterColumn: any;
   dataSource: any
@@ -54,22 +54,22 @@ export class UserManagementComponent implements OnInit {
 
   initForm() {
     this.registartionForm = this.fb.group({
-      firstName: ['', [
+      fullname: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
+        // Validators.maxLength(32),
+        // Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
-      lastName: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
-      ]],
+      // lastName: ['', [
+      //   Validators.required,
+      //   Validators.maxLength(32),
+      //   Validators.minLength(2),
+      //   UsernameValidator.noWhitespaceValidator
+      // ]],
       email: ['', [
         Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
+        // Validators.maxLength(32),
+        // Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
       ]],
       // role: ['', [
@@ -78,6 +78,9 @@ export class UserManagementComponent implements OnInit {
       isActive: [true, [Validators.nullValidator]]
 
     });
+
+    this.registartionForm.get('fullname')?.disable();
+    this.registartionForm.get('email')?.disable();
   }
 
   get f() {
@@ -145,8 +148,8 @@ export class UserManagementComponent implements OnInit {
 
     // this.registartionForm.get('role')?.disable(); //This restrict Role to be updated
     this.registartionForm.setValue({
-      firstName: editRow.first_name,
-      lastName: editRow.last_name,
+      fullname: editRow.fullname,
+      // lastName: editRow.last_name,
       email: editRow.email_id,
       // role: editRow.role_id,
       isActive: editRow.is_active == 1 ? true : false
@@ -168,9 +171,9 @@ export class UserManagementComponent implements OnInit {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {
-          "firstName": this.registartionForm.value.firstName,
-          "lastName": this.registartionForm.value.lastName,
-          "userName": this.registartionForm.value.firstName,
+          "fullname": this.registartionForm.value.fullname,
+          // "lastName": this.registartionForm.value.lastName,
+          "userName": this.registartionForm.value.fullname,
           "emailId": this.registartionForm.value.email,
           "contactNo": this.registartionForm.value.roleDescription,
           "address": this.registartionForm.value.roleDescription,
@@ -214,9 +217,9 @@ export class UserManagementComponent implements OnInit {
     if (this.registartionForm.valid) {
       let payload = {
         "userId": this.editableId,
-        "firstName": this.registartionForm.value.firstName,
-        "lastName": this.registartionForm.value.lastName,
-        "userName": this.registartionForm.value.firstName,
+        "fullname": this.registartionForm.value.fullname,
+        // "lastName": this.registartionForm.value.lastName,
+        "userName": this.registartionForm.value.fullname,
         "emailId": this.registartionForm.value.email,
         "contactNo": this.registartionForm.value.roleDescription,
         "address": this.registartionForm.value.roleDescription,

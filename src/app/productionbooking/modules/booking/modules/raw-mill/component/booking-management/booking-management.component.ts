@@ -64,7 +64,7 @@ export class BookingManagementComponent implements OnInit {
   uom: any;
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
-  defaultDocumentDateMoment = moment().subtract(1, 'days').format();
+  defaultDocumentDateMoment = moment().format();
 
   defaultBookingDate = new Date(this.defaultBookingDateMoment);
   defaultDocumentDate = new Date(this.defaultDocumentDateMoment);
@@ -245,6 +245,8 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
+    this.registartionForm.get('documentDate')?.disable();
+
   }
 
   get f() {
@@ -261,7 +263,7 @@ export class BookingManagementComponent implements OnInit {
     let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
     if(materialCode && bookingDate){
       const headerTxt=bookingDate+' '+materialCode;
-      this.registartionForm.patchValue({header:headerTxt})
+      this.registartionForm.patchValue({header:headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt})
     }
   }
 

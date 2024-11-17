@@ -7,8 +7,15 @@
 
 <p-dialog header="No Access" [modal]="false" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
     [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="false" (visibleChange)="handleClose()">
-    <p>Congratulations! You have successfully registered. However, it appears that you do not currently have access to
-        the system.</p>
+    <div *ngIf="msg1">
+        <p>Congratulations! You have successfully registered. However, it appears that you do not currently have access
+            to the system.</p>
 
-    <p>To resolve this, please contact your administrator to assign the appropriate role and grant you access.</p>
+        <p>To resolve this, please contact your administrator to assign the appropriate role and grant you access.</p>
+    </div>
+
+    <div *ngIf="msg2">
+        <p>We noticed that your account has either been marked as inactive or deleted. To resolve this issue, please reach out to the admin for further assistance.</p>
+    </div>
+
 </p-dialog>

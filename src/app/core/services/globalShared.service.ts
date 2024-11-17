@@ -4,6 +4,9 @@ import { CookieService } from 'ngx-cookie';
 import * as moment from "moment";
 import { DatePipe } from "@angular/common";
 
+import * as sjcl from 'sjcl';
+import { NgxPermissionsService } from "ngx-permissions";
+
 @Injectable({
     providedIn: 'root'
 })
@@ -16,7 +19,7 @@ export class GlobalSharedService {
 
 
 
-    constructor(private cookie: CookieService, public datepipe: DatePipe) {
+    constructor(private cookie: CookieService, public datepipe: DatePipe, public permissionService: NgxPermissionsService) {
         this.currentURL = window.location.href;
         if (this.currentURL) {
 
@@ -42,13 +45,13 @@ export class GlobalSharedService {
 
     } //end of 'getLoggedInUser'
 
-    getUserAccess() {
+    loadUserAccess() {
 
         //!Worked with AD and JWT
         // let userDetails = "user";        
         try {
             return this.cookie.hasKey('access')
-                ? JSON.parse(this.cookie.get('access'))
+                ? this.loadAccessCookie()
                 : null;
         }
         catch {
@@ -57,6 +60,24 @@ export class GlobalSharedService {
 
 
     } //end of 'getLoggedInUser'
+
+    loadAccessCookie() {
+        const encdata = JSON.parse(this.cookie.get('access'));
+        const access = JSON.parse(this.decrypt(encdata?.access));
+        this.permissionService.loadPermissions(access);
+    }
+
+    decrypt(encryptedData: string): string {
+
+        try {
+            const key = "Dalmia-productionbookingdevelopbybirlasoft_2024@";
+            const decrypted = sjcl.decrypt(key, encryptedData);
+            return decrypted;
+        }
+        catch(err){
+            
+        }
+    }
 
 
     storeUserDataCookie(userdata) {
@@ -70,7 +91,7 @@ export class GlobalSharedService {
         this.cookie.put("user", JSON.stringify(user))
     } //end of 'setLoggedInUser'
 
-    setUserAccess(access){
+    setUserAccess(access) {
         this.cookie.put("access", JSON.stringify(access));
     }
 

@@ -9,6 +9,7 @@ import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { RoleApiService } from '../../roles/service/role-api.service';
 import { NgxPermissionsService } from 'ngx-permissions';
 import { Location } from '@angular/common';
+import { ProjectHandlingService } from 'src/app/core/services/project/project-handling.service';
 
 @Component({
     selector: 'app-superadmindashboard',
@@ -32,7 +33,8 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
 
     constructor(public layoutService: LayoutService, public plantAPI: PlantApiService,
         public globalService: GlobalSharedService, public dialogService: DialogService,
-        public roleAPI: RoleApiService, public permissionsservice: NgxPermissionsService, private location: Location) {
+        public roleAPI: RoleApiService, public permissionsservice: NgxPermissionsService, 
+        private handlingService: ProjectHandlingService) {
         this.subscription = this.layoutService.configUpdate$
             .pipe(debounceTime(25))
             .subscribe((config) => {
@@ -60,7 +62,6 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
 
                 this.selectedPlant = selected?.length > 0 ? selected?.[0] : this.allPlants?.length == 0 ? [] : this.allPlants?.[0];
 
-                console.log("Selected Plant", this.selectedPlant);
                 const selectedPlantId = { plant_id: this.selectedPlant?.plant_id };
                 await this.updatePlantSelection(selectedPlantId, false);
             },
@@ -75,10 +76,9 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             next: async (res) => {
                 this.dialogService.successDialog("Plant Selection Change.");
                 await this.getPlantUserAccess(plant?.plant_id);
-                // if (autoReload) {
-                //     // this.location.go(this.location.path());
-                //     window.location.reload();
-                // }
+                if (autoReload) {
+                    // this.location.go(this.location.path());
+                }
             },
             error: (error) => {
                 console.log(GlobalConstants.apiError, error);
@@ -91,9 +91,9 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             next: async (res) => {
                 // this.dialogService.successDialog(res);
                 const access = res['result']['access'];
-                console.log("Current access", access);
                 await this.globalService.setUserAccess(access ? access : []);
-                this.permissionsservice.loadPermissions(access);
+                this.globalService.loadUserAccess();
+                this.handlingService.refreshPermission();
 
             },
             error: (error) => {
