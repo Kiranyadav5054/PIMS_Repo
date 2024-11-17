@@ -1,5 +1,5 @@
 <div class="d-flex w-100 flex-column p-2">
-    <span>Reconciliation Details</span>
+    <span><b>Reconciliation Details</b></span>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
             Reconciliation Qty
@@ -23,7 +23,7 @@
             %Deviation
         </div>
         <div class="w-100 border p-2">
-            {{devation}} %
+            {{devation | number:'1.2-2'}} %
         </div>
     </div>
 </div>

@@ -19,6 +19,7 @@ import { ComponentConsumptionDetailsComponent } from '../component-consumption-d
 import { OutputDetailsComponent } from '../output-details/output-details.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
+import { LabelConstant } from '../../../../service/label.constant';
 
 
 @Component({
@@ -65,7 +66,7 @@ export class BookingManagementComponent implements OnInit {
   uom: any;
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
-  defaultDocumentDateMoment = moment().subtract(1, 'days').format();
+  defaultDocumentDateMoment = moment().format();
 
   defaultBookingDate = new Date(this.defaultBookingDateMoment);
   defaultDocumentDate = new Date(this.defaultDocumentDateMoment);
@@ -82,6 +83,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
+  successMessageNumber: any = [0,186,188,191,193];
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -154,13 +156,13 @@ export class BookingManagementComponent implements OnInit {
     // return false;
     for (const item of data) {
       if (item.componentQty < 0 && item.confirmQty < 0) {
-        await this.dialog.infoDialog("Component Quantity and Production Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_AND_PRODUCTION_QTY_NEGATIVE);
         return false;
       } else if (item.componentQty < 0) {
-        await this.dialog.infoDialog("Component Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_NEGATIVE);
         return false;
       } else if (item.confirmQty < 0) {
-        await this.dialog.infoDialog("Production Quantity should not be negative");
+        await this.dialog.infoDialog(LabelConstant.PRODUCTION_NEGATIVE);
         return false;
       } else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
@@ -243,7 +245,17 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
+    this.registartionForm.get('documentDate')?.disable();
+  }
 
+  loadHeaderText()
+  {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if(materialCode && bookingDate){
+      const headerTxt=bookingDate+' '+materialCode;
+      this.registartionForm.patchValue({header:headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt})
+    }
   }
 
   get f() {
@@ -281,11 +293,12 @@ export class BookingManagementComponent implements OnInit {
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl": 2
+      "materialControl": 2,
+      "section_id":this.section
     }
 
 
-    this.materialAPI.getAllMaterialParams(payload).subscribe({
+    this.materialAPI.getAllMaterialBySectionParams(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialList = resultData;

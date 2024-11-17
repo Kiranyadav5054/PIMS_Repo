@@ -33,7 +33,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
+      .subscribe(async(bookingDetails: any) => {
         let feederData = bookingDetails?.['eLog'];
         let factorData = bookingDetails?.['factor'];
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
@@ -57,17 +57,21 @@ export class ELogsComponent implements OnInit, OnDestroy {
         const materialCalculation = this.componentCalculation(feederData, factorData);
 
 
-        this.communicationService.sendToComponentTable(materialCalculation);
-
-        this.production(feederData, factorData);
-
-
+        
+        let productionQuantity = await this.production(feederData, factorData);
         //!Send to reconcilition
-        this.reconcilition(feederData, mb51, silo, clinkerSilo);
+        this.reconcilition(feederData, mb51, silo, clinkerSilo,factorData);
+
+        const data  = {
+          feederData:materialCalculation,
+          productionQuantity:productionQuantity
+        }
+
+        this.communicationService.sendToComponentTable(data);
       });
   }
 
-  production(feeeder, factor) {
+  async production(feeeder, factor) {
     const materialSum = this.materialSum(feeeder);
 
     const rawMillSum = materialSum?.RAWMEAL ? materialSum?.RAWMEAL : 0;
@@ -78,9 +82,11 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const finaProductionQuantity = rawMillSum / factorValue;
     this.communicationService.sendProductionQuantity(finaProductionQuantity);
+
+    return finaProductionQuantity;
   }
 
-  reconcilition(feedingData, mb, silo, clinkerSilo) {
+  reconcilition(feedingData, mb, silo, clinkerSilo,factorData) {
     const materialSumation = this.materialSum(feedingData);
     const clinkerSummation = materialSumation?.CLINKER ? materialSumation?.CLINKER : 0;
     const mb51Data = mb?.['mb51'];
@@ -102,7 +108,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const recon = {
       reconcilation: reconcilation,
-      silo: clinkerSilo
+      silo: clinkerSilo,
+      factor:factorData
     }
     this.communicationService.sendToReconcilitionQty(recon);
 

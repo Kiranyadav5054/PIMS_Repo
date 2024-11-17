@@ -16,6 +16,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
+  advanceBookedQty = 0;
+  qtytobebooked = 0;
+  runHrtobebooked = 0;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -24,12 +27,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
         this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
-        this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).asHours().toFixed(3);
+        this.advanceBookedQty = bookingDetails?.['advancedBookQty'];
+
+        this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).asHours().toFixed(2);
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+        this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -39,7 +45,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHr, 'workCenter': this.workCenter };
   }
 
   ngOnDestroy() {

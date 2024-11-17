@@ -65,7 +65,7 @@ export class BookingManagementComponent implements OnInit {
   uom: any;
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
-  defaultDocumentDateMoment = moment().subtract(1, 'days').format();
+  defaultDocumentDateMoment = moment().format();
 
   defaultBookingDate = new Date(this.defaultBookingDateMoment);
   defaultDocumentDate = new Date(this.defaultDocumentDateMoment);
@@ -82,6 +82,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
+  successMessageNumber: any = [0,186,188,191,193];
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
@@ -124,7 +125,7 @@ export class BookingManagementComponent implements OnInit {
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
+        "componentQty": Number(data?.tobeConsumed),
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
@@ -249,7 +250,18 @@ export class BookingManagementComponent implements OnInit {
       ]]
     });
 
+    this.registartionForm.get('documentDate')?.disable();
 
+  }
+
+  loadHeaderText()
+  {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if(materialCode && bookingDate){
+      const headerTxt=bookingDate+' '+materialCode;
+      this.registartionForm.patchValue({header:headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt})
+    }
   }
 
   get f() {
@@ -287,11 +299,12 @@ export class BookingManagementComponent implements OnInit {
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl": 2
+      "materialControl": 2,
+      "section_id":this.section
     }
 
 
-    this.materialAPI.getAllMaterialParams(payload).subscribe({
+    this.materialAPI.getAllMaterialBySectionParams(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialList = resultData;

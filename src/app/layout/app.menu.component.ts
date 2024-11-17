@@ -10,6 +10,7 @@ import { ProjectHandlingService } from '../core/services/project/project-handlin
 import { ConfirmationService } from 'primeng/api';
 import { Router } from '@angular/router';
 import { NgxPermissionsService } from 'ngx-permissions';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
 
 
 @Component({
@@ -18,16 +19,41 @@ import { NgxPermissionsService } from 'ngx-permissions';
 })
 export class AppMenuComponent implements OnInit {
 
-    model: any[] = [];
+    model: any;
     currentMode = 2;
 
-    permission:any;
+    permission: any;
 
-    constructor(public layoutService: LayoutService,public permissionService:NgxPermissionsService) { }
+    private destroy$ = new Subject<void>();
+
+    constructor(public layoutService: LayoutService, public permissionService: NgxPermissionsService,
+        public handlingService: ProjectHandlingService) { }
 
     async ngOnInit() {
-        
-        this.model = [
+
+
+        this.model = await this.getMenu();
+
+        this.handlingService.permissionFunction.pipe(takeUntil(this.destroy$), debounceTime(300)).subscribe(async (res) => {
+            this.model = await this.getMenu();
+            await this.checkParentVisiblity();
+        })
+    }
+
+    async checkParentVisiblity() 
+    {
+        for (let i = 0; i < this.model.length; i++) {
+            let item = this.model?.[i];
+            if(item?.items?.[0].items){
+                const child = item?.items?.[0].items;
+                const allItemsInvisible = child.every(item => !item.visible);                
+                this.model[i]['items'][0]['visible'] = allItemsInvisible == true ? false : true;
+            }
+        }
+    }
+
+    async getMenu() {
+        return [
             {
                 label: 'Menu',
                 items: [
@@ -42,13 +68,13 @@ export class AppMenuComponent implements OnInit {
                         label: 'Production',
                         icon: 'pi pi-book',
                         items: [
-                            { label: 'Booking',visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/booking/manage/crusher'] },
-                            { label: 'Cement',visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/cement-booking/manage/cement-mill'] },
-                            { label: 'Material Mapping',visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
-                            { label: 'Silo Level Elog',visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
-                            { label: 'Quality Elog',visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
-                            { label: 'Material Weighing Elog',visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
-                            
+                            { label: 'Booking', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/booking/manage/crusher'] },
+                            { label: 'Cement', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/cement-booking/manage/cement-mill'] },
+                            { label: 'Material Mapping', visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
+                            { label: 'Silo Level Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
+                            { label: 'Quality Elog', visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
+                            { label: 'Material Weighing Elog', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
+
                         ]
                     }
 
@@ -62,8 +88,8 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-bolt',
                         items:
                             [
-                                { label: 'Power Booking',visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
-                                { label: 'Migo',visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
+                                { label: 'Power Booking', visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
+                                { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
                             ]
                     }
 
@@ -76,18 +102,18 @@ export class AppMenuComponent implements OnInit {
                         label: 'Configuration',
                         icon: 'pi pi-cog',
                         items: [
-                            { label: 'Role',visible: await this.permissionService.hasPermission('ROLE_MANAGE'), icon: 'pi pi-fw pi-id-card', routerLink: ['/home/role/manage'] },
-                            { label: 'Manage User',visible: await this.permissionService.hasPermission('MANAGE_USER'), icon: 'pi pi-users', routerLink: ['/home/user/manage'] },
-                            { label: 'Region Master',visible: await this.permissionService.hasPermission('LOCATION_MANAGE'), icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
-                            { label: 'Plants',visible: await this.permissionService.hasPermission('PLANT_MANAGE'), icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
-                            { label: 'Line Master',visible: await this.permissionService.hasPermission('LINE_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/line/manage'] },
-                            { label: 'Section',visible: await this.permissionService.hasPermission('SECTION_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
-                            { label: 'Resource',visible: await this.permissionService.hasPermission('RESOURCE_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/resource/manage-resource'] },
-                            { label: 'Material',visible: await this.permissionService.hasPermission('MATERIAL_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/material/manage-material'] },
-                            { label: 'Bom Master',visible: await this.permissionService.hasPermission('BOM_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/bom/manage'] },
-                            { label: 'Deviation & Factor Master',visible: await this.permissionService.hasPermission('DEVIATION_FACTOR_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/factor/manage'] },
-                            { label: 'Material Mix',visible: await this.permissionService.hasPermission('MATERIAL_MIX_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
-                            { label: 'Stoppage TPH',visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] }
+                            { label: 'Role', visible: await this.permissionService.hasPermission('ROLE_MANAGE'), icon: 'pi pi-fw pi-id-card', routerLink: ['/home/role/manage'] },
+                            { label: 'Manage User', visible: await this.permissionService.hasPermission('MANAGE_USER'), icon: 'pi pi-users', routerLink: ['/home/user/manage'] },
+                            { label: 'Region Master', visible: await this.permissionService.hasPermission('LOCATION_MANAGE'), icon: 'pi pi-map-marker', routerLink: ['/home/location/manage'] },
+                            { label: 'Plants', visible: await this.permissionService.hasPermission('PLANT_MANAGE'), icon: 'pi pi-filter-fill', routerLink: ['/home/plant/tab'] },
+                            { label: 'Line Master', visible: await this.permissionService.hasPermission('LINE_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/line/manage'] },
+                            { label: 'Section', visible: await this.permissionService.hasPermission('SECTION_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/section/section-tab'] },
+                            { label: 'Resource', visible: await this.permissionService.hasPermission('RESOURCE_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/resource/manage-resource'] },
+                            { label: 'Material', visible: await this.permissionService.hasPermission('MATERIAL_MANAGE'), icon: 'pi pi-th-large', routerLink: ['/home/material/manage-material'] },
+                            { label: 'Bom Master', visible: await this.permissionService.hasPermission('BOM_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/bom/manage'] },
+                            { label: 'Deviation & Factor Master', visible: await this.permissionService.hasPermission('DEVIATION_FACTOR_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/factor/manage'] },
+                            { label: 'Material Mix', visible: await this.permissionService.hasPermission('MATERIAL_MIX_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
+                            { label: 'Stoppage TPH', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] }
                         ]
                     },
 
@@ -95,4 +121,5 @@ export class AppMenuComponent implements OnInit {
             },
         ];
     }
+
 }
