@@ -35,15 +35,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
    
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetail: any) => {
+    // this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    //   .subscribe((bookingDetail: any) => {
 
-        let productionDetail = bookingDetail['productionDetails'];
+    //     let productionDetail = bookingDetail['productionDetails'];
 
-        this.calculatedProduction = productionDetail[0]['itemValue'];
+    //     this.calculatedProduction = productionDetail[0]['itemValue'];
 
-        let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
-      });
+    //     let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
+    //   });
 
     this.communicationService.bookingFromSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
     .subscribe((res:any)=>{
@@ -53,7 +53,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     })
 
 
-    this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.sendFromProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
       });
@@ -68,8 +68,10 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
+    console.log("flushingQty",this.flushingQty);
+    const fromProdQtyPostFlush = this.calculatedProduction - this.flushingQty - this.advBooking;
    
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'fromProdQtyPostFlush': fromProdQtyPostFlush};
   }
 
 

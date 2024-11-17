@@ -19,6 +19,9 @@ export class CommunicationService {
   public sendToProductionQtySubject = new Subject<void>();
   public sendToProductionQtyFunction = this.sendToProductionQtySubject.asObservable();
 
+  public sendFromProductionQtySubject = new Subject<void>();
+  public sendFromProductionQtyFunction = this.sendFromProductionQtySubject.asObservable();
+
   public sendToReconcilitionQtySubject = new Subject<void>();
   public sendToReconcilitionQtyFunction = this.sendToReconcilitionQtySubject.asObservable();
 
@@ -57,6 +60,10 @@ export class CommunicationService {
 
   sendProductionQuantity(data){
     this.sendToProductionQtySubject.next(data);
+  }
+
+  sendFromProductionQuantity(data){
+    this.sendFromProductionQtySubject.next(data);
   }
 
   sendToReconcilitionQty(data){

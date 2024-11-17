@@ -29,6 +29,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   @Input() dataFromBooking : any
+  @Input() flushingQty:any;
 
   advanceBookedQty: any;
 
@@ -42,11 +43,10 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
   ngOnInit() {
 
-    console.log('data from get api of consumption',this.dataFromBooking);
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((toBookingDetails: any) => {
+    console.log('data from get api of consumption',this.flushingQty);
+    this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((bookingDetails: any) => {
 
-        const bookingDetails = toBookingDetails?.['cementFlushToMaterial']?.[0];
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
@@ -131,10 +131,11 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
+        const productionQtyPostFlushing = finaProductionQuantity-this.flushingQty-finaProductionQuantity
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
+          item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 

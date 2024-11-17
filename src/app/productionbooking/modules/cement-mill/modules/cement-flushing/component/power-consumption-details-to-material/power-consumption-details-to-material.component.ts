@@ -30,9 +30,8 @@ export class PowerConsumptionDetailsToMaterialComponent {
   }
   ngOnInit(): void 
   {
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((toBookingDetails: any) => {
-      const bookingDetails = toBookingDetails?.['cementFlushToMaterial']?.[0];
+    this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    .subscribe((bookingDetails: any) => {
       this.dataSource = bookingDetails['powerComponent'];
     });
   }

@@ -80,6 +80,7 @@ export class ProductionToMaterialComponent {
   }
 
   returnDataToBooking() {
+    console.log("flushingQty",this.flushingQty);
     // if(this.cementBlackFlushing==='ADVANCE_BOOKING'){
     //   this.runHr = 0.001;
     //   console.log('written production',this.productionQuantity,this.runHr);
@@ -93,7 +94,8 @@ export class ProductionToMaterialComponent {
     //   this.totalQuantity = this.productionQuantity + this.calculatedProduction;
     //   return { 'calculatedProduction' : this.calculatedProduction }
     // }
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    const toProdQtyPostFlush = this.calculatedProduction - this.flushingQty - this.advBooking;
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'toProdQtyPostFlush':toProdQtyPostFlush };
   }
 
 

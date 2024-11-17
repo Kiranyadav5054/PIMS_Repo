@@ -50,8 +50,8 @@
 
                 <div class="field col-4 md:col-4">
                     <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
-                    <p-calendar formControlName="documentDate" id="documentDate" placeholder="Document Date"
-                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" />
+                    <input pInputText formControlName="documentDate" id="documentDate" placeholder="Document Date"
+                    appendTo="body" [(ngModel)]="currentDate" readonly/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -140,7 +140,7 @@
                     <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
-                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();getBookingDetails($event.value)">
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
                         <ng-template let-item pTemplate="item">
                             <!-- {{item.production_version_text}} - {{item.description}} -->
                             {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
@@ -199,12 +199,12 @@
 
             <div class="d-flex w-100 h-100 flex-column">
                 <div class="p-2 mt-2 h-50" style="margin-top: 10px;" *ngIf="isActive==='COMPONENT_BLACKFLUSH'">
-                    <span>Material Weighing Details</span>
+                    <span><b>Material Weighing Details</b></span>
                     <app-e-logs-cement-mill></app-e-logs-cement-mill>
                 </div>
 
                 <div class="p-2 mt-2 h-50" style="margin-top: 10px;" *ngIf="isActive==='COMPONENT_BLACKFLUSH'">
-                    <span>Power Consumption Details</span>
+                    <span><b>Power Consumption Details</b></span>
                     <app-power-consumption-details-cement-mill></app-power-consumption-details-cement-mill>
                 </div>
             </div>
@@ -212,7 +212,7 @@
 
         <div class="d-flex w-100" *ngIf="isActive==='COMPONENT_BLACKFLUSH'">
             <div class="p-2 w-100">
-                <span>Component Consumption Details</span>
+                <span><b>Component Consumption Details</b></span>
                 <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill>
             </div>
         </div>
