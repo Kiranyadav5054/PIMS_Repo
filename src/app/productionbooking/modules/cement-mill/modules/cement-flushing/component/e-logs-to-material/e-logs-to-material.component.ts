@@ -31,7 +31,7 @@ export class ELogsToMaterialComponent {
 
   }
   ngOnInit(): void {
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];

@@ -29,6 +29,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   @Input() dataFromBooking : any
+  @Input() flushingQty : any
 
   advanceBookedQty: any;
 
@@ -42,13 +43,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-    console.log('data from get api of consumption',this.dataFromBooking);
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    console.log('data from get api of consumption',this.flushingQty);
+    this.communicationService.bookingFromFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
-        this.advanceBookedQty = bookingDetails?.dayAdvanceBookQuantity;
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -127,18 +128,19 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
        // console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
-        console.log("advanceBookedQty", this.advanceBookedQty);
+        console.log("advanceBookedQty",finaProductionQuantity);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
+        const productionQtyPostFlushing = finaProductionQuantity-this.flushingQty-finaProductionQuantity
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
+          item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
 
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
+        this.communicationService.sendFromProductionQuantity(finaProductionQuantity);
 
        
 
@@ -308,5 +310,4 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async getGreaterBatch(stock, finalQty) {
     return stock.findIndex(item => item?.clabs >= finalQty);
   }
-
 }
