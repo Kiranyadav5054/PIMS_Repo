@@ -38,7 +38,9 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="documentDate" id="documentDate" placeholder="Document Date"
-                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
+                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy" />
+                    <!-- <input pInputText formControlName="documentDate" id="documentDate" placeholder="Document Date"
+                        appendTo="body" [(ngModel)]="currentDate" readonly/> -->
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -107,7 +109,7 @@
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value)">
                         <!-- sendWorkCenter($event.value) -->
                         <ng-template let-item pTemplate="item">
-                            {{item.production_version_text}} - {{item.description}}
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
                         </ng-template>
                     </p-dropdown>
                     <span class="input-error"
@@ -152,12 +154,12 @@
                 
 
                 <div class="p-2 mt-2 h-50" style="margin-top: 10px;">
-                    <span>Power Consumption Details</span>
+                    <span><b>Power Consumption Details</b></span>
                     <app-power-consumption-details-cpp></app-power-consumption-details-cpp>
                 </div>
                 <div class="mt-2 h-50" style="margin-top: 10px;">
                     <!-- <app-output-details-cpp></app-output-details-cpp>  -->
-                     <span>Material Weighing Details</span>
+                     <span><b>Material Weighing Details</b></span>
                     <app-e-logs-cpp></app-e-logs-cpp>
                 </div>
             </div>
@@ -165,7 +167,7 @@
 
         <div class="d-flex w-100">
             <div class="p-2 w-100">
-                <span>Component Consumption Details</span>
+                <span><b>Component Consumption Details</b></span>
                 <app-component-consumption-details-cpp class="mt-2"></app-component-consumption-details-cpp>
             </div>
         </div>

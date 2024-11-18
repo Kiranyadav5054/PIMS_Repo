@@ -29,8 +29,8 @@
                             <!-- Error Code END -->
                         </div>
                         <div class="field col-7 md:col-7">
-                            <p-fileUpload name="materialFile[]" customUpload="true" multiple="multiple" 
-                            (uploadHandler)="uploadQualityElogMaterial($event,'material')" 
+                            <p-fileUpload [name]="materialFile" #fileMaterialUpload customUpload="true" multiple="multiple" 
+                            (uploadHandler)="uploadQualityElogMaterial($event,'material',fileMaterialUpload)" 
                             accept=".xlsx" 
                             chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
                         </div>
@@ -42,8 +42,8 @@
                         </div>
                         
                         <div class="field col-7 md:col-7">
-                            <p-fileUpload name="coalFile[]" customUpload="true" multiple="multiple" 
-                            (uploadHandler)="uploadQualityElogMaterial($event,'coal')" 
+                            <p-fileUpload [name]="coalFile" #fileCoalUpload customUpload="true" multiple="multiple" 
+                            (uploadHandler)="uploadQualityElogMaterial($event,'coal',fileCoalUpload)" 
                             accept=".xlsx" 
                             chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
                         </div>

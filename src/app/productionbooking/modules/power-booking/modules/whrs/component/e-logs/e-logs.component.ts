@@ -16,7 +16,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     { label: 'Material Code', def: 'materialCode' },
     { label: 'Resource Name', def: 'resourceName' },
     { label: 'UOM', def: 'baseUOM' },
-    { label: 'Qty', def: 'quantity' },
+    { label: 'Units', def: 'quantity' },
   ];
 
   dataSource: any
