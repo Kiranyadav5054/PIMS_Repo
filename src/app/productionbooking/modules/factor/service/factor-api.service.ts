@@ -16,6 +16,10 @@ export class FactorApiService {
   {
     return this.http.getCall(APIConstant.getFactors);
   }
+  getFactorValue<GetFactor>():Observable<GetFactor>
+  {
+    return this.http.getCall(APIConstant.getFactorValue);
+  }
 
   add<T>(unit:AddFactor):Observable<T>
   {
