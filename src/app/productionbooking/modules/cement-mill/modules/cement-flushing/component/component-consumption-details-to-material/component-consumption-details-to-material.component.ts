@@ -131,7 +131,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        const productionQtyPostFlushing = finaProductionQuantity-this.flushingQty-finaProductionQuantity
+        const productionQtyPostFlushing = (finaProductionQuantity+this.flushingQty)-this.advanceBookedQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
@@ -169,7 +169,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
     return materialFeederSumation;
   }
 
-  async sumObject(data) {
+   async sumObject(data) {
 
     console.log("sumObject", data);
 

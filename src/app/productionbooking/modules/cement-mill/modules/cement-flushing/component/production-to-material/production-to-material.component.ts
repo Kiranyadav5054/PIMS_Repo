@@ -24,6 +24,7 @@ export class ProductionToMaterialComponent {
   totalQuantity;
   runHrsOfDay:any;
   advBooking: number;
+  toProdQtyPostFlush: number;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -69,6 +70,7 @@ export class ProductionToMaterialComponent {
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+        this.toProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
       });
 
     this.communicationService.workCenterSubjectToMaterial.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -94,8 +96,8 @@ export class ProductionToMaterialComponent {
     //   this.totalQuantity = this.productionQuantity + this.calculatedProduction;
     //   return { 'calculatedProduction' : this.calculatedProduction }
     // }
-    const toProdQtyPostFlush = this.calculatedProduction - this.flushingQty - this.advBooking;
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'toProdQtyPostFlush':toProdQtyPostFlush };
+     
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'toProdQtyPostFlush':this.toProdQtyPostFlush };
   }
 
 
