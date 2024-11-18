@@ -46,7 +46,7 @@
             Production Qty post Flushing
         </div>
         <div class="w-100 border p-2">
-             {{calculatedProduction - flushingQty - advBooking | number:'1.3-3'}}
+             {{fromProdQtyPostFlush | number:'1.3-3'}}
             <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -86,7 +86,7 @@
             Run Hrs post Flushing
         </div>
         <div class="w-100 border p-2">
-            {{((calculatedProduction - flushingQty - advBooking )/calculatedProduction)*runHr | number: '1.3-3'}}
+            {{(fromProdQtyPostFlush/calculatedProduction)*runHr | number: '1.3-3'}}
              <!-- 0.01 -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">

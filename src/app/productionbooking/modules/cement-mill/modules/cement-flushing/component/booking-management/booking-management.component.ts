@@ -184,8 +184,10 @@ currentDate: any;
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine": productionDetailsData?.[0]?.workCenter,
         "componentMaterial": data?.material,
-        "componentQty": data?.finalQuantity,
-        "confirmQty": data?.tobeConsumed,
+        //"componentQty": data?.finalQuantity,
+        //"confirmQty": data?.tobeConsumed,
+        "componentQty": data?.tobeConsumed,
+        "confirmQty":productionDetailsData?.[0]?.fromProdQtyPostFlush,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
         "runningHours": productionDetailsData?.[0]?.runHr,
@@ -202,8 +204,10 @@ currentDate: any;
         "storageLocation": this.registartionForm.value.storageLocation,
         "productionLine":productionDetailsToData?.[0]?.workCenter,
         "componentMaterial":data?.material,
-        "componentQty": data?.finalQuantity,
-        "confirmQty": data?.tobeConsumed,
+        //"componentQty": data?.finalQuantity,
+        // "confirmQty": data?.tobeConsumed,
+        "componentQty":data?.tobeConsumed,
+        "confirmQty":productionDetailsToData?.[0]?.toProdQtyPostFlush,
         "compStorageLocation":data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
         "runningHours": productionDetailsToData?.[0]?.runHr
@@ -315,7 +319,7 @@ currentDate: any;
           //this.showMessageToDialog = true;
           this.concatToMessage = sapResponse2
          
-          //this.registartionForm.reset();
+          this.reset();
   
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);
@@ -357,6 +361,17 @@ currentDate: any;
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);
     }
 
+  }
+  reset() {
+    this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['materialToId'].reset();
+      this.registartionForm.controls['storageToLocation'].reset();
+      this.registartionForm.controls['productionToVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset();
+      this.registartionForm.controls['flushingQty'].reset();
   }
 
   initForm() {
