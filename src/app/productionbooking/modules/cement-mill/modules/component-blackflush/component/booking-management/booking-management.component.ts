@@ -129,6 +129,7 @@ currentDate: any;
   //     .subscribe(() => this.onFormValid());
   // }
   this.currentDate = this.datePipe.transform(new Date(),'MM/dd/yyyy');
+  this.uom = "TO"
 
   
   }
@@ -238,6 +239,7 @@ currentDate: any;
     // console.log("SAP PAYLOAD", sapPayload);
   }
 
+
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
@@ -248,7 +250,8 @@ currentDate: any;
   
           this.concatMessage = sapResponse;
           this.showMessageDialog = true;
-          this.registartionForm.reset();
+          this.reset()
+
   
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);
@@ -265,7 +268,7 @@ currentDate: any;
     
             this.concatMessage = sapResponse;
             this.showMessageDialog = true;
-            this.registartionForm.reset();
+            this.reset();
     
           }, err => {
             this.dialog.warningDialog(GlobalConstants.apiError);
@@ -285,7 +288,7 @@ currentDate: any;
     
             this.concatMessage = sapResponse;
             this.showMessageDialog = true;
-            this.registartionForm.reset();
+            this.reset();
     
           }, err => {
             this.dialog.warningDialog(GlobalConstants.apiError);
@@ -301,6 +304,29 @@ currentDate: any;
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);
     }
 
+  }
+  reset() {
+
+    if(this.isActive==='ADVANCE_BOOKING'){
+      this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset();
+    }else if(this.isActive==='COMPONENT_BLACKFLUSH'){
+      this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset();
+    }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
+      this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset(); 
+    }
+   
   }
 
   initForm() {
@@ -449,7 +475,7 @@ currentDate: any;
         this.dialog.warningDialog(result?.message);
       }
       else {
-        this.uom = result['baseUom']
+        //this.uom = result['baseUom']
         this.communicationService.sendbookingDetails(result);
         console.log(result);
       }

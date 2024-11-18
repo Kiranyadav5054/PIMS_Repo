@@ -84,7 +84,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //!Calculate the Power  END
       });
 
-    this.communicationService.sendToComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.sendToFromComponentTableFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe(async (feederData: any) => {
 
         console.log("Feeder Data", feederData);
@@ -131,7 +131,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("advanceBookedQty",finaProductionQuantity);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        const productionQtyPostFlushing = finaProductionQuantity-this.flushingQty-finaProductionQuantity
+        const productionQtyPostFlushing = (finaProductionQuantity-this.flushingQty)-this.advanceBookedQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
@@ -162,7 +162,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
-  async sumObject(data) {
+   async sumObject(data) {
 
     console.log("sumObject", data);
 

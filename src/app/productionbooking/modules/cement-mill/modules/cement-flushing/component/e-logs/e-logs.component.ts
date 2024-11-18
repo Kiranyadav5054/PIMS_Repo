@@ -51,7 +51,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Send Calculated Data to Component Table
         const materialCalculation = this.componentCalculation(feederData);
-        this.communicationService.sendToComponentTable(materialCalculation);
+        this.communicationService.sendToFromComponentTable(materialCalculation);
 
         //!Send to reconcilition
         this.reconcilition(feederData, mb51, silo, cementSilo);

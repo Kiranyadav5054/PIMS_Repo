@@ -25,6 +25,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   runHrsOfDay:any;
   advBooking:any;
   runHrsPostFlushing: number;
+  fromProdQtyPostFlush: number;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -56,6 +57,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.sendFromProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+        this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -63,15 +65,17 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.workCenter = workCenter;
       });
 
+    
+
       //console.log('cementBlackflushing',this.cementBlackFlushing);
       //this.runHrsPostFlushing = ((this.calculatedProduction - this.flushingQty - this.advBooking)/this.calculatedProduction)*this.runHr
   }
 
   returnDataToBooking() {
     console.log("flushingQty",this.flushingQty);
-    const fromProdQtyPostFlush = this.calculatedProduction - this.flushingQty - this.advBooking;
+    // this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
    
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'fromProdQtyPostFlush': fromProdQtyPostFlush};
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'fromProdQtyPostFlush': this.fromProdQtyPostFlush};
   }
 
 

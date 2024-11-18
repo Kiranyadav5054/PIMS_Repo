@@ -16,6 +16,9 @@ export class CommunicationService {
   public sendToComponentTableSubject = new Subject<void>();
   public sendToComponentTableFunction = this.sendToComponentTableSubject.asObservable();
 
+  public sendToFromComponentTableSubject = new Subject<void>();
+  public sendToFromComponentTableFunction = this.sendToFromComponentTableSubject.asObservable();
+
   public sendToProductionQtySubject = new Subject<void>();
   public sendToProductionQtyFunction = this.sendToProductionQtySubject.asObservable();
 
@@ -56,6 +59,10 @@ export class CommunicationService {
 
   sendToComponentTable(data){
     this.sendToComponentTableSubject.next(data);
+  }
+
+  sendToFromComponentTable(data){
+    this.sendToFromComponentTableSubject.next(data);
   }
 
   sendProductionQuantity(data){
