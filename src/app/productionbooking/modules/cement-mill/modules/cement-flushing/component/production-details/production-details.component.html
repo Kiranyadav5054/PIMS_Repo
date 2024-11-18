@@ -1,11 +1,12 @@
 <div class="d-flex w-100 flex-column p-2">
-    <span>Production Details</span>
+    <span><b>Production Details</b></span>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
-            Production Day Total Qty
+            Production Qty For Day
         </div>
         <div class="w-100 border p-2">
             {{calculatedProduction | number:'1.2-2'}} 
+             <!-- {{productionDataActivityFlushing[0]?.productionDetails[0]?.itemValue}} -->
             <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -25,7 +26,7 @@
             Already Booked Qty
         </div>
         <div class="w-100 border p-2" >
-            {{calculatedProduction | number:'1.2-2'}}
+            {{advBooking | number:'1.3-3'}}
             <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -45,7 +46,7 @@
             Production Qty post Flushing
         </div>
         <div class="w-100 border p-2">
-             {{componentProductiondata.totalQuantity | number:'1.2-2'}}
+             {{calculatedProduction - flushingQty - advBooking | number:'1.3-3'}}
             <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -58,9 +59,10 @@
         <div class="w-100 border p-2">
             Run Hrs Day Total
         </div>
-        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ADVANCE_BOOKING'">
+        <div class="w-100 border p-2" >
             {{runHr}}
              <!-- 0.001 -->
+             <!-- {{productionDataActivityFlushing[0]?.productionDetails[0]?.itemValue}} -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
             {{productionDataActivityFlushing.activityRunHrs}}
@@ -84,7 +86,7 @@
             Run Hrs post Flushing
         </div>
         <div class="w-100 border p-2">
-            {{runHr}}
+            {{((calculatedProduction - flushingQty - advBooking )/calculatedProduction)*runHr | number: '1.3-3'}}
              <!-- 0.01 -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
