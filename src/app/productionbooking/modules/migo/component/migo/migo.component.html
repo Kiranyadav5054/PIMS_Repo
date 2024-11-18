@@ -30,8 +30,11 @@
 
                 <div class="field col-3 md:col-3">
                     <label htmlFor="docDate">Document Date<span class="text-red"> *</span></label>
-                    <p-calendar formControlName="docDate" id="docDate" placeholder="Document Date"
-                    appendTo="body" [dateFormat]="'dd/mm/yy'" [(ngModel)]="docDate" [maxDate]="maxDate"/>
+                    <!-- <p-calendar formControlName="docDate" id="docDate" placeholder="Document Date"
+                    appendTo="body" [dateFormat]="'dd/mm/yy'" [(ngModel)]="docDate" [maxDate]="maxDate"/> -->
+
+                    <input pInputText formControlName="docDate" id="docDate" placeholder="Document Date"
+                        appendTo="body" [(ngModel)]="currentDate" dateFormat="dd/mm/yy" readonly/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"

@@ -38,7 +38,9 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="documentDate" id="documentDate" placeholder="Document Date"
-                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
+                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy" />
+                    <!-- <input pInputText formControlName="documentDate" id="documentDate" placeholder="Document Date"
+                        appendTo="body" [(ngModel)]="currentDate" readonly/> -->
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -107,7 +109,7 @@
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value)">
                         <!-- sendWorkCenter($event.value) -->
                         <ng-template let-item pTemplate="item">
-                            {{item.production_version_text}} - {{item.description}}
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
                         </ng-template>
                     </p-dropdown>
                     <span class="input-error"
