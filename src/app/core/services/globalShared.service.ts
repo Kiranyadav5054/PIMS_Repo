@@ -70,8 +70,8 @@ export class GlobalSharedService {
     decrypt(encryptedData: string): string {
 
         try {
-            // const key = "Dalmia-productionbookingdevelopbybirlasoft_2024@";catswillruletheworld
-            const decrypted = sjcl.decrypt('catswillruletheworld', encryptedData);
+            const key = "Dalmia-productionbookingdevelopbybirlasoft_2024@";
+            const decrypted = sjcl.decrypt(key, encryptedData);
             return decrypted;
         }
         catch(err){
