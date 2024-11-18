@@ -101,6 +101,7 @@ export class APIConstant {
 
   //Factor
   public static getFactors = 'api/v1/factor/getAllFactors';
+  public static getFactorValue = 'api/v1/factor/getFactorValue';
   public static addFactor = 'api/v1/factor/createFactor';
   public static updateFactor = 'api/v1/factor/updateFactor';
   public static deleteFactor = 'api/v1/factor/deleteFactor';

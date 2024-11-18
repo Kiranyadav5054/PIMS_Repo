@@ -36,6 +36,8 @@ export class QualityElogComponent implements OnInit {
   runStopTagList:any;
   materialMasterList: any;
   uploadedFiles:any;
+  materialFile:any=[];
+  coalFile:any=[];
   
 
   
@@ -129,7 +131,7 @@ export class QualityElogComponent implements OnInit {
     this.registartionForm.reset();
   }
   
-  uploadQualityElogMaterial(event,filetype) {
+  uploadQualityElogMaterial(event,filetype,fileUpload) {
     console.log('event.target',event.files)
     let fileList: FileList = event.files;
     if (fileList.length < 1) {
@@ -148,6 +150,8 @@ export class QualityElogComponent implements OnInit {
             else{
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
+              this.materialFile = [];
+              
               this.getMaterialData();
             }
           },
@@ -165,6 +169,7 @@ export class QualityElogComponent implements OnInit {
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
+              this.coalFile=[];
               this.getCoalData();
             }
           },
@@ -174,6 +179,7 @@ export class QualityElogComponent implements OnInit {
           }
         });
       }
+      fileUpload.clear();
     } else {
       alert("Please select a file first")
     }

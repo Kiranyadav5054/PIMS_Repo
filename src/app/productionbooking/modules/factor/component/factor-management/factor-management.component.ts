@@ -33,6 +33,7 @@ export class FactorManagementComponent {
   uom:any;
   lineId:any;
   lineName:any;
+  factorValueList:any;
 
 
   // ---------Table Content---------------
@@ -54,6 +55,7 @@ export class FactorManagementComponent {
 
   ngOnInit(): void {
     this.getFactors();
+    this.getFactorValue();
     this.getPlants();
     this.getLines();
     this.initForm();
@@ -124,6 +126,25 @@ export class FactorManagementComponent {
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
+  }
+  getFactorValue() {
+    try {
+      this.loading = true;
+      this.factorAPI.getFactorValue().subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          this.loading = false;
+          this.factorValueList = resultData;
+      }, 
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+    }
+    catch (err) {
+      console.log('Error ',err)
+    }
   }
   getFactors() {
     try {

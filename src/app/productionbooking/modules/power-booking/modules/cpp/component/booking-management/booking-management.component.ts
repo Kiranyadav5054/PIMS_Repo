@@ -17,6 +17,7 @@ import { ELogsComponent } from '../e-logs/e-logs.component';
 import { ComponentConsumptionDetailsComponent } from '../component-consumption-details/component-consumption-details.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-booking-management-cpp',
@@ -62,10 +63,11 @@ export class BookingManagementComponent implements OnInit {
   uom: any='TO';
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
-  defaultDocumentDateMoment = moment().subtract(1, 'days').format();
+  defaultDocumentDateMoment = moment().format();
 
   defaultBookingDate = new Date(this.defaultBookingDateMoment);
   defaultDocumentDate = new Date(this.defaultDocumentDateMoment);
+  currentDate:any;
 
   maxDate = new Date();
 
@@ -83,6 +85,7 @@ export class BookingManagementComponent implements OnInit {
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
     private communicationService: CommunicationService,
+    private datePipe:DatePipe,
     private globalBookingService: GlobalServiceBookingService
   ) {
     console.log(this.defaultBookingDateMoment);
@@ -94,6 +97,7 @@ export class BookingManagementComponent implements OnInit {
     this.initForm();
 
     this.getMaster();
+
   }
 
   initForm() {
@@ -132,9 +136,18 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]]
     });
-
+    // this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')
+    this.registartionForm.get('documentDate').disable();
+    this.updateValidation(['documentDate'])
     // this.getBookingDetails();
 
+  }
+  updateValidation(controls){
+    controls.map(control=>{
+      // this.registartionForm.get(control).reset();//controls['costCenter'].reset()
+      this.registartionForm.get(control).clearValidators();//201,501
+      this.registartionForm.get(control).updateValueAndValidity();
+    })
   }
 
   get f() {
@@ -216,19 +229,21 @@ export class BookingManagementComponent implements OnInit {
   }
 
   sendWorkCenter(data) {
+    console.log('workcenter cpp',data)
     this.communicationService.sendWorkCenter(data?.work_ctr)
   }
 
 
   async getBookingDetails() {
+    // const date =  moment(this.registartionForm.value.documentDate,'dd/mm/yyyy').format('MM-DD-YYYY');
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
       sectionId: this.sectionCPP,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-    }
-
+    } 
+    console.log("--",this.registartionForm.value.documentDate)
     this.getProductionVersion();
 
     this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
@@ -262,7 +277,7 @@ export class BookingManagementComponent implements OnInit {
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
       productionVersion:this.registartionForm.value.productionVersion,
-    }
+    } 
 
     // this.getProductionVersion();
 
@@ -337,19 +352,23 @@ export class BookingManagementComponent implements OnInit {
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
-      this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
-        this.dialog.successDialog("Data Send.")
-        const sapResponse = res?.['result']?.['return'];
-
-        this.concatMessage = sapResponse;
-        this.showMessageDialog = true;
-
-
-      }, err => {
-        this.dialog.warningDialog(GlobalConstants.apiError);
-        console.log("sendDataTOSAP", err);
-
-      });
+      if(payload.runningHours > 24){
+        this.dialog.warningDialog("The total running hrs is more than 24");
+      }else{
+        this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
+          // if(res?.['result']?.['message']){
+          //   this.dialog.warningDialog(res?.['result']?.['message']);
+          // }else{
+            this.dialog.successDialog("Data Send.")
+            const sapResponse = res?.['result']?.['return'];
+            this.concatMessage = sapResponse;
+            this.showMessageDialog = true;
+          // }
+        }, err => {
+          this.dialog.warningDialog(GlobalConstants.apiError);
+          console.log("sendDataTOSAP", err);
+        });
+      }
     }
     else {
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);
