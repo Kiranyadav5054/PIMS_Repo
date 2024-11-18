@@ -311,6 +311,8 @@ export class SiloLevelElogComponent implements OnInit {
             }
             else {
               this.registartionForm.reset();
+              this.initForm();
+              this.bookingDate = new Date();
               this.dialog.successDialog(GlobalConstants.addSuccess);
               this.getData();
             }
@@ -357,6 +359,8 @@ export class SiloLevelElogComponent implements OnInit {
         next: (res: any) => {
           this.editableId = null;
           this.registartionForm.reset();
+          this.initForm();
+          this.bookingDate = new Date();
           this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess);
         },
