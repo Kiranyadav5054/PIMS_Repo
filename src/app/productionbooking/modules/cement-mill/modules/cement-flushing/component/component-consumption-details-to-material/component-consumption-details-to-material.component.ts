@@ -1,7 +1,7 @@
 import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, takeLast, takeUntil } from 'rxjs';
 @Component({
   selector: 'app-component-consumption-details-to-material',
   templateUrl: './component-consumption-details-to-material.component.html',
@@ -29,6 +29,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   @Input() dataFromBooking : any
+  @Input() flushingQty:any;
 
   advanceBookedQty: any;
 
@@ -42,13 +43,13 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
   ngOnInit() {
 
-    console.log('data from get api of consumption',this.dataFromBooking);
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    console.log('data from get api of consumption',this.flushingQty);
+    this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
-        this.advanceBookedQty = bookingDetails?.dayAdvanceBookQuantity;
+        this.advanceBookedQty = bookingDetails?.advancedBookQty;
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -130,10 +131,11 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
+        const productionQtyPostFlushing = finaProductionQuantity-this.flushingQty-finaProductionQuantity
         //Calculate Proportion
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
+          item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
@@ -144,6 +146,13 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
 
       });
+
+      // this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$),debounceTime(300))
+      //   .subscribe((bookingDetails:any)=>{
+      //     console.log('booking details from to api',bookingDetails);
+
+
+      //   })
   }
 
   materialSum(feedingData) {
@@ -308,5 +317,4 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   async getGreaterBatch(stock, finalQty) {
     return stock.findIndex(item => item?.clabs >= finalQty);
   }
-
 }

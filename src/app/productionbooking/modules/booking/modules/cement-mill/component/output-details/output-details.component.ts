@@ -39,7 +39,7 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
         this.prodcutionQty = finalQty;
         console.log("this.prodcutionQty " , this.prodcutionQty  , "this.reconcilation", this.reconcilation );
         
-        this.devation = Math.round((finalQty - this.reconcilation) / finalQty * 100) ;
+        this.devation = (finalQty - this.reconcilation) / finalQty * 100 ;
       });
   }
 

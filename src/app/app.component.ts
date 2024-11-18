@@ -27,9 +27,10 @@ export class AppComponent implements OnInit {
         private httpService: HttpServiceService,
         private router: Router,
         private userService: UserService,
-        private globalService: GlobalSharedService) 
-    {
-        
+        private globalService: GlobalSharedService) {
+        this.translateService.addLangs(['en', 'fr', 'test']);
+        this.translateService.setDefaultLang('en');
+        this.translateService.use('en');
     }
 
     ngOnInit() {

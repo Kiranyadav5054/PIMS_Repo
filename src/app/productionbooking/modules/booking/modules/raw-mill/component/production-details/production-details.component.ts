@@ -42,6 +42,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.calculatedProduction = finalQty;
 
         this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
+        this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
