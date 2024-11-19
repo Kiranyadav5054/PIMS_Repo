@@ -14,7 +14,7 @@ import { CommunicationService } from '../../service/communication.service';
 import * as moment from 'moment';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
-import { formatDate } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-migo',
@@ -49,6 +49,7 @@ export class MigoComponent implements OnInit {
   maxDate = new Date();
   mtypeId:any;
   cost_center:any;
+  currentDate:any;
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
@@ -89,7 +90,8 @@ export class MigoComponent implements OnInit {
     private sectionApi: SectionApiService,
     private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-    private communicationService: CommunicationService
+    private communicationService: CommunicationService,
+    private datePipe:DatePipe
   ) {
     console.log(this.moveTypeList)
   }
@@ -166,6 +168,7 @@ export class MigoComponent implements OnInit {
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();
     this.registartionForm.get('entryQnt').disable();
+    this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')
   }
   resetForm(){
     let bookingDateTemp:Date = this.bookingDate;

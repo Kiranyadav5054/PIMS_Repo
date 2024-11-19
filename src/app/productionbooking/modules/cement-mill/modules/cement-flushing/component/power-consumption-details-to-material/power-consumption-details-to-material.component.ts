@@ -15,7 +15,7 @@ export class PowerConsumptionDetailsToMaterialComponent {
     { label: 'Item No', def: 'itemNo' },
     { label: 'Power Category', def: 'powerCategory' },
     { label: 'UOM', def: 'uom' },
-    { label: 'Qty', def: 'quantity' },
+    { label: 'Units', def: 'quantity' },
   ];
 
   dataSource: any
@@ -30,7 +30,7 @@ export class PowerConsumptionDetailsToMaterialComponent {
   }
   ngOnInit(): void 
   {
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.bookingToFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
     .subscribe((bookingDetails: any) => {
       this.dataSource = bookingDetails['powerComponent'];
     });

@@ -31,7 +31,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   }
   ngOnInit(): void {
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.bookingFromFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];
@@ -51,7 +51,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Send Calculated Data to Component Table
         const materialCalculation = this.componentCalculation(feederData);
-        this.communicationService.sendToComponentTable(materialCalculation);
+        this.communicationService.sendToFromComponentTable(materialCalculation);
 
         //!Send to reconcilition
         this.reconcilition(feederData, mb51, silo, cementSilo);

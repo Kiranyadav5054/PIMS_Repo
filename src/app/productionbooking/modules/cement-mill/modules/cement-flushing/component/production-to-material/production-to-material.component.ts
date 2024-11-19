@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommunicationService } from '../../service/communication.service';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, take, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 
 @Component({
@@ -9,9 +9,9 @@ import * as moment from 'moment';
   styleUrl: './production-to-material.component.scss'
 })
 export class ProductionToMaterialComponent {
-  @Input() cementBlackFlushing:any;
-  @Input() productionDataActivityFlushing:any;
-  @Input() componentProductiondata:any;
+  // @Input() cementBlackFlushing:any;
+  // @Input() productionDataActivityFlushing:any;
+     @Input() flushingQty:any;
 
   @Output() childButtonEvent = new EventEmitter();
 
@@ -23,6 +23,8 @@ export class ProductionToMaterialComponent {
   productionQuantity: any;
   totalQuantity;
   runHrsOfDay:any;
+  advBooking: number;
+  toProdQtyPostFlush: number;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -42,24 +44,33 @@ export class ProductionToMaterialComponent {
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
-        if(this.cementBlackFlushing === 'ACTIVITY_BLACKFUSH'){
-          this.runHr = 0;
-          // this.productionDataActivityFlushing.activityRunHrs;
-          // this.productionDataActivityFlushing.prodQty;
-          // this.productionDataActivityFlushing.componentBackFlushQty;
-          // this.runHrsOfDay = ( this.productionDataActivityFlushing?.activityRunHrs / this.productionDataActivityFlushing?.componentBackFlushQty ) * this.productionDataActivityFlushing?.prodQty;
+        // if(this.cementBlackFlushing === 'ACTIVITY_BLACKFUSH'){
+        //   this.runHr = 0;
+        //   // this.productionDataActivityFlushing.activityRunHrs;
+        //   // this.productionDataActivityFlushing.prodQty;
+        //   // this.productionDataActivityFlushing.componentBackFlushQty;
+        //   // this.runHrsOfDay = ( this.productionDataActivityFlushing?.activityRunHrs / this.productionDataActivityFlushing?.componentBackFlushQty ) * this.productionDataActivityFlushing?.prodQty;
 
 
-        }else{
-          this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
-        }
+        // }else{
+        //   this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
+        // }
         
 
       });
 
+
+    this.communicationService.bookToSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((res:any) =>{
+        console.log('response from post api to material',res);
+        this.runHr = moment.duration((res.productionDetails[0].itemValue)).hours();
+        this.advBooking = res.advancedBookQty;
+      }) 
+
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+        this.toProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
       });
 
     this.communicationService.workCenterSubjectToMaterial.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -67,24 +78,26 @@ export class ProductionToMaterialComponent {
         this.workCenter = workCenter;
       });
 
-      console.log('cementBlackflushing',this.cementBlackFlushing);
+      //console.log('cementBlackflushing',this.cementBlackFlushing);
   }
 
   returnDataToBooking() {
-    if(this.cementBlackFlushing==='ADVANCE_BOOKING'){
-      this.runHr = 0.001;
-      console.log('written production',this.productionQuantity,this.runHr);
-      return { 'WrittenProduction': this.productionQuantity, 'runHr': this.runHr, 'workCenter': this.workCenter}
-    }
-    if(this.cementBlackFlushing === 'ACTIVITY_BLACKFLUSH'){
-      //this.runHr = this.productionDataActivityFlushing;
-      return { 'calculatedProduction': this.calculatedProduction, 'workCenter': this.workCenter };
-    }
-    if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
-      this.totalQuantity = this.productionQuantity + this.calculatedProduction;
-      return { 'calculatedProduction' : this.calculatedProduction }
-    }
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    console.log("flushingQty",this.flushingQty);
+    // if(this.cementBlackFlushing==='ADVANCE_BOOKING'){
+    //   this.runHr = 0.001;
+    //   console.log('written production',this.productionQuantity,this.runHr);
+    //   return { 'WrittenProduction': this.productionQuantity, 'runHr': this.runHr, 'workCenter': this.workCenter}
+    // }
+    // if(this.cementBlackFlushing === 'ACTIVITY_BLACKFLUSH'){
+    //   //this.runHr = this.productionDataActivityFlushing;
+    //   return { 'calculatedProduction': this.calculatedProduction, 'workCenter': this.workCenter };
+    // }
+    // if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
+    //   this.totalQuantity = this.productionQuantity + this.calculatedProduction;
+    //   return { 'calculatedProduction' : this.calculatedProduction }
+    // }
+     
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'toProdQtyPostFlush':this.toProdQtyPostFlush };
   }
 
 

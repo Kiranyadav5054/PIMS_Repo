@@ -9,9 +9,9 @@ import * as moment from 'moment';
   styleUrl: './production-details.component.scss'
 })
 export class ProductionDetailsComponent implements OnInit, OnDestroy {
-  @Input() cementBlackFlushing:any;
-  @Input() productionDataActivityFlushing:any;
-  @Input() componentProductiondata:any;
+  // @Input() cementBlackFlushing:any;
+  // @Input() productionDataActivityFlushing:any;
+     @Input() flushingQty:any;
 
   @Output() childButtonEvent = new EventEmitter();
 
@@ -23,6 +23,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   productionQuantity: any;
   totalQuantity;
   runHrsOfDay:any;
+  advBooking:any;
+  runHrsPostFlushing: number;
+  fromProdQtyPostFlush: number;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -33,33 +36,28 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
    
-    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetail: any) => {
+    // this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    //   .subscribe((bookingDetail: any) => {
 
-        let productionDetail = bookingDetail['productionDetails'];
+    //     let productionDetail = bookingDetail['productionDetails'];
 
-        this.calculatedProduction = productionDetail[0]['itemValue'];
+    //     this.calculatedProduction = productionDetail[0]['itemValue'];
 
-        let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
+    //     let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
+    //   });
 
-        if(this.cementBlackFlushing === 'ACTIVITY_BLACKFUSH'){
-          this.runHr = 0;
-          // this.productionDataActivityFlushing.activityRunHrs;
-          // this.productionDataActivityFlushing.prodQty;
-          // this.productionDataActivityFlushing.componentBackFlushQty;
-          // this.runHrsOfDay = ( this.productionDataActivityFlushing?.activityRunHrs / this.productionDataActivityFlushing?.componentBackFlushQty ) * this.productionDataActivityFlushing?.prodQty;
+    this.communicationService.bookingFromSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+    .subscribe((res:any)=>{
+      console.log('repsonse from material',res);
+      this.runHr=moment.duration(res.productionDetails[0].itemValue).hours();
+      this.advBooking = res.advancedBookQty;
+    })
 
 
-        }else{
-          this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
-        }
-        
-
-      });
-
-    this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.sendFromProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
+        this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -67,24 +65,17 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.workCenter = workCenter;
       });
 
-      console.log('cementBlackflushing',this.cementBlackFlushing);
+    
+
+      //console.log('cementBlackflushing',this.cementBlackFlushing);
+      //this.runHrsPostFlushing = ((this.calculatedProduction - this.flushingQty - this.advBooking)/this.calculatedProduction)*this.runHr
   }
 
   returnDataToBooking() {
-    if(this.cementBlackFlushing==='ADVANCE_BOOKING'){
-      this.runHr = 0.001;
-      console.log('written production',this.productionQuantity,this.runHr);
-      return { 'WrittenProduction': this.productionQuantity, 'runHr': this.runHr, 'workCenter': this.workCenter}
-    }
-    if(this.cementBlackFlushing === 'ACTIVITY_BLACKFLUSH'){
-      //this.runHr = this.productionDataActivityFlushing;
-      return { 'calculatedProduction': this.calculatedProduction, 'workCenter': this.workCenter };
-    }
-    if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
-      this.totalQuantity = this.productionQuantity + this.calculatedProduction;
-      return { 'calculatedProduction' : this.calculatedProduction }
-    }
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    console.log("flushingQty",this.flushingQty);
+    // this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
+   
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'fromProdQtyPostFlush': this.fromProdQtyPostFlush};
   }
 
 

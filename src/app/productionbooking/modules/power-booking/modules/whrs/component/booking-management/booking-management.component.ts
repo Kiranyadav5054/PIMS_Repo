@@ -15,6 +15,7 @@ import * as moment from 'moment';
 import { ELogsComponent } from '../e-logs/e-logs.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-booking-management-whrs',
@@ -55,6 +56,7 @@ export class BookingManagementComponent implements OnInit {
   addFormVisible = false;
   selectedPlant: any;
   selectedSection: any;
+  currentDate:any;
 
   private destroy$ = new Subject<void>();
 
@@ -75,7 +77,8 @@ export class BookingManagementComponent implements OnInit {
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-    private communicationService: CommunicationService
+    private communicationService: CommunicationService,
+    private datePipe:DatePipe
   ) {}
 
 
@@ -121,11 +124,18 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]]
     });
-
+    this.registartionForm.get('documentDate').disable();
+    this.updateValidation(['documentDate'])
     // this.getBookingDetails();
 
   }
-
+  updateValidation(controls){
+    controls.map(control=>{
+      // this.registartionForm.get(control).reset();//controls['costCenter'].reset()
+      this.registartionForm.get(control).clearValidators();//201,501
+      this.registartionForm.get(control).updateValueAndValidity();
+    })
+  }
   get f() {
     return this.registartionForm.controls;
   }
@@ -212,7 +222,7 @@ export class BookingManagementComponent implements OnInit {
   getBookingDetails() {
     let payload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId,
+      materialId: this.registartionForm.value.materialId?.['material_id'],
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.sectionWHRS,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
@@ -297,19 +307,23 @@ export class BookingManagementComponent implements OnInit {
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
-      this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
-        this.dialog.successDialog("Data Send.")
-        const sapResponse = res?.['result']?.['return'];
-
-        this.concatMessage = sapResponse;
-        this.showMessageDialog = true;
-
-
-      }, err => {
-        this.dialog.warningDialog(GlobalConstants.apiError);
-        console.log("sendDataTOSAP", err);
-
-      });
+      if(payload.runningHours > 24){
+        this.dialog.warningDialog("The total running hrs is more than 24");
+      }else{
+        this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
+          // if(res?.['result']?.['message']){
+          //   this.dialog.warningDialog(res?.['result']?.['message']);
+          // }else{
+            this.dialog.successDialog("Data Send.")
+            const sapResponse = res?.['result']?.['return'];
+            this.concatMessage = sapResponse;
+            this.showMessageDialog = true;
+          // }
+        }, err => {
+          this.dialog.warningDialog(GlobalConstants.apiError);
+          console.log("sendDataTOSAP", err);
+        });
+      }
     }
     else {
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);

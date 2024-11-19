@@ -1,12 +1,12 @@
 
 <div class="d-flex w-100 flex-column p-2">
-    <span>Production Details</span>
+    <span><b>Production Details</b></span>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
-            Production Day Total Qty
+            Production Qty For Day
         </div>
         <div class="w-100 border p-2">
-            {{calculatedProduction | number:'1.2-2'}}
+            {{calculatedProduction | number:'1.3-3'}}
             <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -26,7 +26,7 @@
             Already Booked Qty
         </div>
         <div class="w-100 border p-2">
-            {{calculatedProduction | number:'1.2-2'}}
+            {{advBooking | number:'1.2-2'}}
             <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -61,7 +61,8 @@
         </div>
         <div class="w-100 border p-2" >
             <!-- {{runHr}} -->
-             0.001
+             <!-- 0.001 -->
+             {{toProdQtyPostFlush | number:'1.2-2'}}
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
             {{productionDataActivityFlushing.activityRunHrs}}
@@ -85,7 +86,7 @@
             Run Hrs Day Total
         </div>
         <div class="w-100 border p-2" >
-            {{runHr}}
+            {{runHr | number:'1.2-2'}}
              <!-- 0.01 -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
@@ -110,7 +111,8 @@
             Run Hrs post Flushing
         </div>
         <div class="w-100 border p-2" >
-            {{runHr}}
+            <!-- ((calculatedProduction - flushingQty - advBooking)/calculatedProduction)*runHrs -->
+            {{(toProdQtyPostFlush/calculatedProduction)*runHr | number: '1.2-2'}}
              <!-- 0.01 -->
         </div>
         <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">

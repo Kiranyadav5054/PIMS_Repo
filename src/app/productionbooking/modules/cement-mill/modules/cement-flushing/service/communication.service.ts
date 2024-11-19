@@ -10,11 +10,20 @@ export class CommunicationService {
   public bookingFunction = this.bookingSubject.asObservable();
 
 
+  public bookingFromSubject = new Subject<void>();
+  public bookingFromFunction = this.bookingFromSubject.asObservable();
+
   public sendToComponentTableSubject = new Subject<void>();
   public sendToComponentTableFunction = this.sendToComponentTableSubject.asObservable();
 
+  public sendToFromComponentTableSubject = new Subject<void>();
+  public sendToFromComponentTableFunction = this.sendToFromComponentTableSubject.asObservable();
+
   public sendToProductionQtySubject = new Subject<void>();
   public sendToProductionQtyFunction = this.sendToProductionQtySubject.asObservable();
+
+  public sendFromProductionQtySubject = new Subject<void>();
+  public sendFromProductionQtyFunction = this.sendFromProductionQtySubject.asObservable();
 
   public sendToReconcilitionQtySubject = new Subject<void>();
   public sendToReconcilitionQtyFunction = this.sendToReconcilitionQtySubject.asObservable();
@@ -28,6 +37,10 @@ export class CommunicationService {
   public workCenterSubjectToMaterial = new Subject<void>();
   public workCenterSubjectToMaterialFunction = this.workCenterSubjectToMaterial.asObservable();
 
+  public bookToSubject = new Subject<void>();
+  public bookingToFunction = this.bookToSubject.asObservable();
+
+
   constructor() { }
 
   sendbookingDetails(data)
@@ -35,13 +48,29 @@ export class CommunicationService {
     this.bookingSubject.next(data);
   }
 
+  sendbookingDetailsFromMaterial(data){
+    this.bookingFromSubject.next(data);
+  }
+
+  sendBookingDetailsToMaterial(data){
+    this.bookToSubject.next(data);
+  }
+
 
   sendToComponentTable(data){
     this.sendToComponentTableSubject.next(data);
   }
 
+  sendToFromComponentTable(data){
+    this.sendToFromComponentTableSubject.next(data);
+  }
+
   sendProductionQuantity(data){
     this.sendToProductionQtySubject.next(data);
+  }
+
+  sendFromProductionQuantity(data){
+    this.sendFromProductionQtySubject.next(data);
   }
 
   sendToReconcilitionQty(data){

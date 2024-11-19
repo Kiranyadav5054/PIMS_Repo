@@ -20,6 +20,7 @@ import { OutputDetailsComponent } from '../output-details/output-details.compone
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
 import { SectionConstant } from 'src/app/productionbooking/modules/booking/service/section.constant';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -101,6 +102,7 @@ componentConsumptionDetails:any = {};
 
 activityRunHrs:any;
 workCenterCompBckFlush:any;
+currentDate: any;
 
 
   constructor(private fb: FormBuilder,
@@ -110,7 +112,8 @@ workCenterCompBckFlush:any;
     private sectionAPI: SectionApiService,
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
-    private communicationService: CommunicationService
+    private communicationService: CommunicationService,
+    private datePipe : DatePipe
   ) { 
     this.isActive = "ADVANCE_BOOKING"
   }
@@ -125,6 +128,8 @@ workCenterCompBckFlush:any;
   //       filter((status: string) => {console.log(status); return this.form.valid}))
   //     .subscribe(() => this.onFormValid());
   // }
+  this.currentDate = this.datePipe.transform(new Date(),'MM/dd/yyyy');
+  this.uom = "TO"
 
   
   }
@@ -234,6 +239,7 @@ workCenterCompBckFlush:any;
     // console.log("SAP PAYLOAD", sapPayload);
   }
 
+
   sendDataTOSAP(payload) {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
@@ -244,7 +250,8 @@ workCenterCompBckFlush:any;
   
           this.concatMessage = sapResponse;
           this.showMessageDialog = true;
-          this.registartionForm.reset();
+          this.reset()
+
   
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);
@@ -252,34 +259,44 @@ workCenterCompBckFlush:any;
   
         });
       }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
-        this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
-          this.dialog.successDialog("Data Send.")
-          const sapResponse = res?.['result']?.['return'];
-  
-          this.concatMessage = sapResponse;
-          this.showMessageDialog = true;
-          this.registartionForm.reset();
-  
-        }, err => {
-          this.dialog.warningDialog(GlobalConstants.apiError);
-          console.log("sendDataTOSAP", err);
-  
-        });
+        if(payload.runningHours > 24){
+          this.dialog.warningDialog("The total running hrs is more than 24");
+        }else{
+          this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
+            this.dialog.successDialog("Data Send.")
+            const sapResponse = res?.['result']?.['return'];
+    
+            this.concatMessage = sapResponse;
+            this.showMessageDialog = true;
+            this.reset();
+    
+          }, err => {
+            this.dialog.warningDialog(GlobalConstants.apiError);
+            console.log("sendDataTOSAP", err);
+    
+          });
+        }
+       
 
       }else if(this.isActive==='COMPONENT_BLACKFLUSH'){
-        this.httpService.postMethod(APIConstant.sendCompDataToSAP, payload).subscribe(res => {
-          this.dialog.successDialog("Data Send.")
-          const sapResponse = res?.['result']?.['return'];
-  
-          this.concatMessage = sapResponse;
-          this.showMessageDialog = true;
-          this.registartionForm.reset();
-  
-        }, err => {
-          this.dialog.warningDialog(GlobalConstants.apiError);
-          console.log("sendDataTOSAP", err);
-  
-        });
+        if(payload.runningHours > 24){
+          this.dialog.warningDialog("The total running hrs is more than 24");
+        }else{
+          this.httpService.postMethod(APIConstant.sendCompDataToSAP, payload).subscribe(res => {
+            this.dialog.successDialog("Data Send.")
+            const sapResponse = res?.['result']?.['return'];
+    
+            this.concatMessage = sapResponse;
+            this.showMessageDialog = true;
+            this.reset();
+    
+          }, err => {
+            this.dialog.warningDialog(GlobalConstants.apiError);
+            console.log("sendDataTOSAP", err);
+    
+          });
+        }
+        
       }
       
     }
@@ -287,6 +304,29 @@ workCenterCompBckFlush:any;
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);
     }
 
+  }
+  reset() {
+
+    if(this.isActive==='ADVANCE_BOOKING'){
+      this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset();
+    }else if(this.isActive==='COMPONENT_BLACKFLUSH'){
+      this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset();
+    }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
+      this.registartionForm.controls['header'].reset();
+      this.registartionForm.controls['plantId'].reset();
+      this.registartionForm.controls['materialId'].reset();
+      this.registartionForm.controls['productionVersion'].reset();
+      this.registartionForm.controls['storageLocation'].reset(); 
+    }
+   
   }
 
   initForm() {
@@ -435,7 +475,7 @@ workCenterCompBckFlush:any;
         this.dialog.warningDialog(result?.message);
       }
       else {
-        this.uom = result['baseUom']
+        //this.uom = result['baseUom']
         this.communicationService.sendbookingDetails(result);
         console.log(result);
       }
