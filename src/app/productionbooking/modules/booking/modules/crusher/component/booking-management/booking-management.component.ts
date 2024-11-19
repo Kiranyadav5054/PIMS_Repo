@@ -62,7 +62,7 @@ export class BookingManagementComponent implements OnInit {
 
   private destroy$ = new Subject<void>();
 
-  uom: any;
+  uom = '';
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
   defaultDocumentDateMoment = moment().format();
@@ -117,37 +117,44 @@ export class BookingManagementComponent implements OnInit {
 
     const productionVer = this.registartionForm.value.productionVersion;
 
-    let components = componentConsuptionData?.[0];
-    for (let i = 0; i < components?.length; i++) {
-      const data = components[i];
-      componentDetails.push({
-        "material": this.registartionForm.value.materialId?.['material_code'],
-        "storageLocation": this.registartionForm.value.storageLocation,
-        "productionLine": productionDetailsData?.[0]?.workCenter,
-        "componentMaterial": data?.material,
-        "componentQty": Number(data?.tobeConsumed),
-        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
-        "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
-        "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-        "runningHours": productionDetailsData?.[0]?.runHr,
-      })
+    let components = componentConsuptionData?.[0]?.data;
+    let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
+
+    if (bom_and_material_match) {
+      for (let i = 0; i < components?.length; i++) {
+        const data = components[i];
+        componentDetails.push({
+          "material": this.registartionForm.value.materialId?.['material_code'],
+          "storageLocation": this.registartionForm.value.storageLocation,
+          "productionLine": productionDetailsData?.[0]?.workCenter,
+          "componentMaterial": data?.material,
+          "componentQty": Number(data?.tobeConsumed),
+          "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+          "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
+          "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
+          "runningHours": productionDetailsData?.[0]?.runHr,
+        })
+      }
+
+      let sapPayload = {
+        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+        "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+        "headerDesp": this.registartionForm.value.header,
+        "plant": this.registartionForm.value.plantId,
+        "planningPlant": this.registartionForm.value.plantId,
+        "compPlant": this.registartionForm.value.plantId,
+        "productionVersion": productionVer?.production_version_id,
+        "details": componentDetails
+      }
+
+      let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
+
+      if (checkAnyNegative) {
+        this.sendDataTOSAP(sapPayload);
+      }
     }
-
-    let sapPayload = {
-      "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-      "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-      "headerDesp": this.registartionForm.value.header,
-      "plant": this.registartionForm.value.plantId,
-      "planningPlant": this.registartionForm.value.plantId,
-      "compPlant": this.registartionForm.value.plantId,
-      "productionVersion": productionVer?.production_version_id,
-      "details": componentDetails
-    }
-
-    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
-
-    if (checkAnyNegative) {
-      this.sendDataTOSAP(sapPayload);
+    else {
+      this.dialog.infoDialog("Please check and correct BOM material.");
     }
 
     // console.log("SAP PAYLOAD", sapPayload);
@@ -372,22 +379,28 @@ export class BookingManagementComponent implements OnInit {
 
     this.getProductionVersion();
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    if(this.registartionForm.value.materialId?.['material_id'] && this.selectedPlant){
+      this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
-      let result = res['result'];
-
-      if (result?.data?.length == 0) {
-        this.dialog.warningDialog(result?.message);
-      }
-      else {
-        this.uom = result['baseUom']
-        this.communicationService.sendbookingDetails(result);
-      }
-
-    }, err => {
-      console.log("Error", err);
-
-    })
+        let result = res['result'];
+  
+        if (result?.data?.length == 0) {
+          this.dialog.warningDialog(result?.message);
+        }
+        else {
+          this.uom = result['baseUom']
+          this.communicationService.sendbookingDetails(result);
+        }
+  
+      }, err => {
+        console.log("Error", err);
+  
+      })
+    }
+    else{
+      this.dialog.warningDialog("Please select Plant and Material")
+    }
+    
   }
 
 }

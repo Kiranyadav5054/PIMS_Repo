@@ -61,7 +61,7 @@ export class BookingManagementComponent implements OnInit {
 
   section = SectionConstant.RAWMILL;
 
-  uom: any;
+  uom = '';
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
   defaultDocumentDateMoment = moment().format();
@@ -368,22 +368,27 @@ export class BookingManagementComponent implements OnInit {
     this.getProductionVersion();
 
 
-    this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+    if(this.registartionForm.value.materialId?.['material_id'] && this.selectedPlant){
+      this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
-      let result = res['result'];
-
-      if (result?.data?.length == 0) {
-        this.dialog.warningDialog(result?.message);
-      }
-      else {
-        this.uom = result['baseUom']
-        this.communicationService.sendbookingDetails(result);
-      }
-
-    }, err => {
-      console.log("Error", err);
-
-    })
+        let result = res['result'];
+  
+        if (result?.data?.length == 0) {
+          this.dialog.warningDialog(result?.message);
+        }
+        else {
+          this.uom = result['baseUom']
+          this.communicationService.sendbookingDetails(result);
+        }
+  
+      }, err => {
+        console.log("Error", err);
+  
+      })
+    }
+    else{
+      this.dialog.warningDialog("Please select Plant and Material")
+    }
   }
 
 }

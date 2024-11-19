@@ -2,6 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { MaterialConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-component-consumption-details-coal-mill',
@@ -33,6 +34,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   mixData: any;
   advanceBookedQty: any;
+
+  bomAndMaterialMatch: boolean = false;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -90,6 +93,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
+
+        //!This function check all the Material Present in BOM available in Component and Mix.
+        await this.checkWeighingDataPresentInComponent({ feeder: feederData, mix: componentMix });
+
         this.dataSource.map(componentData => {
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
@@ -140,6 +147,35 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
+  async checkWeighingDataPresentInComponent(data) {
+    const feeder = data?.feeder;
+    const mix = data?.mix;
+
+    let componentPresent = {};
+    for (let feederMaterial of Object.keys(feeder)) {
+      if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL) {
+        const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+
+        componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
+
+        if (Object.keys(mix).length != 0) {
+          for (let mixMaterial of Object.keys(mix)) {
+            const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+            componentPresent[mixMaterial] = checkMaterial;
+          }
+        }
+        console.log(`Material Status ${feederMaterial}`, checkMaterial);
+      }
+    }
+
+    this.bomAndMaterialMatch = await Object.values(componentPresent).every(value => value === true);
+
+    console.log("Final BOM Status", componentPresent);
+    console.log("Can we send to SAP", await Object.values(componentPresent).every(value => value === true));
+
+
+  }
+
   async checkMaterialWeigingDataHaveMix(feederData) {
     const mixData = this.mixData;
 
@@ -172,7 +208,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return this.dataSource;
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch };
   }
 
 
