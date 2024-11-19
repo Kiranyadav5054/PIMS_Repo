@@ -63,7 +63,7 @@ export class BookingManagementComponent implements OnInit {
 
   section = SectionConstant.CEMENTMILL;
 
-  uom: any;
+  uom = '';
 
   defaultBookingDateMoment = moment().subtract(1, 'days').format();
   defaultDocumentDateMoment = moment().format();
