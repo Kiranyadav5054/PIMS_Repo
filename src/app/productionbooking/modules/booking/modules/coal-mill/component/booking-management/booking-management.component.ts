@@ -72,7 +72,7 @@ export class BookingManagementComponent implements OnInit {
 
   maxDate = new Date();
 
-  productionList:any;
+  productionList: any;
 
   @ViewChildren(ELogsComponent) dataFromMaterialFeeder: QueryList<ELogsComponent>;
   @ViewChildren(ComponentConsumptionDetailsComponent) dataFromComponentConsuption: QueryList<ComponentConsumptionDetailsComponent>;
@@ -82,7 +82,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0, 186, 188, 191, 193];
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -92,7 +92,7 @@ export class BookingManagementComponent implements OnInit {
     private resourcenAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
     private communicationService: CommunicationService
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
@@ -113,39 +113,45 @@ export class BookingManagementComponent implements OnInit {
 
     const productionVer = this.registartionForm.value.productionVersion;
 
-    let components = componentConsuptionData?.[0];
-    for (let i = 0; i < components?.length; i++) {
-      const data = components[i];
-      componentDetails.push({
-        "material": this.registartionForm.value.materialId?.['material_code'],
-        "storageLocation": this.registartionForm.value.storageLocation,
-        "productionLine": productionDetailsData?.[0]?.workCenter,
-        "componentMaterial": data?.material,
-        "componentQty": Number(data?.tobeConsumed),
-        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
-        "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
-        "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-        "runningHours": productionDetailsData?.[0]?.runHr,
-      })
-    }
+    let components = componentConsuptionData?.[0]?.data;
+    let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
 
-    let sapPayload = {
-      "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-      "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-      "headerDesp": this.registartionForm.value.header,
-      "plant": this.registartionForm.value.plantId,
-      "planningPlant": this.registartionForm.value.plantId,
-      "compPlant": this.registartionForm.value.plantId,
-      "productionVersion": productionVer?.production_version_id,
-      "details": componentDetails
-    }
+    if (bom_and_material_match) {
+      for (let i = 0; i < components?.length; i++) {
+        const data = components[i];
+        componentDetails.push({
+          "material": this.registartionForm.value.materialId?.['material_code'],
+          "storageLocation": this.registartionForm.value.storageLocation,
+          "productionLine": productionDetailsData?.[0]?.workCenter,
+          "componentMaterial": data?.material,
+          "componentQty": Number(data?.tobeConsumed),
+          "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+          "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
+          "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
+          "runningHours": productionDetailsData?.[0]?.runHr,
+        })
+      }
 
-    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details,components);
-    
-    if (checkAnyNegative) {
-      this.sendDataTOSAP(sapPayload);
+      let sapPayload = {
+        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+        "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+        "headerDesp": this.registartionForm.value.header,
+        "plant": this.registartionForm.value.plantId,
+        "planningPlant": this.registartionForm.value.plantId,
+        "compPlant": this.registartionForm.value.plantId,
+        "productionVersion": productionVer?.production_version_id,
+        "details": componentDetails
+      }
+
+      let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
+
+      if (checkAnyNegative) {
+        this.sendDataTOSAP(sapPayload);
+      }
     }
-    
+    else {
+      this.dialog.infoDialog("Please check and correct BOM material.");
+    }
     // console.log("SAP PAYLOAD", sapPayload);
   }
 
@@ -165,19 +171,19 @@ export class BookingManagementComponent implements OnInit {
       } else if (item.runningHours > 24) {
         await this.dialog.infoDialog(LabelConstant.RUNNING_HRS_IS_GREATER);
         return false;
-      }else {
+      } else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
       }
     }
 
     for (const item of componentData) {
       // if (item?.material != 'POWER-COMMON') {
-        const storage = item?.selectedStorage?.clabs;
-        const qty = item.quantity
-        if (storage < qty) {
-          await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
-          return false;
-        }
+      const storage = item?.selectedStorage?.clabs;
+      const qty = item.quantity
+      if (storage < qty) {
+        await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
+        return false;
+      }
       // }
 
     }
@@ -250,13 +256,12 @@ export class BookingManagementComponent implements OnInit {
 
   }
 
-  loadHeaderText()
-  {
+  loadHeaderText() {
     let materialCode = this.registartionForm.value.materialId?.['material_code'];
-    let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
-    if(materialCode && bookingDate){
-      const headerTxt=bookingDate+' '+materialCode;
-      this.registartionForm.patchValue({header:headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt})
+    let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if (materialCode && bookingDate) {
+      const headerTxt = bookingDate + ' ' + materialCode;
+      this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
     }
   }
 
@@ -296,7 +301,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       "fk_plant_id": this.selectedPlant,
       "materialControl": 2,
-      "section_id":this.section
+      "section_id": this.section
     }
 
 
@@ -331,7 +336,7 @@ export class BookingManagementComponent implements OnInit {
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId:this.registartionForm.value.materialId?.['material_id']
+      materialId: this.registartionForm.value.materialId?.['material_id']
     }
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
@@ -339,7 +344,7 @@ export class BookingManagementComponent implements OnInit {
     });
   }
 
-  sendWorkCenter(data){
+  sendWorkCenter(data) {
     this.communicationService.sendWorkCenter(data?.work_ctr)
   }
 
@@ -355,12 +360,12 @@ export class BookingManagementComponent implements OnInit {
     }
 
     this.getProductionVersion();
-   
+
 
     this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
 
       let result = res['result'];
-      
+
       if (result?.data?.length == 0) {
         this.dialog.warningDialog(result?.message);
       }
