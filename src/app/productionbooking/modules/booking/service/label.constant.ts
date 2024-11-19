@@ -6,3 +6,8 @@ export enum LabelConstant {
     RUNNING_HRS_IS_GREATER = "Running Hrs is not valid.",
     CEMENTMILL = 5
 }
+
+export enum MaterialConstant{
+    CRUSHEDLIMESTONE="CRUSHEDLIMESTONE",
+    RAWMEAL="RAWMEAL"
+}
