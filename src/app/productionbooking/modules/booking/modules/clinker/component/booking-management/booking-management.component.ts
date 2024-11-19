@@ -82,7 +82,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0, 186, 188, 191, 193];
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -140,7 +140,7 @@ export class BookingManagementComponent implements OnInit {
       "details": componentDetails
     }
 
-    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details,components);
+    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
 
     if (checkAnyNegative) {
       this.sendDataTOSAP(sapPayload);
@@ -162,6 +162,9 @@ export class BookingManagementComponent implements OnInit {
       } else if (item.confirmQty < 0) {
         await this.dialog.infoDialog(LabelConstant.PRODUCTION_NEGATIVE);
         return false;
+      } else if (item.runningHours > 24) {
+        await this.dialog.infoDialog(LabelConstant.RUNNING_HRS_IS_GREATER);
+        return false;
       } else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
       }
@@ -169,12 +172,12 @@ export class BookingManagementComponent implements OnInit {
 
     for (const item of componentData) {
       // if (item?.material != 'POWER-COMMON') {
-        const storage = item?.selectedStorage?.clabs;
-        const qty = item.quantity
-        if (storage < qty) {
-          await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
-          return false;
-        }
+      const storage = item?.selectedStorage?.clabs;
+      const qty = item.quantity
+      if (storage < qty) {
+        await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
+        return false;
+      }
       // }
 
     }
@@ -247,13 +250,12 @@ export class BookingManagementComponent implements OnInit {
 
   }
 
-  loadHeaderText()
-  {
+  loadHeaderText() {
     let materialCode = this.registartionForm.value.materialId?.['material_code'];
-    let bookingDate =moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
-    if(materialCode && bookingDate){
-      const headerTxt=bookingDate+' '+materialCode;
-      this.registartionForm.patchValue({header:headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt})
+    let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if (materialCode && bookingDate) {
+      const headerTxt = bookingDate + ' ' + materialCode;
+      this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
     }
   }
 
@@ -293,7 +295,7 @@ export class BookingManagementComponent implements OnInit {
     let payload = {
       "fk_plant_id": this.selectedPlant,
       "materialControl": 2,
-      "section_id":this.section
+      "section_id": this.section
     }
 
 

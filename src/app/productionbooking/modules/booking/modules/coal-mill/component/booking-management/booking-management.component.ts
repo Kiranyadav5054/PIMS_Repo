@@ -162,7 +162,10 @@ export class BookingManagementComponent implements OnInit {
       } else if (item.confirmQty < 0) {
         await this.dialog.infoDialog(LabelConstant.PRODUCTION_NEGATIVE);
         return false;
-      } else {
+      } else if (item.runningHours > 24) {
+        await this.dialog.infoDialog(LabelConstant.RUNNING_HRS_IS_GREATER);
+        return false;
+      }else {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
       }
     }
