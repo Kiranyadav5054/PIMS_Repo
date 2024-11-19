@@ -148,6 +148,8 @@ export class QualityElogComponent implements OnInit {
           next: (res: any) => {
             if (res?.warning) {
               this.dialog.warningDialog(res?.message);
+              this.concatMessage = res;
+              this.showMessageDialog = true;
             }
             else{
               this.registartionForm.reset();
