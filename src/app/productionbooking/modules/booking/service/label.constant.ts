@@ -3,5 +3,6 @@ export enum LabelConstant {
     COMPONENT_NEGATIVE = "Component Quantity should not be negative",
     PRODUCTION_NEGATIVE = "Production Quantity should not be negative",
     COMP_LESS_STOARGE = "Component quanity should be less than storage quantity.",
+    RUNNING_HRS_IS_GREATER = "Running Hrs is not valid.",
     CEMENTMILL = 5
 }
