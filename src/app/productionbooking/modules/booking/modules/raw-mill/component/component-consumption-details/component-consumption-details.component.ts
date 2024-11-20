@@ -35,6 +35,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   advanceBookedQty: any;
 
+  bomAndMaterialMatch: boolean = false;
+  eLogData: any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -44,6 +47,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
 
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
+        this.eLogData = bookingDetails['eLog'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.mixData = bookingDetails?.['mixData'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
@@ -91,6 +95,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
 
+        //!This function check all the Material Present in BOM available in Component and Mix.
+        await this.checkWeighingDataPresentInComponent({ feeder: feederData, mix: componentMix });
+
+
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         await this.dataSource.map(componentData => {
           const material = componentData['material']
@@ -116,6 +124,52 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         this.sendToProduction();
       });
+
+  }
+
+  async checkWeighingDataPresentInComponent(data) {
+    // const feeder = data?.feeder;
+    const mix = data?.mix;
+
+    let feeder = this.eLogData?.reduce((acc, curr) => {
+      console.log("acc" ,acc ,"curr" ,curr);
+      
+      if (!curr?.resourceName?.includes('Additive')) {
+        if (acc[curr.materialCode]) {
+          acc[curr.materialCode] += curr.quantity;
+        }
+        else {
+          acc[curr.materialCode] = curr.quantity;
+        }
+      }
+
+      return acc;
+    }, {});
+
+    let componentPresent = {};
+    for (let feederMaterial of Object.keys(feeder)) {
+      // if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL) {
+      const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+
+      componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
+
+      if (Object.keys(mix).length != 0) {
+        for (let mixMaterial of Object.keys(mix)) {
+          const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+          componentPresent[mixMaterial] = checkMaterial;
+        }
+      }
+      console.log(`Material Status ${feederMaterial}`, checkMaterial);
+      // }
+    }
+
+    const values = await Object.values(componentPresent);
+
+    this.bomAndMaterialMatch = values.length > 0 && values.every(value => value === true);
+
+    console.log("Final BOM Status", componentPresent);
+    console.log("Can we send to SAP", await Object.values(componentPresent).every(value => value === true));
+
 
   }
 
@@ -189,7 +243,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return this.dataSource;
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch };
   }
 
 
