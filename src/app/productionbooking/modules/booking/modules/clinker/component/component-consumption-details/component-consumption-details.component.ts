@@ -169,7 +169,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.bomAndMaterialMatch = await Object.values(componentPresent).every(value => value === true);
+    const values = await Object.values(componentPresent);
+
+    this.bomAndMaterialMatch = values.length > 0 && values.every(value => value === true);
 
     console.log("Final BOM Status", componentPresent);
     console.log("Can we send to SAP", await Object.values(componentPresent).every(value => value === true));
