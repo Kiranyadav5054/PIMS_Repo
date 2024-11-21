@@ -9,5 +9,7 @@ export enum LabelConstant {
 
 export enum MaterialConstant{
     CRUSHEDLIMESTONE="CRUSHEDLIMESTONE",
-    RAWMEAL="RAWMEAL"
+    RAWMEAL="RAWMEAL",
+    FINECOAL="FINECOAL",
+    CLINKER = "CLINKER"
 }

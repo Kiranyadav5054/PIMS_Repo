@@ -2,6 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { MaterialConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-component-consumption-details-raw-mill',
@@ -111,10 +112,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           // For Mega Mix Calculation
-          if (Object.keys(componentMix).length != 0) 
-          {
-            if(componentMix.hasOwnProperty(material))
-            {
+          if (Object.keys(componentMix).length != 0) {
+            if (componentMix.hasOwnProperty(material)) {
               componentData['quantity'] = componentMix[material];
               componentData['finalQuantity'] = componentMix[material];
             }
@@ -132,8 +131,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const mix = data?.mix;
 
     let feeder = this.eLogData?.reduce((acc, curr) => {
-      console.log("acc" ,acc ,"curr" ,curr);
-      
+      console.log("acc", acc, "curr", curr);
+
       if (!curr?.resourceName?.includes('Additive')) {
         if (acc[curr.materialCode]) {
           acc[curr.materialCode] += curr.quantity;
@@ -148,19 +147,19 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
     for (let feederMaterial of Object.keys(feeder)) {
-      // if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL) {
-      const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+      if (feederMaterial != MaterialConstant.RAWMEAL) {
+        const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-      componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
+        componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
 
-      if (Object.keys(mix).length != 0) {
-        for (let mixMaterial of Object.keys(mix)) {
-          const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
-          componentPresent[mixMaterial] = checkMaterial;
+        if (Object.keys(mix).length != 0) {
+          for (let mixMaterial of Object.keys(mix)) {
+            const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+            componentPresent[mixMaterial] = checkMaterial;
+          }
         }
+        console.log(`Material Status ${feederMaterial}`, checkMaterial);
       }
-      console.log(`Material Status ${feederMaterial}`, checkMaterial);
-      // }
     }
 
     const values = await Object.values(componentPresent);
@@ -177,8 +176,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const mixData = this.mixData;
 
     const componentMix = mixData?.reduce((acc, curr) => {
-      if(feederData.hasOwnProperty(curr.mix_name))
-      {
+      if (feederData.hasOwnProperty(curr.mix_name)) {
         const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
@@ -187,7 +185,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
         }
       }
-      
+
       return acc;
     }, {});
     console.log("componentMix", componentMix);
@@ -231,8 +229,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     await this.dataSource.map(item => {
       item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-      item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) : 
-      quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+      item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+        quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
     });
 
     this.communicationService.sendProductionQuantity(finaProductionQuantity);
