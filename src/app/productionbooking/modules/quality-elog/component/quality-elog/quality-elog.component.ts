@@ -38,6 +38,8 @@ export class QualityElogComponent implements OnInit {
   uploadedFiles:any;
   materialFile:any=[];
   coalFile:any=[];
+  showMessageDialog:boolean=false;
+  concatMessage:any;
   
 
   
@@ -146,6 +148,8 @@ export class QualityElogComponent implements OnInit {
           next: (res: any) => {
             if (res?.warning) {
               this.dialog.warningDialog(res?.message);
+              this.concatMessage = res;
+              this.showMessageDialog = true;
             }
             else{
               this.registartionForm.reset();
@@ -165,6 +169,8 @@ export class QualityElogComponent implements OnInit {
           next: (res: any) => {
             if (res?.warning) {
               this.dialog.warningDialog(res?.message);
+              this.concatMessage = res;
+              this.showMessageDialog = true;
             }
             else {
               this.registartionForm.reset();

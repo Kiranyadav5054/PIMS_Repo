@@ -208,3 +208,29 @@
 
     </div>
 </div>
+
+<p-dialog header="Upload Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true" >
+    <p [style]="{'font-size':'16px'}" >
+        <b [style]="{ color: 'red' }">{{concatMessage?.message}}</b>
+        <b [style]="{ color: 'red' }">{{concatMessage?.data?.Date}}</b>
+        
+    </p>
+    <table   [style]="{ 'width': '100%', 'border-collapse': 'collapse'}">
+            <tr id="uploadTR">
+                <th>Date</th>
+                <th>PlantCode</th>
+                <th>Line</th>
+                <th>Material Code</th>
+                <th>Resource</th>
+            </tr>
+            <tr id="uploadTD" style="text-align: center;">
+                <td>{{ concatMessage?.data?.Date }}</td>
+                <td>{{ concatMessage?.data?.PlantCode }}</td>
+                <td>{{ concatMessage?.data?.Line }}</td>
+                <td>{{ concatMessage?.data?.['Material Code'] }}</td>
+                <td>{{ concatMessage?.data?.Resource }}</td>
+            </tr>
+        </table>
+    
+</p-dialog>
