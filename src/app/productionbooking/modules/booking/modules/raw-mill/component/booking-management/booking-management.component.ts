@@ -128,7 +128,7 @@ export class BookingManagementComponent implements OnInit {
           "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
           "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
           "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-          "runningHours": productionDetailsData?.[0]?.runHr,
+          "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr,
         })
       }
 
@@ -140,6 +140,7 @@ export class BookingManagementComponent implements OnInit {
         "planningPlant": this.registartionForm.value.plantId,
         "compPlant": this.registartionForm.value.plantId,
         "productionVersion": productionVer?.production_version_id,
+        "deviationPercentage":outputDetailsData?.[0]?.deviation,
         "details": componentDetails
       }
 
