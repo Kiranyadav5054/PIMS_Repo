@@ -66,10 +66,7 @@ export class FactorManagementComponent {
   initForm() {
     this.registartionForm = this.fb.group({
       factorName: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.required
       ]],
       factorValue:['', [
         Validators.required,
