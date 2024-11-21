@@ -35,10 +35,13 @@
                             chooseLabel="Upload Material Moisture Data">Upload Material Moisture Data</p-fileUpload>
                         </div>
                         <div class="field col-3 md:col-3">
-                            <a [href]="baseURL+'downloadMaterialTemplate'" target="_self"
+                            <button pButton label="Download Material Template" class="p-button-outlined mb-2" 
+                            icon="pi pi-download" style="font-size: 1.5rem"
+                            (click)="downloadMaterialTemplate()"></button>
+                            <!-- <a [href]="baseURL+'downloadMaterialTemplate'" target="_self"
                                 pButton label="Download Material Template" class="p-button-outlined mb-2"
                                 icon="pi pi-download" style="font-size: 1.5rem">
-                            </a>
+                            </a> -->
                         </div>
                         
                         <div class="field col-7 md:col-7">
@@ -48,10 +51,13 @@
                             chooseLabel="Upload Coal Moisture Data">Upload Coal Moisture Data</p-fileUpload>
                         </div>
                         <div class="field col-3 md:col-3">
-                            <a [href]="baseURL+'downloadCoalTemplate'" target="_self"
+                            <button pButton label="Download Coal Template" class="p-button-outlined mb-2"
+                             icon="pi pi-download" style="font-size: 1.5rem"
+                            (click)="downloadCoalTemplate()"></button>
+                            <!-- <a [href]="baseURL+'downloadCoalTemplate'" target="_self"
                                 pButton label="Download Coal Template" class="p-button-outlined mb-2"
                                 icon="pi pi-download" style="font-size: 1.5rem">
-                            </a>
+                            </a> -->
                         </div>
     
                     </div>
