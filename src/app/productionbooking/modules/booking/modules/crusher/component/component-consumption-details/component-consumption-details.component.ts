@@ -163,7 +163,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
     for (let feederMaterial of Object.keys(feeder)) {
-      // if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL) {
+      if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE) {
       const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
       componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
@@ -175,7 +175,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       }
       console.log(`Material Status ${feederMaterial}`, checkMaterial);
-      // }
+      }
     }
 
     // this.bomAndMaterialMatch = await Object.values(componentPresent).every(value => value === true);
