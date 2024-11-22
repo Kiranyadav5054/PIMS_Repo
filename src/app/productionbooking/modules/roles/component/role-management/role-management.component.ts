@@ -72,7 +72,9 @@ export class RoleManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        UsernameValidator.noSpecialCharactersValidator,
+        UsernameValidator.noNumbersValidator
       ]],
       isActive: [true, [Validators.nullValidator]]
 

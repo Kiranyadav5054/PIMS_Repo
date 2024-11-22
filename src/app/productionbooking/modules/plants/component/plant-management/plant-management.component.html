@@ -39,6 +39,12 @@
                         <span class="input-error" *ngIf="f['plantName'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
                         </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['whitespace'] && registartionForm.get('plantName').touched">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['noNumbers'] && registartionForm.get('plantName').touched">
+                            {{"validation.errormessage.noNumbers" | translate}}
+                        </span>
                         <!-- Error Code END -->
                     </div>
 
@@ -82,6 +88,12 @@
                         </span>
                         <span class="input-error" *ngIf="f['displayName'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['displayName'].errors?.['whitespace'] && registartionForm.get('displayName').touched">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['displayName'].errors?.['noNumbers'] && registartionForm.get('displayName').touched">
+                            {{"validation.errormessage.noNumbers" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>

@@ -69,6 +69,12 @@
                             <span class="input-error" *ngIf="f['roleDescription'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
                             </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['whitespace'] && registartionForm.get('roleDescription').touched">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['noNumbers'] && registartionForm.get('roleDescription').touched">
+                                {{"validation.errormessage.noNumbers" | translate}}
+                            </span>
                             <!-- Error Code END -->
                         </div>
 

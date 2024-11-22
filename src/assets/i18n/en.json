@@ -97,7 +97,7 @@
         "errormessage": {
             "mandatory": "Mandatory field - required !",
             "noNumbers":"Numbers are not allowed !",
-            "minmaxlength1": "Alphabets of length Min = 2, Max = 32 are allowed !",
+            "minmaxlength1": "Oops length validtion failed !",
             "minlength2characters": "Should be at least 2 characters.",
             "minmaxlengthPhone": "Numericals of length Min = 10 & Max = 16 characters are allowed !",
             "pattern1": "Invalid input - Ensure there are no special characters or space in the input !",
