@@ -69,7 +69,9 @@ export class PlantManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        UsernameValidator.noSpecialCharactersValidator,
+        UsernameValidator.noNumbersValidator
       ]],
       plantCode: ['', [
         Validators.required,
@@ -80,14 +82,10 @@ export class PlantManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        UsernameValidator.noSpecialCharactersValidator,
+        UsernameValidator.noNumbersValidator
       ]],
-      // businessUnitCode: ['', [
-      //   Validators.required,
-      //   Validators.maxLength(32),
-      //   Validators.minLength(2),
-      //   UsernameValidator.noWhitespaceValidator
-      // ]],
       locationId: ['', [
         Validators.required
       ]],

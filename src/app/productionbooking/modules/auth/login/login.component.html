@@ -1,41 +1,15 @@
 <div class="h-100 w-100 d-flex login_bg flex-column border">
     <!-- logo -->
-     <p-toast></p-toast>
+    <p-toast></p-toast>
     <div class="d-flex w-100">
         <img class="login_logo" src="../../../../../assets/images/logo.png" />
     </div>
 
     <div class="d-flex align-items-center w-100 h-100 flex-column mt-8">
 
-        <!-- <div class="d-flex w-100 justify-content-center">
-            <h1 style="margin: 0;"><b>Login</b></h1>
-        </div>
-        <div class="d-flex w-100 justify-content-center">
-            <h4>Please enter your Login and Password</h4>
-        </div>
-
-        <div class="d-flex w-100 flex-column">
-            <div class="d-flex justify-content-center">
-                <input style="width: 300px;" pInputText id="username" placeholder="Enter your Username"
-                    variant="outlined" />
-            </div>
-            <div class="d-flex justify-content-center mt-2">
-                <input style="width: 300px;" pInputText id="password" placeholder="Enter your Password"
-                    variant="outlined" />
-            </div>
-
-            <div class="d-flex justify-content-center mt-4">
-                <p-button label="Login" (click)="redirect()"/>
-            </div>
-
-        </div> -->
-
         <div class="surface-card p-4 shadow-2 border-round w-full lg:w-4">
             <div class="text-center mb-5">
-                <!-- <img src="assets/images/blocks/logos/hyper.svg" alt="Image" height="50" class="mb-3"> -->
                 <div class="text-900 text-3xl font-medium mb-3">Production Booking</div>
-                <!-- <span class="text-600 font-medium line-height-3">Don't have an account?</span>
-                <a class="font-medium no-underline ml-2 text-blue-500 cursor-pointer">Create today!</a> -->
             </div>
 
             <div [formGroup]="loginForm">
@@ -46,6 +20,16 @@
                     *ngIf="loginForm.get('username').hasError('required') && loginForm.get('username').touched">
                     Mandatory field - required !
                 </span>
+                <span class="input-error" *ngIf="f['username'].errors?.['minlength']">
+                    {{"validation.errormessage.minmaxlength1" | translate}}
+                </span>
+                <span class="input-error" *ngIf="f['username'].errors?.['maxlength']">
+                    {{"validation.errormessage.minmaxlength1" | translate}}
+                </span>
+                <span class="input-error"
+                    *ngIf="f['username'].errors?.['whitespace'] && loginForm.get('username').touched">
+                    {{"validation.errormessage.pattern1" | translate}}
+                </span>
 
                 <label for="password1" class="block text-900 font-medium mb-2">Password</label>
                 <input id="password1" type="password" placeholder="Password" pInputText class="w-full mb-3"
@@ -54,18 +38,21 @@
                     *ngIf="loginForm.get('password').hasError('required') && loginForm.get('password').touched">
                     Mandatory field - required !
                 </span>
+                <span class="input-error" *ngIf="f['password'].errors?.['minlength']">
+                    {{"validation.errormessage.minmaxlength1" | translate}}
+                </span>
+                <span class="input-error" *ngIf="f['password'].errors?.['maxlength']">
+                    {{"validation.errormessage.minmaxlength1" | translate}}
+                </span>
+                <span class="input-error"
+                    *ngIf="f['password'].errors?.['whitespace'] && loginForm.get('password').touched">
+                    {{"validation.errormessage.pattern1" | translate}}
+                </span>
 
-                <!-- <div class="flex align-items-center justify-content-between mb-6">
-                    <div class="flex align-items-center">
-                        <p-checkbox id="rememberme1" [binary]="true" styleClass="mr-2"></p-checkbox>
-                        <label for="rememberme1" class="text-900">Remember me</label>
-                    </div>
-                    <a class="font-medium no-underline ml-2 text-blue-500 text-right cursor-pointer">Forgot
-                        password?</a>
-                </div> -->
 
                 <button pButton pRipple label="Sign In" icon="pi pi-user" class="w-full mt-2" (click)="auth()"></button>
-                <button pButton pRipple label="Single Sign On" icon="pi pi-user" class="w-full mt-2" (click)="redirectLogin()"></button>
+                <button pButton pRipple label="Single Sign On" icon="pi pi-user" class="w-full mt-2"
+                    (click)="redirectLogin()"></button>
             </div>
         </div>
 

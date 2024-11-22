@@ -14,6 +14,7 @@ import { GlobalSharedService } from 'src/app/core/services/globalShared.service'
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { ProjectHandlingService } from 'src/app/core/services/project/project-handling.service';
 import { UserService } from 'src/app/core/services/user/user.service';
+import { UsernameValidator } from 'src/app/core/validators/Usernamespace';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
 
 @Component({
@@ -105,8 +106,18 @@ export class LoginComponent implements OnInit {
 
     createForm() {
         this.loginForm = this.fb.group({
-            username: ['', [Validators.required]],
-            password: ['', [Validators.required]]
+            username: ['', [
+                Validators.required,
+                Validators.maxLength(100),
+                Validators.minLength(2),
+                UsernameValidator.noWhitespaceValidator
+            ]],
+            password: ['', [
+                Validators.required,
+                Validators.maxLength(50),
+                Validators.minLength(2),
+                UsernameValidator.noWhitespaceValidator,
+            ]]
         })
     }
 
