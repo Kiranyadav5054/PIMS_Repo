@@ -119,6 +119,20 @@ export class AppMenuComponent implements OnInit {
 
                 ]
             },
+            {
+                items: [
+                    {
+                        label: 'Reports',
+                        icon: 'pi pi-excel',
+                        items:
+                            [
+                                { label: 'Daily Reports',visible: await this.permissionService.hasPermission('BOOKING'),icon: 'pi pi-discord', routerLink: ['/home/report/view/daily-report/'] },
+                                // { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
+                            ]
+                    }
+
+                ]
+            },
         ];
     }
 

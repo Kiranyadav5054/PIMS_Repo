@@ -1,0 +1,173 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-2">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3> Driver & Power Report
+                <!-- <p-radioButton
+                    class="mx-3"
+                    [(ngModel)]="isActive"
+                    name="menu3Mode"
+                    value="DAILY_REPORT"
+                    inputId="mode3"
+                    (ngModelChange)="isSelected($event)"
+                ></p-radioButton>
+                <label>Daily Production Report</label>
+
+                <p-radioButton
+                    class="mx-3"
+                    [(ngModel)]="isActive"
+                    name="menu1Mode"
+                    value="COMPONENT_DETAILS"
+                    inputId="mode1"
+                    (ngModelChange)="isSelected($event)"
+                ></p-radioButton>
+                <label for="mode1" class="pt-5">Consumption Details</label> -->
+                <!-- 
+                <p-radioButton class="mx-3" [(ngModel)]="isActive" name="menu2Mode" value="ACTIVITY_BLACKFLUSH" inputId="mode2" (ngModelChange)="isSelected($event)"></p-radioButton>
+                <label>Activity Backflush</label> -->
+            </h3>
+            <div>
+                <button
+                    pButton
+                    pRipple
+                    type="button"
+                    label="Generate report"
+                    icon="pi pi-download"
+                    (click)="downloadReport()"
+                    class="p-button-primary"
+                ></button>
+            </div>
+        </div>
+        <div class="row ml-1">
+            <div class="col-12 ml-1">
+                <label for="">From Date</label>
+                <p-calendar
+                    id="FromDate"
+                    placeholder="From Date"
+                    (onSelect)="loadHeaderText()"
+                    appendTo="body"
+                    [(ngModel)]="fromDate"
+                    [maxDate]="maxDate"
+                    dateFormat="dd/mm/yy"
+                />
+
+                <!-- <label for="">To Date</label>
+                <p-calendar  id="ToDate" placeholder="To Date"
+                (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="toDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/> -->
+
+                <label htmlFor="plantId"
+                    >Select Plant<span class="text-red"> *</span></label
+                >
+                <p-dropdown
+                    [options]="plantList"
+                    optionLabel="plant_code"
+                    placeholder="Click to view"
+                    [filter]="true"
+                    [filterFields]="['plant_code', 'plant_name']"
+                    filterPlaceholder="Search"
+                    optionValue="plant_code"
+                    appendTo="body"
+                    [(ngModel)]="selectedPlant"
+                    (onChange)="getResource();getDataForReport()"
+                >
+                    <ng-template let-item pTemplate="item">
+                        {{ item.plant_code }} - {{ item.plant_name }}
+                    </ng-template>
+                </p-dropdown>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table id="table-data">
+    <thead>
+        <tr>
+            <th  class="text-center">Dalmia Cement (Bharat) Limited</th>
+        </tr>
+        <tr>
+            <th  class="text-center">Thamaraikulam, Ariyalur</th>
+        </tr>
+    </thead>
+    <thead>    
+        <tr>
+            <th rowspan="2">Main Unit/Section</th>
+            <th colspan="4">On Date</th>
+            <th colspan="4">Month To Date</th>
+            <th colspan="4">Year To Date</th>
+        </tr>
+        <tr>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          
+        </tr>
+    </tbody>
+
+   
+</table>
+
+<!-- <thead>
+    <tr>
+        <th>Consumption Details</th>
+    </tr>
+   
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th>Mtons</th>
+        <th>%</th>
+        <th>Mtons</th>
+        <th>%</th>
+        <th>Mtons</th>
+        <th>%</th>
+      
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      
+    </tr>
+</tbody> -->

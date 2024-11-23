@@ -1,0 +1,25 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { TabComponent } from './component/tab/tab.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'view', pathMatch: "full" },
+  {
+    path: 'view', component: TabComponent,
+    children:[
+      // { path: 'crusher', loadChildren: () => import('./modules/crusher/crusher.module').then(m => m.CrusherModule)},
+      // { path: 'raw-mill', loadChildren: () => import('./modules/raw-mill/raw-mill.module').then(m => m.RawMillModule)},
+      // { path: 'coal-mill', loadChildren: () => import('./modules/coal-mill/coal-mill.module').then(m => m.CoalMillModule)},
+      // { path: 'clinker', loadChildren: () => import('./modules/clinker/clinker.module').then(m => m.ClinkerModule)},
+      { path: 'daily-report', loadChildren: () => import('./modules/excel/excel.module').then(m => m.ExcelModule)},
+      { path: 'power-report', loadChildren: () => import('./modules/power-excel/power-excel.module').then(m => m.PowerExcelModule)},
+      // { path: 'cement-flushing', loadChildren: () => import('./modules/cement-flushing/cement-flushing.module').then(m => m.CementFlushingModule)},
+    ]
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ReportRoutingModule { }

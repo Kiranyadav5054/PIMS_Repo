@@ -1,0 +1,392 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-2">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3> Daily & Production Report
+                <!-- <p-radioButton
+                    class="mx-3"
+                    [(ngModel)]="isActive"
+                    name="menu3Mode"
+                    value="DAILY_REPORT"
+                    inputId="mode3"
+                    (ngModelChange)="isSelected($event)"
+                ></p-radioButton>
+                <label>Daily Production Report</label>
+
+                <p-radioButton
+                    class="mx-3"
+                    [(ngModel)]="isActive"
+                    name="menu1Mode"
+                    value="COMPONENT_DETAILS"
+                    inputId="mode1"
+                    (ngModelChange)="isSelected($event)"
+                ></p-radioButton>
+                <label for="mode1" class="pt-5">Consumption Details</label> -->
+                <!-- 
+                <p-radioButton class="mx-3" [(ngModel)]="isActive" name="menu2Mode" value="ACTIVITY_BLACKFLUSH" inputId="mode2" (ngModelChange)="isSelected($event)"></p-radioButton>
+                <label>Activity Backflush</label> -->
+            </h3>
+            <div>
+                <button
+                    pButton
+                    pRipple
+                    type="button"
+                    label="Generate report"
+                    icon="pi pi-download"
+                    (click)="downloadReport()"
+                    class="p-button-primary"
+                ></button>
+            </div>
+        </div>
+        <div class="row ml-1">
+            <div class="col-12 ml-1">
+                <label for="">From Date</label>
+                <p-calendar
+                    id="FromDate"
+                    placeholder="From Date"
+                    (onSelect)="loadHeaderText()"
+                    appendTo="body"
+                    [(ngModel)]="fromDate"
+                    [maxDate]="maxDate"
+                    dateFormat="dd/mm/yy"
+                />
+
+                <!-- <label for="">To Date</label>
+                <p-calendar  id="ToDate" placeholder="To Date"
+                (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="toDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/> -->
+
+                <label htmlFor="plantId"
+                    >Select Plant<span class="text-red"> *</span></label
+                >
+                <p-dropdown
+                    [options]="plantList"
+                    optionLabel="plant_code"
+                    placeholder="Click to view"
+                    [filter]="true"
+                    [filterFields]="['plant_code', 'plant_name']"
+                    filterPlaceholder="Search"
+                    optionValue="plant_code"
+                    appendTo="body"
+                    [(ngModel)]="selectedPlant"
+                    (onChange)="getResource();getDataForReport()"
+                >
+                    <ng-template let-item pTemplate="item">
+                        {{ item.plant_code }} - {{ item.plant_name }}
+                    </ng-template>
+                </p-dropdown>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <table class="table-bordered">
+    <thead>
+        <tr>
+            <td>On Date
+                <tr>
+                    <td>Running Hours</td>
+                    <td>Prodcution</td>
+                    <td>TPH</td>
+                    <td>KWt</td>
+                </tr>
+            </td>
+            <td>Month To Date</td>
+            <td>Year To Date</td>
+         </tr>
+    </thead>
+</table> -->
+
+<!-- <p-table [value]="response" [tableStyle]="{ 'min-width': '50rem' }"
+styleClass="p-datatable-gridlines" >
+    
+    <ng-template pTemplate="header">
+        <tr>
+            <th rowspan="2">Section</th>
+            <th colspan="4">On Date</th>
+            <th colspan="4">Month To Date</th>
+            <th colspan="4">Year To Date</th>
+        </tr>
+        <tr>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+        </tr>
+        
+    </ng-template>
+
+    <ng-template pTemplate="body" let-dailyReport>
+        
+            <tr>
+                <td>{{dailyReport.section_name}}</td>
+                <td>{{dailyReport.running_hours}}</td>
+                <td>{{dailyReport.prod_qty}}</td>
+                <td>{{dailyReport.tph}}</td>
+                <td>{{dailyReport.section_name}}</td>
+                <td>{{dailyReport.running_hours}}</td>
+                <td>{{dailyReport.prod_qty}}</td>
+                <td>{{dailyReport.tph}}</td>
+                <!-- <td></td> -->
+                <!-- <td></td>
+                <td></td>
+                <td></td>
+                <td></td> -->
+            <!-- </tr>
+        
+    </ng-template>
+</p-table> --> 
+
+<!-- <table>
+    <thead>
+        <tr>
+            <th>Section</th>
+            <th>On Date</th>
+            <th>Month To Date</th>
+            <th>Year To Date</th>
+        </tr>
+        <tr>
+            <th></th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+            <th>Running Hours</th>
+            <th>Production</th>
+            <th>TPH</th>
+            <th>Kwh/MT</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Crusher</td>
+            <td>15.8</td>
+            <td>9904</td>
+            <td>629</td>
+            <td>0.75</td>
+            <td>112.9</td>
+            <td>74603</td>
+            <td>661</td>
+            <td>0.75</td>
+            <td>2640.3</td>
+            <td>1737216</td>
+            <td>658</td>
+            <td>0.75</td>
+        </tr>
+    </tbody>
+</table> -->
+
+    <table id="table-data">
+        <thead>
+            <tr>
+                <th rowspan="2">Section</th>
+                <th colspan="4">On Date</th>
+                <th colspan="4">Month To Date</th>
+                <th colspan="4">Year To Date</th>
+            </tr>
+            <tr>
+                <th>Running Hours</th>
+                <th>Production</th>
+                <th>TPH</th>
+                <th>Kwh/MT</th>
+                <th>Running Hours</th>
+                <th>Production</th>
+                <th>TPH</th>
+                <th>Kwh/MT</th>
+                <th>Running Hours</th>
+                <th>Production</th>
+                <th>TPH</th>
+                <th>Kwh/MT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of dailyReport">
+                <td>{{item.section_name}}</td>
+                <td>{{item.running_hours}}</td>
+                <td>{{item.prod_qty}}</td>
+                <td>{{item.tph}}</td>
+                <td>{{item.kwh}}</td>
+                <td>{{item.monthly_running_hrs}}</td>
+                <td>{{item.monthly_prod_qty}}</td>
+                <td>{{item.monthly_tph}}</td>
+                <td>{{item.monthly_kwh}}</td>
+                <td>{{item.yearly_running_hrs}}</td>
+                <td>{{item.yearly_prod_qty}}</td>
+                <td>{{item.yearly_tph}}</td>
+                <td>{{item.yearly_kwh}}</td>
+              
+            </tr>
+        </tbody>
+
+        <thead>
+            <tr>
+                <th>Consumption Details</th>
+            </tr>
+           
+            <tr>
+                <th rowspan="2">Section</th>
+                <th rowspan="2">Work Center</th>
+                <th rowspan="2">Material</th>
+                <th rowspan="2">Component</th>
+                <th colspan="2">On Date</th>
+                <th colspan="2">Month To Date</th>
+                <th colspan="2s">Year To Date</th>
+            </tr>
+            <tr>
+                <th>Mtons</th>
+                <th>%</th>
+                <th>Mtons</th>
+                <th>%</th>
+                <th>Mtons</th>
+                <th>%</th>
+                <!-- <th>TPH</th>
+                <th>Kwh/MT</th>
+                <th>Running Hours</th>
+                <th>Production</th>
+                <th>TPH</th>
+                <th>Kwh/MT</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of dailyConsumptionReport">
+                <td>{{item.section_name}}</td>
+                <td>{{item.work_center}}</td>
+                <td>{{item.material_code}}</td>
+                <td>{{item.component}}</td>
+                <td>{{item.mtons}}</td>
+                <td>{{item.monthly_mtons}}</td>
+                <td>{{item.monthly_pecentage}}</td>
+                <td>{{item.monthly_kwh}}</td>
+                <td>{{item.yearly_mtons}}</td>
+                <td>{{item.yearly_pecentage}}</td>
+              
+            </tr>
+        </tbody>
+    </table>
+  
+
+ 
+
+
+
+<!-- <div class="row">
+            <div class="col-5">
+                <table class="table table-bordered text-white">
+                    <thead>
+                        <tr>
+                           <td></td>
+                           <td></td>code
+                           <td></td>
+                           <td></td>
+                            <td>Company:</td>
+                            <td ></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>Field:</td>
+                            <td ></td> 
+                            <td></td>
+                            <td >Start Depth</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                           <td></td>
+                           <td></td>
+                           <td></td>
+                            <td>Well :</td>
+                            <td ></td> 
+                            <td></td>
+                            <td >End Depth:</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                           <td></td>
+                           <td></td>
+                           <td></td>
+                            <td>Job#:</td>
+                            <td></td>
+                            <td></td>
+                            <td  >Tool S/N:</td>
+                            <td></td>
+                        </tr>
+                        <tr></tr>
+                    <tr>
+                        <th colspan="3" class="text-center">Raw Surveys</th>
+                        <th class="text-center"></th>
+                        <th colspan="3" class="text-center">Corrected Surveys</th> 
+                        <th class="text-center"></th>
+                        <th class="text-center">SAG Correction</th> 
+                        <th class="text-center">MSA Correction</th>  
+                        <th class="text-center"></th>
+                        <th colspan="2" rowspan="2" class="text-center">ToolCode</th>  
+                    </tr>
+                    </thead>
+                    <thead>
+                    <tr>
+                        <th>Depth</th>
+                        <th>INC</th>
+                        <th>AZM (True)</th>
+                        <th></th>
+                        <th>Depth</th>
+                        <th>INC</th>
+                        <th>AZM (True)</th>
+                        <th></th>
+                        <th>Δ INC</th>
+                        <th>Δ AZM</th>
+                        <th></th>
+                        <th></th>
+                      </tr>
+                      </thead>
+                    <tbody>
+                      
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                      </tbody>
+                      <tbody>
+                      
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td ></td>
+                        </tr>
+                      </tbody>
+                  </table>
+                </div>
+        </div>        -->
