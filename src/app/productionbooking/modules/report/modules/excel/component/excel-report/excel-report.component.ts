@@ -26,7 +26,7 @@ export class ExcelReportComponent {
   monthlyReport: any;
   response: any[];
   yearlyReport: any;
-  fileName= 'ExcelSheet.xlsx';
+  fileName= '';
   dailyConsumptionReport: any;
   monthlyConsumptionReport: any;
   yearlyConsumptionReport: any;
@@ -63,6 +63,7 @@ export class ExcelReportComponent {
 
     getResource() {
       console.log("from selected plant",this.selectedPlant);
+     
         //throw new Error('Method not implemented.');
     }
 
@@ -157,6 +158,7 @@ export class ExcelReportComponent {
 
 
     downloadReport() {
+      this.fileName = 'Production_Consumption_'+moment(this.fromDate).format('YYYY-MM-DD')+'_'+this.selectedPlant+'.xlsx'
       let element = document.getElementById('table-data');
     const ws: XLSX.WorkSheet =XLSX.utils.table_to_sheet(element);
  
