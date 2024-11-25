@@ -115,8 +115,8 @@
                         <th *ngFor="let header of displayedColumns">
                             <div class="flex  align-items-center">
                                 {{header.label}}
-                                <p-columnFilter type="text" field="updatedate" display="menu"
-                                    placeholder="Search by {{header}}"></p-columnFilter>
+                                <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                                display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
                             </div>
                         </th>
                     </tr>
