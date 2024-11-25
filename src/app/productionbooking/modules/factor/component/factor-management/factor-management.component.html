@@ -42,7 +42,7 @@
                         <div class="field col-4 md:col-4">
                             <label htmlFor="factorValue">Factor Value<span class="text-red"> *</span></label>
                             <input pInputText formControlName="factorValue" id="factorValue" placeholder="Enter Factor Value"
-                                type="number" step="0.01"/>
+                                type="number" step="0.001"/>
                             <!-- <p-dropdown formControlName="factorValue" [options]="factorValueList" 
                             optionLabel="value"
                                 [filter]="true" filterBy="value" filterPlaceholder="Search"
@@ -53,11 +53,11 @@
                                 *ngIf="registartionForm.get('factorValue').hasError('required') && registartionForm.get('factorValue').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['factorValue'].errors?.['minlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            <span class="input-error" *ngIf="f['factorValue'].errors?.['min']">
+                                {{"Number between Min = 0, Max = 100000 are allowed !" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['factorValue'].errors?.['maxlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
+                            <span class="input-error" *ngIf="f['factorValue'].errors?.['max']">
+                                {{"Number between Min = 0, Max = 100000 are allowed !" | translate}}
                             </span>
                             <span class="input-error" *ngIf="f['factorValue'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
