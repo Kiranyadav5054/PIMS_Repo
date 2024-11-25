@@ -32,7 +32,7 @@
             Run Hr.
         </div>
         <div class="w-100 border p-2">
-            {{runHr}}
+            {{runHr > 23.98 && runHr <= 24 ? 24 : runHr}}
         </div>
         <!-- <div class="w-100 border p-2">
             UOM
@@ -47,7 +47,7 @@
             Run Hr to be Booked.
         </div>
         <div class="w-100 border p-2">
-            {{runHrtobebooked | number:'1.2-2'}}
+            {{runHrtobebooked > 23.98 && runHrtobebooked <= 24 ? 24 : runHrtobebooked | number:'1.2-2'}}
         </div>
     </div>
     

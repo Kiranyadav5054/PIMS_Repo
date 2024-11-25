@@ -147,8 +147,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const mix = data?.mix;
 
     let feeder = this.eLogData?.reduce((acc, curr) => {
-      console.log("acc" ,acc ,"curr" ,curr);
-      
+      console.log("acc", acc, "curr", curr);
+
       if (!curr?.resourceName?.includes('Additive')) {
         if (acc[curr.materialCode]) {
           acc[curr.materialCode] += curr.quantity;
@@ -164,17 +164,17 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     let componentPresent = {};
     for (let feederMaterial of Object.keys(feeder)) {
       if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
-      const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+        const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-      componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
+        componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
 
-      if (Object.keys(mix).length != 0) {
-        for (let mixMaterial of Object.keys(mix)) {
-          const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
-          componentPresent[mixMaterial] = checkMaterial;
+        if (Object.keys(mix).length != 0) {
+          for (let mixMaterial of Object.keys(mix)) {
+            const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
+            componentPresent[mixMaterial] = checkMaterial;
+          }
         }
-      }
-      console.log(`Material Status ${feederMaterial}`, checkMaterial);
+        console.log(`Material Status ${feederMaterial}`, checkMaterial);
       }
     }
 
@@ -262,7 +262,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let finalQuantity = componentData?.[i]?.finalQuantity;
       let material = componentData?.[i]?.material;
 
-      let batchSumation = 0
+      let batchSumation = 0;
+      let batchConsumed = 0;
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
@@ -274,8 +275,21 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
             const batchQuantity = stockBatchArray?.[j].clabs;
 
+            const indexZeroQty = stockBatchArray?.[0].clabs;
 
-            if (batchQuantity > finalQuantity) {
+            //! -------------This Condition Tobe checked on zero index------------
+            if (indexZeroQty > finalQuantity) {
+              let newItem = { ...componentData[i] };
+              newItem.quantity = finalQuantity;
+              newItem.selectedStorage = stockBatchArray[j];
+              newItem.batch = stockBatchArray?.[j]?.charg;
+              // newItem.finalQuantity = batchQuantity;
+              newItem.finalQuantity = finalQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newStock.push(newItem);
+              break;
+            }
+
+            if (batchQuantity > batchConsumed && batchConsumed != 0) {
               let newItem = { ...componentData[i] };
               const last = finalQuantity - batchSumation;
 
@@ -291,6 +305,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             }
             else {
               batchSumation += batchQuantity;
+              batchConsumed = finalQuantity - batchSumation;
               let newItem = { ...componentData[i] };
               newItem.quantity = batchQuantity;
               newItem.selectedStorage = stockBatchArray[j];
