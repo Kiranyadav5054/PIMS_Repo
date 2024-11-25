@@ -192,7 +192,6 @@ export class PlantManagementComponent implements OnInit {
           "latitude": this.registartionForm.value.latitude,
           "longitude": this.registartionForm.value.longitude,
           "isActive": this.registartionForm.value.isActive,
-
         }
 
         this.httpService.postMethod(APIConstant.addPlant, payload).subscribe(response => {
