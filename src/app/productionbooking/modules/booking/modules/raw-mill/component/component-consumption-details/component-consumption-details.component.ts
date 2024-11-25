@@ -285,9 +285,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           if (stockBatchArray?.[j]?.charg) {
 
             const batchQuantity = stockBatchArray?.[j].clabs;
+            const indexZeroQty = stockBatchArray?.[0].clabs;
 
+            console.log("batchSumation > batchConsumed" , batchSumation ," ", batchConsumed);
 
-            if (batchSumation > batchConsumed) {
+            //! -------------This Condition Tobe checked on zero index------------
+            if (indexZeroQty > finalQuantity) {
+              let newItem = { ...componentData[i] };
+              newItem.quantity = finalQuantity;
+              newItem.selectedStorage = stockBatchArray[j];
+              newItem.batch = stockBatchArray?.[j]?.charg;
+              // newItem.finalQuantity = batchQuantity;
+              newItem.finalQuantity = finalQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newStock.push(newItem);
+              break;
+            }
+            
+
+            if (batchQuantity > batchConsumed && batchConsumed !=0 ) {
 
               console.log("Split batchQuantity", batchQuantity);
               console.log("Split finalQuantity", finalQuantity);
@@ -312,8 +327,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.batch = stockBatchArray?.[j]?.charg;
               newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
-              console.log("Split batchSumation" , batchSumation);
-              console.log("Split batchConsumed" , batchConsumed);
+              console.log("Split batchSumation", j , batchSumation);
+              console.log("Split batchConsumed" ,j , batchConsumed);
               
             }
             console.log("Split batchSumation", batchSumation);
