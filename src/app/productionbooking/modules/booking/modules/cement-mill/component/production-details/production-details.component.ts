@@ -34,7 +34,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         let productionDetail = bookingDetail['productionDetails'];
         this.advanceBookedQty = bookingDetail['advancedBookQty'];
 
-        this.calculatedProduction = productionDetail[0]['itemValue'];
+        // this.calculatedProduction = productionDetail[0]['itemValue'];
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
