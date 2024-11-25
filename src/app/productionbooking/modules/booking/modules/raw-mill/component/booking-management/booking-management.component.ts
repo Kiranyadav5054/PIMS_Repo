@@ -188,7 +188,7 @@ export class BookingManagementComponent implements OnInit {
       const qty = item.quantity ?? 0;
       console.log(storage, " ", qty, "storage < qty", storage < qty);
       if (storage < qty) {
-        await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
+        await this.dialog.infoDialog(LabelConstant.COMP_LESS_STOARGE);
         return false;
       }
       // }

@@ -13,7 +13,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  calculatedProduction = 0;
+  calculatedProduction:any = 0;
   runHr: any;
   workCenter: any;
   advanceBookedQty = 0;
@@ -49,7 +49,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
 
-        this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
+        this.qtytobebooked = this.calculatedProduction.toFixed(3) - this.advanceBookedQty;
 
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
       });
