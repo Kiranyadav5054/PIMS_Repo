@@ -18,8 +18,8 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                    (onSelect)="loadHeaderText()"
-                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
+                        (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="defaultBookingDate"
+                        [maxDate]="maxDate" dateFormat="dd/mm/yy" />
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -32,7 +32,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="documentDate" id="documentDate" placeholder="Document Date"
-                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
+                        appendTo="body" [(ngModel)]="defaultDocumentDate" [maxDate]="maxDate" dateFormat="dd/mm/yy" />
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -70,13 +70,13 @@
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                 </div>
-              
+
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
-                         appendTo="body" [(ngModel)]="selectedRole"
+                        appendTo="body" [(ngModel)]="selectedRole"
                         (onChange)="getBookingDetails();loadHeaderText()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
@@ -116,6 +116,12 @@
                 <div class="field col-2 md:col-2">
                     <label htmlFor="displayName">UOM</label>
                     <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" disabled />
+                </div>
+
+                <div class="col-2 md:col-2 mt-6">
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                        (click)="getBookingDetails();">
+                    </button>
                 </div>
 
             </div>
@@ -159,21 +165,17 @@
 </div>
 
 
-<p-dialog 
-    header="SAP Response" 
-    [modal]="true"
-    [(visible)]="showMessageDialog" 
-    [style]="{ width: '70rem' }" 
-    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" 
-    [maximizable]="true">
-        <!-- <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+<p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+    <!-- <p style="font-size: 16px;" *ngFor="let message of concatMessage">
             <b>Number - {{message?.number}}</b>, Message {{message?.messageV1}} ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
         </p> -->
-        <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
-            <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
-            <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
-                <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
-                ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
-            </span>
-        </p>
+    <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
+        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+        <span
+            [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
+            <b>Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </span>
+    </p>
 </p-dialog>

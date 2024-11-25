@@ -126,7 +126,7 @@
                         [options]="productionList" optionLabel="production_version_text" [filter]="true"
                         filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']"
-                        (onChange)="sendWorkCenter($event.value);getBookingDetails($event.value)">
+                        (onChange)="sendWorkCenter($event.value);getBookingDetails()">
                         <ng-template let-item pTemplate="item">
                             {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
                         </ng-template>
@@ -161,6 +161,12 @@
                 <div class="field col-2 md:col-2">
                     <label htmlFor="displayName">UOM</label>
                     <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" disabled />
+                </div>
+
+                <div class="col-2 md:col-2 mt-6">
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                        (click)="getBookingDetails()">
+                    </button>
                 </div>
 
             </div>

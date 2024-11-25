@@ -14,6 +14,8 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 import { FileUploadModule } from 'primeng/fileupload';
+import { DialogModule } from 'primeng/dialog';
+
 
 
 @NgModule({
@@ -34,7 +36,8 @@ import { FileUploadModule } from 'primeng/fileupload';
     TabViewModule,
     DropdownModule,
     TooltipModule,
-    FileUploadModule
+    FileUploadModule,
+    DialogModule
   ]
 })
 export class QualityElogModule { }

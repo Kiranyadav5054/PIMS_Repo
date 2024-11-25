@@ -38,8 +38,14 @@
                             <span class="input-error" *ngIf="f['roleName'].errors?.['maxlength']">
                                 {{"validation.errormessage.minmaxlength1" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['roleName'].errors?.['pattern']">
+                            <span class="input-error" *ngIf="f['roleName'].errors?.['pattern'] && registartionForm.get('roleName').touched">
+                                {{"validation.errormessage.pattern2" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleName'].errors?.['whitespace'] && registartionForm.get('roleName').touched">
                                 {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleName'].errors?.['noNumbers'] && registartionForm.get('roleName').touched">
+                                {{"validation.errormessage.noNumbers" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
@@ -62,6 +68,12 @@
                             </span>
                             <span class="input-error" *ngIf="f['roleDescription'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['whitespace'] && registartionForm.get('roleDescription').touched">
+                                {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['roleDescription'].errors?.['noNumbers'] && registartionForm.get('roleDescription').touched">
+                                {{"validation.errormessage.noNumbers" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
