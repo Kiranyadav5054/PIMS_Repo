@@ -134,6 +134,8 @@ export class APIConstant {
   public static uploadQualityElogCoal = 'api/v1/qualityElog/coalMoistureData'
   public static getAllCoalMoistureData = 'api/v1/qualityElog/getAllCoalMoistureData';
   public static getAllMaterialMoistureData = 'api/v1/qualityElog/getAllMaterialMoistureData';
+  public static downloadMaterialTemplate = 'downloadMaterialTemplate';//api/v1/qualityElog/
+  public static downloadCoalTemplate = 'downloadCoalTemplate';
 
   //Material Weighing Elog
   // public static getAllMaterialWeighingElog = 'api/v1/materialWeighingElog/getAllWeighingElogs';
@@ -186,5 +188,15 @@ export class APIConstant {
   public static notificationRead = 'api/v1/notification/notificationRead';
   public static approveNotification = 'api/v1/notification/approveNotification';
   public static rejectNotification = 'api/v1/notification/rejectNotification';
+
+
+  //DOWNLOAD DAILY REPORT
+  public static downloadDailyReport = 'api/v1/report/productionReport'; 
+  
+  //DOWNLOAD CONSUMPTION REPORT
+  public static downloadConsumptionReport = 'api/v1/report/consumptionReport';
+
+  //DOWNLOAD DRIVEWISEPOWER REPORT
+  public static downloadDriveWiseReport = 'api/v1/report/driveWiseReport'
 
 } //end of 'api' block

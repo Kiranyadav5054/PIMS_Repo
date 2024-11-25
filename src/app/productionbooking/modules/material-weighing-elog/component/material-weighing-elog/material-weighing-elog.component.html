@@ -124,7 +124,7 @@
                                 <input pInputText id="quantity" placeholder="Quantity" type="number"
                                 [(ngModel)]="data.quantity"
                                 (change)="getCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
-                                [value]="data.quantity| number: '1.3-3'"
+                                [value]="data.quantity"
                                 [disabled]="data.isDisabled" 
                                 />
                             </ng-container>

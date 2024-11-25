@@ -109,7 +109,7 @@ export class MaterialMappingComponent implements OnInit {
       fkMaterialId: ['', [
         Validators.required
       ]],
-      percentageError: ['', [
+      percentageError: [0, [
         Validators.required,
       ]],
       fromDate: ['', [
@@ -138,6 +138,7 @@ export class MaterialMappingComponent implements OnInit {
 
   formVisibleState() {
     this.addFormVisible = this.addFormVisible == true ? false : true;
+    // this.initForm();
   }
 
   // ----------------------------NetworkCall------------------------
@@ -174,6 +175,18 @@ export class MaterialMappingComponent implements OnInit {
     });
   }
 
+  getResourcePayload(payload){
+    this.resourceAPI.getAllResourceParams(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
   getResource() {
     let payload = {
       "fkPlantId": this.registartionForm.value.fkPlantId,
@@ -244,19 +257,26 @@ export class MaterialMappingComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
+    console.log('editRow',editRow)
     this.addFormVisible = true;
     this.editableId = editRow.resource_material_id;
 
     this.defaultFromDate = new Date(editRow.from_date_time);
     this.defaultToDate = new Date(editRow.to_date_time);
-
+    this.getLine(editRow.fk_plant_id)
+    let payload = {
+      "fkPlantId": editRow.fk_plant_id,
+      "fkLineId": editRow.fk_line_id,
+      "fkSectionId": editRow.fk_section_id,
+    }
+    this.getResourcePayload(payload)
     this.registartionForm.setValue({
       "fkPlantId": editRow.fk_plant_id,
       "fkLineId": editRow.fk_line_id,
       "fkSectionId": editRow.fk_section_id,
       "fkResourceId": editRow.fk_resource_id,
       "fkMaterialId": editRow.fk_material_id,
-      "percentageError": editRow.percent_error,
+      "percentageError": 0,//editRow.percent_error,
       "fromDate": new Date(editRow.from_date_time),
       "toDate": new Date(editRow.to_date_time),
       isActive: editRow.is_active == 1 ? true : false
@@ -282,7 +302,7 @@ export class MaterialMappingComponent implements OnInit {
           "fkSectionId": this.registartionForm.value.fkSectionId,
           "fkResourceId": this.registartionForm.value.fkResourceId,
           "fkMaterialId": this.registartionForm.value.fkMaterialId,
-          "percentError": this.registartionForm.value.percentageError,
+          "percentError": 0,//this.registartionForm.value.percentageError,
           "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
           "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
           "isActive": this.registartionForm.value.isActive,
@@ -329,7 +349,7 @@ export class MaterialMappingComponent implements OnInit {
         "fkSectionId": this.registartionForm.value.fkSectionId,
         "fkResourceId": this.registartionForm.value.fkResourceId,
         "fkMaterialId": this.registartionForm.value.fkMaterialId,
-        "percentError": this.registartionForm.value.percentageError,
+        "percentError": 0,//this.registartionForm.value.percentageError,
         "fromDateTime": moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss'),
         "toDateTime": moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss'),
         "isActive": this.registartionForm.value.isActive,

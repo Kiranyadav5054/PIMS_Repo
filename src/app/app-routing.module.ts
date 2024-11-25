@@ -134,6 +134,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                             access: 'BOOKING'
                         }
                     },
+                    {
+                        path: 'report', loadChildren: () => import('./productionbooking/modules/report/report.module').then(m => m.ReportModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'BOOKING'
+                        }
+                    },
                     
                     
 

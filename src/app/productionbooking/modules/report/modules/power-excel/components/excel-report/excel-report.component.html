@@ -1,0 +1,194 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-2">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3> Driver & Power Report
+                <!-- <p-radioButton
+                    class="mx-3"
+                    [(ngModel)]="isActive"
+                    name="menu3Mode"
+                    value="DAILY_REPORT"
+                    inputId="mode3"
+                    (ngModelChange)="isSelected($event)"
+                ></p-radioButton>
+                <label>Daily Production Report</label>
+
+                <p-radioButton
+                    class="mx-3"
+                    [(ngModel)]="isActive"
+                    name="menu1Mode"
+                    value="COMPONENT_DETAILS"
+                    inputId="mode1"
+                    (ngModelChange)="isSelected($event)"
+                ></p-radioButton>
+                <label for="mode1" class="pt-5">Consumption Details</label> -->
+                <!-- 
+                <p-radioButton class="mx-3" [(ngModel)]="isActive" name="menu2Mode" value="ACTIVITY_BLACKFLUSH" inputId="mode2" (ngModelChange)="isSelected($event)"></p-radioButton>
+                <label>Activity Backflush</label> -->
+            </h3>
+            <div>
+                <button
+                    pButton
+                    pRipple
+                    type="button"
+                    label="Generate report"
+                    icon="pi pi-download"
+                    (click)="downloadReport()"
+                    class="p-button-primary"
+                ></button>
+            </div>
+        </div>
+        <div class="row ml-1">
+            <div class="col-12 ml-1">
+                <label for="">From Date</label>
+                <p-calendar
+                    id="FromDate"
+                    placeholder="From Date"
+                    (onSelect)="loadHeaderText()"
+                    appendTo="body"
+                    [(ngModel)]="fromDate"
+                    [maxDate]="maxDate"
+                    dateFormat="dd/mm/yy"
+                />
+
+                <!-- <label for="">To Date</label>
+                <p-calendar  id="ToDate" placeholder="To Date"
+                (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="toDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/> -->
+
+                <label htmlFor="plantId"
+                    >Select Plant<span class="text-red"> *</span></label
+                >
+                <p-dropdown
+                    [options]="plantList"
+                    optionLabel="plant_code"
+                    placeholder="Click to view"
+                    [filter]="true"
+                    [filterFields]="['plant_code', 'plant_name']"
+                    filterPlaceholder="Search"
+                    optionValue="plant_code"
+                    appendTo="body"
+                    [(ngModel)]="selectedPlant"
+                    (onChange)="getResource();getDataForReport()"
+                >
+                    <ng-template let-item pTemplate="item">
+                        {{ item.plant_code }} - {{ item.plant_name }}
+                    </ng-template>
+                </p-dropdown>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table id="table-data" style="overflow-y: none;">
+    <thead>
+        <tr  >
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
+            <th colspan="6"  style="border: transparent;"></th>
+            <th colspan="6"  style="border: transparent;"></th>
+            
+        </tr>
+        <tr>
+            <th colspan="4" style="border: transparent;"></th>
+            <th colspan="4" style="border: transparent;">Thamaraikulam, Ariyalur</th>
+            <th colspan="6" style="border: transparent;"></th>
+            <th colspan="6" style="border: transparent;"></th>
+           
+        </tr>
+    </thead>
+    <thead>    
+        <tr>
+            <th rowspan="2">Main Unit/Section</th>
+            <th rowspan="2">Work Center</th>
+            <th rowspan="2">Sub Classifications</th>
+            <th colspan="4">On Date</th>
+            <th colspan="4">Month To Date</th>
+            <th colspan="4">Year To Date</th>
+          
+        </tr>
+        <tr>
+            <th>Run Hrs</th>
+            <!-- <th>Work Center</th> -->
+            <th>KWh</th>
+            <th>KW</th>
+            <th>KWh/Te </th>
+            <th>Run Hrs</th>
+            <!-- <th>Work Center</th> -->
+            <th>KWh</th>
+            <th>KW</th>
+            <th>KWh/Te </th>
+            <th>Run Hrs</th>
+            <!-- <th>Work Center</th> -->
+            <th>KWh</th>
+            <th>KW</th>
+            <th>KWh/Te </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of dailyReport;let i=index">
+            <td >{{item.section_name}}</td>
+            <td>{{item.work_center}}</td>
+            <td>{{item.classification}}</td>
+            <td></td>
+            <td>{{(item.KWH ===null || item.KWH === undefined) ? 0 : item.KWH | number:'1.3-3'}}</td>
+            <td>{{(item.KW===null || item.KW === undefined) ? 0 : item.KWH | number:'1.3-3'}}</td>
+            <td>{{(item.KWHTE===null || item.KWHTE === undefined) ? 0 : item.KWHTE | number:'1.3-3'}}</td>
+            <td></td>
+            <!-- <td>{{item.monthly_workCenter}}</td> -->
+            <td>{{(item.monthly_KWH === null || item.monthly_KWH === undefined) ? 0 :item.monthly_KWH | number:'1.3-3'}}</td>
+            <td>{{(item.monthly_KW === null || item.monthly_KW === undefined) ? 0 : item.monthly_KW | number:'1.3-3'}}</td>
+            <td>{{(item.monthly_KWHTE === null || item.monthly_KWHTE === undefined) ? 0 : item.monthly_KWHTE | number:'1.3-3'}}</td>
+            <td></td>
+            <!-- <td>{{item.yearly_workCenter}}</td> -->
+            <td>{{(item.yearly_KWH === null || item.yearly_KWH === undefined) ? 0 : item.yearly_KWH | number:'1.3-3'}}</td>
+            <td>{{(item.yearly_KW === null || item.yearly_KW === undefined) ? 0 : item.yearly_KW | number:'1.3-3'}}</td>
+            <td>{{(item.yearly_KWHTE === null || item.yearly_KWHTE === undefined) ? 0 : item.yearly_KWHTE | number:'1.3-3'}}</td>
+          
+        </tr>
+    </tbody>
+
+   
+</table>
+
+<!-- <thead>
+    <tr>
+        <th>Consumption Details</th>
+    </tr>
+   
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <th>Mtons</th>
+        <th>%</th>
+        <th>Mtons</th>
+        <th>%</th>
+        <th>Mtons</th>
+        <th>%</th>
+      
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      
+    </tr>
+</tbody> -->
