@@ -75,14 +75,17 @@ export class ELogsComponent implements OnInit, OnDestroy {
     console.log("totalSummation Reconsilation" , totalSummation);
 
 
-    const mb51Data = mb?.['mb51'];
-    const valuesOf261 = mb51Data?.findIndex(item => {
-      item.bwart == '261';
-    })
+    const mb51Data = mb;
+    console.log("mb51Data" , mb51Data);
+    
+    const valuesOf261 = mb51Data?.findIndex(item =>
+      item.bwart == '261'
+    );
 
-    const valuesOf262 = mb51Data?.findIndex(item => {
-      item.bwart = '262';
-    })
+    const valuesOf262 = mb51Data?.findIndex(item => 
+      item.bwart == '262'
+    );
+    
 
     const mb_261 = mb51Data?.[valuesOf261]?.['menge'] ? mb51Data?.[valuesOf261]?.['menge'] : 0;
     const mb_262 = mb51Data?.[valuesOf262]?.['menge'] ? mb51Data?.[valuesOf262]?.['menge'] : 0;

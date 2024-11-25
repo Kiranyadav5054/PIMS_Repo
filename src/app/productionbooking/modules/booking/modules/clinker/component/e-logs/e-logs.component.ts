@@ -89,14 +89,14 @@ export class ELogsComponent implements OnInit, OnDestroy {
   reconcilition(feedingData, mb, silo, clinkerSilo,factorData) {
     const materialSumation = this.materialSum(feedingData);
     const clinkerSummation = materialSumation?.CLINKER ? materialSumation?.CLINKER : 0;
-    const mb51Data = mb?.['mb51'];
-    const valuesOf641 = mb51Data?.findIndex(item => {
-      item.bwart == '641';
-    })
+    const mb51Data = mb;
+    const valuesOf641 = mb51Data?.findIndex(item => 
+      item.bwart == '641'
+    );
 
-    const valuesOf601 = mb51Data?.findIndex(item => {
-      item.bwart = '601';
-    })
+    const valuesOf601 = mb51Data?.findIndex(item => 
+      item.bwart == '601'
+    );
 
     const mb_641 = mb51Data?.[valuesOf641]?.['menge'] ? mb51Data?.[valuesOf641]?.['menge'] : 0;
     const mb_601 = mb51Data?.[valuesOf601]?.['menge'] ? mb51Data?.[valuesOf601]?.['menge'] : 0;
