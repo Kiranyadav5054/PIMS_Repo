@@ -266,11 +266,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let material = componentData?.[i]?.material;
       let moisture = componentData?.[i]?.moisture;
 
-      let batchSumation = 0
+      console.log("finalQuantity" , finalQuantity);
+      
+
+      let batchSumation = 0;
+      let batchConsumed = 0;
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
-        console.log("stock :- I am In Batch");
 
         for (let j = 0; j < stockBatchArray.length; j++) {
 
@@ -279,31 +282,38 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             const batchQuantity = stockBatchArray?.[j].clabs;
 
 
-            if (batchQuantity > finalQuantity) {
+            if (batchSumation > batchConsumed) {
+
+              console.log("Split batchQuantity", batchQuantity);
+              console.log("Split finalQuantity", finalQuantity);
               let newItem = { ...componentData[i] };
+              // const last = batchSumation - finalQuantity;
               const last = finalQuantity - batchSumation;
 
               newItem.quantity = last;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              // newItem.finalQuantity = last;
               newItem.finalQuantity = last * (1 - (moisture / 100));
               newStock.push(newItem);
-              // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
 
               break;
             }
             else {
               batchSumation += batchQuantity;
+              batchConsumed = finalQuantity - batchSumation;
               let newItem = { ...componentData[i] };
               newItem.quantity = batchQuantity;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              // newItem.finalQuantity = batchQuantity;
               newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
-              // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
+              console.log("Split batchSumation" , batchSumation);
+              console.log("Split batchConsumed" , batchConsumed);
+              
             }
+            console.log("Split batchSumation", batchSumation);
+            console.log("Split batchConsumed", batchConsumed);
+            
           }
         }
       }
