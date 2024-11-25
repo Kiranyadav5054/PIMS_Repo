@@ -176,7 +176,10 @@ export class ResourceManagementComponent implements OnInit {
 
   getData() {
     try {
-      this.resourceAPI.getAllResource().subscribe({
+      let payload = {
+        isMaster:1
+      }
+      this.resourceAPI.getAllResourceParams(payload).subscribe({ //getAllResource
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;

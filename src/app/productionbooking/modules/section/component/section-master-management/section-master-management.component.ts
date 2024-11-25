@@ -137,7 +137,10 @@ export class SectionMasterManagementComponent implements OnInit {
 
   getData() {
     try {
-      this.sectionApi.getAllSectionMaster().subscribe({
+      let payload = {
+        isMaster:1
+      }
+      this.sectionApi.getAllSectionMasterParams(payload).subscribe({//getAllSectionMaster
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;

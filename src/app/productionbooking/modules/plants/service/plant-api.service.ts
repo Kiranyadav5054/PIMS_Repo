@@ -20,7 +20,13 @@ export class PlantApiService {
     
     return this.http.getCallByParams(APIConstant.getPlants,user);
   }
-
+  getAllPlantByParamsUser<T>(): Observable<T> {//changes for active inactive only for master
+    let user = {
+      userId:this.globalService.getLoggedInUser()?.user_id,
+      isMaster:1
+    }
+    return this.http.getCallByParams(APIConstant.getPlants,user);
+  }
   getAllPlantByParams<T>(data): Observable<T> {
     
     
