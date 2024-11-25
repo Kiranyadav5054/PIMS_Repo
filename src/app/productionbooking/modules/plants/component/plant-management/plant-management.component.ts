@@ -140,21 +140,9 @@ export class PlantManagementComponent implements OnInit {
   }
 
   getData() {
-    // try {
-    //   this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
-
-    //     let resultData = res['result']['rows'];
-
-    //     this.dataSource = resultData;
-
-    //   }, err => {
-    //   });
-    // }
-    // catch (err) {
-
-    // }
-
-    this.plantAPI.getAllPlant().subscribe({
+    //changes for active inactive only for master
+    //getAllPlant to getAllPlantByParamsUser
+    this.plantAPI.getAllPlantByParamsUser().subscribe({//getAllPlant
       next: (res) => {
         let resultData = res['result']['rows'];
         this.dataSource = resultData;
@@ -163,7 +151,6 @@ export class PlantManagementComponent implements OnInit {
         console.log(GlobalConstants.apiError, error);
       }
     })
-
   }
 
   prepareFormEdit(editRow) {

@@ -30,6 +30,9 @@ export class SectionApiService {
   getAllSectionMaster<T>(): Observable<T> {
     return this.http.getCall(APIConstant.getSectionMaster);
   }
+  getAllSectionMasterParams<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getSectionMaster,payload);
+  }
 
   addSectionMaster<T>(section: AddSectionMaster): Observable<T> {
     return this.http.postMethod(APIConstant.addSectionMaster, section);
