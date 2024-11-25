@@ -26,7 +26,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
-        this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
+        // this.calculatedProduction = bookingDetails['productionDetails'][0]['itemValue'];
         this.advanceBookedQty = bookingDetails?.['advancedBookQty'];
 
         this.runHr = moment.duration(bookingDetails['productionDetails'][1]['itemValue']).asHours().toFixed(2);
