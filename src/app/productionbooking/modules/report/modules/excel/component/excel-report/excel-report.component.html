@@ -190,33 +190,39 @@ styleClass="p-datatable-gridlines" >
     <table id="table-data">
         <thead>
             <tr  >
+               
                 <th colspan="4"  style="border: transparent;"></th>
                 <th colspan="4"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
-                <th colspan="6"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
             </tr>
             <tr>
+              
                 <th colspan="4"  style="border: transparent;"></th>
                 <th colspan="4"  style="border: transparent;">Thamaraikulam, Ariyalur</th>
-                <th colspan="6"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"   style="border: transparent;"></th>
             </tr>
         </thead>
         <thead>
             <tr >
                 <th rowspan="2" >Section</th>
+                <th rowspan="2">Work Center</th>
+                <th rowspan="2">Material</th>
                 <th colspan="4" >On Date</th>
                 <th colspan="4" >Month To Date</th>
                 <th colspan="4">Year To Date</th>
             </tr>
             <tr >
-                <th >Running Hours</th>
+                <th >Run Hrs</th>
                 <th >Production</th>
                 <th >TPH</th>
                 <th >Kwh/MT</th>
-                <th >Running Hours</th>
+                <th >Run Hrs</th>
                 <th >Production</th>
                 <th >TPH</th>
                 <th >Kwh/MT</th>
-                <th >Running Hours</th>
+                <th >Run Hrs</th>
                 <th >Production</th>
                 <th >TPH</th>
                 <th >Kwh/MT</th>
@@ -225,6 +231,8 @@ styleClass="p-datatable-gridlines" >
         <tbody>
             <tr *ngFor="let item of dailyReport">
                 <td>{{item.section_name}}</td>
+                <td></td>
+                <td>{{item.material_code}}</td>
                 <td>{{(item.running_hours===null || item.running_hours===undefined ) ? 0 : item.running_hours | number:'1.3-3'}}</td>
                 <td>{{(item.prod_qty ===null || item.prod_qty === undefined) ? 0 : item.prod_qty | number:'1.3-3'}}</td>
                 <td>{{(item.tph === null || item.tph === undefined) ? 0 : item.tph | number:'1.3-3'}}</td>
