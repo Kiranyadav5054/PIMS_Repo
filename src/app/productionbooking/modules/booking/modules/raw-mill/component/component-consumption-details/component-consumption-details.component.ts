@@ -133,7 +133,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     let feeder = this.eLogData?.reduce((acc, curr) => {
       console.log("acc", acc, "curr", curr);
 
-      if (!curr?.resourceName?.includes('Additive')) {
+      if (!curr?.resourceName?.includes('Additive') && !curr?.materialCode?.includes('MIX') && !curr?.materialCode?.includes('Mix')) {
         if (acc[curr.materialCode]) {
           acc[curr.materialCode] += curr.quantity;
         }
@@ -154,8 +154,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         if (Object.keys(mix).length != 0) {
           for (let mixMaterial of Object.keys(mix)) {
-            const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+            const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
             componentPresent[mixMaterial] = checkMaterial;
+            console.log(`Mix Material Status ${mixMaterial}`, checkMaterial);
           }
         }
         console.log(`Material Status ${feederMaterial}`, checkMaterial);
