@@ -159,14 +159,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
     for (let feederMaterial of Object.keys(feeder)) {
-      if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL) {
+      if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
         componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
 
         if (Object.keys(mix).length != 0) {
           for (let mixMaterial of Object.keys(mix)) {
-            const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+            const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
             componentPresent[mixMaterial] = checkMaterial;
           }
         }
