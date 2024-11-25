@@ -201,8 +201,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
     // const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY']";
 
-    const productionMap = this.dataSource.reduce((acc, material) => {
-      acc[material.material] = material.finalQuantity;
+    const productionMap = this.dataSource.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.quantity;
+      }
+      else {
+        acc[curr.material] = curr.quantity;
+      }
       return acc;
     }, {});
 
