@@ -180,7 +180,7 @@ export class BookingManagementComponent implements OnInit {
     for (const item of componentData) {
       // if (item?.material != 'POWER-COMMON') {
       const storage = item?.selectedStorage?.clabs;
-      const qty = item.quantity
+      const qty = item.tobeConsumed
       if (storage < qty) {
         await this.dialog.infoDialog("Component quanity should not be less than storage quantity.");
         return false;
