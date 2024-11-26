@@ -30,6 +30,15 @@ export class TabComponent {
         }
       }
     ]
+    this.activeItem = this.tabs[0];
+    this.route.url.subscribe(urlSegment => {
+      const currentPage = this.router.url;
+      if(currentPage.includes('/home/report/view/daily-report')){
+        this.activeItem = this.tabs[0]
+      }
+      if(currentPage.includes('/home/report/view/power-report')){
+        this.activeItem = this.tabs[1]
+      }
+    })
   }
-
 }
