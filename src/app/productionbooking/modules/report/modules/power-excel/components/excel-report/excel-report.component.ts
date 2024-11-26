@@ -14,7 +14,7 @@ import * as XLSX from 'xlsx';
   styleUrl: './excel-report.component.scss'
 })
 export class ExcelReportComponent {
-  fromDate: any;
+ // fromDate: any;
   maxDate: any;
   plantList: any;
   selectedPlant: any;
@@ -31,6 +31,8 @@ constructor(
 ){
 
 }
+defaultFromDate = moment().subtract(1, 'days').format();
+fromDate = new Date(this.defaultFromDate);
 
 ngOnInit() {
   this.getMaster();

@@ -35,6 +35,26 @@ export class TabComponent {
         }
       }
     ]
+
+    this.activeItem = this.tabs[0];
+    this.route.url.subscribe(urlSegment => {
+      const currentPage = this.router.url;
+      // console.log("currentPage" , currentPage);
+      // console.log("tabs", this.tabs);
+      
+      // console.log(this.tabs.find(item => currentPage.includes("cement")));
+      
+      // this.activeItem = this.tabs.find(item => currentPage.includes(item.label))
+
+      if(currentPage.includes('/home/cement-booking/manage/cement-blackflushing')){
+        this.activeItem = this.tabs[0]
+      }
+
+      if(currentPage.includes('/home/cement-booking/manage/cement-flushing')){
+        this.activeItem = this.tabs[1]
+      }
+
+    })
   }
 
 }
