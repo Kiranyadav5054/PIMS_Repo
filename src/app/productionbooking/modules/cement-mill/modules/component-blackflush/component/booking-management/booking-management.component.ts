@@ -84,7 +84,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0,186,188,191,193,190];
 compBlackflush: any;
 actBlackflush: any;
 advBooking: any;
@@ -103,6 +103,7 @@ componentConsumptionDetails:any = {};
 activityRunHrs:any;
 workCenterCompBckFlush:any;
 currentDate: any;
+  storageLocation: any;
 
 
   constructor(private fb: FormBuilder,
@@ -447,6 +448,10 @@ currentDate: any;
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionList = res['result']['rows'];
     });
+    console.log(this.materialList)
+    const data = this.materialList.find(user => user.material_id === this.registartionForm.value.materialId?.['material_id'])
+    this.storageLocation=data.storage_location
+    this.registartionForm.patchValue({ storageLocation: this.storageLocation.length > 25 ?  this.storageLocation.substring(0, 25) :  this.storageLocation })
   }
 
   sendWorkCenter(data) {
@@ -455,12 +460,12 @@ currentDate: any;
   }
 
 
-  getBookingDetails(data) {
+  getBookingDetails() {
 
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
-      workCenter: data?.work_ctr,
+      workCenter: this.workCenterCompBckFlush,
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
@@ -592,5 +597,13 @@ currentDate: any;
     }
   }
     
+  loadHeaderText() {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if (materialCode && bookingDate) {
+      const headerTxt = bookingDate + ' ' + materialCode;
+      this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
+    }
+  }
 
 }
