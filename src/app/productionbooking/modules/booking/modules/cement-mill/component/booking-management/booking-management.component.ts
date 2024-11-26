@@ -343,6 +343,10 @@ export class BookingManagementComponent implements OnInit {
       materialId: this.registartionForm.value.materialId?.['material_id']
     }
 
+    //Set The Storage Location
+    this.registartionForm.patchValue({ storageLocation: this.registartionForm.value.materialId?.['storage_location'] })
+
+
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionList = res['result']['rows'];
     });
@@ -354,6 +358,7 @@ export class BookingManagementComponent implements OnInit {
 
 
   getBookingDetails() {
+
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],

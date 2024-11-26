@@ -34,16 +34,16 @@ export class QualityElogComponent implements OnInit {
   lineMasterList: any;
   resourceMasterList: any;
   tagMasterList: any;
-  runStopTagList:any;
+  runStopTagList: any;
   materialMasterList: any;
-  uploadedFiles:any;
-  materialFile:any=[];
-  coalFile:any=[];
-  showMessageDialog:boolean=false;
-  concatMessage:any;
-  
+  uploadedFiles: any;
+  materialFile: any = [];
+  coalFile: any = [];
+  showMessageDialog: boolean = false;
+  concatMessage: any;
 
-  
+
+
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
@@ -67,7 +67,7 @@ export class QualityElogComponent implements OnInit {
   ];
 
   dataSource: any
-  dataSource1:any
+  dataSource1: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
 
@@ -127,25 +127,25 @@ export class QualityElogComponent implements OnInit {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
-  
+
   // ----------------------------NetworkCall------------------------
 
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
   }
-  
-  uploadQualityElogMaterial(event,filetype,fileUpload) {
-    console.log('event.target',event.files)
+
+  uploadQualityElogMaterial(event, filetype, fileUpload) {
+    console.log('event.target', event.files)
     let fileList: FileList = event.files;
     if (fileList.length < 1) {
       return;
     }
     let file: File = fileList[0];
-    let formData:FormData = new FormData();
+    let formData: FormData = new FormData();
     formData.append('uploadFile', file, file.name)
     if (file) {
-      if(filetype=='material'){
+      if (filetype == 'material') {
         this.qualityElog.uploadQualityElogMaterial(file).subscribe({
           next: (res: any) => {
             if (res?.warning) {
@@ -153,11 +153,11 @@ export class QualityElogComponent implements OnInit {
               this.concatMessage = res;
               this.showMessageDialog = true;
             }
-            else{
+            else {
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
               this.materialFile = [];
-              
+
               this.getMaterialData();
             }
           },
@@ -166,7 +166,7 @@ export class QualityElogComponent implements OnInit {
             this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
           }
         });
-      }else{
+      } else {
         this.qualityElog.uploadQualityElogCoal(file).subscribe({
           next: (res: any) => {
             if (res?.warning) {
@@ -177,7 +177,7 @@ export class QualityElogComponent implements OnInit {
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
-              this.coalFile=[];
+              this.coalFile = [];
               this.getCoalData();
             }
           },
@@ -192,9 +192,10 @@ export class QualityElogComponent implements OnInit {
       alert("Please select a file first")
     }
   }
- 
-  downloadCoalTemplate(){
+
+  downloadCoalTemplate() {
     this.fileService.downloadCoalTemplate().subscribe(blob => {
+      console.log("blob", blob);
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -218,8 +219,10 @@ export class QualityElogComponent implements OnInit {
     //   }
     // });
   }
-  downloadMaterialTemplate(){
+  downloadMaterialTemplate() {
     this.fileService.downloadMaterialTemplate().subscribe(blob => {
+      console.log("blob", blob);
+
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -263,7 +266,7 @@ export class QualityElogComponent implements OnInit {
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;
-          this.dataSource.map(item=>{
+          this.dataSource.map(item => {
             item.date = moment(new Date(item.date)).format('DD-MM-YYYY')
           })
         },
@@ -283,7 +286,7 @@ export class QualityElogComponent implements OnInit {
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource1 = resultData;
-          this.dataSource1.map(item=>{
+          this.dataSource1.map(item => {
             item.date = moment(new Date(item.date)).format('DD-MM-YYYY')
           })
         },
@@ -300,7 +303,7 @@ export class QualityElogComponent implements OnInit {
 
   prepareFormEdit(editRow) {
     this.editableId = editRow.stoppage_id;
-    console.log('editRow',editRow);
+    console.log('editRow', editRow);
     this.registartionForm.setValue({
       "plantId": editRow.fk_plant_id,
       "lineId": editRow.fk_line_id,
