@@ -30,6 +30,8 @@ export class ExcelReportComponent {
   dailyConsumptionReport: any;
   monthlyConsumptionReport: any;
   yearlyConsumptionReport: any;
+  plantName: any;
+  EnableButton: boolean=false;
   
 
     constructor(
@@ -69,6 +71,9 @@ export class ExcelReportComponent {
       console.log("from selected plant",this.selectedPlant);
      
         //throw new Error('Method not implemented.');
+        const data = this.plantList.find(user => user.plant_code === this.selectedPlant)
+        this.plantName= data.plant_name
+        this.EnableButton=true
     }
 
     getMaterial() {
