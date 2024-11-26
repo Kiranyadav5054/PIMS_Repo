@@ -32,8 +32,8 @@ export class MaterialWeighingElogComponent implements OnInit {
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
-  // defaultFromDateMoment = 
-  bookingDate = moment(new Date()).format('DD-MM-YY');
+  defaultFromDateMoment = moment().subtract(1, 'days').format();
+  bookingDate = new Date(this.defaultFromDateMoment)
   maxDate = new Date();
   materialMasterList: any;
   
@@ -99,6 +99,7 @@ export class MaterialWeighingElogComponent implements OnInit {
         Validators.required
       ]],
     });
+    // this.bookingDate =new Date(moment(new Date()).subtract(1, 'days').format('DD-MM-YY'));
   }
 
   get f() {
