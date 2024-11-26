@@ -351,6 +351,11 @@ export class BookingManagementComponent implements OnInit {
 
 
   getBookingDetails() {
+
+    //Set The Storage Location
+    this.registartionForm.patchValue({ storageLocation: this.registartionForm.value.materialId?.['storage_location'] })
+
+
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
