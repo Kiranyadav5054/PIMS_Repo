@@ -16,7 +16,7 @@ import * as XLSX from 'xlsx';
 export class ExcelReportComponent {
 
 
-    fromDate: any;
+    // fromDate: any;
     toDate: any;
     maxDate: any;
     plantList: any;
@@ -41,8 +41,12 @@ export class ExcelReportComponent {
       this.isActive = "DAILY_REPORT"
     }
 
+    defaultFromDate = moment().subtract(1, 'days').format();
+    fromDate = new Date(this.defaultFromDate);
+
     ngOnInit() {
         this.getMaster();
+
     }
     getMaster() {
         //throw new Error('Method not implemented.');

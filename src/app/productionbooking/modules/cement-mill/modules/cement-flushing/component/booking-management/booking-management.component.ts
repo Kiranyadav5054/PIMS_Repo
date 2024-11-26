@@ -146,7 +146,7 @@ currentDate: any;
   //       filter((status: string) => {console.log(status); return this.form.valid}))
   //     .subscribe(() => this.onFormValid());
   // }
-  this.currentDate = this.datePipe.transform(new Date(),'MM/dd/yyyy')
+  this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')
 
   
   }
@@ -218,7 +218,7 @@ currentDate: any;
     //if(this.isActive==='ADVANCE_BOOKING'){
       let sapPayload = {
         "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-        "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+        "documentDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
         "headerDesp": this.registartionForm.value.header,
         "plant": this.registartionForm.value.plantId,
         "planningPlant": this.registartionForm.value.plantId,
@@ -462,11 +462,12 @@ currentDate: any;
   getMaterial() {
     let payload = {
       "fk_plant_id": this.selectedPlant,
-      "materialControl": 2
+      "materialControl": 2,
+      "section_id": this.section,
     }
 
 
-    this.materialAPI.getAllMaterialParams(payload).subscribe({
+    this.materialAPI.getAllMaterialBySectionParams(payload).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialList = resultData;
@@ -541,7 +542,7 @@ currentDate: any;
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-      postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+      postingDate: moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
     }
 
     //this.getProductionVersion();
