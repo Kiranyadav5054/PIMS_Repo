@@ -198,7 +198,7 @@ export class QualityElogComponent implements OnInit {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'coal.xlsx'; // Adjust the file name as needed
+      a.download = 'coal'; // Adjust the file name as needed
       a.click();
       window.URL.revokeObjectURL(url);
     });
@@ -223,7 +223,7 @@ export class QualityElogComponent implements OnInit {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'material.xlsx'; // Adjust the file name as needed
+      a.download = 'material'; // Adjust the file name as needed
       a.click();
       window.URL.revokeObjectURL(url);
     });
