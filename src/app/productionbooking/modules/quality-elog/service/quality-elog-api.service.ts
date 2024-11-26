@@ -28,4 +28,10 @@ export class QualityElogApiService {
     return this.http.postMethod(APIConstant.uploadQualityElogCoal, formParams)
   }
 
+  downloadCoalTemplate<T>(): Observable<T> {
+    return this.http.getCall(APIConstant.downloadCoalTemplate);
+  }
+  downloadMaterialTemplate<T>(): Observable<T> {
+    return this.http.getCall(APIConstant.downloadMaterialTemplate);
+  }
 }

@@ -11,6 +11,7 @@ import { ResourceApiService } from '../../../resource/service/resource-api.servi
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { APIConstant } from '../../../../../../../src/app/core/constants/api.constants';
 import * as moment from 'moment';
+import { FileService } from '../../service/FileService.service';
 
 @Component({
   selector: 'app-quality-elog',
@@ -36,6 +37,10 @@ export class QualityElogComponent implements OnInit {
   runStopTagList:any;
   materialMasterList: any;
   uploadedFiles:any;
+  materialFile:any=[];
+  coalFile:any=[];
+  showMessageDialog:boolean=false;
+  concatMessage:any;
   
 
   
@@ -75,6 +80,7 @@ export class QualityElogComponent implements OnInit {
     private sectionApi: SectionApiService,
     private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
+    private fileService: FileService
 
   ) {
     console.log(this.tagMasterList)
@@ -129,7 +135,7 @@ export class QualityElogComponent implements OnInit {
     this.registartionForm.reset();
   }
   
-  uploadQualityElogMaterial(event,filetype) {
+  uploadQualityElogMaterial(event,filetype,fileUpload) {
     console.log('event.target',event.files)
     let fileList: FileList = event.files;
     if (fileList.length < 1) {
@@ -144,10 +150,14 @@ export class QualityElogComponent implements OnInit {
           next: (res: any) => {
             if (res?.warning) {
               this.dialog.warningDialog(res?.message);
+              this.concatMessage = res;
+              this.showMessageDialog = true;
             }
             else{
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
+              this.materialFile = [];
+              
               this.getMaterialData();
             }
           },
@@ -161,10 +171,13 @@ export class QualityElogComponent implements OnInit {
           next: (res: any) => {
             if (res?.warning) {
               this.dialog.warningDialog(res?.message);
+              this.concatMessage = res;
+              this.showMessageDialog = true;
             }
             else {
               this.registartionForm.reset();
               this.dialog.successDialog(res?.message);
+              this.coalFile=[];
               this.getCoalData();
             }
           },
@@ -174,11 +187,62 @@ export class QualityElogComponent implements OnInit {
           }
         });
       }
+      fileUpload.clear();
     } else {
       alert("Please select a file first")
     }
   }
  
+  downloadCoalTemplate(){
+    this.fileService.downloadCoalTemplate().subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'coal.xlsx'; // Adjust the file name as needed
+      a.click();
+      window.URL.revokeObjectURL(url);
+    });
+    // this.qualityElog.downloadCoalTemplate().subscribe({
+    //   next: (res: any) => {
+    //     if (res?.warning) {
+    //       this.dialog.warningDialog(res?.message);
+    //     }
+    //     else {
+    //       this.registartionForm.reset();
+    //       this.dialog.successDialog(res?.message);
+    //     }
+    //   },
+    //   error: (error) => {
+    //     console.log(GlobalConstants.apiError, error);
+    //     this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+    //   }
+    // });
+  }
+  downloadMaterialTemplate(){
+    this.fileService.downloadMaterialTemplate().subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'material.xlsx'; // Adjust the file name as needed
+      a.click();
+      window.URL.revokeObjectURL(url);
+    });
+    // this.qualityElog.downloadMaterialTemplate().subscribe({
+    //   next: (res: any) => {
+    //     if (res?.warning) {
+    //       this.dialog.warningDialog(res?.message);
+    //     }
+    //     else {
+    //       this.registartionForm.reset();
+    //       this.dialog.successDialog(res?.message);
+    //     }
+    //   },
+    //   error: (error) => {
+    //     console.log(GlobalConstants.apiError, error);
+    //     this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+    //   }
+    // });
+  }
 
 
   getMaster() {

@@ -13,7 +13,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  calculatedProduction = 0;
+  calculatedProduction:any = 0;
   runHr: any;
   workCenter: any;
   advanceBookedQty = 0;
@@ -34,7 +34,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         let productionDetail = bookingDetail['productionDetails'];
         this.advanceBookedQty = bookingDetail['advancedBookQty'];
 
-        this.calculatedProduction = productionDetail[0]['itemValue'];
+        // this.calculatedProduction = productionDetail[0]['itemValue'];
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
@@ -49,7 +49,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
 
-        this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
+        this.qtytobebooked = this.calculatedProduction.toFixed(3) - this.advanceBookedQty;
 
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
       });
@@ -61,7 +61,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHrtobebooked, 'workCenter': this.workCenter };
   }
 
 

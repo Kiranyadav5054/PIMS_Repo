@@ -33,6 +33,7 @@ export class FactorManagementComponent {
   uom:any;
   lineId:any;
   lineName:any;
+  factorValueList:any;
 
 
   // ---------Table Content---------------
@@ -54,6 +55,7 @@ export class FactorManagementComponent {
 
   ngOnInit(): void {
     this.getFactors();
+    this.getFactorValue();
     this.getPlants();
     this.getLines();
     this.initForm();
@@ -64,17 +66,13 @@ export class FactorManagementComponent {
   initForm() {
     this.registartionForm = this.fb.group({
       factorName: ['', [
-        Validators.required,
-        Validators.maxLength(32),
-        Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.required
       ]],
       factorValue:['', [
         Validators.required,
-        Validators.pattern("^[0-9]*$"), 
-        Validators.min(1), 
-        Validators.max(100000),
-        UsernameValidator.noWhitespaceValidator
+        Validators.pattern("[0-9]*[.,]?[0-9]*"), 
+        Validators.min(0), 
+        Validators.max(100000)
       ]],
       uom: ['', [
         Validators.required
@@ -124,6 +122,25 @@ export class FactorManagementComponent {
   handleClose() {
     this.editableId = null;
     this.registartionForm.reset();
+  }
+  getFactorValue() {
+    try {
+      this.loading = true;
+      this.factorAPI.getFactorValue().subscribe({
+        next: (res) => {
+          let resultData = res['result'];
+          this.loading = false;
+          this.factorValueList = resultData;
+      }, 
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+    }
+    catch (err) {
+      console.log('Error ',err)
+    }
   }
   getFactors() {
     try {

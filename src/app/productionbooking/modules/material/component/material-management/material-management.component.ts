@@ -130,7 +130,10 @@ export class MaterialManagementComponent implements OnInit {
 
   getData() {
     try {
-      this.materialAPI.getAllMaterial().subscribe({
+      let payload = {
+        isMaster:1
+      }
+      this.materialAPI.getAllMaterialParams(payload).subscribe({//getAllMaterial
         next: (res) => {
           let resultData = res['result']['rows'];
           this.dataSource = resultData;

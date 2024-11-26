@@ -2,6 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Table } from 'primeng/table';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
+import { LabelConstant, MaterialConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-e-logs-raw-mill',
@@ -83,13 +84,33 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const materialFeederCalculation = this.materialSum(feedingData);
 
     const finalQuantity = Object.keys(materialFeederCalculation).reduce((acc, materialCode) => {
+      if(materialCode == MaterialConstant.CRUSHEDLIMESTONE){
+        let addadtiveData = this.dataSource.filter(item => {
+          if (item['resourceName'].includes('Additive')) {
+            return item;
+          }
+        })
+    
+        addadtiveData.map(item => {
+          item['quantity'] = item['quantity'] ? item['quantity'] : 0;
+        });
+    
+        addadtiveData.sort((a, b) => b.quantity - a.quantity);
+    
+        let totalAddadtive = addadtiveData.reduce((acc, curr, index) => {
+          return acc + (curr?.quantity ?? 0)
+        }, 0)
+    
+        acc[materialCode] = materialFeederCalculation['CRUSHEDLIMESTONE'] - totalAddadtive;
+      }
+      else{
+        acc[materialCode] = materialFeederCalculation[materialCode];
+      }
+      // const formula = formulas[materialCode];
 
-      const formula = formulas[materialCode];
+      // const finalValue = formula ? eval(formula) : materialFeederCalculation[materialCode]; //Replace SUMX with actual Value;
 
-      // const finalValue = eval(formula.replace(/\b(sum[A-Z])\b/g, match => materialFeederCalculation[match.slice(3) || 0])); //Replace SUMX with actual Value;
-      const finalValue = formula ? eval(formula) : materialFeederCalculation[materialCode]; //Replace SUMX with actual Value;
-
-      acc[materialCode] = finalValue;
+      // acc[materialCode] = finalValue;
       return acc;
 
     }, {});

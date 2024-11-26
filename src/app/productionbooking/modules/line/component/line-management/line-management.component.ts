@@ -117,7 +117,10 @@ export class LineManagementComponent {
   getLines() {
     try {
       this.loading = true;
-      this.lineAPI.getAll().subscribe({
+      let payload = {
+        isMaster : 1
+      }
+      this.lineAPI.getAllParam(payload).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           this.loading = false;

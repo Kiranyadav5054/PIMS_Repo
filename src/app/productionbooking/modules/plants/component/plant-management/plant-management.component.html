@@ -31,13 +31,19 @@
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['plantName'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                            {{"Alphabets of length Min = 2, Max = 32 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['plantName'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                            {{"Alphabets of length Min = 2, Max = 32 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['plantName'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['whitespace'] && registartionForm.get('plantName').touched">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['plantName'].errors?.['noNumbers'] && registartionForm.get('plantName').touched">
+                            {{"validation.errormessage.noNumbers" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
@@ -75,13 +81,19 @@
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['displayName'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                            {{"Alphabets of length Min = 2, Max = 32 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['displayName'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                            {{"Alphabets of length Min = 2, Max = 32 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['displayName'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['displayName'].errors?.['whitespace'] && registartionForm.get('displayName').touched">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
+                        <span class="input-error" *ngIf="f['displayName'].errors?.['noNumbers'] && registartionForm.get('displayName').touched">
+                            {{"validation.errormessage.noNumbers" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
@@ -221,7 +233,7 @@
                     <th *ngFor="let header of displayedColumns">
                         <div class="flex align-items-center">
                             {{header.label}}
-                            <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                            <p-columnFilter *ngIf="header.def != 'action' && header.def != 'no'" type="text" [field]="header.def"
                                 display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
                         </div>
                     </th>

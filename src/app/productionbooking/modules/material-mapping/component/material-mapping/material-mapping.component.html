@@ -100,21 +100,12 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="percentageError">Percentage Error<span class="text-red"> *</span></label>
                         <input pInputText formControlName="percentageError" id="percentageError" placeholder="Percentage Error"
-                            type="text" />
+                            type="number" readonly [value]='0'/>
 
                         <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('percentageError').hasError('required') && registartionForm.get('percentageError').touched">
                             {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['percentageError'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['percentageError'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['percentageError'].errors?.['pattern']">
-                            {{"validation.errormessage.pattern1" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
@@ -211,7 +202,7 @@
                     <th *ngFor="let header of displayedColumns">
                         <div class="flex align-items-center">
                             {{header.label}}
-                            <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                            <p-columnFilter *ngIf="header.def != 'action' && header.def != 'no'" type="text" [field]="header.def"
                                 display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
                         </div>
                     </th>

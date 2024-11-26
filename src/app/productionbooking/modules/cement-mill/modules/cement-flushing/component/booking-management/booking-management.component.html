@@ -84,7 +84,7 @@
                
             <div class="p-fluid p-formgrid grid">
                 <div class="field col-2 sm:col-2">
-                    <label htmlFor="materialId">Select From Material<span class="text-red"> *</span></label>
+                    <label htmlFor="materialId">From Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
@@ -98,7 +98,7 @@
 
                 
                 <div class="field col-2 sm:col-2">
-                    <label htmlFor="productionVersion">Production From Version<span class="text-red"> *</span></label>
+                    <label htmlFor="productionVersion">From Prod Ver<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
@@ -113,10 +113,8 @@
                     </span>
                 </div>
 
-              
-
                 <div class="field col-1 sm:col-1">
-                    <label htmlFor="storageLocation">From Storage Location <span class="text-red"> *</span></label>
+                    <label htmlFor="storageLocation">From StrLoc<span class="text-red">*</span></label>
                     <input pInputText id="storageFromLocation" placeholder="Storage Location" type="text" maxlength="4"
                         formControlName="storageLocation" />
                     <span class="input-error"
@@ -127,11 +125,11 @@
 
                 <div class="field col-1">
                     <label htmlFor="displayName">From UOM</label>
-                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" />
+                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" readonly />
                 </div>
 
                 <div class="field col-2 sm:col-2">
-                    <label htmlFor="materialId">Select To Material<span class="text-red"> *</span></label>
+                    <label htmlFor="materialId">To Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialToId" [options]="materialToList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="toselectedRole"
@@ -144,7 +142,7 @@
 
                 
                 <div class="field col-2 sm:col-2">
-                    <label htmlFor="productionVersion">Production To Version<span class="text-red"> *</span></label>
+                    <label htmlFor="productionVersion">To Prod Version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersionToMaterial" placeholder="Click to view" [options]="productionToMaterialList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenterToMaterial($event.value);isSelectedTo()">
@@ -162,7 +160,7 @@
                 
 
                 <div class="field col-1 sm:col-1">
-                    <label htmlFor="storageLocation">To Storage Location <span class="text-red"> *</span></label>
+                    <label htmlFor="storageLocation">To Str Loc<span class="text-red"> *</span></label>
                     <input pInputText id="storageToLocation" placeholder="Storage Location" type="text" maxlength="4"
                         formControlName="storageToLocation" />
                     <span class="input-error"
@@ -173,7 +171,7 @@
 
                 <div class="field col-1">
                     <label htmlFor="displayName">To UOM</label>
-                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" />
+                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" readonly />
                 </div>
             </div>
 

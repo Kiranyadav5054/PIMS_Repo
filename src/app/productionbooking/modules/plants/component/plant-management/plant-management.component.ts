@@ -69,7 +69,9 @@ export class PlantManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        UsernameValidator.noSpecialCharactersValidator,
+        UsernameValidator.noNumbersValidator
       ]],
       plantCode: ['', [
         Validators.required,
@@ -80,14 +82,10 @@ export class PlantManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        UsernameValidator.noSpecialCharactersValidator,
+        UsernameValidator.noNumbersValidator
       ]],
-      // businessUnitCode: ['', [
-      //   Validators.required,
-      //   Validators.maxLength(32),
-      //   Validators.minLength(2),
-      //   UsernameValidator.noWhitespaceValidator
-      // ]],
       locationId: ['', [
         Validators.required
       ]],
@@ -142,21 +140,9 @@ export class PlantManagementComponent implements OnInit {
   }
 
   getData() {
-    // try {
-    //   this.httpService.getCall(APIConstant.getPlants).subscribe(res => {
-
-    //     let resultData = res['result']['rows'];
-
-    //     this.dataSource = resultData;
-
-    //   }, err => {
-    //   });
-    // }
-    // catch (err) {
-
-    // }
-
-    this.plantAPI.getAllPlant().subscribe({
+    //changes for active inactive only for master
+    //getAllPlant to getAllPlantByParamsUser
+    this.plantAPI.getAllPlantByParamsUser().subscribe({//getAllPlant
       next: (res) => {
         let resultData = res['result']['rows'];
         this.dataSource = resultData;
@@ -165,7 +151,6 @@ export class PlantManagementComponent implements OnInit {
         console.log(GlobalConstants.apiError, error);
       }
     })
-
   }
 
   prepareFormEdit(editRow) {
@@ -207,7 +192,6 @@ export class PlantManagementComponent implements OnInit {
           "latitude": this.registartionForm.value.latitude,
           "longitude": this.registartionForm.value.longitude,
           "isActive": this.registartionForm.value.isActive,
-
         }
 
         this.httpService.postMethod(APIConstant.addPlant, payload).subscribe(response => {
