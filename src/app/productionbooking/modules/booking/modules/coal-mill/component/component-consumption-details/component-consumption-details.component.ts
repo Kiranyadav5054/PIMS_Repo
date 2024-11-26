@@ -126,7 +126,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         // ----------------------Quanity To Be Consume Calculation------------------
-        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+        const quantityToBeBooked = finaProductionQuantity?.toFixed(3) - (this.advanceBookedQty ?? 0);
 
         console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
@@ -135,7 +135,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         await this.dataSource.map(item => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+          item['tobeConsumed'] = quantityToBeBooked.toFixed(3) == finaProductionQuantity.toFixed(3) ? (item?.finalQuantity) :
             quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
