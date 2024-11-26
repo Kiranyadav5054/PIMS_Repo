@@ -78,11 +78,11 @@
                             *ngIf="registartionForm.get('bomUsg').hasError('required') && registartionForm.get('bomUsg').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['min']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['bomUsg'].errors?.['max']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['bomUsg'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
@@ -100,11 +100,11 @@
                             *ngIf="registartionForm.get('altBom').hasError('required') && registartionForm.get('altBom').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['altBom'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['altBom'].errors?.['min']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['altBom'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['altBom'].errors?.['max']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['altBom'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
@@ -147,11 +147,11 @@
                             *ngIf="registartionForm.get('baseQuantity').hasError('required') && registartionForm.get('baseQuantity').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['min']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['baseQuantity'].errors?.['max']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['baseQuantity'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
@@ -191,11 +191,11 @@
                             *ngIf="registartionForm.get('bomSt').hasError('required') && registartionForm.get('bomSt').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['bomSt'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['bomSt'].errors?.['min']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
-                        <span class="input-error" *ngIf="f['bomSt'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
+                        <span class="input-error" *ngIf="f['bomSt'].errors?.['max']">
+                            {{"Number of Min = 1, Max = 100000 are allowed !" | translate}}
                         </span>
                         <span class="input-error" *ngIf="f['bomSt'].errors?.['pattern']">
                             {{"validation.errormessage.pattern1" | translate}}
@@ -374,7 +374,7 @@
                     <th *ngFor="let header of displayedColumns">
                         <div class="flex align-items-center">
                             {{header.label}}
-                            <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                            <p-columnFilter *ngIf="header.def != 'action' && header.def != 'no'" type="text" [field]="header.def"
                                 display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
                         </div>
                     </th>

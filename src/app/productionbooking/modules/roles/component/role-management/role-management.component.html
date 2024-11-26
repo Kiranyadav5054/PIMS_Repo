@@ -126,7 +126,7 @@
                         <th *ngFor="let header of displayedColumns">
                             <div class="flex align-items-center">
                                 {{header.label}}
-                                <p-columnFilter *ngIf="header.def != 'action'" type="text" [field]="header.def"
+                                <p-columnFilter *ngIf="header.def != 'action' && header.def != 'no'" type="text" [field]="header.def"
                                     display="menu" placeholder="Search by {{header.label}}"></p-columnFilter>
                             </div>
                         </th>

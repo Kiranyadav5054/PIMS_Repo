@@ -71,8 +71,8 @@ export class FactorManagementComponent {
       factorValue:['', [
         Validators.required,
         Validators.pattern("[0-9]*[.,]?[0-9]*"), 
-        Validators.min(0.001), 
-        Validators.max(100000.000)
+        Validators.min(0), 
+        Validators.max(100000)
       ]],
       uom: ['', [
         Validators.required
