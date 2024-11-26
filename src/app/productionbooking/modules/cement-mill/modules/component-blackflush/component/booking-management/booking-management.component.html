@@ -38,7 +38,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
+                    (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -64,7 +64,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="header">Header Text</label><span class="text-red"> *</span>
                     <input pInputText id="header" placeholder="Header Text" maxlength="25" formControlName="header"
-                        type="text"  />
+                        type="text"  readonly />
                     <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('documentDate').hasError('required') && registartionForm.get('documentDate').touched">
@@ -84,7 +84,7 @@
                         </ng-template>
                     </p-dropdown>
 
-                    <span class="input-error"
+                    <span class="input-error" 
                         *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
@@ -118,7 +118,7 @@
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
-                        (onChange)="getProductionVersion();isAllFormSelected();"></p-dropdown>
+                        (onChange)="getProductionVersion();isAllFormSelected();loadHeaderText()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
@@ -166,7 +166,7 @@
                 <div class="field col-2 md:col-2">
                     <label htmlFor="storageLocation">Storage Location <span class="text-red"> *</span></label>
                     <input pInputText id="storageLocation" placeholder="Storage Location" type="text" maxlength="4"
-                        formControlName="storageLocation" />
+                        formControlName="storageLocation"  readonly/>
                     <span class="input-error"
                         *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
@@ -176,6 +176,12 @@
                 <div class="field col-2 md:col-2">
                     <label htmlFor="displayName">UOM</label>
                     <input pInputText id="displayName" placeholder="UOM Tonn(TO)" [value]="uom" type="text" readonly  />
+                </div>
+
+                <div class="col-2 md:col-2 mt-6">
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                        (click)="getBookingDetails();">
+                    </button>
                 </div>
 
             </div>
@@ -230,7 +236,7 @@
         ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
     </p> -->
     <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
-        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}} </b>
         <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
             <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
             ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
