@@ -51,7 +51,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0,186,188,191,193,190];
   sendToSAPDisable:boolean = false;
   addFormVisible = false;
   selectedPlant: any;
@@ -218,8 +218,19 @@ export class BookingManagementComponent implements OnInit {
     this.communicationService.sendWorkCenter(data?.work_ctr)
   }
 
+  loadHeaderText() {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if (materialCode && bookingDate) {
+      const headerTxt = bookingDate + ' ' + materialCode;
+      this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
+    }
+  }
 
   getBookingDetails() {
+    //Set The Storage Location
+    this.registartionForm.patchValue({ storageLocation: this.registartionForm.value.materialId?.['storage_location'] })
+
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
@@ -316,7 +327,16 @@ export class BookingManagementComponent implements OnInit {
           // }else{
             this.dialog.successDialog("Data Send.")
             const sapResponse = res?.['result']?.['return'];
-            this.concatMessage = sapResponse;
+            // this.concatMessage = sapResponse;
+            let arr=[]
+            sapResponse.forEach(element => {
+              if(this.successMessageNumber.includes(element.number)){arr.push(element);}
+            });
+            if(arr.length == 0){
+              this.concatMessage = sapResponse;
+            }else{
+              this.concatMessage = arr;
+            }
             this.showMessageDialog = true;
           // }
         }, err => {

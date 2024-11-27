@@ -218,7 +218,7 @@ export class MaterialWeighingElogComponent implements OnInit {
           this.dataSource = resultData;
           this.dataSource.map(item=>{
             item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
-            if (item['resource_name'].includes('Manual')) {
+            if (item['resource_name'].includes('Manual') && item['editable']==true) {
               item['isDisabled'] = false;
             }
             else {
