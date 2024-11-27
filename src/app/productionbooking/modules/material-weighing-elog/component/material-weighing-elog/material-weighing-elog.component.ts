@@ -215,17 +215,23 @@ export class MaterialWeighingElogComponent implements OnInit {
       this.weighingElogAPI.getAllMaterialWeighingElog(payload).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
+          let warning = res['message'];
           this.dataSource = resultData;
-          this.dataSource.map(item=>{
-            item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
-            if (item['resource_name'].includes('Manual') && item['editable']==true) {
-              item['isDisabled'] = false;
-            }
-            else {
-              item['isDisabled'] = true;
-            }
-            item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
-          })
+          if(warning && warning!='Success'){
+            console.log('warning',res['result'],warning)
+            this.dialog.warningDialog(warning);
+          }else{
+            this.dataSource.map(item=>{
+              item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
+              if (item['resource_name'].includes('Manual') && item['editable']==true) {
+                item['isDisabled'] = false;
+              }
+              else {
+                item['isDisabled'] = true;
+              }
+              item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
+            })
+          }
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);

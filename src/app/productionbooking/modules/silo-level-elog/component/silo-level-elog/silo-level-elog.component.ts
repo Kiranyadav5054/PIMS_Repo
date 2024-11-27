@@ -378,16 +378,25 @@ export class SiloLevelElogComponent implements OnInit {
 
       this.siloLevelElogAPI.updateSiloLevelElog(payload).subscribe({
         next: (res: any) => {
-          this.editableId = null;
-          this.registartionForm.reset();
-          this.initForm();
-          this.bookingDate = new Date();
-          this.getData();
-          this.dialog.successDialog(GlobalConstants.editSuccess);
+          if (res?.message && res?.message!='Success') {
+            this.dialog.warningDialog(res.message);
+          }
+          else {
+            this.editableId = null;
+            this.registartionForm.reset();
+            this.initForm();
+            this.bookingDate = new Date();
+            this.getData();
+            this.dialog.successDialog(GlobalConstants.editSuccess);
+          }
         },
         error: (error) => {
-          console.log(GlobalConstants.apiError, error);
-          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          console.log(GlobalConstants.apiError, error.message);
+          if(error?.error?.message){
+            this.dialog.warningDialog(error?.error?.message);
+          }else{
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          }
         }
       });
 

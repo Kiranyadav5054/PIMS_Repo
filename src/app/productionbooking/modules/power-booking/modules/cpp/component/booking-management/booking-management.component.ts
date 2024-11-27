@@ -245,7 +245,7 @@ export class BookingManagementComponent implements OnInit {
   async getBookingDetails() {
     //Set The Storage Location
     this.registartionForm.patchValue({ storageLocation: this.registartionForm.value.materialId?.['storage_location'] })
-
+    this.loadHeaderText();
     // const date =  moment(this.registartionForm.value.documentDate,'dd/mm/yyyy').format('MM-DD-YYYY');
     let payload = {
       plantId: this.selectedPlant,
