@@ -640,6 +640,15 @@ currentDate: any;
       
     }
   }
+
+  loadHeaderText() {
+    let materialCode = this.registartionForm.value.materialId?.['material_code'];
+    let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    if (materialCode && bookingDate) {
+      const headerTxt = bookingDate + ' ' + materialCode;
+      this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
+    }
+  }
     
 
 }

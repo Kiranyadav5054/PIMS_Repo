@@ -69,7 +69,7 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-book',
                         items: [
                             { label: 'Booking', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/booking/manage/crusher'] },
-                            { label: 'Cement', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/cement-booking/manage/cement-mill'] },
+                            { label: 'Cement', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/cement-booking/manage/cement-blackflushing/manage'] },
                             { label: 'Material Mapping', visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
                             { label: 'Silo Level Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
                             { label: 'Quality Elog', visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },

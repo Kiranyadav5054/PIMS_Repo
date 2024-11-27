@@ -35,6 +35,7 @@
                     icon="pi pi-download"
                     (click)="downloadReport()"
                     class="p-button-primary"
+                    [disabled]="!EnableButton"
                 ></button>
             </div>
         </div>
@@ -90,7 +91,7 @@
         </tr>
         <tr>
             <th colspan="4" style="border: transparent;"></th>
-            <th colspan="4" style="border: transparent;">Thamaraikulam, Ariyalur</th>
+            <th colspan="4" style="border: transparent;">{{plantName}}</th>
             <th colspan="6" style="border: transparent;"></th>
             <th colspan="6" style="border: transparent;"></th>
            
@@ -129,17 +130,15 @@
             <td >{{item.section_name}}</td>
             <td>{{item.work_center}}</td>
             <td>{{item.classification}}</td>
-            <td></td>
+            <td>{{(item.running_hours ===null || item.running_hours === undefined) ? 0 : item.running_hours | number:'1.3-3'}}</td>
             <td>{{(item.KWH ===null || item.KWH === undefined) ? 0 : item.KWH | number:'1.3-3'}}</td>
             <td>{{(item.KW===null || item.KW === undefined) ? 0 : item.KWH | number:'1.3-3'}}</td>
             <td>{{(item.KWHTE===null || item.KWHTE === undefined) ? 0 : item.KWHTE | number:'1.3-3'}}</td>
-            <td></td>
-            <!-- <td>{{item.monthly_workCenter}}</td> -->
+            <td>{{(item.monthly_running_hours ===null || item.monthly_running_hours === undefined) ? 0 : item.monthly_running_hours | number:'1.3-3'}}</td>
             <td>{{(item.monthly_KWH === null || item.monthly_KWH === undefined) ? 0 :item.monthly_KWH | number:'1.3-3'}}</td>
             <td>{{(item.monthly_KW === null || item.monthly_KW === undefined) ? 0 : item.monthly_KW | number:'1.3-3'}}</td>
             <td>{{(item.monthly_KWHTE === null || item.monthly_KWHTE === undefined) ? 0 : item.monthly_KWHTE | number:'1.3-3'}}</td>
-            <td></td>
-            <!-- <td>{{item.yearly_workCenter}}</td> -->
+            <td>{{(item.yearly_running_hours ===null || item.yearly_running_hours === undefined) ? 0 : item.yearly_running_hours | number:'1.3-3'}}</td>
             <td>{{(item.yearly_KWH === null || item.yearly_KWH === undefined) ? 0 : item.yearly_KWH | number:'1.3-3'}}</td>
             <td>{{(item.yearly_KW === null || item.yearly_KW === undefined) ? 0 : item.yearly_KW | number:'1.3-3'}}</td>
             <td>{{(item.yearly_KWHTE === null || item.yearly_KWHTE === undefined) ? 0 : item.yearly_KWHTE | number:'1.3-3'}}</td>

@@ -22,6 +22,8 @@ export class ExcelReportComponent {
   monthlyReport: any;
   yearlyReport: any;
   fileName: string;
+  plantName: any;
+  EnableButton: boolean=false;
 
 constructor(
   private plantAPI: PlantApiService, 
@@ -51,7 +53,9 @@ getMaster() {
 }
 
 getResource() {
-// throw new Error('Method not implemented.');
+  const data = this.plantList.find(user => user.plant_code === this.selectedPlant)
+  this.plantName= data.plant_name
+  this.EnableButton=true
 }
 
 loadHeaderText() {
@@ -85,6 +89,7 @@ getDataForReport() {
              this.dailyReport[i].monthly_KW = user.KW;
              this.dailyReport[i].monthly_KWHTE = user.tph;
              this.dailyReport[i].monthly_workCenter = user.work_center;
+             this.dailyReport[i].monthly_running_hours = user.running_hours;
         }
       }
 
@@ -97,6 +102,7 @@ getDataForReport() {
              this.dailyReport[i].yearly_KW = user.KW;
              this.dailyReport[i].yearly_KWHTE = user.tph;
              this.dailyReport[i].yearly_workCenter = user.work_center;
+             this.dailyReport[i].yearly_running_hours = user.running_hours;
         }
       }
      
