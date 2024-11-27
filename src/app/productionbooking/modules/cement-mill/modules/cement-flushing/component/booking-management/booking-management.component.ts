@@ -90,7 +90,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0,186,188,191,193,190];
 compBlackflush: any;
 actBlackflush: any;
 advBooking: any;
@@ -312,7 +312,19 @@ currentDate: any;
 
           const response = [...sapResponse, ...sapResponse2  ];
           console.log('combine response',response);
+          //this.concatMessage = response;
+          let arr=[]
+          response.forEach(element => {
+           if(this.successMessageNumber.includes(element.number)){
+            arr.push(element);
+           }
+          });
+
+         if(arr.length == 0){
           this.concatMessage = response;
+         }else{
+          this.concatMessage = arr;
+         }
           this.showMessageDialog = true;
 
           //const concatToMaterialMessage = sapResponse2;
