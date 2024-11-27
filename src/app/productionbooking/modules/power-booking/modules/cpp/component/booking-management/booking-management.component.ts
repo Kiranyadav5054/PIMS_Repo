@@ -74,7 +74,7 @@ export class BookingManagementComponent implements OnInit {
   sectionCPP = 6;
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0,186,188,191,193,190];
   sendToSAPDisable:boolean = false;
 
   constructor(private fb: FormBuilder,

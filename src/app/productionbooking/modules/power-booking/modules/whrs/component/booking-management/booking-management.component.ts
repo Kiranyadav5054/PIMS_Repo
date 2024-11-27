@@ -51,7 +51,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0,186,188,191,193,190];
   sendToSAPDisable:boolean = false;
   addFormVisible = false;
   selectedPlant: any;
