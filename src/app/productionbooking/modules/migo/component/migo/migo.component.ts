@@ -15,6 +15,7 @@ import * as moment from 'moment';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { DatePipe, formatDate } from '@angular/common';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-migo',
@@ -45,7 +46,9 @@ export class MigoComponent implements OnInit {
   migoDetailsFlag:boolean=false;
   costCenterList:any;
   bookingDate:Date = new Date(); //= moment(new Date()).format('DD-MM-YY');
-  docDate: Date = new Date();//= moment(new Date()).format('DD-MM-YY');
+  defaultDocumentDateMoment = moment().format();
+  docDate = new Date(this.defaultDocumentDateMoment);
+  // docDate: Date = new Date();//= moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
   mtypeId:any;
   cost_center:any;
@@ -91,7 +94,8 @@ export class MigoComponent implements OnInit {
     private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
     private communicationService: CommunicationService,
-    private datePipe:DatePipe
+    private datePipe:DatePipe,
+    private globalService:GlobalSharedService
   ) {
     console.log(this.moveTypeList)
   }
@@ -168,6 +172,7 @@ export class MigoComponent implements OnInit {
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();
     this.registartionForm.get('entryQnt').disable();
+    this.registartionForm.get('docDate')?.disable();
     this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')
   }
   resetForm(){
@@ -234,7 +239,7 @@ export class MigoComponent implements OnInit {
   // ----------------------------NetworkCall------------------------
 
   getMaster() {
-    this.plantAPI.getAllPlant().subscribe({
+    this.plantAPI.getAllPlantByParams({ allAssigned: 1, userId: this.globalService.getLoggedInUser()?.user_id }).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
@@ -459,9 +464,9 @@ export class MigoComponent implements OnInit {
 
   addData() {
     try {
-      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-      let docuDate = moment(new Date(this.registartionForm.value.docDate)).format('YYYY-MM-DD')
-      console.log('this.registartionForm',this.registartionForm)
+      let bookDate = moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
+      let docuDate = moment(this.registartionForm.value.docDate).format('YYYY-MM-DD')
+      console.log('this.registartionForm',this.registartionForm.value)
       this.registartionForm.markAllAsTouched();
       let sectionID = this.registartionForm.value.costCenter;
       if (this.registartionForm.valid) {
