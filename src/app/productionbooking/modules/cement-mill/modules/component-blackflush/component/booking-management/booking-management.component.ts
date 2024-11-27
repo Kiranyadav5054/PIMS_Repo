@@ -277,7 +277,18 @@ currentDate: any;
           this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
             this.dialog.successDialog("Data Send.")
             const sapResponse = res?.['result']?.['return'];
+            let arr=[]
+            sapResponse.forEach(element => {
+             if(this.successMessageNumber.includes(element.number)){
+              arr.push(element);
+             }
+            });
+  
+           if(arr.length == 0){
             this.concatMessage = sapResponse;
+           }else{
+            this.concatMessage = arr;
+           }
             this.showMessageDialog = true;
             this.reset();
     
@@ -297,7 +308,18 @@ currentDate: any;
             this.dialog.successDialog("Data Send.")
             const sapResponse = res?.['result']?.['return'];
     
+            let arr=[]
+            sapResponse.forEach(element => {
+             if(this.successMessageNumber.includes(element.number)){
+              arr.push(element);
+             }
+            });
+  
+           if(arr.length == 0){
             this.concatMessage = sapResponse;
+           }else{
+            this.concatMessage = arr;
+           }
             this.showMessageDialog = true;
             this.reset();
     
