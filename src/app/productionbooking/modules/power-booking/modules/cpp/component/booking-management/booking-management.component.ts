@@ -335,7 +335,7 @@ export class BookingManagementComponent implements OnInit {
     let components = componentConsuptionData?.[0]?.data;
     let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
 
-    if(bom_and_material_match){
+    // if(bom_and_material_match){
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
       this.workCenter = productionDetailsData?.[0]?.workCenter;
@@ -348,7 +348,7 @@ export class BookingManagementComponent implements OnInit {
         "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
         "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
         "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-        "runningHours": productionDetailsData?.[0]?.runHr
+        "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr,
       })
     }
 
@@ -373,10 +373,10 @@ export class BookingManagementComponent implements OnInit {
       }
     // this.sendDataTOSAP(sapPayload);
     // console.log("SAP PAYLOAD", sapPayload);
-  }
-  else {
-    this.dialog.infoDialog("Please check and correct BOM material.");
-  }
+  // }
+  // else {
+  //   this.dialog.infoDialog("Please check and correct BOM material.");
+  // }
   }
 
   async checkAnyNegative(data, componentData) {

@@ -225,6 +225,7 @@ export class BookingManagementComponent implements OnInit {
   sendWorkCenter(data){
     console.log('workcenter',data)
     this.communicationService.sendWorkCenter(data?.work_ctr)
+    this.workCenter= data?.work_ctr;
   }
 
   loadHeaderText() {
@@ -292,18 +293,15 @@ async getSAPDataFromChild() {
 
     // let components = componentConsuptionData?.[0];
     // for (let i = 0; i < components?.length; i++) {
-    //   const data = components[i];
-    //   componentDetails.push({
-    //     "confirmQty": data?.quantity,
-    //     "material": data?.material,
-    //     "storageLocation": this.registartionForm.value.storageLocation,
-    //     "productionLine": "",
-    //     "componentMaterial": data?.material,
-    //     "componentQty": data?.finalQuantity,
-    //     "compStorageLocation": data?.storageLocation,
-    //     "batch": data?.batch,
-    //     "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
-    //   })
+      // const data = components[0];
+      componentDetails.push({
+        "material": this.registartionForm.value.materialId?.material_code,//"POWER-SOLAR",
+        "storageLocation": this.registartionForm.value.storageLocation,
+        // "storageLocation": "CP01",
+        "productionLine": productionDetailsData?.[0]?.workCenter,//this.workCenter,
+        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+        "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr,
+      })
     // }
 
     let sapPayload = {
@@ -325,7 +323,7 @@ async getSAPDataFromChild() {
       this.sendDataTOSAP(sapPayload);
     }
     // this.sendDataTOSAP(sapPayload);
-    // console.log("SAP PAYLOAD", sapPayload);
+    console.log("SAP PAYLOAD", sapPayload);
   }
 
   async checkAnyNegative(data, componentData) {
