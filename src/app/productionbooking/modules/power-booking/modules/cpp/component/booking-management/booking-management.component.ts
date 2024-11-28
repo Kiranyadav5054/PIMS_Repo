@@ -357,7 +357,8 @@ export class BookingManagementComponent implements OnInit {
       "compPlant": this.registartionForm.value.plantId,
       "productionVersion": productionVer?.production_version_id,
       "details": componentDetails,
-      "runningHours":productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+      // "runningHours":productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
+      "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr
       // "productionLine": productionDetailsData?.[0]?.workCenter?productionDetailsData?.[0]?.workCenter:null,
     }
 
