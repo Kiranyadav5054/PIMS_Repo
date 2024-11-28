@@ -16,6 +16,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   calculatedProduction = 0;
   runHr: any;
   workCenter: any;
+  advanceBookedQty = 0;
+  qtytobebooked = 0;
+  runHrtobebooked = 0;
   dataSource:any;
 
   constructor(private communicationService: CommunicationService) {
@@ -24,16 +27,21 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
+        this.advanceBookedQty = bookingDetails?.['advancedBookQty'];
         if(bookingDetails['productionDetails'].length>0){
           this.calculatedProduction = bookingDetails['productionDetails'][0]['productionQuantity'];
           this.runHr = moment.duration(bookingDetails['productionDetails'][0]['itemValue']).hours();
+          this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
+          this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
         }
       });
 
-    this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((finalQty: any) => {
-        this.calculatedProduction = finalQty;
-      });
+    // this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+    //   .subscribe((finalQty: any) => {
+    //     this.calculatedProduction = finalQty.toFixed(3);
+    //     this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
+    //     this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+    //   });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((workCenter: any) => {
@@ -46,7 +54,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   // }
 
   returnDataToBooking() {
-    return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter };
+    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHrtobebooked, 'workCenter': this.workCenter };
   }
 
   ngOnDestroy() {
