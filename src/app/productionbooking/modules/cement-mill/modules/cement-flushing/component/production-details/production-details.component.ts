@@ -73,9 +73,10 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   returnDataToBooking() {
     console.log("flushingQty",this.flushingQty);
+    const runhrsPostFlushing = (this.fromProdQtyPostFlush/this.calculatedProduction)*this.runHr 
     // this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
    
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': this.runHr, 'workCenter': this.workCenter, 'fromProdQtyPostFlush': this.fromProdQtyPostFlush};
+   return { 'calculatedProduction': this.calculatedProduction, 'runHr': runhrsPostFlushing.toFixed(2), 'workCenter': this.workCenter, 'fromProdQtyPostFlush': this.fromProdQtyPostFlush};
   }
 
 
