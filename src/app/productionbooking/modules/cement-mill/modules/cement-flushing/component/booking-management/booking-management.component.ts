@@ -647,13 +647,26 @@ currentDate: any;
     }
   }
 
+  // loadHeaderText() {
+  //   let materialCode = this.registartionForm.value.materialId?.['material_code'];
+  //   let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+  //   if (materialCode && bookingDate) {
+  //     const headerTxt = bookingDate + ' ' + materialCode;
+  //     this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
+  //   }
+  // }
   loadHeaderText() {
     let materialCode = this.registartionForm.value.materialId?.['material_code'];
     let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
-    if (materialCode && bookingDate) {
-      const headerTxt = bookingDate + ' ' + materialCode;
-      this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
+    let toMaterialCode = this.registartionForm.value.materialToId?.['material_code'];
+    let headerTxt;
+    if (materialCode && toMaterialCode) {
+       headerTxt =  materialCode+ ' - '+ toMaterialCode;
+    }else{
+      headerTxt =  materialCode;
     }
+ 
+    this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
   }
 
  
