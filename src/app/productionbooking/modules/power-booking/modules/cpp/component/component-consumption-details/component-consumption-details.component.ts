@@ -72,8 +72,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const finalPower = powerQuantity;
         let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
-        this.dataSource[getIndex]['quantity'] = powerQuantity;
-        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        // this.dataSource[getIndex]['quantity'] = powerQuantity;
+        // this.dataSource[getIndex]['finalQuantity'] = finalPower;
         //!Calculate the Power 
 
         //Initial
@@ -83,11 +83,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       .subscribe(async (data: any) => {
 
         const feederData = data;
-        const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
+        console.log('feederData',feederData)
+        // const componentMix = await this.checkMaterialWeigingDataHaveMix(feederData);
 
-        //!This function check all the Material Present in BOM available in Component and Mix.
-        await this.checkWeighingDataPresentInComponent({ feeder: feederData, mix: componentMix });
-        // const componentConsuptionDryLimeStone = data?.componentConsuptionDryLimeStone;
+        
 
         this.dataSource.map(componentData => {
           const material = componentData['material']
@@ -118,9 +117,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         });
         //! --------------------------------Advance Quantity & Consume Code ----------------
 
-
+        //!This function check all the Material Present in BOM available in Component and Mix.
+        await this.checkWeighingDataPresentInComponent({ feeder: feederData, mix: {} });
+        // const componentConsuptionDryLimeStone = data?.componentConsuptionDryLimeStone;
         // this.communicationService.sendProductionQuantity(this.finaProductionQuantity);
       });
+
   }
 
   async checkWeighingDataPresentInComponent(data) {
@@ -232,8 +234,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
-  returnDataToBooking(){
-    return this.dataSource;
+  // returnDataToBooking(){
+  //   return this.dataSource;
+  // }
+  returnDataToBooking() {
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch };
   }
   ngOnDestroy() {
     this.destroy$.next();

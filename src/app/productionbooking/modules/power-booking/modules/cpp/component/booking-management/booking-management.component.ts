@@ -331,7 +331,11 @@ export class BookingManagementComponent implements OnInit {
 
     const productionVer = this.registartionForm.value.productionVersion;
 
-    let components = componentConsuptionData?.[0];
+    // let components = componentConsuptionData?.[0];
+    let components = componentConsuptionData?.[0]?.data;
+    let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
+
+    if(bom_and_material_match){
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
       this.workCenter = productionDetailsData?.[0]?.workCenter;
@@ -369,6 +373,10 @@ export class BookingManagementComponent implements OnInit {
       }
     // this.sendDataTOSAP(sapPayload);
     // console.log("SAP PAYLOAD", sapPayload);
+  }
+  else {
+    this.dialog.infoDialog("Please check and correct BOM material.");
+  }
   }
 
   async checkAnyNegative(data, componentData) {

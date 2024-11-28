@@ -30,7 +30,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.advanceBookedQty = bookingDetails?.['advancedBookQty'];
         if(bookingDetails['productionDetails'].length>0){
           this.calculatedProduction = bookingDetails['productionDetails'][0]['productionQuantity'];
-          this.runHr = moment.duration(bookingDetails['productionDetails'][0]['itemValue']).hours();
+          this.runHr = moment.duration(bookingDetails['productionDetails'][0]['itemValue']).asHours().toFixed(2);
           this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
           this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
         }
