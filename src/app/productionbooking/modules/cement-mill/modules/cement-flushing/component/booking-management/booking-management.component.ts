@@ -121,6 +121,8 @@ flushingQty: any;
 currentDate: any;
   showMessageToDialog: boolean;
   concatToMessage: any;
+  fromStorageLocation: any;
+  storageToLocation: any;
 
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
@@ -517,6 +519,10 @@ currentDate: any;
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionList = res['result']['rows'];
     });
+
+    const data = this.materialList.find(user => user.material_id === this.registartionForm.value.materialId?.['material_id'])
+    this.fromStorageLocation=data.storage_location
+    this.registartionForm.patchValue({ storageLocation: this.fromStorageLocation.length > 25 ?  this.fromStorageLocation.substring(0, 25) :  this.fromStorageLocation })
   }
   
   async getProductionVersionToMaterial(){
@@ -527,6 +533,10 @@ currentDate: any;
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionToMaterialList = res['result']['rows'];
     });
+
+    const data = this.materialToList.find(user => user.material_id === this.registartionForm.value.materialToId?.['material_id'])
+    this.storageToLocation=data.storage_location
+    this.registartionForm.patchValue({ storageToLocation: this.storageToLocation.length > 25 ?  this.storageToLocation.substring(0, 25) :  this.storageToLocation })
     
   }
 
@@ -545,36 +555,20 @@ currentDate: any;
   }
 
 
-  getBookingDetails(data) {
+  getBookingDetails() {
 
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
-      workCenter: data?.work_ctr,
+      workCenter: this.workCenterTomaterial,
       // sectionId: this.registartionForm.value.sectionId,
       sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
     }
 
-    //this.getProductionVersion();
-    this.httpService.getCallByParams(APIConstant.bookingCement, payload).subscribe(res => {
-
-      let result = res['result'];
-
-      if (result?.data?.length == 0) {
-        this.dialog.warningDialog(result?.message);
-      }
-      else {
-        this.uom = result['baseUom']
-        this.communicationService.sendbookingDetails(result);
-        console.log(result);
-      }
-
-    }, err => {
-      console.log("Error", err);
-
-    })
+    this.isAllFormSelected()
+    this.isSelectedTo()
   }
 
 
@@ -661,6 +655,7 @@ currentDate: any;
       this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
     }
   }
-    
+
+ 
 
 }

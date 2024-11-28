@@ -5,7 +5,12 @@
             <h3>
                 
             </h3> 
+          
             <div>
+                <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                (click)="getBookingDetails();" style="margin-right: 10px;">
+               </button>
+
                 <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" 
                 (click)="getSAPDataFromChild()"
                 class="p-button-primary">
