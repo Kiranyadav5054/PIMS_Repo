@@ -16,6 +16,7 @@ import { ELogsComponent } from '../e-logs/e-logs.component';
 import { PowerConsumptionDetailsComponent } from '../power-consumption-details/power-consumption-details.component';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
 import { DatePipe } from '@angular/common';
+import { LabelConstant } from 'src/app/productionbooking/modules/booking/service/label.constant';
 
 @Component({
   selector: 'app-booking-management-solar',
@@ -52,6 +53,7 @@ export class BookingManagementComponent implements OnInit {
   selectedPlant: any;
   selectedSection: any;
   currentDate:any;
+  workCenter:any;
 
   private destroy$ = new Subject<void>();
 
@@ -223,6 +225,7 @@ export class BookingManagementComponent implements OnInit {
   sendWorkCenter(data){
     console.log('workcenter',data)
     this.communicationService.sendWorkCenter(data?.work_ctr)
+    this.workCenter= data?.work_ctr;
   }
 
   loadHeaderText() {
@@ -238,7 +241,7 @@ export class BookingManagementComponent implements OnInit {
     //Set The Storage Location
     this.registartionForm.patchValue({ storageLocation: this.registartionForm.value.materialId?.['storage_location'] })
     this.loadHeaderText();
-    
+
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
@@ -274,7 +277,7 @@ export class BookingManagementComponent implements OnInit {
     })
   }
 
-  getSAPDataFromChild() {
+async getSAPDataFromChild() {
     let materialFeederData = this.dataFromMaterialFeeder.map(data => data.returnDataToBooking());
     let powerConsuptionData = this.dataFromPowerConsuption.map(data => data.returnDataToBooking());
     let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
@@ -290,18 +293,15 @@ export class BookingManagementComponent implements OnInit {
 
     // let components = componentConsuptionData?.[0];
     // for (let i = 0; i < components?.length; i++) {
-    //   const data = components[i];
-    //   componentDetails.push({
-    //     "confirmQty": data?.quantity,
-    //     "material": data?.material,
-    //     "storageLocation": this.registartionForm.value.storageLocation,
-    //     "productionLine": "",
-    //     "componentMaterial": data?.material,
-    //     "componentQty": data?.finalQuantity,
-    //     "compStorageLocation": data?.storageLocation,
-    //     "batch": data?.batch,
-    //     "runningHours": productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
-    //   })
+      // const data = components[0];
+      componentDetails.push({
+        "material": this.registartionForm.value.materialId?.material_code,//"POWER-SOLAR",
+        "storageLocation": this.registartionForm.value.storageLocation,
+        // "storageLocation": "CP01",
+        "productionLine": productionDetailsData?.[0]?.workCenter,//this.workCenter,
+        "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+        "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr,
+      })
     // }
 
     let sapPayload = {
@@ -311,14 +311,56 @@ export class BookingManagementComponent implements OnInit {
       "plant":this.registartionForm.value.plantId,
       "planningPlant": this.registartionForm.value.plantId,
       "compPlant": this.registartionForm.value.plantId,
-      "productionVersion": productionVer,
+      // "productionVersion": productionVer,
+      "productionVersion": productionVer?.production_version_id,
       "details": componentDetails,
       "runningHours":productionDetailsData?.[0]?.runHr?productionDetailsData?.[0]?.runHr:0,
       // "productionLine": productionDetailsData?.[0]?.workCenter?productionDetailsData?.[0]?.workCenter:null,
     }
 
-    this.sendDataTOSAP(sapPayload);
-    // console.log("SAP PAYLOAD", sapPayload);
+    let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, '');
+    if (checkAnyNegative) {
+      this.sendDataTOSAP(sapPayload);
+    }
+    // this.sendDataTOSAP(sapPayload);
+    console.log("SAP PAYLOAD", sapPayload);
+  }
+
+  async checkAnyNegative(data, componentData) {
+
+    // return false;
+    for (const item of data) {
+      if (item.componentQty < 0 && item.confirmQty < 0) {
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_AND_PRODUCTION_QTY_NEGATIVE);
+        return false;
+      } else if (item.componentQty < 0) {
+        await this.dialog.infoDialog(LabelConstant.COMPONENT_NEGATIVE);
+        return false;
+      } else if (item.confirmQty < 0) {
+        await this.dialog.infoDialog(LabelConstant.PRODUCTION_NEGATIVE);
+        return false;
+      }
+      else if (item.runningHours > 24) {
+        await this.dialog.infoDialog(LabelConstant.RUNNING_HRS_IS_GREATER);
+        return false;
+      }
+      else {
+        console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
+      }
+    }
+
+    for (const item of componentData) {
+      // if (item?.material != 'POWER-COMMON') {
+      const storage = item?.selectedStorage?.clabs;
+      const qty = item?.tobeConsumed
+      // console.log(storage, " ", qty, "storage < qty", storage < qty);
+      if (storage < qty) {
+        await this.dialog.infoDialog(LabelConstant.COMP_LESS_STOARGE);
+        return false;
+      }
+      // }
+    }
+    return true;
   }
 
   sendDataTOSAP(payload) {
