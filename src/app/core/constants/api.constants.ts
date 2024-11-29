@@ -164,6 +164,7 @@ export class APIConstant {
 
   //SEND TO SAP Power booking
   public static sendtoSAPPower = 'api/v1/power/booking/save';
+  public static sendtoSAPPowerSolar = 'api/v1/power/booking/solar';
 
   //GET DATA FOR FROM MATERIAL
   public static getDataFromMaterial = 'api/v1/cement/getCementFlushing';
