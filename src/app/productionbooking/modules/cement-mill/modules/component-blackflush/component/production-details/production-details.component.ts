@@ -61,14 +61,14 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
       
     this.communicationService.clearDataSubject.pipe().subscribe((res:any) => {
-
+      this.workCenter = '';
       if(this.cementBlackFlushing === 'ACTIVITY_BLACKFLUSH'){
       this.productionDataActivityFlushing.componentBackFlushQty = 0;
       this.productionDataActivityFlushing.prodQty = 0;
       this.productionDataActivityFlushing.activityRunHrs = 0;
       
       this.productionQuantity = 0; 
-      this.workCenter = '';
+      
 
       } 
       if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
@@ -78,10 +78,12 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.productionQuantity = 0;
         
         this.productionDataActivityFlushing.runHrsOfDay = 0;
+        this.productionDataActivityFlushing.activityRunHrs = 0;
       }
       if(this.cementBlackFlushing === 'ADVANCE_BOOKING'){
-        this.workCenter = '';
+       
         this.productionDataActivityFlushing.runHrsOfDay = 0;
+        this.productionDataActivityFlushing.activityRunHrs = 0;
       }
       
       

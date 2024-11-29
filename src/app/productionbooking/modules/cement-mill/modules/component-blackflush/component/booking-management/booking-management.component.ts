@@ -624,7 +624,7 @@ currentDate: any;
 
     if(this.isActive=='ACTIVITY_BLACKFLUSH'){
 
-     this.isAllFormSelected();
+     //this.isAllFormSelected();
      this.communicationService.clearData();
       
     }
@@ -636,7 +636,7 @@ currentDate: any;
 
     if(this.isActive=='ADVANCE_BOOKING'){
 
-      this.isAllFormSelected();
+      //this.isAllFormSelected();
       this.communicationService.clearData();
        
      }
