@@ -118,7 +118,7 @@
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
-                        (onChange)="getProductionVersion();isAllFormSelected();loadHeaderText()"></p-dropdown>
+                        (onChange)="getProductionVersion();loadHeaderText()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}

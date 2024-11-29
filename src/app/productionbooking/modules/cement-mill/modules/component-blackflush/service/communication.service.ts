@@ -22,7 +22,15 @@ export class CommunicationService {
   public workCenterSubject = new Subject<void>();
   public workCenterFunction = this.workCenterSubject.asObservable();
 
+
+  public clearDataSubject = new Subject<boolean>();
+  public clearDataFunction = this.clearDataSubject.asObservable();
+
   constructor() { }
+
+  clearData(){
+    this.clearDataSubject.next(true);
+  }
 
   sendbookingDetails(data)
   {
