@@ -13,12 +13,16 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  calculatedProduction:any = 0;
+  calculatedProduction: any = 0;
   runHr: any;
   workCenter: any;
   advanceBookedQty = 0;
   qtytobebooked = 0;
   runHrtobebooked = 0;
+
+  backFlush: any;
+  materialId: any;
+
 
   constructor(private communicationService: CommunicationService) {
 
@@ -33,6 +37,8 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
         let productionDetail = bookingDetail['productionDetails'];
         this.advanceBookedQty = bookingDetail['advancedBookQty'];
+        this.backFlush = bookingDetail?.['advancedBookFlush']?.[0];
+        this.materialId = bookingDetail?.['materialId'];
 
         // this.calculatedProduction = productionDetail[0]['itemValue'];
 
@@ -46,10 +52,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((finalQty: any) => {
+      .subscribe(async (finalQty: any) => {
         this.calculatedProduction = finalQty;
 
-        this.qtytobebooked = this.calculatedProduction.toFixed(3) - this.advanceBookedQty;
+        const tobebooked = this.calculatedProduction.toFixed(3) - this.advanceBookedQty;
+
+        this.qtytobebooked = await this.calculateBackFlush(tobebooked);
+
+        console.log("this.qtytobebooked", this.qtytobebooked);
+        
 
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
       });
@@ -58,6 +69,37 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((workCenter: any) => {
         this.workCenter = workCenter;
       });
+  }
+
+  async calculateBackFlush(qtyTobebooked) {
+    console.log("this.backFlush?.length" , this.backFlush?.length);
+    
+    if (this.backFlush) {
+      if (this.backFlush?.from_material_id == this.materialId) {
+        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
+      }
+
+      if (this.backFlush?.to_material_id == this.materialId) {
+        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
+      }
+    }
+    else {
+      return qtyTobebooked;
+    }
+
+
+    // let data = [{ from_material: 85, from_qty: 100, to_material: 86, to_qty: 50 }];
+    // let materialId = 85; // Example material ID
+    // let finalQty = 200; // Initial final quantity
+
+    // data.forEach(item => {
+    //   if (item.from_material === materialId) {
+    //     finalQty -= item.from_qty;
+    //   }
+    //   if (item.to_material === materialId) {
+    //     finalQty += item.to_qty;
+    //   }
+    // });
   }
 
   returnDataToBooking() {
