@@ -625,8 +625,20 @@ currentDate: any;
     if(this.isActive=='ACTIVITY_BLACKFLUSH'){
 
      this.isAllFormSelected();
+     this.communicationService.clearData();
       
     }
+    if(this.isActive=='COMPONENT_BLACKFLUSH'){
+      let result = {}
+      this.communicationService.sendbookingDetails(result);
+    }
+
+    if(this.isActive=='ADVANCE_BOOKING'){
+
+      this.isAllFormSelected();
+      this.communicationService.clearData();
+       
+     }
   }
     
   loadHeaderText() {
