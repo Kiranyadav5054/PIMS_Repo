@@ -59,6 +59,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
         this.qtytobebooked = await this.calculateBackFlush(tobebooked);
 
+        console.log("this.qtytobebooked", this.qtytobebooked);
+        
+
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
       });
 
@@ -69,13 +72,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
 
   async calculateBackFlush(qtyTobebooked) {
-    if (this.backFlush.length !== 0) {
-      if (this.backFlush.from_material_id == this.materialId) {
-        return qtyTobebooked - (this.backFlush?.from_prod_qty_post_flush ?? 0);
+    console.log("this.backFlush?.length" , this.backFlush?.length);
+    
+    if (this.backFlush) {
+      if (this.backFlush?.from_material_id == this.materialId) {
+        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
       }
 
-      if (this.backFlush.to_material_id == this.materialId) {
-        return qtyTobebooked + (this.backFlush?.to_prod_qty_post_flush ?? 0)
+      if (this.backFlush?.to_material_id == this.materialId) {
+        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
       }
     }
     else {
