@@ -130,12 +130,22 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        await this.dataSource.map(item => {
+        await this.dataSource.map(async(item) => {
           item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
             quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+
+          //!Load Batch if to be comsumned is 0
+          const storageBatch = item?.component_storage_location?.mstock
+          const selectBatchQuantity = item['selectedStorage']?.['clabs'];
+          const getBatchIndex = await this.getGreaterBatch(storageBatch, item['tobeConsumed']);
+          const toBeBooked = item['tobeConsumed'];
+          if(toBeBooked.toFixed(3) == 0 && selectBatchQuantity != item['finalQuantity'])
+          {
+            item['selectedStorage'] = storageBatch[getBatchIndex];
+          }
         });
-        //! --------------------------------Advance Quantity & Consume Code ----------------
+        //! --------------------------------Advance Quantity & Consume Code END----------------
 
 
         this.communicationService.sendProductionQuantity(finaProductionQuantity);
