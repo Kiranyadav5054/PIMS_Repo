@@ -2,7 +2,15 @@
 <p-toast></p-toast>
 <div class="col-12 pt-0 mt-3">
     <div class="card">
-        <h3>Migo </h3>
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>Migo </h3>
+            <div>
+                <button pButton pRipple type="button" label="SEND to SAP" icon="pi pi-save"
+                    (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                    <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                </button>
+            </div>
+        </div>
         <form [formGroup]="registartionForm" >
             <div class="p-fluid p-formgrid grid">
                 <div class="field col-3 md:col-3">
@@ -297,17 +305,12 @@
                     </span>
                     <!-- Error Code END -->
                 </div>
-                <div class="field col-4 md:col-2">
-                    <button pButton pRipple type="button" label="SEND to SAP" icon="pi pi-save"
-                        (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
-                        <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                
+                <div class="field col-4 md:col-2" style="align-content: end;">
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                        (click)="getMigoQuantity();">
                     </button>
                 </div>
-                <!-- <div class="col-2 md:col-2 mt-6">
-                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
-                        (click)="getBookingDetails();">
-                    </button>
-                </div> -->
             </div>
         </form>
     </div>
