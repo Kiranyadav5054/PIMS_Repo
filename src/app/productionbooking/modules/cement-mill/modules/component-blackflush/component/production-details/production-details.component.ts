@@ -51,7 +51,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
 
         }else{
-          this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).hours();
+          console.log("productionDetail[getIndex]['itemValue']", productionDetail[getIndex]['itemValue']);
+          
+          this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).asHours().toFixed(2);
         }
         
 

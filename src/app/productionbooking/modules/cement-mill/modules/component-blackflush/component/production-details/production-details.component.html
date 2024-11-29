@@ -66,11 +66,11 @@
              0.001
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
-            {{productionDataActivityFlushing.activityRunHrs | number:'1.2-2'}}
+            {{productionDataActivityFlushing.activityRunHrs}}
              <!-- 0.01 -->
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
-            {{componentProductiondata.runHrs | number:'1.2-2'}}
+            {{componentProductiondata.runHrs}}
              <!-- 0.01 -->
         </div>
 
