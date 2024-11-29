@@ -369,7 +369,7 @@ async getSAPDataFromChild() {
       if(payload.runningHours > 24){
         this.dialog.warningDialog("The total running hrs is more than 24");
       }else{
-        this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
+        this.httpService.postMethod(APIConstant.sendtoSAPPowerSolar, payload).subscribe(res => {
           // if(res?.['result']?.['message']){
           //   this.dialog.warningDialog(res?.['result']?.['message']);
           // }else{
