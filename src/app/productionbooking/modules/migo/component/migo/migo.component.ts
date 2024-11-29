@@ -202,6 +202,7 @@ export class MigoComponent implements OnInit {
       this.registartionForm.get(control).updateValueAndValidity();
     })
   }
+  
   hideShowField(mtypeId){
     this.mtypeId = mtypeId;
     console.log('abc',mtypeId)
