@@ -334,6 +334,10 @@ currentDate: any;
           this.concatToMessage = sapResponse2
          
           this.reset();
+
+          let result = {};
+          this.communicationService.sendBookingDetailsToMaterial(result);
+          this.communicationService.sendbookingDetailsFromMaterial(result);
   
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);
