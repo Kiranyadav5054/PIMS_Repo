@@ -71,11 +71,11 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   async calculateBackFlush(qtyTobebooked) {
     if (this.backFlush.length !== 0) {
       if (this.backFlush.from_material_id == this.materialId) {
-        return qtyTobebooked - (this.backFlush?.from_prod_qty_post_flush ?? 0);
+        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
       }
 
       if (this.backFlush.to_material_id == this.materialId) {
-        return qtyTobebooked + (this.backFlush?.to_prod_qty_post_flush ?? 0)
+        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
       }
     }
     else {
