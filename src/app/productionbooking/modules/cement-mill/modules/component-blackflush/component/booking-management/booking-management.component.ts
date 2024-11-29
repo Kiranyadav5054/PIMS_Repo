@@ -545,7 +545,7 @@ currentDate: any;
               this.dialog.warningDialog(result?.message);
             }else{
               //console.log('bdmsccactivity blackflush',result['productionDetails']);
-              let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
+              let hrs = moment.duration(result.productionDetails[0].itemValue).asHours().toFixed(2);
               console.log(hrs,'hours in millissceonds');
               //this.communicationService.sendbookingDetails(result);
               // this.activityRunHrs = hrs;
@@ -580,7 +580,7 @@ currentDate: any;
             if (result?.data?.length == 0) {
               this.dialog.warningDialog(result?.message);
             }else{
-              let hrs = moment.duration(result.productionDetails[0].itemValue).hours();
+              let hrs = moment.duration(result.productionDetails[0].itemValue).asHours().toFixed(2);
               this.componentFlush.runHrs = hrs;
               this.communicationService.sendbookingDetails(result);
               // let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
