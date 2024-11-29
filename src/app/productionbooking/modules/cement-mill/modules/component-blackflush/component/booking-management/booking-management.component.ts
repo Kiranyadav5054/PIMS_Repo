@@ -631,6 +631,7 @@ currentDate: any;
     if(this.isActive=='COMPONENT_BLACKFLUSH'){
       let result = {}
       this.communicationService.sendbookingDetails(result);
+      this.communicationService.clearData();
     }
 
     if(this.isActive=='ADVANCE_BOOKING'){

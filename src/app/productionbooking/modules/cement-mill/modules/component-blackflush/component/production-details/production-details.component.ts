@@ -74,7 +74,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.componentProductiondata.totalQuantity = 0;
         this.componentProductiondata.runHrs = 0;
         this.productionQuantity = 0;
-        this.workCenter = '';
+        
         this.productionDataActivityFlushing.runHrsOfDay = 0;
       }
       if(this.cementBlackFlushing === 'ADVANCE_BOOKING'){
