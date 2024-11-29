@@ -64,7 +64,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       this.productionDataActivityFlushing.componentBackFlushQty = 0;
       this.productionDataActivityFlushing.prodQty = 0;
       this.productionDataActivityFlushing.activityRunHrs = 0;
-      this.productionDataActivityFlushing.runHrsOfDay = 0;
+      
       this.productionQuantity = 0; 
       this.workCenter = '';
 
@@ -74,10 +74,12 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.componentProductiondata.totalQuantity = 0;
         this.componentProductiondata.runHrs = 0;
         this.productionQuantity = 0;
-        this.workCenter = ''; 
+        this.workCenter = '';
+        this.productionDataActivityFlushing.runHrsOfDay = 0;
       }
       if(this.cementBlackFlushing === 'ADVANCE_BOOKING'){
         this.workCenter = '';
+        this.productionDataActivityFlushing.runHrsOfDay = 0;
       }
       
       
