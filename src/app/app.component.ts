@@ -36,8 +36,7 @@ export class AppComponent implements OnInit {
     ngOnInit() {
         this.primengConfig.ripple = true;
 
-        this.getUserDetails();
-
+        this.checkBrowerSession();
         this.loadPermission();
 
         this.router.events.subscribe(event => {
@@ -48,11 +47,20 @@ export class AppComponent implements OnInit {
         });
     }
 
-    getUserPermission(id) {
+    checkBrowerSession() {
+        const cookie = this.globalService.getSessionCookie();
+        const session = sessionStorage.getItem('sessionInit');
 
+        if (!cookie) {
+            if (!session) {
+                this.globalService.clearUser();
+                this.router.navigate(["auth"]);
+            }
+
+        }
     }
 
-    getUserDetails() {
+    getUserPermission(id) {
 
     }
 
@@ -63,7 +71,7 @@ export class AppComponent implements OnInit {
         }
         else {
 
-            this.globalService.clearUser()
+            this.globalService.clearUser();
             this.router.navigate(["auth"]);
         }
     }

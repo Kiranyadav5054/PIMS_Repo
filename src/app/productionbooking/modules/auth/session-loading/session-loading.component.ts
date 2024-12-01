@@ -28,6 +28,8 @@ export class SessionLoadingComponent implements OnInit{
       if(user?.role)
         {
           this.router.navigate([Routes.dashboard]);
+          sessionStorage.setItem('sessionInit','true');
+          this.globalService.clearSessionCookie();
         }
         else
         {
