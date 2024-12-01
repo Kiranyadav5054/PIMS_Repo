@@ -19,7 +19,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
     { label: 'UOM', def: 'baseUOM' },
     { label: 'Qty', def: 'quantityinit'},
     { label: '% Error', def: 'percent_error' },
-    { label: 'Final Qty', def: 'quantity' },
+    { label: 'Calculated Qty', def: 'quantity' },
+    { label: 'IM', def: 'coalMoisture' },
+    { label: 'Dust Dilution', def: 'dustDilution' },
+    { label: 'Final Qty', def: 'finalQuanity' },
   ];
 
   dataSource: any
@@ -45,7 +48,11 @@ export class ELogsComponent implements OnInit, OnDestroy {
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
           if (item.materialCode == 'FINECOAL') {
-            item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
+            // item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
+            const fineCoalCalc = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
+            console.log("fineCoalCalc",fineCoalCalc);
+            
+            item['finalQuanity'] = fineCoalCalc.toFixed(3);
           }
           else {
             item['finalQuanity'] = item['quantity'];
@@ -166,10 +173,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       if (acc[curr.materialCode]) {
-        acc[curr.materialCode] += curr.quantity;
+        acc[curr.materialCode] += Number(curr.finalQuanity);
       }
       else {
-        acc[curr.materialCode] = curr.quantity;
+        acc[curr.materialCode] = Number(curr.finalQuanity);
       }
       return acc;
     }, {});
