@@ -117,6 +117,21 @@ export class GlobalSharedService {
         return (this.cookie.get("access_token"));
     } //end
 
+    clearSessionCookie(){
+        this.cookie.remove('sessionInit');
+    }
+
+    getSessionCookie(){
+        // this.cookie.remove('sessionInit');
+        try {
+            return this.cookie.hasKey('sessionInit')
+                ? this.cookie.get('sessionInit')
+                : false;
+        }
+        catch {
+            return null;
+        }
+    }
 
 
     clearUser() {

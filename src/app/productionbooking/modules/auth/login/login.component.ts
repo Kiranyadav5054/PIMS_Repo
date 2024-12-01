@@ -165,6 +165,8 @@ export class LoginComponent implements OnInit {
                             this.globalService.setUserAccess(access ? access : []);
                             this.globalService.loadUserAccess();
                             this.navigate(Routes.dashboard);
+
+                            sessionStorage.setItem('sessionInit','true');
                         }
                         else {
                             this.dialog.warningDialog(res.result)
