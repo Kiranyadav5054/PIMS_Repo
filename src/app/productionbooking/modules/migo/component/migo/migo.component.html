@@ -224,12 +224,12 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="costCenter">Select Cost Center<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
-                        placeholder="Click to view" [filter]="true" [filterBy]="['cost_center']" [filterFields] ="['cost_center']"
+                        placeholder="Click to view" [filter]="true" [filterBy]="['cost_center','display_name']" [filterFields] ="['cost_center','display_name']"
                             filterPlaceholder="Search"
                         optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'"
                         (onChange)="getMigoQuantity();">
                         <ng-template let-item pTemplate="item">
-                            {{item.cost_center}}
+                            {{item.cost_center}}{{'-'}} {{item.display_name}}
                         </ng-template>
                     </p-dropdown>
 

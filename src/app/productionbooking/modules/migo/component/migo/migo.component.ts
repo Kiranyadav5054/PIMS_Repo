@@ -323,14 +323,8 @@ export class MigoComponent implements OnInit {
     this.migoAPI.getMigoCostCenter(payload).subscribe({
       next: (res) => {
         let resultData = res['result'];
-        if(resultData){
-          this.costCenterList=[];
-          resultData?.map(item=>{
-            this.costCenterList.push({cost_center:item?.cost_center+'-'+item?.display_name})
-          })
-          // this.costCenterList = resultData?resultData:[{cost_center:'1302178300'},{cost_center:'1302178311'}];
-          this.cost_center = ''+resultData?.[0]?.cost_center+'-'+resultData?.[0]?.display_name;
-        }
+        this.costCenterList = resultData?resultData:[{cost_center:'1302178300'},{cost_center:'1302178311'}];
+        this.cost_center = resultData?.[0]?.cost_center;
           console.log('this.materialMasterList',this.fromMaterialMasterList)
       },
       error: (error) => {
