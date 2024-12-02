@@ -83,12 +83,13 @@ export class ELogsComponent implements OnInit, OnDestroy {
   async sendToComponent(feederData) {
 
 
-    console.log("crushedLimeStoneQTY", "crushedLimeStoneQTY");
+    let feeding = await this.materialSum(feederData);
+    console.log("crushedLimeStoneQTY", "feeding");
 
     const crushedLimeStone = this.dataSource.filter(item => {
       return item.materialCode == 'CRUSHEDLIMESTONE';
     })?.[0];
-    let crushedLimeStoneQTY = crushedLimeStone?.['quantity'];
+    let crushedLimeStoneQTY = feeding?.['CRUSHEDLIMESTONE'] ?? 0; //crushedLimeStone?.['quantity'];
 
     let addadtiveData = this.dataSource.filter(item => {
       if (item['resourceName'].includes('Additive')) {
@@ -112,7 +113,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     //send Final Calculation To Component
 
-    let feeding = await this.materialSum(feederData);
+    
 
     feeding['DRYLIMESTONERAW'] = componentConsuptionDryLimeStone;
 

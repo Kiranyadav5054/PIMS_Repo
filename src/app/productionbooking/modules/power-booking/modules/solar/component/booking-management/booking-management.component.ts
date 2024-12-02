@@ -74,7 +74,7 @@ export class BookingManagementComponent implements OnInit {
 
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193,190];
+  successMessageNumber: any = [0,186,188,187,191,193,190];
   sendToSAPDisable:boolean = false;
 
   constructor(private fb: FormBuilder,
@@ -369,7 +369,7 @@ async getSAPDataFromChild() {
       if(payload.runningHours > 24){
         this.dialog.warningDialog("The total running hrs is more than 24");
       }else{
-        this.httpService.postMethod(APIConstant.sendtoSAPPower, payload).subscribe(res => {
+        this.httpService.postMethod(APIConstant.sendtoSAPPowerSolar, payload).subscribe(res => {
           // if(res?.['result']?.['message']){
           //   this.dialog.warningDialog(res?.['result']?.['message']);
           // }else{
