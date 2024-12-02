@@ -128,7 +128,7 @@
                     <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['material_code']" [filterFields] ="['material_code']"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" (onChange)="moveTypeQtyCall()">
+                        optionValue="material_id" appendTo="body" (onChange)="moveTypeQtyCall();getMigoCostCenter('')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -308,7 +308,7 @@
                 
                 <div class="field col-4 md:col-2" style="align-content: end;">
                     <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
-                        (click)="getMigoQuantity();">
+                        (click)="getMigoQuantity();getData();">
                     </button>
                 </div>
             </div>
