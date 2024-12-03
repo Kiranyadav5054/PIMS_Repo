@@ -56,7 +56,7 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.initChart();
-        // this.getAssignedPlantList();
+        this.getAssignedPlantList();
         // this.productService.getProductsSmall().then(data => this.products = data);
 
         this.items = [
