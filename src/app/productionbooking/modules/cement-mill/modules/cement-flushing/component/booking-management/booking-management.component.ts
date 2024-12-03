@@ -517,7 +517,8 @@ currentDate: any;
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId?.['material_id']
+      materialId: this.registartionForm.value.materialId?.['material_id'],
+      postingDate:  moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
     }
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
@@ -532,7 +533,8 @@ currentDate: any;
   async getProductionVersionToMaterial(){
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialToId?.['material_id']
+      materialId: this.registartionForm.value.materialToId?.['material_id'],
+      postingDate:  moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
     }
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionToMaterialList = res['result']['rows'];
