@@ -72,7 +72,7 @@ export class MigoComponent implements OnInit {
     { label: 'Item Text', def: 'migo_item_text' },
     { label: 'GR Rcpt', def: 'migo_gr_receipt' },
     { label: 'GL Account', def: 'migo_gl_account' },
-    // { label: 'SAP Response', def: 'response' },
+    { label: 'SAP Response', def: 'response_number' },
     // { label: 'Action', def: 'action' }
   ];
 
@@ -202,6 +202,7 @@ export class MigoComponent implements OnInit {
       this.registartionForm.get(control).updateValueAndValidity();
     })
   }
+  
   hideShowField(mtypeId){
     this.mtypeId = mtypeId;
     console.log('abc',mtypeId)
@@ -314,9 +315,11 @@ export class MigoComponent implements OnInit {
       }
     })
   }
-  getMigoCostCenter(plantId) {
+  getMigoCostCenter(plantId='') {
     let payload = {
-      "plantId": plantId,
+      "plantId": plantId?plantId:this.registartionForm.value.plantId,
+      "momentType" : this.registartionForm.value.moveType || null,
+      "materialId" : this.registartionForm.value.materialId || null
     }
 
     this.migoAPI.getMigoCostCenter(payload).subscribe({
@@ -503,7 +506,7 @@ export class MigoComponent implements OnInit {
               // this.ngOnInit();
               // this.registartionForm.reset();
               this.dialog.successDialog(GlobalConstants.addSuccess);
-              this.resetForm();
+              // this.resetForm();
               // this.initForm();
               // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
               // this.getData();

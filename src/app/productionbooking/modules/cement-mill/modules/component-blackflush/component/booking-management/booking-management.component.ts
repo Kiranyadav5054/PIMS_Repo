@@ -263,7 +263,7 @@ currentDate: any;
          
           this.showMessageDialog = true;
           this.reset()
-
+          this.communicationService.clearData();
   
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);
@@ -291,6 +291,7 @@ currentDate: any;
            }
             this.showMessageDialog = true;
             this.reset();
+            this.communicationService.clearData();
     
           }, err => {
             this.dialog.warningDialog(GlobalConstants.apiError);
@@ -322,7 +323,8 @@ currentDate: any;
            }
             this.showMessageDialog = true;
             this.reset();
-    
+            let result = {}
+            this.communicationService.sendbookingDetails(result);
           }, err => {
             this.dialog.warningDialog(GlobalConstants.apiError);
             console.log("sendDataTOSAP", err);
@@ -474,8 +476,9 @@ currentDate: any;
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.selectedPlant,
-      materialId: this.registartionForm.value.materialId?.['material_id']
-    }
+      materialId: this.registartionForm.value.materialId?.['material_id'],
+      postingDate:  moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
+    } 
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionList = res['result']['rows'];
@@ -624,9 +627,24 @@ currentDate: any;
 
     if(this.isActive=='ACTIVITY_BLACKFLUSH'){
 
-     this.isAllFormSelected();
-      
+     //this.isAllFormSelected();
+     this.registartionForm.patchValue({ header:'', plantId:'', materialId:'', productionVersion:'', storageLocation:'',  })
+     this.communicationService.clearData();
+     }
+    if(this.isActive=='COMPONENT_BLACKFLUSH'){
+      this.registartionForm.patchValue({ header:'', plantId:'', materialId:'', productionVersion:'', storageLocation:'',  })
+
+      let result = {}
+      this.communicationService.sendbookingDetails(result);
+      this.communicationService.clearData();
     }
+
+    if(this.isActive=='ADVANCE_BOOKING'){
+      this.registartionForm.patchValue({ header:'', plantId:'', materialId:'', productionVersion:'', storageLocation:'',  })
+      //this.isAllFormSelected();
+      this.communicationService.clearData();
+       
+     }
   }
     
   loadHeaderText() {

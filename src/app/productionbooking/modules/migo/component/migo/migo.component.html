@@ -2,7 +2,15 @@
 <p-toast></p-toast>
 <div class="col-12 pt-0 mt-3">
     <div class="card">
-        <h3>Migo </h3>
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>Migo </h3>
+            <div>
+                <button pButton pRipple type="button" label="SEND to SAP" icon="pi pi-save"
+                    (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                    <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                </button>
+            </div>
+        </div>
         <form [formGroup]="registartionForm" >
             <div class="p-fluid p-formgrid grid">
                 <div class="field col-3 md:col-3">
@@ -120,7 +128,7 @@
                     <p-dropdown formControlName="materialId" [options]="fromMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['material_code']" [filterFields] ="['material_code']"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" (onChange)="moveTypeQtyCall()">
+                        optionValue="material_id" appendTo="body" (onChange)="moveTypeQtyCall();getMigoCostCenter('')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
                         </ng-template>
@@ -216,12 +224,12 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="costCenter">Select Cost Center<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
-                        placeholder="Click to view" [filter]="true" [filterBy]="['cost_center']" [filterFields] ="['cost_center']"
+                        placeholder="Click to view" [filter]="true" [filterBy]="['cost_center','display_name']" [filterFields] ="['cost_center','display_name']"
                             filterPlaceholder="Search"
                         optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'"
                         (onChange)="getMigoQuantity();">
                         <ng-template let-item pTemplate="item">
-                            {{item.cost_center}}
+                            {{item.cost_center}}{{'-'}} {{item.display_name}}
                         </ng-template>
                     </p-dropdown>
 
@@ -297,10 +305,10 @@
                     </span>
                     <!-- Error Code END -->
                 </div>
-                <div class="field col-4 md:col-2">
-                    <button pButton pRipple type="button" label="SEND to SAP" icon="pi pi-save"
-                        (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
-                        <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                
+                <div class="field col-4 md:col-2" style="align-content: end;">
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                        (click)="getMigoQuantity();getData();">
                     </button>
                 </div>
             </div>

@@ -59,6 +59,38 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
       });
 
+      
+    this.communicationService.clearDataSubject.pipe().subscribe((res:any) => {
+      this.workCenter = '';
+      if(this.cementBlackFlushing === 'ACTIVITY_BLACKFLUSH'){
+      this.productionDataActivityFlushing.componentBackFlushQty = 0;
+      this.productionDataActivityFlushing.prodQty = 0;
+      this.productionDataActivityFlushing.activityRunHrs = 0;
+      
+      this.productionQuantity = 0; 
+      
+
+      } 
+      if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
+        this.componentProductiondata.prodQty = 0;
+        this.componentProductiondata.totalQuantity = 0;
+        this.componentProductiondata.runHrs = 0;
+        this.productionQuantity = 0;
+        
+        this.productionDataActivityFlushing.runHrsOfDay = 0;
+        this.productionDataActivityFlushing.activityRunHrs = 0;
+      }
+      if(this.cementBlackFlushing === 'ADVANCE_BOOKING'){
+       
+        this.productionDataActivityFlushing.runHrsOfDay = 0;
+        this.productionDataActivityFlushing.activityRunHrs = 0;
+      }
+      
+      
+      
+      
+    });
+
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
