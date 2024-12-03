@@ -203,10 +203,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const productionMap = this.dataSource.reduce((acc, curr) => {
       if (acc[curr.material]) {
-        acc[curr.material] += curr.quantity;
+        acc[curr.material] += curr.finalQuantity;
       }
       else {
-        acc[curr.material] = curr.quantity;
+        acc[curr.material] = curr.finalQuantity;
       }
       return acc;
     }, {});
@@ -232,6 +232,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     console.log("finaProductionQuantity", finaProductionQuantity);
     console.log("advanceBookedQty", this.advanceBookedQty);
     console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
+
 
     await this.dataSource.map(item => {
       item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);

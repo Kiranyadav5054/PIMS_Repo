@@ -3,7 +3,8 @@
         <div class="card mb-0">
             <div class="flex justify-content-between mb-3">
                 <div>
-                    <span class="block text-green-500 font-medium mb-3 ">Total Assigned Plant : {{allPlants?.length ?? 0}}</span>
+                    <span class="block text-green-500 font-medium mb-3 ">Total Assigned Plant : {{allPlants?.length ??
+                        0}}</span>
                     <div class="text-900 font-medium text-xl">
                         <p-dropdown [options]="allPlants" optionLabel="plant_name" placeholder="Click to view"
                             [filter]="true" [filterFields]="['plant_code','plant_name']" filterPlaceholder="Search"
@@ -21,7 +22,8 @@
                 </div>
             </div>
             <span class="text-500">Selected Plant : </span>
-            <span class="text-green-500 font-medium">{{selectedPlant?.plant_name}} - {{selectedPlant?.plant_code}} </span>
+            <span class="text-green-500 font-medium">{{selectedPlant?.plant_name}} - {{selectedPlant?.plant_code}}
+            </span>
         </div>
     </div>
     <div class="col-12 lg:col-6 xl:col-3">
@@ -76,27 +78,38 @@
     <div class="col-12 xl:col-6">
         <div class="card">
             <h5>Recent Plants</h5>
-            <p-table [value]="products" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+            <p-table [value]="products" [paginator]="true" [rows]="5" responsiveLayout="scroll"
+                [value]="plantOnlineOffline">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th>Image</th>
-                        <th pSortableColumn="name">Plant Name <p-sortIcon field="name"></p-sortIcon></th>
-                        <th pSortableColumn="price">Plant Description <p-sortIcon field="price"></p-sortIcon></th>
-                        <th>View</th>
+                        <th *ngFor="let header of displayedColumns">
+                            <div class="flex align-items-center">
+                                {{header.label}}
+                            </div>
+                        </th>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="body" let-product>
+                <ng-template pTemplate="body" let-data let-i="rowIndex">
                     <tr>
-                        <td style="width: 15%; min-width: 5rem;">
-                            <img src="assets/demo/images/product/{{product.image}}" class="shadow-4"
-                                alt="{{product.name}}" width="50">
+                        <td *ngFor="let columnData of displayedColumns">
+                            <ng-container [ngSwitch]="columnData.def">
+
+                                <ng-container *ngSwitchCase="'no'">
+                                    {{i+1}}
+                                </ng-container>
+
+                                <ng-container *ngSwitchCase="'commsStatus'">
+                                    <div class="status on" *ngIf="data[columnData?.def] == 'True'"></div> <!-- Light green point for "on" status -->
+                                    <div class="status off" *ngIf="data[columnData?.def] == 'False'"></div> <!-- Light red point for "off" status -->
+                                </ng-container>
+
+                                <ng-container *ngSwitchDefault>
+                                    {{data[columnData?.def]}}
+                                </ng-container>
+
+                            </ng-container>
                         </td>
-                        <td style="width: 35%; min-width: 7rem;">{{product.name}}</td>
-                        <td style="width: 35%; min-width: 8rem;">{{product.price | currency:'USD'}}</td>
-                        <td style="width: 15%;">
-                            <button pButton pRipple type="button" icon="pi pi-search"
-                                class="p-button p-component p-button-text p-button-icon-only"></button>
-                        </td>
+
                     </tr>
                 </ng-template>
             </p-table>
