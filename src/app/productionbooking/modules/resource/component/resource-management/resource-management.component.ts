@@ -199,7 +199,7 @@ export class ResourceManagementComponent implements OnInit {
     this.addFormVisible = true;
     this.editableId = editRow.resource_id;
 
-
+    this.getLine(editRow.fk_plant_id)
     this.registartionForm.setValue({
       resourceName: editRow.resource_name,
       sapWorkCenter: editRow.sap_work_center,
