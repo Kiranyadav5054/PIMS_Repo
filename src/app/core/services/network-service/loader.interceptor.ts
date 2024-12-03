@@ -26,7 +26,8 @@ import { Router } from '@angular/router';
 export class LoaderInterceptor implements HttpInterceptor {
 
   private excludeURL: string[] = [
-    APIConstant.getProductionVersion
+    APIConstant.getProductionVersion,
+    APIConstant.getPlantsStatus
   ]
   constructor(private loaderService: LoaderService, 
     public globalService: GlobalSharedService,public router:Router) { }

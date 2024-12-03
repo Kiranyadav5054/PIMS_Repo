@@ -66,5 +66,9 @@ export class PlantApiService {
     return this.http.deleteMethod(APIConstant.deletePlantMapping, plant);
   }
 
+  getPlantStatusByParams<T>(data): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getPlantsStatus,data);
+  }
+
 
 }

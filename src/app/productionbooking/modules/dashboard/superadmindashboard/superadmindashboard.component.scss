@@ -1,0 +1,31 @@
+.status {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.on {
+    background-color: var(--green-500) ;
+    animation: glowOn 1s infinite alternate;
+}
+.off {
+    background-color: lightcoral;
+    animation: glowOff 1s infinite alternate;
+}
+@keyframes glowOn {
+    from {
+        box-shadow: 0 0 2px #3cc940 ;
+    }
+    to {
+        box-shadow: 0 0 20px #0a760e ;
+    }
+}
+@keyframes glowOff {
+    from {
+        box-shadow: 0 0 5px lightcoral;
+    }
+    to {
+        box-shadow: 0 0 20px lightcoral;
+    }
+}
