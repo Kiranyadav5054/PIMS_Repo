@@ -4,16 +4,33 @@ import { CommonModule } from '@angular/common';
 import { ReportRoutingModule } from './report-routing.module';
 import { TabComponent } from './component/tab/tab.component';
 import { TabMenuModule } from 'primeng/tabmenu';
+import { TagWiseReportComponent } from './modules/tag-wise-report/tag-wise-report.component';
+import { TableModule } from 'primeng/table';
+import { CalendarModule } from 'primeng/calendar';
+import { DropdownModule } from 'primeng/dropdown';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { ToastModule } from 'primeng/toast';
+import { InputTextModule } from 'primeng/inputtext';
 
 
 @NgModule({
   declarations: [
-    TabComponent
+    TabComponent,
+    TagWiseReportComponent
   ],
   imports: [
     CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
     ReportRoutingModule,
-    TabMenuModule
+    TabMenuModule,
+    TableModule,
+    CalendarModule,
+    DropdownModule,
+    TranslateModule,
+    ToastModule,
+    InputTextModule
   ]
 })
 export class ReportModule { }
