@@ -25,8 +25,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="fkPlantId">Source<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="source" [options]="source" [optionLabel]="['label']"
-                        placeholder="Click to view" [filter]="true"
-                        filterPlaceholder="Search" appendTo="body">
+                        placeholder="Click to view" [filter]="true" filterPlaceholder="Search" appendTo="body">
                         <ng-template let-item pTemplate="item">
                             {{item.label}}
                         </ng-template>
@@ -99,9 +98,8 @@
 <div class="col-12 pt-0 mt-3">
     <div class="card">
         <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
-        [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
-        [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
-        [rowsPerPageOptions]="[10, 15, 25]">
+            [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true" [globalFilterFields]="filterColumn"
+            responsiveLayout="scroll" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 15, 25]">
             <ng-template pTemplate="caption">
                 <div class="flex justify-content-between flex-column sm:flex-row">
                     <span class="p-input-icon-left mb-2">
@@ -115,9 +113,13 @@
             </ng-template>
             <ng-template pTemplate="header">
                 <tr>
-                    <th *ngFor="let header of displayedColumns">
+                    <th *ngFor="let header of displayedColumns" [pSortableColumn]="header.def">
                         <div class="flex align-items-center">
                             {{header.label}}
+                            <p-columnFilter *ngIf="header.def != 'action' && header.def != 'no'" type="text"
+                                [field]="header.def" display="menu"
+                                placeholder="Search by {{header.label}}"></p-columnFilter>
+                            <p-sortIcon [field]="header.def" />
                         </div>
                     </th>
                 </tr>

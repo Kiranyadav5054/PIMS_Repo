@@ -23,8 +23,9 @@ export class TagWiseReportComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plantCode' },
     { label: 'Tag Name', def: 'tageName' },
-    { label: 'Tag Desc', def: 'ems_tag_description' },
+    { label: 'Tag Desc', def: 'description' },
     { label: 'Tag Value', def: 'tagValue' },
+    { label: 'Key', def: 'ems_tag_formula_key' },
     { label: 'Date Time', def: 'date' },
   ];
 
@@ -105,10 +106,17 @@ export class TagWiseReportComponent implements OnInit {
 
 
         this.networkService.getCallByParams(APIConstant.tagWiseReport, payload).subscribe(res => {
-          this.dataSource = res.result?.[0];
-          this.dataSource.map(item => {
-            item['date'] = moment(item['tagTimestamp']).format("DD-MM-YYYY HH:mm:ss")
-          })
+
+          if (res?.result?.[0]?.length != 0) {
+            this.dataSource = res.result?.[0];
+            this.dataSource.map(item => {
+              item['date'] = moment(item['tagTimestamp']).format("DD-MM-YYYY HH:mm:ss")
+            })
+          }
+          else{
+            this.dialog.warningDialog("Oops! no data found.")
+          }
+
         }, err => {
           console.log("Error", err);
 
