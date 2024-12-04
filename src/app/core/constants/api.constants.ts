@@ -200,6 +200,9 @@ export class APIConstant {
   public static downloadConsumptionReport = 'api/v1/report/consumptionReport';
 
   //DOWNLOAD DRIVEWISEPOWER REPORT
-  public static downloadDriveWiseReport = 'api/v1/report/driveWiseReport'
+  public static downloadDriveWiseReport = 'api/v1/report/driveWiseReport';
+
+  public static tagWiseReport = 'api/v1/report/tagWiseReport';
+
 
 } //end of 'api' block
