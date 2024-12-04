@@ -194,15 +194,24 @@ export class QualityElogComponent implements OnInit {
   }
 
   downloadCoalTemplate() {
-    this.fileService.downloadCoalTemplate().subscribe(blob => {
-      console.log("blob", blob);
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'coal.xlsx'; // Adjust the file name as needed
-      a.click();
-      window.URL.revokeObjectURL(url);
-    });
+
+    const link = document.createElement('a');
+    link.setAttribute('type', 'hidden');
+    link.href = 'assets/excel/coal.xlsx';
+    link.download = 'coal.xlsx';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // this.fileService.downloadCoalTemplate().subscribe(blob => {
+    //   console.log("blob", blob);
+    //   const url = window.URL.createObjectURL(blob);
+    //   const a = document.createElement('a');
+    //   a.href = url;
+    //   a.download = 'coal.xlsx'; // Adjust the file name as needed
+    //   a.click();
+    //   window.URL.revokeObjectURL(url);
+    // });
     // this.qualityElog.downloadCoalTemplate().subscribe({
     //   next: (res: any) => {
     //     if (res?.warning) {
@@ -220,16 +229,25 @@ export class QualityElogComponent implements OnInit {
     // });
   }
   downloadMaterialTemplate() {
-    this.fileService.downloadMaterialTemplate().subscribe(blob => {
-      console.log("blob", blob);
 
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'material.xlsx'; // Adjust the file name as needed
-      a.click();
-      window.URL.revokeObjectURL(url);
-    });
+    const link = document.createElement('a');
+    link.setAttribute('type', 'hidden');
+    link.href = 'assets/excel/material.xlsx';
+    link.download = 'material.xlsx';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // this.fileService.downloadMaterialTemplate().subscribe(blob => {
+    //   console.log("blob", blob);
+
+    //   const url = window.URL.createObjectURL(blob);
+    //   const a = document.createElement('a');
+    //   a.href = url;
+    //   a.download = 'material.xlsx'; // Adjust the file name as needed
+    //   a.click();
+    //   window.URL.revokeObjectURL(url);
+    // });
     // this.qualityElog.downloadMaterialTemplate().subscribe({
     //   next: (res: any) => {
     //     if (res?.warning) {
