@@ -14,11 +14,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   calculatedProduction = 0;
+  calculatedProductionWet = 0;
   runHr: any;
   workCenter: any;
   advanceBookedQty = 0;
   qtytobebooked = 0;
   runHrtobebooked = 0;
+
+  tph: any = 0;
+  specificPower: any = 0;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -34,9 +38,13 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
-        this.calculatedProduction = finalQty.toFixed(3);
+        this.calculatedProduction = finalQty?.dry?.toFixed(3);
+        this.calculatedProductionWet = finalQty?.wet?.toFixed(3);
         this.qtytobebooked = this.calculatedProduction - this.advanceBookedQty;
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+
+        this.tph = (this.calculatedProduction / this.runHr ).toFixed(3);
+        this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))

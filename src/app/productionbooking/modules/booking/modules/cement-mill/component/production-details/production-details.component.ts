@@ -14,6 +14,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   calculatedProduction: any = 0;
+  calculatedProductionWet = 0;
   runHr: any;
   workCenter: any;
   advanceBookedQty = 0;
@@ -23,6 +24,8 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   backFlush: any;
   materialId: any;
 
+  tph: any = 0;
+  specificPower: any = 0;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -53,7 +56,8 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe(async (finalQty: any) => {
-        this.calculatedProduction = finalQty;
+        this.calculatedProduction = finalQty?.dry;
+        this.calculatedProductionWet = finalQty?.wet?.toFixed(3);
 
         const tobebooked = this.calculatedProduction.toFixed(3) - this.advanceBookedQty;
 
@@ -63,6 +67,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         
 
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+
+        this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
+        this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))

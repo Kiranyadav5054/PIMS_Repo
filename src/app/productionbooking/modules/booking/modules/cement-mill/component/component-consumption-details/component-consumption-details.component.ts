@@ -14,7 +14,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   filterColumn: any;
 
   displayedColumns = [
-    { label: 'Item No', def: 'itemNo' },
+    // { label: 'Item No', def: 'itemNo' },
     { label: 'Material', def: 'material' },
     { label: 'Storage Location', def: 'storageLocation' },
     { label: 'Batch', def: 'batch' },
@@ -129,7 +129,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
+        const componentSumWet = this.materialSumWet(this.dataSource);
+
         const finaProductionQuantity = await this.sumObject(componentSum);
+        const finaProductionQuantitywet = await this.sumObject(componentSumWet);
 
         const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
         console.log("quantityToBeBooked", quantityToBeBooked);
@@ -144,8 +147,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
+        const finalQuanity = {
+          dry:finaProductionQuantity,
+          wet:finaProductionQuantitywet,
+          powerCommon:componentSum?.[MaterialConstant.POWER_COMMON]
+        }
 
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
+        console.log("finalQuanityfinalQuanity,finalQuanity" ,finalQuanity);
+        
+
+        this.communicationService.sendProductionQuantity(finalQuanity);
 
 
 
@@ -214,6 +225,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       }
       else {
         acc[curr.material] = curr.finalQuantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
+  }
+
+  materialSumWet(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.quantity;
+      }
+      else {
+        acc[curr.material] = curr.quantity;
       }
       return acc;
     }, {});

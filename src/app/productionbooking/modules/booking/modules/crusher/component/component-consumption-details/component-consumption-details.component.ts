@@ -14,7 +14,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   filterColumn: any;
 
   displayedColumns = [
-    { label: 'Item No', def: 'itemNo' },
+    // { label: 'Item No', def: 'itemNo' },
     { label: 'Material', def: 'material' },
     { label: 'Storage Location', def: 'storageLocation' },
     { label: 'Batch', def: 'batch' },
@@ -72,7 +72,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }, 0)
 
         const finalPower = powerQuantity;
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
+        let getIndex = this.dataSource.findIndex(element => element.material == MaterialConstant.POWER_COMMON);
         this.dataSource[getIndex]['quantity'] = powerQuantity;
         this.dataSource[getIndex]['finalQuantity'] = finalPower;
         //!Calculate the Power 
@@ -118,10 +118,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const finalProd = await this.materialSum(this.dataSource);
+        const finalProdWet = await this.materialSumWet(this.dataSource);
         console.log("finalProd", finalProd);
 
         //! --------------------------------Advance Quantity & Consume Code ----------------
-        const finaProductionQuantity = finalProd?.DRYLIMESTONERAW ?? 0
+        const finaProductionQuantity = finalProd?.DRYLIMESTONERAW ?? 0;
+        const finaProductionQuantityWet = finalProdWet?.DRYLIMESTONERAW ?? 0;
 
         const quantityToBeBooked = (finaProductionQuantity) - (this.advanceBookedQty ?? 0);
 
@@ -148,7 +150,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //! --------------------------------Advance Quantity & Consume Code END----------------
 
 
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
+        const finalQuanity = {
+          dry:finaProductionQuantity,
+          wet:finaProductionQuantityWet,
+          powerCommon:finalProd?.[MaterialConstant.POWER_COMMON]
+        }
+        this.communicationService.sendProductionQuantity(finalQuanity);
       });
   }
 
@@ -237,6 +244,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       }
       else {
         acc[curr.material] = curr.finalQuantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
+  }
+
+  materialSumWet(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.quantity;
+      }
+      else {
+        acc[curr.material] = curr.quantity;
       }
       return acc;
     }, {});
