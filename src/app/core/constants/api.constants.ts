@@ -43,6 +43,8 @@ export class APIConstant {
   public static updatePlantMapping = 'api/v1/plantUserMapping/updatePlantUserMapping';
   public static deletePlantMapping= 'api/v1/plantUserMapping/deletePlantUserMapping';
 
+  public static getPlantsStatus = 'api/v1/plant/status/getOnLineOfflinePlant';
+
   //Locations
   public static getLocation = 'api/v1/location/getAllLocations';
   public static addLocation = 'api/v1/location/addLocation';
@@ -198,6 +200,9 @@ export class APIConstant {
   public static downloadConsumptionReport = 'api/v1/report/consumptionReport';
 
   //DOWNLOAD DRIVEWISEPOWER REPORT
-  public static downloadDriveWiseReport = 'api/v1/report/driveWiseReport'
+  public static downloadDriveWiseReport = 'api/v1/report/driveWiseReport';
+
+  public static tagWiseReport = 'api/v1/report/tagWiseReport';
+
 
 } //end of 'api' block

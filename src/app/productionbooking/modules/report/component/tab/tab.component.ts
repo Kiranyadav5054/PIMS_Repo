@@ -28,6 +28,11 @@ export class TabComponent {
         label: 'Driver & Power Report', command:()=>{
            this.router.navigate(['/home/report/view/power-report']);
         }
+      },
+      {
+        label: 'Tag Report', command:()=>{
+           this.router.navigate(['/home/report/view/tag-wise-report']);
+        }
       }
     ]
     this.activeItem = this.tabs[0];
@@ -38,6 +43,9 @@ export class TabComponent {
       }
       if(currentPage.includes('/home/report/view/power-report')){
         this.activeItem = this.tabs[1]
+      }
+      if(currentPage.includes('/home/report/view/tag-wise-report')){
+        this.activeItem = this.tabs[2]
       }
     })
   }

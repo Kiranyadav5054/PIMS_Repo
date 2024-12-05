@@ -31,9 +31,21 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
     allPlants: any;
     selectedPlant: any;
 
+    plantOnlineOffline: any;
+
+    displayedColumns = [
+        { label: 'Plant', def: 'plantCode' },
+        { label: 'Name', def: 'plantName' },
+        { label: 'Source', def: 'plantSource' },
+        { label: 'Date', def: 'Timestamp' },
+        { label: 'Status', def: 'commsStatus' },
+    ]
+
+    private intervalId: any;
+
     constructor(public layoutService: LayoutService, public plantAPI: PlantApiService,
         public globalService: GlobalSharedService, public dialogService: DialogService,
-        public roleAPI: RoleApiService, public permissionsservice: NgxPermissionsService, 
+        public roleAPI: RoleApiService, public permissionsservice: NgxPermissionsService,
         private handlingService: ProjectHandlingService) {
         this.subscription = this.layoutService.configUpdate$
             .pipe(debounceTime(25))
@@ -51,6 +63,22 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             { label: 'Add New', icon: 'pi pi-fw pi-plus' },
             { label: 'Remove', icon: 'pi pi-fw pi-minus' }
         ];
+
+        this.intervalId = setInterval(()=>{
+            this.getPlantStatus();
+        },1000);
+    }
+
+    async getPlantStatus() {
+
+        this.plantAPI.getPlantStatusByParams({}).subscribe({
+            next: async (res) => {
+                this.plantOnlineOffline = res['result'];
+            },
+            error: (error) => {
+                console.log(GlobalConstants.apiError, error);
+            }
+        })
     }
 
     async getAssignedPlantList() {
@@ -165,5 +193,9 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
         if (this.subscription) {
             this.subscription.unsubscribe();
         }
+
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+          }
     }
 }
