@@ -7,6 +7,7 @@ import { PlantApiService } from 'src/app/productionbooking/modules/plants/servic
 import { CommunicationService } from '../../service/communication.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import * as XLSX from 'xlsx';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
     selector: 'app-excel-report',
@@ -38,7 +39,8 @@ export class ExcelReportComponent {
       private plantAPI: PlantApiService, 
       private dialog: DialogService,
       private communicationService: CommunicationService,
-      private httpService: HttpServiceService
+      private httpService: HttpServiceService,
+      private globalService : GlobalSharedService
     ) {
       this.isActive = "DAILY_REPORT"
     }
@@ -52,7 +54,7 @@ export class ExcelReportComponent {
     }
     getMaster() {
         //throw new Error('Method not implemented.');
-        this.plantAPI.getAllPlant().subscribe({
+        this.plantAPI.getAllPlantByParams({ allAssigned:1, userId:this.globalService.getLoggedInUser()?.user_id}).subscribe({
             next: (res) => {
                 let resultData = res['result']['rows'];
                 this.plantList = resultData;

@@ -137,6 +137,7 @@ export class AppTopBarComponent implements OnInit, OnDestroy {
     let userDetailsPropertyName = this.currentURL + "_userDetails";
     this.userDetails= JSON.parse(sessionStorage.getItem(userDetailsPropertyName));
     console.log('this.userDetails==',this.userDetails)
+    this.userInfo = this.globalService.getLoggedInUser();
 
   }
   ngOnDestroy(): void {
