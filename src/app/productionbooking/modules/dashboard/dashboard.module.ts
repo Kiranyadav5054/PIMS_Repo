@@ -9,6 +9,7 @@ import { ButtonModule } from 'primeng/button';
 import {ChartModule} from 'primeng/chart';
 import { DropdownModule } from 'primeng/dropdown';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
 
 
 @NgModule({
@@ -24,7 +25,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     ChartModule,
     DropdownModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    InputTextModule
   ]
 })
 export class DashboardModule { }
