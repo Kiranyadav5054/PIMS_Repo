@@ -14,7 +14,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   filterColumn: any;
 
   displayedColumns = [
-    { label: 'Item No', def: 'itemNo' },
+    // { label: 'Item No', def: 'itemNo' },
     { label: 'Material', def: 'material' },
     { label: 'Storage Location', def: 'storageLocation' },
     { label: 'Batch', def: 'batch' },
@@ -199,6 +199,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     await this.createBatchWiseSplitComponent(this.dataSource);
 
     const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
+    const prodcutionFormulaWet = "productionMapWet['CRUSHEDLIMESTONE'] + productionMapWet['DRYFIRECLAY'] + productionMapWet['DRYSLAG'] + productionMapWet['DRYBLUEMETAL'] + productionMapWet['DRYWETFLYASH']+ productionMapWet['DRYLIMESLUGE'] + productionMapWet['DRYGRANITEDUST']";
     // const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY']";
 
     const productionMap = this.dataSource.reduce((acc, curr) => {
@@ -211,8 +212,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       return acc;
     }, {});
 
+
+    const productionMapWet = this.dataSource.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.quantity;
+      }
+      else {
+        acc[curr.material] = curr.quantity;
+      }
+      return acc;
+    }, {});
+
     console.log("productionCalculation", productionMap);
     const evaluateFormula = prodcutionFormula.replace(/productionMap\['(.*?)'\]/g, (match, p1) => productionMap[p1] || 0);
+    const evaluateFormulaWet = prodcutionFormulaWet.replace(/productionMapWet\['(.*?)'\]/g, (match, p1) => productionMapWet[p1] || 0);
 
     console.log("evaluateFormula", evaluateFormula);
     console.log("prodcutionFormula", prodcutionFormula);
@@ -221,6 +234,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
     const finaProductionQuantity = eval(evaluateFormula);
+    const finaProductionQuantityWet = eval(evaluateFormulaWet);
 
 
     console.log("finaProductionQuantity", finaProductionQuantity);
@@ -240,7 +254,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
     });
 
-    this.communicationService.sendProductionQuantity(finaProductionQuantity);
+    const finalQuanity = {
+      dry:finaProductionQuantity,
+      wet:finaProductionQuantityWet,
+      powerCommon:productionMap?.[MaterialConstant.POWER_COMMON]
+    }
+    this.communicationService.sendProductionQuantity(finalQuanity);
   }
 
   selectStorage(index, data) {

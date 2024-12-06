@@ -18,23 +18,34 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
 
   devation = 0
   prodcutionQty = 0;
-  silo= 0;
+  silo = 0;
+
+  siloStock: any;
 
   constructor(private communicationService: CommunicationService) {
 
   }
   ngOnInit(): void {
+
+
+    this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((bookingDetails: any) => {
+        this.siloStock = bookingDetails?.['siloStock'];
+      });
+
+
     this.communicationService.sendToReconcilitionQtyFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((qty: any) => {
         this.reconcilation = qty?.reconcilation;
         this.silo = qty?.silo;
-        this.devation = Math.round((this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100) ;
+
+        this.devation = Math.round((this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100);
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.prodcutionQty = finalQty;
-        this.devation = (finalQty - this.reconcilation) / finalQty * 100 ;
+        this.devation = (finalQty - this.reconcilation) / finalQty * 100;
       });
 
 

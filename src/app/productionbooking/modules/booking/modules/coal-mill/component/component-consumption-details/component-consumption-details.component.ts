@@ -14,7 +14,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   filterColumn: any;
 
   displayedColumns = [
-    { label: 'Item No', def: 'itemNo' },
+    // { label: 'Item No', def: 'itemNo' },
     { label: 'Material', def: 'material' },
     { label: 'Storage Location', def: 'storageLocation' },
     { label: 'Batch', def: 'batch' },

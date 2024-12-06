@@ -30,6 +30,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  powerData:any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -38,6 +40,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
       .subscribe(async(bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];
+
+        this.powerData = bookingDetails['powerComponent'];
 
         this.dataSource = feederData;
 
@@ -146,7 +150,15 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const materialSum = await this.materialSum(feedingData);
     const finaProductionQuantity = materialSum?.FINECOAL ? (materialSum?.FINECOAL + silo) : 0;
 
-    this.communicationService.sendProductionQuantity(finaProductionQuantity);
+
+    const materialSumPower = await this.materialSumPower();
+    const finalQuanity = {
+      dry:finaProductionQuantity,
+      wet:0,
+      powerCommon:materialSumPower
+    }
+
+    this.communicationService.sendProductionQuantity(finalQuanity);
     return finaProductionQuantity;
   }
 
@@ -195,6 +207,15 @@ export class ELogsComponent implements OnInit, OnDestroy {
     }, {});
 
     return materialFeederSumation;
+  }
+
+  materialSumPower() {
+     
+    let powerQuantity = this.powerData.reduce((acc, curr, index) => {
+      return acc + (curr?.quantity ?? 0)
+    }, 0)
+
+    return powerQuantity;
   }
 
   ngOnDestroy() {
