@@ -63,6 +63,8 @@ export class QualityElogComponent implements OnInit {
     { label: 'Resource', def: 'resource_name' },
     { label: 'IM', def: 'moisture' },
     { label: 'DustDilution', def: 'dust_dilution' },
+    { label: 'GCV', def: 'gcv' },
+    { label: 'NCV', def: 'ncv' },
     // { label: 'Action', def: 'action' }
   ];
 
