@@ -2,10 +2,10 @@ export interface GetAllMaterial {
 
 }
 export interface GetSiloAllElog {
-    "plantId": number,
-    "lineId": number,
-    "sectionId": number,
-    "bookingDate":string,
+    "fk_plant_id": number,
+    "fk_line_id": number,
+    "fk_section_id": number,
+    "elog_date": string,
 }
 export interface AddSiloAllElog {
     "plantId": number,
@@ -19,9 +19,12 @@ export interface AddSiloAllElog {
 }
 
 export interface UpdateMapping {
-    "materialWeighingId":number,
-    "quantity": number,
-    "calculatedQuantity": number,
+    "siloElogId":number,
+    "quantity":number,
+    "elogDate":string,
+    "plantId":number,
+    "sectionId":number,
+    "updatedBy":1
 }
 
 export interface DeleteMapping {

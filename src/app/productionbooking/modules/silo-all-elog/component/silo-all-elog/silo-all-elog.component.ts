@@ -222,14 +222,14 @@ export class SiloAllElogComponent implements OnInit {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
       let payload = {
-        "plantId": this.registartionForm.value.plantId,
-        "lineId": this.registartionForm.value.lineId,
-        "sectionId": this.registartionForm.value.sectionId,
-        "bookingDate": bookDate,
+        "fk_plant_id": this.registartionForm.value.plantId,
+        "fk_line_id": this.registartionForm.value.lineId,
+        "fk_section_id": this.registartionForm.value.sectionId,
+        "elog_date": bookDate,
       }
       this.weighingElogAPI.getAllSiloAllElog(payload).subscribe({
         next: (res) => {
-          let resultData = res['result']['rows'];
+          let resultData = res['result'];
           let warning = res['message'];
           this.dataSource = resultData;
           if(warning && warning!='Success'){
@@ -237,14 +237,14 @@ export class SiloAllElogComponent implements OnInit {
             this.dialog.warningDialog(warning);
           }else{
             this.dataSource.map(item=>{
-              item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
-              if (item['resource_name'].includes('Manual') && item['editable']==true) {
-                item['isDisabled'] = false;
-              }
-              else {
-                item['isDisabled'] = true;
-              }
-              item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
+              item.posting_date = moment(new Date(item.elog_date)).format('DD-MM-YYYY')
+              // if (item['resource_name'].includes('Manual') && item['editable']==true) {
+              //   item['isDisabled'] = false;
+              // }
+              // else {
+              //   item['isDisabled'] = true;
+              // }
+              // item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
             })
           }
         },
@@ -259,23 +259,24 @@ export class SiloAllElogComponent implements OnInit {
     }
   }
 
-  prepareFormEdit(editRow) {
-    this.editableId = editRow.material_weighing_elog_id;
-    console.log('editRow',editRow);
-    // this.bookingDate = new Date(editRow.posting_date);
-    this.registartionForm.setValue({
-      "bookingDate":'',
-      "plantId": editRow.fk_plant_id,
-      "sectionId": editRow.fk_section_id,
-      "resourceId": editRow.fk_resource_id,
-      "materialId": editRow.fk_material_id,
-      "uom": editRow.uom,
-      "quantity": editRow.quantity,
-      "per_error": editRow.error,
-      "cquantity": editRow.calculated_quantity,
-    })
+  // prepareFormEdit(editRow) {
 
-  }
+  //   this.editableId = editRow.material_weighing_elog_id;
+  //   console.log('editRow',editRow);
+  //   // this.bookingDate = new Date(editRow.posting_date);
+  //   this.registartionForm.setValue({
+  //     "bookingDate":'',
+  //     "plantId": editRow.fk_plant_id,
+  //     "sectionId": editRow.fk_section_id,
+  //     "resourceId": editRow.fk_resource_id,
+  //     "materialId": editRow.fk_material_id,
+  //     "uom": editRow.uom,
+  //     "quantity": editRow.quantity,
+  //     "per_error": editRow.error,
+  //     "cquantity": editRow.calculated_quantity,
+  //   })
+
+  // }
   // addEditOperation(data) {
   //   // if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
   //   //   this.addData();
@@ -340,13 +341,16 @@ export class SiloAllElogComponent implements OnInit {
 
   editData(data) {
     this.registartionForm.markAllAsTouched();
+    console.log('data--',data)
     // let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
     if (this.registartionForm.valid) {
       let payload = data.map(item=>{
         return {
-          "materialWeighingId":item.material_weighing_elog_id,
+          "siloElogId":item.silo_elog_id,
           "quantity":item.quantity,
-          "calculatedQuantity":item.calculated_quantity,
+          "elogDate":item.elog_date,
+          "plantId":item.fk_plant_id,
+          "sectionId":item.fk_section_id,
           "updatedBy":1
         }
       })

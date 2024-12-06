@@ -20,7 +20,7 @@ export class SiloAllElogApiService {
   }
 
   updateSiloAllElog<T>(payload: UpdateMapping): Observable<T> {
-    return this.http.putMethod(APIConstant.updateSiloAllElog, payload);
+    return this.http.postMethod(APIConstant.updateSiloAllElog, payload);
   }
 
   deleteSiloAllElog<T>(payload: DeleteMapping): Observable<T> {
