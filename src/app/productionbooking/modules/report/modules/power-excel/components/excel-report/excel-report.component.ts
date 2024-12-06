@@ -7,6 +7,7 @@ import { PlantApiService } from 'src/app/productionbooking/modules/plants/servic
 import { CommunicationService } from '../../service/communication.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import * as XLSX from 'xlsx';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-excel-report',
@@ -29,7 +30,8 @@ constructor(
   private plantAPI: PlantApiService, 
   private dialog: DialogService,
   private communicationService: CommunicationService,
-  private httpService: HttpServiceService
+  private httpService: HttpServiceService,
+  private globalService : GlobalSharedService
 ){
 
 }
@@ -41,15 +43,15 @@ ngOnInit() {
 }
 getMaster() {
   //throw new Error('Method not implemented.');
-  this.plantAPI.getAllPlant().subscribe({
-      next: (res) => {
-          let resultData = res['result']['rows'];
-          this.plantList = resultData;
-      },
-      error: (error) => {
-          console.log(GlobalConstants.apiError, error);
-      },
-  });
+  this.plantAPI.getAllPlantByParams({ allAssigned:1, userId:this.globalService.getLoggedInUser()?.user_id}).subscribe({
+    next: (res) => {
+        let resultData = res['result']['rows'];
+        this.plantList = resultData;
+    },
+    error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+    },
+});
 }
 
 getResource() {

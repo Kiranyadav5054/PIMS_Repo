@@ -7,6 +7,7 @@ import { PlantApiService } from '../../../plants/service/plant-api.service';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { Table } from 'primeng/table';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-tag-wise-report',
@@ -48,7 +49,8 @@ export class TagWiseReportComponent implements OnInit {
   constructor(private fb: FormBuilder,
     private plantAPI: PlantApiService,
     public networkService: HttpServiceService,
-    private dialog: DialogService) {
+    private dialog: DialogService,
+    private globalService : GlobalSharedService) {
 
   }
 
@@ -132,7 +134,7 @@ export class TagWiseReportComponent implements OnInit {
   }
 
   getPlant() {
-    this.plantAPI.getAllPlant().subscribe({
+    this.plantAPI.getAllPlantByParams({ allAssigned:1, userId:this.globalService.getLoggedInUser()?.user_id}).subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
@@ -142,5 +144,4 @@ export class TagWiseReportComponent implements OnInit {
       }
     });
   }
-
 }

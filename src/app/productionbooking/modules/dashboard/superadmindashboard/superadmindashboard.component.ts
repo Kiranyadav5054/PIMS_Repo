@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { debounceTime, Subscription } from 'rxjs';
 import { LayoutService } from 'src/app/layout/service/app.layout.service';
@@ -10,6 +10,8 @@ import { RoleApiService } from '../../roles/service/role-api.service';
 import { NgxPermissionsService } from 'ngx-permissions';
 import { Location } from '@angular/common';
 import { ProjectHandlingService } from 'src/app/core/services/project/project-handling.service';
+import * as moment from 'moment';
+import { Table } from 'primeng/table';
 
 @Component({
     selector: 'app-superadmindashboard',
@@ -34,14 +36,18 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
     plantOnlineOffline: any;
 
     displayedColumns = [
-        { label: 'Plant', def: 'plantCode' },
-        { label: 'Name', def: 'plantName' },
+        { label: 'Plant Code', def: 'plantCode' },
+        { label: 'Plant Name', def: 'plantName' },
+        { label: 'Plant Display Name', def: 'plantDisplayName' },
         { label: 'Source', def: 'plantSource' },
         { label: 'Date', def: 'Timestamp' },
         { label: 'Status', def: 'commsStatus' },
     ]
 
     private intervalId: any;
+    @ViewChild('filter') filter!: ElementRef;
+
+    filterColumn: any;
 
     constructor(public layoutService: LayoutService, public plantAPI: PlantApiService,
         public globalService: GlobalSharedService, public dialogService: DialogService,
@@ -59,14 +65,18 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
         this.getAssignedPlantList();
         // this.productService.getProductsSmall().then(data => this.products = data);
 
+        this.filterColumn = this.displayedColumns.map(item => {
+            return item.def
+        });
+
         this.items = [
             { label: 'Add New', icon: 'pi pi-fw pi-plus' },
             { label: 'Remove', icon: 'pi pi-fw pi-minus' }
         ];
 
-        this.intervalId = setInterval(()=>{
+        this.intervalId = setInterval(() => {
             this.getPlantStatus();
-        },1000);
+        }, 1000);
     }
 
     async getPlantStatus() {
@@ -74,12 +84,27 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
         this.plantAPI.getPlantStatusByParams({}).subscribe({
             next: async (res) => {
                 this.plantOnlineOffline = res['result'];
+                this.plantOnlineOffline.map(item => {
+                    item['Timestamp'] = moment(item['Timestamp']).format("DD-MM-YYYY HH:mm")
+                    item['plantSource'] = item['plantSource'] == 'PROD' ? 'OPC' : item['plantSource'];
+                })
             },
             error: (error) => {
                 console.log(GlobalConstants.apiError, error);
             }
         })
     }
+
+    clear(table: Table) {
+        table.clear();
+        this.filter.nativeElement.value = '';
+    }
+
+    onGlobalFilter(table: Table, event: Event) {
+        table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
+    }
+
+
 
     async getAssignedPlantList() {
         this.plantAPI.getAllPlantByParams({ allAssigned: 1, userId: this.globalService.getLoggedInUser()?.user_id }).subscribe({
@@ -196,6 +221,6 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
 
         if (this.intervalId) {
             clearInterval(this.intervalId);
-          }
+        }
     }
 }
