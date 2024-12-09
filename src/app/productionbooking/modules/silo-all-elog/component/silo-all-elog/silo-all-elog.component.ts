@@ -148,7 +148,11 @@ export class SiloAllElogComponent implements OnInit {
     this.sectionApi.getAllSectionMaster().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
-        this.sectionMasterList = resultData;
+        // this.sectionMasterList = resultData;
+        this.sectionMasterList = resultData.filter(function (el) {
+          return el.section_id >= 2 &&
+                 el.section_id <= 5
+        });
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
