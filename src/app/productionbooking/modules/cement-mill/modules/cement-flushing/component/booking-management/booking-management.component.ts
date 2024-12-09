@@ -631,7 +631,8 @@ currentDate: any;
                 if (result?.data?.length == 0) {
                   this.dialog.warningDialog(result?.message);
                 }else{
-              
+                  
+                  console.log(result);
                   this.communicationService.sendBookingDetailsToMaterial(result);
                   //this.communicationService.sendbookingDetailsFromMaterial(result);
                   //sendBookingDetailsToMaterial
