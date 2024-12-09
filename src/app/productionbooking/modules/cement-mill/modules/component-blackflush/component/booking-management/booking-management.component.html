@@ -37,8 +37,13 @@
 
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
-                    <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
+                    <p-calendar *ngIf="isActive!='ADVANCE_BOOKING'" formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
                     (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
+
+                    <!-- <p-calendar *ngIf="isActive==='ADVANCE_BOOKING'" formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
+                    (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="advDefaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/> -->
+                    <input pInputText *ngIf="isActive==='ADVANCE_BOOKING'" formControlName="bookingDate" id="bookingDate" placeholder="Document Date"
+                    appendTo="body" [(ngModel)]="currentDate" readonly/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"

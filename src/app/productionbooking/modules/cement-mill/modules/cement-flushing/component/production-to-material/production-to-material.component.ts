@@ -63,14 +63,14 @@ export class ProductionToMaterialComponent {
     this.communicationService.bookToSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((res:any) =>{
         console.log('response from post api to material',res);
-        this.runHr = moment.duration((res.productionDetails[0].itemValue)).hours();
+        this.runHr = moment.duration((res.productionDetails[0].itemValue)).asHours().toFixed(2);
         this.advBooking = res.advancedBookQty;
       }) 
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
-        this.toProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
+        this.toProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
       });
 
     this.communicationService.workCenterSubjectToMaterial.pipe(takeUntil(this.destroy$), debounceTime(300))

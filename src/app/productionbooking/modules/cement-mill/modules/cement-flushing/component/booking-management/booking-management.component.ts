@@ -305,6 +305,7 @@ currentDate: any;
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       //if(this.isActive==='ADVANCE_BOOKING'){
+      if(payload.fromWorkCenter === payload.toWorkCenter){
         this.httpService.postMethod(APIConstant.sendAllDataToSAP, payload).subscribe(res => {
           this.dialog.successDialog("Data Send.")
           const sapResponse = res?.['result']?.['fromMaterialData']?.['return'];
@@ -344,6 +345,10 @@ currentDate: any;
           console.log("sendDataTOSAP", err);
   
         });
+      }else{
+        this.dialog.warningDialog(GlobalConstants.notSameWorkCenter);
+      }
+       
       // }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
       //   this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
       //     this.dialog.successDialog("Data Send.")

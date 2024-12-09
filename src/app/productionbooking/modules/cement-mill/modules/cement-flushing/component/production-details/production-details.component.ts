@@ -49,7 +49,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.bookingFromSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
     .subscribe((res:any)=>{
       console.log('repsonse from material',res);
-      this.runHr=moment.duration(res.productionDetails[0].itemValue).hours();
+      this.runHr=moment.duration(res.productionDetails[0].itemValue).asHours().toFixed(2);
       this.advBooking = res.advancedBookQty;
     })
 
@@ -57,7 +57,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.communicationService.sendFromProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty;
-        this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
+        this.fromProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
