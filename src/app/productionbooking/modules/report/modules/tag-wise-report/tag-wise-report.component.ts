@@ -96,7 +96,7 @@ export class TagWiseReportComponent implements OnInit {
 
   getReport() {
     try {
-
+      this.dataSource = [];
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         const payload = {
