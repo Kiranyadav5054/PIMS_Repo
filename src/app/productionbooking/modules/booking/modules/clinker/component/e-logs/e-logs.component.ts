@@ -31,6 +31,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  powerData:any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -42,6 +44,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
         let silo = bookingDetails?.['silo'];
         const clinkerSilo = bookingDetails?.['siloClinker'];
+
+        this.powerData = bookingDetails['powerComponent'];
 
         this.dataSource = feederData;
 
@@ -88,9 +92,27 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const factorValue = factor?.[getIndex]?.['factor_value'] ? factor?.[getIndex]?.['factor_value'] : 0;
 
     const finaProductionQuantity = rawMillSum / factorValue;
-    this.communicationService.sendProductionQuantity(finaProductionQuantity);
+
+    const materialSumPower = await this.materialSumPower();
+    const finalQuanity = {
+      dry:finaProductionQuantity,
+      wet:0,
+      powerCommon:materialSumPower
+    }
+
+    this.communicationService.sendProductionQuantity(finalQuanity);
+
 
     return finaProductionQuantity;
+  }
+
+  materialSumPower() {
+     
+    let powerQuantity = this.powerData.reduce((acc, curr, index) => {
+      return acc + (curr?.quantity ?? 0)
+    }, 0)
+
+    return powerQuantity;
   }
 
   reconcilition(feedingData, mb, silo, clinkerSilo,factorData) {
