@@ -253,6 +253,7 @@ export class SiloAllElogComponent implements OnInit {
               else {
                 item['isDisabled'] = true;
               }
+              item.elog_date = moment(new Date(item.elog_date)).format('DD-MM-YYYY')
               // item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
             })
           }
