@@ -101,7 +101,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     {
                         path: 'silo-all-elog', loadChildren: () => import('./productionbooking/modules/silo-all-elog/silo-all-elog.module').then(m => m.SiloAllElogModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'SILO_LEVEL_ELOG'
+                            access: 'SILO_LEVEL_ELOG_ALL'
                         }
                     },
                     {
