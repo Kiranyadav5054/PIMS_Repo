@@ -69,6 +69,7 @@ export class APIConstant {
   public static deleteSectionMaster = 'api/v1/section/deleteSection';
 
   //Resource
+  public static getAllResourceType = 'api/v1/resource/type/getResourceType';
   public static getAllResource = 'api/v1/resource/getAllResources';
   public static addResource = 'api/v1/resource/addResource';
   public static updateResource = 'api/v1/resource/updateResource';
@@ -145,6 +146,12 @@ export class APIConstant {
   public static addMaterialWeighingElog = 'api/v1/materialWeighingElog/createMaterialWeighingElogs';
   public static updateMaterialWeighingElog = 'api/v1/materialWeighingElog/updateMaterialWeighingElogs';
   public static deleteMaterialWeighingElog= 'api/v1/materialWeighingElog/deleteMaterialWeighingElogs';
+
+   //Silo all Elog
+  public static getAllSiloAllElog = 'api/v1/siloLevelElog/bulkEdit/getSiloRecords';
+  public static addSiloAllElog = 'api/v1/materialWeighingElog/createSiloAllElogs';
+  public static updateSiloAllElog = 'api/v1/siloLevelElog/bulkEdit/editSiloRecords';
+  public static deleteSiloAllElog= 'api/v1/materialWeighingElog/deleteSiloAllElogs';
 
   //Production Version
   public static getProductionVersion = 'api/v1/productionVersion/getProductionVersionData';
