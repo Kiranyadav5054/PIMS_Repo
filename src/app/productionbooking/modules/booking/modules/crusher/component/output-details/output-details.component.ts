@@ -31,7 +31,7 @@ export class OutputDetailsComponent implements OnInit, OnDestroy {
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
-        this.prodcutionQty = finalQty?.wet;
+        this.prodcutionQty = finalQty?.dry;
         this.devation = (this.prodcutionQty - this.reconcilation) / this.prodcutionQty * 100;
       });
   }

@@ -62,10 +62,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
         const materialCalculation = this.componentCalculation(feederData);
         
 
+        
+        //!Send to reconcilition
+        await this.reconcilition(feederData, silo);
+
         //!Send to Production
         const prductionQuantity = await this.production(feederData, silo);
-        //!Send to reconcilition
-        this.reconcilition(feederData, silo);
 
         const data = {
           feederData:materialCalculation,
