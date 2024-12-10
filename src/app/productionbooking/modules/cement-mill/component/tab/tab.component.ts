@@ -19,11 +19,11 @@ export class TabComponent {
 
   ngOnInit(){
     this.tabs = [
-      // {
-      //   label: 'Cement Mill', command:()=>{
-      //     this.router.navigate(['/home/cement-booking/manage/cement-mill']);
-      //   } 
-      // },
+      {
+        label: 'Cement Mill', command:()=>{
+          this.router.navigate(['/home/cement-booking/manage/cement-mill']);
+        } 
+      },
       {
         label: 'Advance Booking', command:()=>{
            this.router.navigate(['/home/cement-booking/manage/cement-blackflushing']);
@@ -46,12 +46,16 @@ export class TabComponent {
       
       // this.activeItem = this.tabs.find(item => currentPage.includes(item.label))
 
-      if(currentPage.includes('/home/cement-booking/manage/cement-blackflushing')){
+      if(currentPage.includes('/home/cement-booking/manage/cement-mill')){
         this.activeItem = this.tabs[0]
       }
 
-      if(currentPage.includes('/home/cement-booking/manage/cement-flushing')){
+      if(currentPage.includes('/home/cement-booking/manage/cement-blackflushing')){
         this.activeItem = this.tabs[1]
+      }
+
+      if(currentPage.includes('/home/cement-booking/manage/cement-flushing')){
+        this.activeItem = this.tabs[2]
       }
 
     })
