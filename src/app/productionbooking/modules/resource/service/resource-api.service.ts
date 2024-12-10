@@ -14,6 +14,9 @@ export class ResourceApiService {
   getAllResource<T>(): Observable<T> {
     return this.http.getCall(APIConstant.getAllResource);
   }
+  getAllResourceType<T>(): Observable<T> {
+    return this.http.getCall(APIConstant.getAllResourceType);
+  }
 
   getAllResourceParams<T>(payload): Observable<T> {
     return this.http.getCallByParams(APIConstant.getAllResource,payload);

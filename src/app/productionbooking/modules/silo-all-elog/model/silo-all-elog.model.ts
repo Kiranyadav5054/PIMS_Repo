@@ -3,7 +3,7 @@ export interface GetAllMaterial {
 }
 export interface GetSiloAllElog {
     "fk_plant_id": number,
-    "fk_line_id": number,
+    // "fk_line_id": number,
     "fk_section_id": number,
     "elog_date": string,
 }

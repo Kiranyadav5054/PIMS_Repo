@@ -32,7 +32,7 @@ export class SiloAllElogComponent implements OnInit {
   plantMasterList: any;
   lineMasterList: any;
   resourceMasterList: any;
-  defaultFromDateMoment = moment().subtract(1, 'days').format();
+  defaultFromDateMoment = moment().format();
   bookingDate = new Date(this.defaultFromDateMoment)
   maxDate = new Date();
   materialMasterList: any;
@@ -61,7 +61,7 @@ export class SiloAllElogComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant', def: 'display_name' },
-    { label: 'Line Name', def: 'line_name' },
+    // { label: 'Line Name', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Material', def: 'material_code' },
     { label: 'Silo Name', def: 'resource_name' },
@@ -107,9 +107,9 @@ export class SiloAllElogComponent implements OnInit {
       plantId: ['', [
         Validators.required
       ]],
-      lineId: ['', [
-        Validators.nullValidator
-      ]],
+      // lineId: ['', [
+      //   Validators.nullValidator
+      // ]],
       sectionId: ['', [
         Validators.required
       ]],
@@ -185,7 +185,7 @@ export class SiloAllElogComponent implements OnInit {
   getResource() {
     let payload = {
       "plantId": this.registartionForm.value.plantId,
-      "lineId": this.registartionForm.value.lineId,
+      // "lineId": this.registartionForm.value.lineId,
       "sectionId": this.registartionForm.value.sectionId,
     }
     this.resourceAPI.getAllResourceParams(payload).subscribe({
@@ -227,7 +227,7 @@ export class SiloAllElogComponent implements OnInit {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
       let payload = {
         "fk_plant_id": this.registartionForm.value.plantId,
-        "fk_line_id": this.registartionForm.value.lineId,
+        // "fk_line_id": this.registartionForm.value.lineId,
         "fk_section_id": this.registartionForm.value.sectionId,
         "elog_date": bookDate,
       }
@@ -235,19 +235,24 @@ export class SiloAllElogComponent implements OnInit {
         next: (res) => {
           let resultData = res['result'];
           let warning = res['message'];
+          let warning1 = resultData?.warning;
+          let message = resultData?.message;
           this.dataSource = resultData;
           if(warning && warning!='Success'){
             console.log('warning',res['result'],warning)
             this.dialog.warningDialog(warning);
-          }else{
+          }else if(warning1){
+            this.dialog.warningDialog(message);
+          }
+          else{
             this.dataSource.map(item=>{
               item.posting_date = moment(new Date(item.elog_date)).format('DD-MM-YYYY')
-              // if (item['resource_name'].includes('Manual') && item['editable']==true) {
-              //   item['isDisabled'] = false;
-              // }
-              // else {
-              //   item['isDisabled'] = true;
-              // }
+              if (item['editable']==true) {
+                item['isDisabled'] = false;
+              }
+              else {
+                item['isDisabled'] = true;
+              }
               // item['calculated_quantity'] = item.quantity - (item.quantity*item.error/100)
             })
           }

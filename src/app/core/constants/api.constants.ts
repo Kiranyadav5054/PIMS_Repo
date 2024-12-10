@@ -69,6 +69,7 @@ export class APIConstant {
   public static deleteSectionMaster = 'api/v1/section/deleteSection';
 
   //Resource
+  public static getAllResourceType = 'api/v1/resource/type/getResourceType';
   public static getAllResource = 'api/v1/resource/getAllResources';
   public static addResource = 'api/v1/resource/addResource';
   public static updateResource = 'api/v1/resource/updateResource';
