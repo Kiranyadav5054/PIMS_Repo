@@ -147,6 +147,13 @@ export class APIConstant {
   public static updateMaterialWeighingElog = 'api/v1/materialWeighingElog/updateMaterialWeighingElogs';
   public static deleteMaterialWeighingElog= 'api/v1/materialWeighingElog/deleteMaterialWeighingElogs';
 
+   //Material Weighing Elog New
+  // public static getAllMaterialWeighingElog = 'api/v1/materialWeighingElog/getAllWeighingElogs';
+  public static getAllMaterialWeighingElogNew = 'api/v1/materialWeighingElog/getOpcDataForWeighing';
+  public static addMaterialWeighingElogNew = 'api/v1/materialWeighingElog/createMaterialWeighingElogs';
+  public static updateMaterialWeighingElogNew = 'api/v1/materialWeighingElog/updateMaterialWeighingElogs';
+  public static deleteMaterialWeighingElogNew= 'api/v1/materialWeighingElog/deleteMaterialWeighingElogs';
+
    //Silo all Elog
   public static getAllSiloAllElog = 'api/v1/siloLevelElog/bulkEdit/getSiloRecords';
   public static addSiloAllElog = 'api/v1/materialWeighingElog/createSiloAllElogs';

@@ -123,6 +123,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'material-weighing-elog-new', loadChildren: () => import('./productionbooking/modules/material-weighing-elog-new/material-weighing-elog-new.module').then(m => m.MaterialWeighingElogNewModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MATERIAL_WEIGHING_ELOG'
+                        }
+                    },
+                    {
                         path: 'power-booking', loadChildren: () => import('./productionbooking/modules/power-booking/power-booking.module').then(m => m.PowerBookingModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'POWER_BOOKING'
