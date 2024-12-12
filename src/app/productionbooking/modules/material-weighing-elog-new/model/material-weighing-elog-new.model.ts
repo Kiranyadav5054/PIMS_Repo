@@ -5,7 +5,7 @@ export interface GetMaterialWeighingElogNew {
     "plantId": number,
     "sectionId": number,
     "bookingDate":string,
-    "materialId":number,
+    "bookingMaterial":number,
     "productionVersion":string,
     "workCenter":string,
 }

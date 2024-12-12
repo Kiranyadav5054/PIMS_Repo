@@ -48,7 +48,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Plant', def: 'display_name' },
-    { label: 'Line', def: 'line_name' },
+    // { label: 'Line', def: 'line_name' },
     { label: 'Section Name', def: 'section_name' },
     { label: 'Material', def: 'material_code' },
     { label: 'Resource Name', def: 'resource_name' },
@@ -222,7 +222,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         "plantId": this.registartionForm.value.plantId,
         "sectionId": this.registartionForm.value.sectionId,
         "bookingDate": bookDate,
-        "materialId":this.registartionForm.value.materialId,
+        "bookingMaterial":this.registartionForm.value.materialId,
         "productionVersion":this.registartionForm.value.productionVersion?.production_version_id,
         "workCenter":this.workCenter,
       }
@@ -237,7 +237,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
           }else{
             this.dataSource.map(item=>{
               item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
-              if (item['resource_name'].includes('Manual') && item['editable']==true) {
+              if (item['is_manual'] && item['editable']==true) {
                 item['isDisabled'] = false;
               }
               else {
