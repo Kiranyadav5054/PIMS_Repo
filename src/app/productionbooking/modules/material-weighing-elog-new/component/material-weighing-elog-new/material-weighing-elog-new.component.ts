@@ -39,6 +39,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
   maxDate = new Date();
   materialMasterList: any;
   productionList:any;
+  workCenter:any;
   
 
   
@@ -105,6 +106,9 @@ export class MaterialWeighingElogNewComponent implements OnInit {
       productionVersion: ['', [
         Validators.required
       ]],
+      workCenter:['', [
+        Validators.required
+      ]],
     });
     // this.bookingDate =new Date(moment(new Date()).subtract(1, 'days').format('DD-MM-YY'));
   }
@@ -126,16 +130,18 @@ export class MaterialWeighingElogNewComponent implements OnInit {
     //Get Production Version
     let productionVersionPayload = {
       plantId: this.registartionForm.value.plantId,
-      materialId: this.registartionForm.value.materialId?.['material_id'],
+      materialId: this.registartionForm.value.materialId,
       postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
     }
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
       this.productionList = res['result']['rows'];
+      console.log('workCenter--',this.productionList)
     });
   }
   sendWorkCenter(data){
-    console.log(data)
+    this.workCenter = data?.work_ctr;
+    // console.log(data)
   }
   // ----------------------------NetworkCall------------------------
 
@@ -155,28 +161,10 @@ export class MaterialWeighingElogNewComponent implements OnInit {
     this.sectionApi.getAllSectionMaster().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
-        this.sectionMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    // this.lineAPI.getAllParam({}).subscribe({
-    //   next: (res) => {
-    //     let resultData = res['result']['rows'];
-    //     this.lineMasterList = resultData;
-    //   },
-    //   error: (error) => {
-    //     console.log(GlobalConstants.apiError, error);
-    //     this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-    //   }
-    // });
-    this.resourceAPI.getAllResourceParams({}).subscribe({
-      //resorce should be those whoes type is silo
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
+        // this.sectionMasterList = resultData;
+        this.sectionMasterList = resultData.filter(function (el) {
+          return el.section_id >= 1 && el.section_id <= 6
+        });
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -187,24 +175,6 @@ export class MaterialWeighingElogNewComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
-
-  getResource() {
-    let payload = {
-      "plantId": this.registartionForm.value.plantId,
-      "lineId": this.registartionForm.value.lineId,
-      "sectionId": this.registartionForm.value.sectionId,
-    }
-    this.resourceAPI.getAllResourceParams(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -227,6 +197,16 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
+    this.materialAPI.getAllMaterialParams({ fk_plant_id: plantId }).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
   }
 
   getCalculatedQty(id,qty,per_error){
@@ -240,9 +220,11 @@ export class MaterialWeighingElogNewComponent implements OnInit {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
       let payload = {
         "plantId": this.registartionForm.value.plantId,
-        "lineId": this.registartionForm.value.lineId,
         "sectionId": this.registartionForm.value.sectionId,
         "bookingDate": bookDate,
+        "materialId":this.registartionForm.value.materialId,
+        "productionVersion":this.registartionForm.value.productionVersion?.production_version_id,
+        "workCenter":this.workCenter,
       }
       this.weighingElogAPI.getAllMaterialWeighingElogNew(payload).subscribe({
         next: (res) => {

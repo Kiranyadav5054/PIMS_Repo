@@ -50,7 +50,7 @@
                     <p-dropdown formControlName="sectionId" [options]="sectionMasterList"
                         optionLabel="section_name" placeholder="Click to view" [filter]="true"
                         filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
-                        appendTo="body" (onChange)="getData()"></p-dropdown>
+                        appendTo="body"></p-dropdown>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -65,7 +65,7 @@
                     <p-dropdown formControlName="materialId" [options]="materialMasterList"
                         optionLabel="material_code" placeholder="Click to view" [filter]="true"
                         filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
-                        appendTo="body"></p-dropdown>
+                        appendTo="body" (onChange)="getProductionVersion()"></p-dropdown>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -79,7 +79,7 @@
                     <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text"  [filter]="true" filterPlaceholder="Search" appendTo="body"
-                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value)">
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);getData();">
                         <!-- sendWorkCenter($event.value) -->
                         <ng-template let-item pTemplate="item">
                             {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
@@ -89,6 +89,19 @@
                         *ngIf="registartionForm.get('productionVersion').hasError('required') && registartionForm.get('productionVersion').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+                </div>
+
+                <div class="field col-4 md:col-4">
+                    <label htmlFor="workCenter">Work Center<span class="text-red"> *</span></label>
+                    <input pInputText formControlName="workCenter" id="workCenter" placeholder="Work Center"
+                    [(ngModel)]="workCenter" type="text" readonly/>
+
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('workCenter').hasError('required') && registartionForm.get('workCenter').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
                 </div>
                 
                 <div class="field col-4 md:col-2" style="align-content: end;">
