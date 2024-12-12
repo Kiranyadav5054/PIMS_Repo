@@ -624,6 +624,8 @@ currentDate: any;
       workCenter:this.workCenterTomaterial
       
     }
+    let dataFromMaterial = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+
       if(this.registartionForm.controls['materialToId'].valid  && this.registartionForm.controls['flushingQty'].valid && this.registartionForm.controls['productionVersionToMaterial'].valid){
         if(this.registartionForm.value.materialId?.['material_code']!=this.registartionForm.value.materialToId?.['material_code']){
           this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payload).subscribe(res=>{
@@ -632,7 +634,13 @@ currentDate: any;
                   this.dialog.warningDialog(result?.message);
                 }else{
                   
-                  console.log(result);
+                  console.log("data From material runHrs",dataFromMaterial[0].runHr,"result from api",result);
+                  let runHrsPostFlushing = result?.productionDetails[0].itemValue;
+                  let totalRunHrs = parseInt(dataFromMaterial[0].runHr + (runHrsPostFlushing.asHours().toFixed(2)));
+                  if(totalRunHrs > 24){
+                    let toTotalRunHrs = totalRunHrs - 24;
+                    result.productionDetails[0].itemValue = toTotalRunHrs;
+                  }
                   this.communicationService.sendBookingDetailsToMaterial(result);
                   //this.communicationService.sendbookingDetailsFromMaterial(result);
                   //sendBookingDetailsToMaterial
