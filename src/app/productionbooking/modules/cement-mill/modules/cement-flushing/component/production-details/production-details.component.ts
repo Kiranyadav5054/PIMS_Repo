@@ -28,6 +28,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   fromProdQtyPostFlush: number;
   tph: string;
   specificPower: string;
+  calculatedWetProduction: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -58,7 +59,8 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
     this.communicationService.sendFromProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
-        this.calculatedProduction = finalQty;
+        this.calculatedProduction = finalQty?.dry;
+        this.calculatedWetProduction = finalQty?.wet;
         this.fromProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
         this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);

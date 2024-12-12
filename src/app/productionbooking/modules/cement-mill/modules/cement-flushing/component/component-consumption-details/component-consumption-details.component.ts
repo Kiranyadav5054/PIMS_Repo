@@ -2,6 +2,7 @@ import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@ang
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { MaterialConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-component-consumption-details-cement-mill',
@@ -123,7 +124,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
+        const componentSumWet = this.materialSumWet(this.dataSource);
+
         const finaProductionQuantity = await this.sumObject(componentSum);
+        const finaProductionQuantitywet = await this.sumObject(componentSumWet);
 
         //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
        // console.log("quantityToBeBooked", quantityToBeBooked);
@@ -139,13 +143,32 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
+        const finalQuanity = {
+          dry:finaProductionQuantity,
+          wet:finaProductionQuantitywet,
+          powerCommon:componentSum?.[MaterialConstant.POWER_COMMON]
+        }
 
-        this.communicationService.sendFromProductionQuantity(finaProductionQuantity);
+        // this.communicationService.sendFromProductionQuantity(finaProductionQuantity);
+        this.communicationService.sendFromProductionQuantity(finalQuanity);
 
        
 
 
       });
+  }
+  materialSumWet(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.quantity;
+      }
+      else {
+        acc[curr.material] = curr.quantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
   }
 
   materialSum(feedingData) {

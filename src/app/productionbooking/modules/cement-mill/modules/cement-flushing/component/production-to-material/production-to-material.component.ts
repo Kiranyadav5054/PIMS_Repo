@@ -27,6 +27,7 @@ export class ProductionToMaterialComponent {
   toProdQtyPostFlush: number;
   tph: string;
   specificPower: string;
+  calculatedWetProduction: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -71,7 +72,8 @@ export class ProductionToMaterialComponent {
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
-        this.calculatedProduction = finalQty;
+        this.calculatedProduction = finalQty?.dry;
+        this.calculatedWetProduction = finalQty?.wet;
         this.toProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
         this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);

@@ -1,9 +1,20 @@
 <div class="d-flex w-100 flex-column p-2">
     <span><b>Production Details</b></span>
+    <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
+        <div class="w-100 border p-2">
+            <!-- Advance Qty to be Booked -->
+            Wet Production Qty
+        </div>
+        <div class="w-100 border p-2" >
+            <!-- {{componentProductiondata.prodQty | number:'1.2-2'}} -->
+             {{calculatedWetProduction | number:'1.2-2'}}
+             <!-- <input type="text"> -->
+        </div>
+    </div>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
             <!-- Advance Qty to be Booked -->
-             Production Qty for Day
+            Dry Production Qty
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ADVANCE_BOOKING'">
             <!-- {{calculatedProduction | number:'1.2-2'}} -->
@@ -14,7 +25,8 @@
              <!-- <input type="text"> -->
         </div>
         <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
-            {{componentProductiondata.prodQty | number:'1.2-2'}}
+            <!-- {{componentProductiondata.prodQty | number:'1.2-2'}} -->
+             {{calculatedProduction | number:'1.2-2'}}
              <!-- <input type="text"> -->
         </div>
 
@@ -124,7 +136,7 @@
            TPH
         </div>
         <div class="w-100 border p-2">
-            {{workCenter}}
+            {{tph}}
         </div>
     </div>
 
@@ -133,7 +145,7 @@
            Specific Power
         </div>
         <div class="w-100 border p-2">
-            {{workCenter}}
+            {{specificPower}}
         </div>
     </div>
 </div>

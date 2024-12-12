@@ -3,7 +3,16 @@
     <span><b>Production Details</b></span>
     <div class="d-flex w-100 border">
         <div class="w-100 border p-2">
-            Production Qty For Day
+           Wet Production Qty For Day
+        </div>
+        <div class="w-100 border p-2">
+            {{calculatedWetProduction | number:'1.3-3'}}
+            <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
+        </div>
+    </div>    
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+          Dry Production Qty For Day
         </div>
         <div class="w-100 border p-2">
             {{calculatedProduction | number:'1.3-3'}}
