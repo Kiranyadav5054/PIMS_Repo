@@ -247,7 +247,7 @@ export class SiloAllElogComponent implements OnInit {
           else{
             this.dataSource.map(item=>{
               item.posting_date = moment(new Date(item.elog_date)).format('DD-MM-YYYY')
-              if (item['resource_name'].includes('Manual') &&item['editable']==true) {
+              if (item['is_manual'] && item['editable']==true) {
                 item['isDisabled'] = false;
               }
               else {
