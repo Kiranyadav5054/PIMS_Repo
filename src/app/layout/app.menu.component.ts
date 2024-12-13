@@ -74,6 +74,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Silo All Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG_ALL'), icon: 'pi pi-discord', routerLink: ['/home/silo-all-elog/silo-all-elog'] },
                             { label: 'Quality Elog', visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
                             { label: 'Material Weighing Elog', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
+                            { label: 'Material Weighing Elog New', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog-new/material-weighing-elog-new'] },
 
                         ]
                     }

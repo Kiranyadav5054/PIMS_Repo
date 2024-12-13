@@ -51,6 +51,7 @@ export class QualityElogComponent implements OnInit {
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Line Name', def: 'line_name' },
     { label: 'Material Code', def: 'material_code' },
+    { label: 'NCV', def: 'ncv' },
     { label: 'Moisture %', def: 'moisture' },
     // { label: 'Action', def: 'action' }
   ];
