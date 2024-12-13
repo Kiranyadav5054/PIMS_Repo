@@ -210,6 +210,22 @@ export class MaterialWeighingElogNewComponent implements OnInit {
       }
     });
   }
+  getMaterial() {
+    let payload = {
+      "fk_plant_id": this.registartionForm.value.plantId,
+      "materialControl": 2,
+      "section_id": this.registartionForm.value.sectionId
+    }
+    this.materialAPI.getAllMaterialBySectionParams(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+      }
+    })
+  }
 
   getCalculatedQty(id,qty,per_error){
     console.log("sd",id,qty,per_error)
