@@ -204,7 +204,7 @@ currentDate: any;
         "materialId": this.registartionForm.value.materialId?.['material_id'],
         "material" : this.registartionForm.value.materialId?.['material_code'],
         "runningHours" : this.componentFlush.runHrs,
-        "productionQty" : this.componentFlush.prodQty,
+        "productionQty" : this.componentFlush.prodQty.dry,
         "workCenter" : this.workCenterCompBckFlush,
         "sectionId" : this.section,
         "dayAdvanceBookQty" :this.componentFlush.totalQuantity,
@@ -583,7 +583,7 @@ currentDate: any;
             if (result?.data?.length == 0) {
               this.dialog.warningDialog(result?.message);
             }else{
-              let hrs = moment.duration(result.productionDetails[0].itemValue).asHours().toFixed(2);
+              let hrs = moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2);
               this.componentFlush.runHrs = hrs;
               this.communicationService.sendbookingDetails(result);
               // let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
