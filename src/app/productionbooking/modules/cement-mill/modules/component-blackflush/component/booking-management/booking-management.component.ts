@@ -474,10 +474,11 @@ currentDate: any;
 
   async getProductionVersion() {
     //Get Production Version
+    console.log(this.registartionForm.value.bookingDate)
     let productionVersionPayload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
-      postingDate:  moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
+      postingDate:  moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD')
     } 
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
