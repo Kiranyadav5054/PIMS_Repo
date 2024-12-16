@@ -634,13 +634,17 @@ currentDate: any;
                   this.dialog.warningDialog(result?.message);
                 }else{
                   
-                  console.log("data From material runHrs",dataFromMaterial[0].runHr,"result from api",result);
-                  let runHrsPostFlushing = result?.productionDetails[0].itemValue;
-                  let totalRunHrs = parseInt(dataFromMaterial[0].runHr + (runHrsPostFlushing.asHours().toFixed(2)));
-                  if(totalRunHrs > 24){
-                    let toTotalRunHrs = totalRunHrs - 24;
-                    result.productionDetails[0].itemValue = toTotalRunHrs;
-                  }
+                  // console.log("data From material runHrs",dataFromMaterial[0].runHr,"result from api",result);
+                  // let runHrsPostFlushing = parseFloat(dataFromMaterial[0]?.runHr);
+                  //  //let runHrsToPostFlushing = parseFloat(moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2));
+                  // let runHrsToPostFlushing = 25;
+
+                  // let totalRunHrs = runHrsPostFlushing + runHrsToPostFlushing;
+                  // if(totalRunHrs > 24){
+                  //   let toTotalRunHrs = 24 - runHrsPostFlushing;
+                  //   result.productionDetails[0].itemValue = toTotalRunHrs;
+                  // }
+                  result.dataFromMaterial = dataFromMaterial;
                   this.communicationService.sendBookingDetailsToMaterial(result);
                   //this.communicationService.sendbookingDetailsFromMaterial(result);
                   //sendBookingDetailsToMaterial
