@@ -169,7 +169,7 @@ currentDate: any;
 
     if(this.isActive==='ADVANCE_BOOKING'){
       let sapPayload = {
-        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+        "postingDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
         "documentDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
         "headerDesp": this.registartionForm.value.header,
         "plant": this.registartionForm.value.plantId,
