@@ -1,0 +1,91 @@
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { CommunicationService } from '../../service/communication.service';
+import { MaterialConstant } from '../../../../service/label.constant';
+
+@Component({
+  selector: 'app-coal-specific-heat',
+  templateUrl: './coal-specific-heat.component.html',
+  styleUrl: './coal-specific-heat.component.scss'
+})
+export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
+
+
+  filterColumn: any;
+
+  displayedColumns = [
+    { label: 'Material', def: 'materialCode' },
+    { label: 'Final Qty', def: 'finalQuanity' },
+    { label: 'NCV', def: 'coalNCV' },
+    { label: 'SHC', def: 'shc' },
+  ];
+
+  dataSource: any;
+  coalData = Array();
+  loading = false;
+  @ViewChild('filter') filter!: ElementRef;
+
+  private destroy$ = new Subject<void>();
+
+  powerData: any;
+
+  constructor(private communicationService: CommunicationService) {
+
+  }
+
+
+  ngOnInit(): void {
+
+    this.communicationService.coalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe(async (data: any) => {
+        let elogData = data?.['coalSpecificHeat'];
+
+        let productionQty = data?.['productionQty'];
+
+        console.log("Specific Heat", elogData);
+
+        elogData.map(item => {
+          if (item['materialCode'] == MaterialConstant.FINECOAL) {
+            this.coalData.push({
+              materialCode: item['resourceName'],
+              finalQuanity: item['finalQuanity'],
+              coalNCV: item['coalNCV'],
+              shc: Number(((item['finalQuanity'] * item['coalNCV']) / productionQty).toFixed(3))
+            })
+          }
+        });
+
+        this.dataSource = this.coalData;
+
+        let summation = await this.materialSum();
+
+        if (this.coalData.length > 0) {
+          this.coalData.push({
+            materialCode: "Total-Coal-SHC",
+            finalQuanity: '-',
+            coalNCV: '-',
+            shc: summation
+          })
+        }
+
+        await this.communicationService.sendTotalCoalSpecificHeat(summation);
+
+
+      })
+  }
+
+  materialSum() {
+
+    let quantity = this.coalData.reduce((acc, curr, index) => {
+      return acc + (curr?.shc ?? 0)
+    }, 0)
+
+    return quantity;
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+}
