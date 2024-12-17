@@ -93,6 +93,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'formula', loadChildren: () => import('./productionbooking/modules/formula/formula.module').then(m => m.FormulaModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'STOPPAGE_TPH_MANAGE'
+                        }
+                    },
+                    {
                         path: 'silo-level-elog', loadChildren: () => import('./productionbooking/modules/silo-level-elog/silo-level-elog.module').then(m => m.SiloLevelElogModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'SILO_LEVEL_ELOG'
