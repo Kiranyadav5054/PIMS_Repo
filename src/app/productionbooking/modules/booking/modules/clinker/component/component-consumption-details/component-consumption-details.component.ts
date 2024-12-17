@@ -126,7 +126,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
               afrSpecificHeat.push({
                 materialCode: componentData['material'],
-                finalQuanity: componentMix[material].toFixed(3),
+                finalQuanity: (componentData['finalQuantity'] * (1 - (moisture / 100))).toFixed(3),
                 ncv: componentData['ncv'],
                 shc: Number((componentMix[material].toFixed(3) * componentData['ncv'] / finaProductionQuantity).toFixed(3))
               })

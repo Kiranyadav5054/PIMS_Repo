@@ -38,11 +38,15 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
 
     this.communicationService.coalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe(async (data: any) => {
+        this.coalData = [];
         let elogData = data?.['coalSpecificHeat'];
 
         let productionQty = data?.['productionQty'];
 
         console.log("Specific Heat", elogData);
+
+        console.log("Coal Heat" , data);
+        
 
         elogData.map(item => {
           if (item['materialCode'] == MaterialConstant.FINECOAL) {
