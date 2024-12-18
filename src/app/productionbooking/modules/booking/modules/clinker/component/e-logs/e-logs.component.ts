@@ -51,6 +51,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
+          // item['nvc'] = item['nvc']
           if (item.materialCode == 'FINECOAL') {
             // item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
             const fineCoalCalc = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
@@ -62,6 +63,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
             item['finalQuanity'] = item['quantity'];
           }
         })
+
+        
 
 
         //!Send Calculated Data to Component Table
@@ -101,6 +104,13 @@ export class ELogsComponent implements OnInit, OnDestroy {
     }
 
     this.communicationService.sendProductionQuantity(finalQuanity);
+
+    const sendToCoalHeat= {
+      coalSpecificHeat:this.dataSource,
+      productionQty:finaProductionQuantity
+    }
+
+    this.communicationService.sendToCoalSpecificHeat(sendToCoalHeat);
 
 
     return finaProductionQuantity;

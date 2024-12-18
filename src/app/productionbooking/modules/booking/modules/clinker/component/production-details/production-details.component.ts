@@ -23,9 +23,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   tph: any = 0;
   specificPower: any = 0;
 
+  totalCoalHeat = 0;
+  totalAFRHeat = 0;
+  totalSpecificHeat = 0;
+  thermalSubsitutionRate = 0;
+
   constructor(private communicationService: CommunicationService) {
 
   }
+
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetail: any) => {
@@ -37,7 +43,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
         this.runHr = moment.duration(productionDetail[getIndex]['itemValue']).asHours().toFixed(2);
-        
+
       });
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -48,13 +54,30 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
 
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
-        this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
+        this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((workCenter: any) => {
-      this.workCenter = workCenter;
-    });
+      .subscribe((workCenter: any) => {
+        this.workCenter = workCenter;
+      });
+
+      this.communicationService.afrTotalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((qty: any) => {
+        this.totalAFRHeat = qty;
+        
+        this.totalSpecificHeat = this.totalAFRHeat + this.totalCoalHeat;
+
+        this.thermalSubsitutionRate = this.totalAFRHeat/this.totalSpecificHeat;
+      });
+
+      this.communicationService.coalTotalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((qty: any) => {
+        this.totalCoalHeat = qty;
+
+        this.totalSpecificHeat = this.totalAFRHeat + this.totalCoalHeat;
+        this.thermalSubsitutionRate = this.totalAFRHeat/this.totalSpecificHeat
+      });
   }
 
   ngOnDestroy() {

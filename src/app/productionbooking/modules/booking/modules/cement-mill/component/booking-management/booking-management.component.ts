@@ -85,6 +85,8 @@ export class BookingManagementComponent implements OnInit {
   concatMessage: any;
   successMessageNumber: any = [0, 186, 188, 191, 193];
 
+  bookingData: any;
+
   constructor(private fb: FormBuilder,
     private httpService: HttpServiceService,
     private dialog: DialogService,
@@ -117,44 +119,52 @@ export class BookingManagementComponent implements OnInit {
 
     let components = componentConsuptionData?.[0]?.data;
     let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
-    if (bom_and_material_match) {
-      for (let i = 0; i < components?.length; i++) {
-        const data = components[i];
-        componentDetails.push({
-          "material": this.registartionForm.value.materialId?.['material_code'],
-          "storageLocation": this.registartionForm.value.storageLocation,
-          "productionLine": productionDetailsData?.[0]?.workCenter,
-          "componentMaterial": data?.material,
-          "componentQty": Number(data?.tobeConsumed),
-          "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
-          "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
-          "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
-          "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr
-        })
+
+    if (this.bookingData['isMoistureUploaded']) {
+      if (bom_and_material_match) {
+        for (let i = 0; i < components?.length; i++) {
+          const data = components[i];
+          componentDetails.push({
+            "material": this.registartionForm.value.materialId?.['material_code'],
+            "storageLocation": this.registartionForm.value.storageLocation,
+            "productionLine": productionDetailsData?.[0]?.workCenter,
+            "componentMaterial": data?.material,
+            "componentQty": Number(data?.tobeConsumed),
+            "confirmQty": productionDetailsData?.[0]?.calculatedProduction,
+            "compStorageLocation": data?.selectedStorage?.lgort ? data?.selectedStorage?.lgort : '',
+            "batch": data?.selectedStorage?.charg ? data?.selectedStorage?.charg : '',
+            "runningHours": productionDetailsData?.[0]?.runHr > 23.98 && productionDetailsData?.[0]?.runHr <= 24 ? 24 : productionDetailsData?.[0]?.runHr
+          })
+        }
+
+        let sapPayload = {
+          "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+          "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+          "headerDesp": this.registartionForm.value.header,
+          "plant": this.registartionForm.value.plantId,
+          "planningPlant": this.registartionForm.value.plantId,
+          "compPlant": this.registartionForm.value.plantId,
+          "productionVersion": productionVer?.production_version_id,
+          "deviationPercentage": outputDetailsData?.[0]?.deviation,
+          "details": componentDetails
+        }
+
+        let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
+
+        if (checkAnyNegative) {
+          this.sendDataTOSAP(sapPayload);
+        }
+
       }
-
-      let sapPayload = {
-        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-        "documentDate": moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
-        "headerDesp": this.registartionForm.value.header,
-        "plant": this.registartionForm.value.plantId,
-        "planningPlant": this.registartionForm.value.plantId,
-        "compPlant": this.registartionForm.value.plantId,
-        "productionVersion": productionVer?.production_version_id,
-        "deviationPercentage":outputDetailsData?.[0]?.deviation,
-        "details": componentDetails
+      else {
+        this.dialog.infoDialog("Please check and correct BOM material.");
       }
-
-      let checkAnyNegative = await this.checkAnyNegative(sapPayload?.details, components);
-
-      if (checkAnyNegative) {
-        this.sendDataTOSAP(sapPayload);
-      }
-
     }
-    else
-    {
-      this.dialog.infoDialog("Please check and correct BOM material.");
+    else {
+      const message =
+        this.bookingData['isMoistureUploaded'] == false ? 'Please upload Moisture Data' :
+            'Please check data is missing.';
+      this.dialog.infoDialog(message);
     }
 
     // console.log("SAP PAYLOAD", sapPayload);
@@ -341,7 +351,7 @@ export class BookingManagementComponent implements OnInit {
     let productionVersionPayload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
-      postingDate:  moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
+      postingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
     }
 
     //Set The Storage Location
@@ -379,6 +389,7 @@ export class BookingManagementComponent implements OnInit {
     //   postingDate: '2024-11-08'
     // }
 
+    this.bookingData = [];
 
 
     this.httpService.getCallByParams(APIConstant.bookingCement, payload).subscribe(res => {
@@ -391,6 +402,7 @@ export class BookingManagementComponent implements OnInit {
       else {
         this.uom = result['baseUom']
         this.communicationService.sendbookingDetails(result);
+        this.bookingData = result;
 
       }
 
