@@ -90,6 +90,7 @@ export class AppMenuComponent implements OnInit {
                             [
                                 { label: 'Power Booking', visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
                                 { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
+                                { label: 'Ems', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/ems/ems'] },
                             ]
                     }
 

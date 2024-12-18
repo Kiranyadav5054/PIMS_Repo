@@ -204,5 +204,8 @@ export class APIConstant {
 
   public static tagWiseReport = 'api/v1/report/tagWiseReport';
 
+  //EMS GET API
+  public static emsGetData = 'api/v1/emsMeter';
+
 
 } //end of 'api' block

@@ -140,6 +140,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                             access: 'BOOKING'
                         }
                     },
+                    {
+                        path : 'ems', loadChildren: () => import('./productionbooking/modules/ems/ems.module').then(m => m.EmsModule), canActivate: [AuthGuardService],
+                        data: {
+                            access: 'BOOKING'
+                        }
+                    }
                     
                     
 
