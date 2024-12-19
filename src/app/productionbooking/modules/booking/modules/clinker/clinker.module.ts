@@ -8,6 +8,8 @@ import { OutputDetailsComponent } from './component/output-details/output-detail
 import { ComponentConsumptionDetailsComponent } from './component/component-consumption-details/component-consumption-details.component';
 import { ELogsComponent } from './component/e-logs/e-logs.component';
 import { BookingSharedModule } from '../../shared-module/booking-shared.module';
+import { CoalSpecificHeatComponent } from './component/coal-specific-heat/coal-specific-heat.component';
+import { AfrSpecificHeatComponent } from './component/afr-specific-heat/afr-specific-heat.component';
 
 
 @NgModule({
@@ -17,7 +19,9 @@ import { BookingSharedModule } from '../../shared-module/booking-shared.module';
     ProductionDetailsComponent,
     OutputDetailsComponent,
     ComponentConsumptionDetailsComponent,
-    ELogsComponent
+    ELogsComponent,
+    CoalSpecificHeatComponent,
+    AfrSpecificHeatComponent
   ],
   imports: [
     ClinkerRoutingModule,
