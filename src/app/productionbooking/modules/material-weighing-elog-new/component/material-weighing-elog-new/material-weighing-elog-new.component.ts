@@ -254,6 +254,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
             this.dialog.warningDialog(warning);
           }else{
             this.dataSource.map(item=>{
+              item.quantity = parseFloat(item.quantity).toFixed(3);
               item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
               if (item['is_manual'] && item['editable']==true) {
                 item['isDisabled'] = false;
