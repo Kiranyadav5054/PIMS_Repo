@@ -32,7 +32,7 @@
                     <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value)">
+                        optionValue="plant_id" appendTo="body" >
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -73,38 +73,47 @@
 </div>
 
 
-        <p-dialog header="Add/Edit Formula" [modal]="true" [(visible)]="addFormVisible"
+        <p-dialog header="Add/Edit Formula" [modal]="true" [(visible)]="addFormVisible" [style]="{ width: '70%' }"
             (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm1" *ngIf="addFormVisible">
                 <div class="p-fluid p-formgrid grid">
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="formulaName">Formula Name<span class="text-red"> *</span></label>
-                        <textarea pInputTextarea formControlName="formulaName" id="formulaName" placeholder="Enter Formula Name"
+                        <label htmlFor="sectionId">Select Section <span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="sectionId" [options]="sectionMasterList"
+                            optionLabel="section_name" placeholder="Click to view" [filter]="true"
+                            filterBy="section_name" filterPlaceholder="Search" optionValue="section_id"
+                            appendTo="body"></p-dropdown>
+    
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm1.get('sectionId').hasError('required') && registartionForm.get('sectionId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div> 
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="tagFormula">Tag Formula<span class="text-red"> *</span></label>
+                        <textarea [rows]="8" [cols]="30" pInputTextarea formControlName="tagFormula" id="tagFormula" placeholder="Enter Formula Name"
                             type="text" ></textarea>
                         
                         <!-- Error Code Start -->
-                        <!-- <span class="input-error"
-                            *ngIf="registartionForm1.get('formulaName').hasError('required') && registartionForm1.get('formulaName').touched">
+                        <span class="input-error"
+                            *ngIf="registartionForm1.get('tagFormula').hasError('required') && registartionForm1.get('tagFormula').touched">
                             {{"validation.errormessage.mandatory" | translate}}
-                        </span> -->
+                        </span>
                        
                         <!-- Error Code END -->
                     </div>
 
                     <div class="field col-4 md:col-4">
-                        <label htmlFor="formulaValue">Formula Value<span class="text-red"> *</span></label>
-                        <input pInputText formControlName="formulaValue" id="formulaValue" placeholder="Enter Formula Value"
-                            type="number" step="0.001"/>
-                        <!-- <p-dropdown formControlName="formulaValue" [options]="formulaValueList" 
-                        optionLabel="value"
-                            [filter]="true" filterBy="value" filterPlaceholder="Search"
-                            optionValue="value" appendTo="body" ></p-dropdown> -->
-
+                        <label htmlFor="tagDescription">Tag Description<span class="text-red"> *</span></label>
+                        <textarea [rows]="8" [cols]="30" pInputTextarea formControlName="tagDescription" id="tagDescription" placeholder="Enter Formula Value"
+                            type="text"></textarea>
                         <!-- Error Code Start -->
-                        <!-- <span class="input-error"
-                            *ngIf="registartionForm1.get('formulaValue').hasError('required') && registartionForm1.get('formulaValue').touched">
+                        <span class="input-error"
+                            *ngIf="registartionForm1.get('tagDescription').hasError('required') && registartionForm1.get('tagDescription').touched">
                             {{"validation.errormessage.mandatory" | translate}}
-                        </span> -->
+                        </span>
                        
                         <!-- Error Code END -->
                     </div>
@@ -145,7 +154,7 @@
             </ng-template>
             <ng-template pTemplate="header">
                 <tr>
-                    <th *ngFor="let header of displayedColumns">
+                    <th [style]="{'width':'20%'}" *ngFor="let header of displayedColumns" >
                         <div class="flex align-items-center">
                             {{header.label}}
                             <p-columnFilter *ngIf="header.def != 'action' && header.def != 'no'" type="text" [field]="header.def"
@@ -163,28 +172,19 @@
                             <ng-container *ngSwitchCase="'no'">
                                 {{i+1}}
                             </ng-container>
-                            <ng-container *ngSwitchCase="'quantity'">
-                                <input pInputText id="quantity" placeholder="Quantity" type="number"
-                                [(ngModel)]="data.quantity"
-                                (change)="getCalculatedQty(data.material_weighing_elog_id,data.quantity,data.error)"
-                                [value]="data.quantity"
-                                [disabled]="data.isDisabled" 
-                                />
-                            </ng-container>
-                            <ng-container *ngSwitchCase="'calculated_quantity'">
-                                {{data.calculated_quantity | number: '1.3-3'}}
-                            </ng-container>
+                            
                             <ng-container *ngSwitchCase="'status'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                             </ng-container>
 
-                            <!-- <ng-container *ngSwitchCase="'action'">
-                                <i class="pi pi-save table-icon-css" pTooltip="Save"
-                                    (click)="editData(dataSource)"></i>
+                            <ng-container *ngSwitchCase="'action'">
+                                <i class="pi pi-pencil table-icon-css" pTooltip="Edit" (click)="prepareFormEdit(data)"></i>
                                 <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
                                     (click)="deleteConfirm(data)"></i>
-                            </ng-container> -->
+                            </ng-container>
+
+                            
 
                             <ng-container *ngSwitchDefault>
                                 {{data[columnData?.def]}}

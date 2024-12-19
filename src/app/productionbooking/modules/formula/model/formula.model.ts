@@ -2,10 +2,10 @@ export interface GetAllMaterial {
 
 }
 export interface GetFormula {
-    "fk_plant_id": number,
+    "plantId": number,
     // "fk_line_id": number,
-    "fk_section_id": number,
-    "elog_date": string,
+    "sectionId": number,
+    // "elog_date": string,
 }
 export interface AddFormula {
     "plantId": number,

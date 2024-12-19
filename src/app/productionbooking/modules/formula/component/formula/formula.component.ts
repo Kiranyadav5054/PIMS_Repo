@@ -27,50 +27,28 @@ export class FormulaComponent implements OnInit {
   isLoading = false;
   buttonDisable = false;
 
-  addFormVisible = true;
+  addFormVisible = false;
   filterColumn: any;
-  uom:string='TO';  
   sectionMasterList: any;
   plantMasterList: any;
-  lineMasterList: any;
-  resourceMasterList: any;
   defaultFromDateMoment = moment().format();
   bookingDate = new Date(this.defaultFromDateMoment)
   maxDate = new Date();
   materialMasterList: any;
   
-
-  
-  // ---------Table Content---------------
-  // displayedColumns = [
-  //   { label: 'No', def: 'no' },
-  //   { label: 'Plant Code', def: 'plant_code' },
-  //   { label: 'Plant', def: 'display_name' },
-  //   { label: 'Line', def: 'line_name' },
-  //   { label: 'Section Name', def: 'section_name' },
-  //   { label: 'Material', def: 'material_code' },
-  //   { label: 'Resource Name', def: 'resource_name' },
-  //   { label: 'Date', def: 'posting_date' },
-  //   { label: 'Uom', def: 'uom' },
-  //   { label: 'Quantity', def: 'quantity' },
-  //   { label: '% Error', def: 'error' },
-  //   { label: 'Calculated Quantity', def: 'calculated_quantity' },
-  //   // { label: 'Action', def: 'action' }
-  // ];
-
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
-    { label: 'Plant', def: 'display_name' },
+    // { label: 'Plant', def: 'display_name' },
     // { label: 'Line Name', def: 'line_name' },
-    { label: 'Section Name', def: 'section_name' },
-    { label: 'Material', def: 'material_code' },
-    { label: 'Silo Name', def: 'resource_name' },
-    { label: 'Date', def: 'elog_date' },
-    { label: 'Quantity', def: 'quantity' },
-    { label: 'UOM', def: 'uom' },
-    // { label: 'Action', def: 'action' }
+    // { label: 'Section Name', def: 'section_name' },
+    { label: 'Tag Description', def: 'tag_description' },
+    { label: 'Tag Formula', def: 'tag_formula' },
+    { label: 'Classification', def: 'classification' },
+    { label: 'IsActive', def: 'is_active' },
+    { label: 'IsUtility', def: 'is_utility' },
+    { label: 'Action', def: 'action' }
   ];
 
   dataSource: any
@@ -92,7 +70,6 @@ export class FormulaComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.uom = 'TO';
     this.getMaster();
     this.getData();
     this.initForm();
@@ -117,10 +94,13 @@ export class FormulaComponent implements OnInit {
       ]],
     });
     this.registartionForm1 = this.fb.group({
-      formulaName: ['', [
+      sectionId:['', [
         Validators.required,
       ]],
-      formulaValue: ['', [
+      tagFormula: ['', [
+        Validators.required,
+      ]],
+      tagDescription: ['', [
         Validators.required
       ]],
     });
@@ -172,7 +152,7 @@ export class FormulaComponent implements OnInit {
         let resultData = res['result']['rows'];
         // this.sectionMasterList = resultData;
         this.sectionMasterList = resultData.filter(function (el) {
-          return el.section_id >= 2 &&
+          return el.section_id >= 1 &&
                  el.section_id <= 5
         });
       },
@@ -181,81 +161,36 @@ export class FormulaComponent implements OnInit {
         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
       }
     });
-    this.lineAPI.getAllParam({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.lineMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.resourceAPI.getAllResourceParams({}).subscribe({
-      //resorce should be those whoes type is silo
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
   }
 
-  getResource() {
-    let payload = {
-      "plantId": this.registartionForm.value.plantId,
-      // "lineId": this.registartionForm.value.lineId,
-      "sectionId": this.registartionForm.value.sectionId,
-    }
-    this.resourceAPI.getAllResourceParams(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
-
-  getLine(plantId) {
-    let payload = {
-      fk_plant_id: plantId
-    }
-    this.lineAPI.getAllParam(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.lineMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
-
-  getCalculatedQty(id,qty,per_error){
-    console.log("sd",id,qty,per_error)
-    //write code to calculated qty
-    this.dataSource.find(item => item.material_weighing_elog_id == id).calculated_quantity = qty - (qty*per_error/100)
-  }
+  // getLine(plantId) {
+  //   let payload = {
+  //     fk_plant_id: plantId
+  //   }
+  //   this.lineAPI.getAllParam(payload).subscribe({
+  //     next: (res) => {
+  //       let resultData = res['result']['rows'];
+  //       this.lineMasterList = resultData;
+  //     },
+  //     error: (error) => {
+  //       console.log(GlobalConstants.apiError, error);
+  //       this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+  //     }
+  //   });
+  // }
 
   getData() {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
       let payload = {
-        "fk_plant_id": this.registartionForm.value.plantId,
+        "plantId": this.registartionForm.value.plantId,
         // "fk_line_id": this.registartionForm.value.lineId,
-        "fk_section_id": this.registartionForm.value.sectionId,
-        "elog_date": bookDate,
+        "sectionId": this.registartionForm.value.sectionId,
+        // "elog_date": bookDate,
       }
       this.formulaAPI.getAllFormula(payload).subscribe({
         next: (res) => {
-          let resultData = res['result'];
+          let resultData = res['result']['rows'];
           let warning = res['message'];
           let warning1 = resultData?.warning;
           let message = resultData?.message;
@@ -291,24 +226,24 @@ export class FormulaComponent implements OnInit {
     }
   }
 
-  // prepareFormEdit(editRow) {
+  prepareFormEdit(editRow) {
 
-  //   this.editableId = editRow.material_weighing_elog_id;
-  //   console.log('editRow',editRow);
-  //   // this.bookingDate = new Date(editRow.posting_date);
-  //   this.registartionForm.setValue({
-  //     "bookingDate":'',
-  //     "plantId": editRow.fk_plant_id,
-  //     "sectionId": editRow.fk_section_id,
-  //     "resourceId": editRow.fk_resource_id,
-  //     "materialId": editRow.fk_material_id,
-  //     "uom": editRow.uom,
-  //     "quantity": editRow.quantity,
-  //     "per_error": editRow.error,
-  //     "cquantity": editRow.calculated_quantity,
-  //   })
+    this.editableId = editRow.formula_id;
+    this.addFormVisible = true;
+    console.log('editRow',editRow);
+    // this.bookingDate = new Date(editRow.posting_date);
+    this.registartionForm1.setValue({
+      // "bookingDate":'',
+      // "plantId": editRow.fk_plant_id,
+      "sectionId": editRow.fk_section_id,
+      "tagDescription": editRow.tag_description,
+      "tagFormula": editRow.tag_formula,
+      "isActive": editRow.is_active,
+      "classification": editRow.classification,
+      "isUtility": editRow.isUtility,
+    })
 
-  // }
+  }
   // addEditOperation(data) {
   //   // if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
   //   //   this.addData();

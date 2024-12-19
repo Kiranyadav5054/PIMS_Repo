@@ -116,7 +116,7 @@ export class APIConstant {
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
 
   //Formula 
-  public static getAllFormula = 'api/v1/formula/getAllFormula';
+  public static getAllFormula = 'api/v1/powerCalculation/formulaList';
   public static addFormula = 'api/v1/formula/createFormula';
   public static updateFormula = 'api/v1/formula/updateFormula';
   public static deleteFormula= 'api/v1/formula/deleteFormula';
