@@ -60,4 +60,12 @@ export class CommunicationService {
   getAllEMSData<T>(payload): Observable<T> {
     return this.http.getCallByParams(APIConstant.emsGetData, payload);
   }
+
+  getCementEMSData<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.emsCementGetData, payload);
+  }
+
+  saveEmsData<T>(payload): Observable<T> {
+    return this.http.postMethod(APIConstant.saveEmsData, payload);
+  }
 }

@@ -2,135 +2,70 @@
     <div class="card">
         <div class="flex justify-content-between flex-column sm:flex-row">
             <h3>
-               
-               
-
-                
-               <!-- {{isActive}} -->
+           
                </h3> 
             <div>
-                <!-- <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
-                    <i [ngClass]="[addFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
-                        style="font-size:16px;cursor: pointer;"></i>
-                    <span class="ml-2">Production Booking</span>
-                </div> -->
-                <!-- <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" 
-                (click)="getSAPDataFromChild()"
-                class="p-button-primary">
-                </button> -->
+              
             </div>
         </div>
 
-        <!-- <p-dialog header="Add/Edit Mapping" [modal]="true" [(visible)]="addFormVisible"> -->
-        <form [formGroup]="registartionForm">
+        <!-- <form [formGroup]="registartionForm"> -->
 
             <div class="p-fluid p-formgrid grid">
 
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
-                    <p-calendar  formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                    (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
+                    <p-calendar  name="bookingDate"  id="bookingDate" placeholder="Posting Date"
+                    appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
 
-                    <!-- <p-calendar *ngIf="isActive==='ADVANCE_BOOKING'" formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                    (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="advDefaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/> -->
-             
-
-                    <!-- Error Code Start -->
-                    <!-- <span class="input-error"
-                        *ngIf="registartionForm.get('bookingDate').hasError('required') && registartionForm.get('bookingDate').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span> -->
-                    <!-- Error Code END -->
                 </div>
-
-                
-
-             
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_code"
+                    <p-dropdown name="plantId" [options]="plantList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']"
-                        filterPlaceholder="Search" optionValue="plant_id" appendTo="body" [(ngModel)]="plantId"
-                       (onChange)="getData()">
+                        filterPlaceholder="Search" optionValue="plant_code" appendTo="body"  id="plantId" [(ngModel)]="selectedPlant"
+                      (onChange)="refresh()" >
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
                     </p-dropdown>
 
-                    <!-- <span class="input-error" 
-                        *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span> -->
                 </div>
 
-                 <div class="field col-2 md:col-2">
-                    <label htmlFor="lineId">Select Section<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="lineId" [options]="sectionList" optionLabel="email_id"
-                        placeholder="Click to view" [filter]="true" filterBy="email_id" filterPlaceholder="Search"
-                        optionValue="user_id" appendTo="body"></p-dropdown>
-                    
+                 <div class="field col-5 md:col-5">
+                        <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="Cement" value="Cement" inputId="mode1" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}" ></p-radioButton>
+                        <label>Cement</label>
+        
+                        <p-radioButton class="mx-3"   [(ngModel)]="isActive"    name="Other" value="Other" inputId="mode2" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}"></p-radioButton>
+                        <label for="mode1" class="pt-5">Other</label>
                 </div>
 
-                <!-- <div class="field col-2 md:col-2">
-                    <label htmlFor="sectionId">Select Section<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="sectionId" [options]="sectionList" optionLabel="section_name"
-                        placeholder="Click to view" [filter]="true" filterBy="section_name" filterPlaceholder="Search"
-                        optionValue="section_id" appendTo="body" (onChange)="getResource()"
-                        [(ngModel)]="selectedSection"></p-dropdown>
-                    <span class="input-error"
-                        *ngIf="registartionForm.get('sectionId').hasError('required') && registartionForm.get('sectionId').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span>
-                </div> -->
-
-                
-
-                <!-- <div class="field col-2 md:col-2">
-                    <label htmlFor="resourceId">Select Resource<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="resourceId" [options]="resourceList" optionLabel="resource_name"
-                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
-                        optionValue="resource_id" appendTo="body"></p-dropdown>
-                    <span class="input-error"
-                        *ngIf="registartionForm.get('resourceId').hasError('required') && registartionForm.get('resourceId').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span>
-                </div> -->
-
-               
-
-                <!-- <div class="field col-2 md:col-2">
-                    <label htmlFor="storageLocation">Storage Location<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="storageLocation" [options]="sectionList" optionLabel="role_name"
-                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
-                        optionValue="role_id" appendTo="body" [(ngModel)]="selectedRole"></p-dropdown>
-                    <span class="input-error"
-                        *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span>
-                </div> -->
 
                 
 
                 
 
-                <div class="col-2 md:col-2 mt-6">
+                <div class="col-1 md:col-1 mt-6">
                     <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
-                       >
+                     (click)="refresh()" >
                     </button>
                 </div>
 
             </div>
 
-        </form>
+        <!-- </form> -->
         <!-- </p-dialog> -->
 
     </div>
     <div class="card d-flex w-100 h-100 flex-column">
         <div class="d-flex w-60 h-100">
             <div class="d-flex w-90 h-100 flex-column">
-                <div class="h-50">
-                    <app-ems-details></app-ems-details>
+                <div class="h-50" *ngIf="isActive==='Cement'">
+                    <app-ems-details [cementEMSData]="data"></app-ems-details>
+                </div>
+                <div class="h-50" *ngIf="isActive==='Other'">
+                    <app-ems-details [otherEMSData]="data"></app-ems-details>
                 </div>
             </div>
         </div>

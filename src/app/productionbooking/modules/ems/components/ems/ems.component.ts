@@ -19,16 +19,18 @@ maxDate: any;
   plantList: any;
   
   sectionList: any;
-plantId: any;
+  selectedPlant: any;
   data: unknown;
-
+ 
+  sectionType: any='Cement';
+  isActive: any;
 
 constructor(
   private plantAPI: PlantApiService,
   private sectionAPI: SectionApiService,
   private communicationService: CommunicationService
 ){
-  
+  this.isActive='Cement';
 }
 
 ngOnInit(){
@@ -66,16 +68,59 @@ getBookingDetails() {
 // throw new Error('Method not implemented.');
 }
 
+
 getData() {
+  console.log(this.registartionForm)
   let payload = {
-    plantCode:this.plantId,
-    postingDate:moment(this.registartionForm.bookingDate.value).format('YYYY-MM-DD')
+    plantCode:this.selectedPlant,
+    postingDate:moment(this.defaultBookingDate).format('YYYY-MM-DD'),
+
   }
   this.communicationService.getAllEMSData(payload).subscribe((res:any)=>{
+    res.plantCode=this.selectedPlant,
+    res.postingDate= moment(this.defaultBookingDate).format('YYYY-MM-DD'),
+    res.type= this.sectionType
     this.data = res;
+    this.communicationService.sendbookingDetails( this.data);
+   
   })
   
-  //throw new Error('Method not implemented.');
   }
 
+  getCementData() {
+    console.log(this.registartionForm)
+    let payload = {
+      plantCode:this.selectedPlant,
+      postingDate:moment(this.defaultBookingDate).format('YYYY-MM-DD'),
+  
+    }
+    this.communicationService.getCementEMSData(payload).subscribe((res:any)=>{
+      res.plantCode=this.selectedPlant,
+      res.postingDate= moment(this.defaultBookingDate).format('YYYY-MM-DD'),
+      res.type= this.sectionType
+      this.data = res;
+      this.communicationService.sendbookingDetails( this.data);
+     
+    })
+    
+    }
+
+  isSelected(event: any) {
+    this.sectionType=event;
+    if(event=='Cement'){
+      this.getCementData();
+    }else{
+      this.getData();
+    }
+  }
+
+  refresh(){
+    if(this.isActive=='Cement'){
+      this.getCementData();
+    }else{
+      this.getData();
+    }
+   
+
+  }
 }

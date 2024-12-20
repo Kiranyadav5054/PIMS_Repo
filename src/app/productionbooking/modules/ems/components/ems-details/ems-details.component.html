@@ -1,4 +1,5 @@
 <div class="col-12 pt-0">
+    <p-toast></p-toast>
     <div class="card">
 
         <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
@@ -13,7 +14,7 @@
                             placeholder="Search Keyword" class="w-full" />
                     </span>
                     <button pButton label="Save" class="p-button-primary mb-2" icon="pi pi-save"
-                        (click)="editData(dataSource)">
+                        (click)="save()">
                         <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                     </button>
                     <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
@@ -38,32 +39,18 @@
                         <ng-container [ngSwitch]="columnData.def">
 
                             <ng-container *ngSwitchCase="'no'">
-                                <!-- {{i+1}} -->
+                                {{i+1}}
                             </ng-container>
-                            <ng-container *ngSwitchCase="'quantity'">
-                                <input pInputText id="quantity" placeholder="Quantity" type="number"
+                            <ng-container *ngSwitchCase="'updated_opc_last_value'">
+                                <input pInputText id="updated_opc_last_value" placeholder="Quantity" type="number"
                                
-                                [value]="data.quantity"
-                                [disabled]="data.isDisabled" 
+                                [value]="data.updated_opc_last_value"
+                                (change)="calculatedValues(i,$event.target.value)"
                                 />
                             </ng-container>
-                            <ng-container *ngSwitchCase="'calculated_quantity'">
-                                <!-- {{data.calculated_quantity | number: '1.3-3'}} -->
-                            </ng-container>
-                            <ng-container *ngSwitchCase="'status'">
-                                <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
-                                    [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
-                            </ng-container>
-
-                            <!-- <ng-container *ngSwitchCase="'action'">
-                                <i class="pi pi-save table-icon-css" pTooltip="Save"
-                                    (click)="editData(dataSource)"></i>
-                                <i class="pi pi-trash table-icon-css table-icon-css-left-margin" pTooltip="Delete"
-                                    (click)="deleteConfirm(data)"></i>
-                            </ng-container> -->
 
                             <ng-container *ngSwitchDefault>
-                                <!-- {{data[columnData?.def]}} -->
+                                {{data[columnData?.def]}}
                             </ng-container>
 
                         </ng-container>

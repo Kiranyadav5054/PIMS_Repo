@@ -16,7 +16,7 @@ import { TabViewModule } from 'primeng/tabview';
 import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 
 
@@ -41,6 +41,9 @@ import { TranslateModule } from '@ngx-translate/core';
     ToastModule,
     ReactiveFormsModule,
     TranslateModule,
+    RadioButtonModule,
+    FormsModule,
+
   ]
 })
 export class EmsModule { }
