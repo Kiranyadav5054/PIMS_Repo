@@ -20,7 +20,7 @@ export class FormulaApiService {
   }
 
   updateFormula<T>(payload: UpdateMapping): Observable<T> {
-    return this.http.postMethod(APIConstant.updateFormula, payload);
+    return this.http.putMethod(APIConstant.updateFormula, payload);
   }
 
   deleteFormula<T>(payload: DeleteMapping): Observable<T> {

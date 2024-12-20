@@ -118,7 +118,7 @@ export class APIConstant {
   //Formula 
   public static getAllFormula = 'api/v1/powerCalculation/formulaList';
   public static addFormula = 'api/v1/formula/createFormula';
-  public static updateFormula = 'api/v1/formula/updateFormula';
+  public static updateFormula = 'api/v1/powerCalculation/updateFormula';
   public static deleteFormula= 'api/v1/formula/deleteFormula';
 
 

@@ -19,12 +19,12 @@ export interface AddFormula {
 }
 
 export interface UpdateMapping {
-    "siloElogId":number,
-    "quantity":number,
-    "elogDate":string,
-    "plantId":number,
-    "sectionId":number,
-    "updatedBy":1
+    "formulaId" : number,
+    "tagFormula":string,
+    "tagDescription":string,
+    // "sectionId":number,
+    "updatedBy":number,
+    "isActive":boolean
 }
 
 export interface DeleteMapping {
