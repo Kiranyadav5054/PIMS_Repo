@@ -123,12 +123,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             if (componentMix.hasOwnProperty(material)) {
               componentData['quantity'] = componentMix[material];
               componentData['finalQuantity'] = componentMix[material];
-
-              afrSpecificHeat.push({
+               afrSpecificHeat.push({
                 materialCode: componentData['material'],
                 finalQuanity: (componentData['finalQuantity'] * (1 - (moisture / 100))).toFixed(3),
+              // finalQuanity: componentMix[material].toFixed(3),
                 ncv: componentData['ncv'],
-                shc: Number((componentMix[material].toFixed(3) * componentData['ncv'] / finaProductionQuantity).toFixed(3))
+                //shc: Number((componentMix[material].toFixed(3) * componentData['ncv'] / finaProductionQuantity).toFixed(3))
+              //  shc: Number((((componentMix[material].toFixed(3)) * (componentData['ncv'])) / (finaProductionQuantity)).toFixed(3))
+                shc: Number(((parseFloat( (componentData['finalQuantity'] * (1 - (moisture / 100))).toFixed(3)) * (componentData['ncv'])) / (finaProductionQuantity)).toFixed(3))
+
               })
             }
           }
