@@ -270,7 +270,7 @@ export class FormulaComponent implements OnInit {
 
   editData() {
     this.registartionForm.markAllAsTouched();
-    if (this.registartionForm1.valid) {
+    if (this.registartionForm2.valid) {
       let payload = {
         "formulaId" : this.editableId,
         "tagFormula":this.registartionForm2.value.tagFormula,
