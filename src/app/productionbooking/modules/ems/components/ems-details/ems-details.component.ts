@@ -78,7 +78,7 @@ export class EmsDetailsComponent {
 
 calculatedValues(index,value){
   this.dataSource[index].updated_opc_last_value=parseFloat(value)
-  this.dataSource[index].updated_final_value= this.dataSource[index].updated_opc_last_value  - this.dataSource[index].opc_last_value
+  this.dataSource[index].updated_final_value= this.dataSource[index].updated_opc_last_value  - this.dataSource[index].opc_initial_value
       if(parseFloat(value) !=0){
        // this.updatedArray.push(this.dataSource[index])
        let res=this.updatedArray.find(item => item.ems_tag_name ==  this.dataSource[index].ems_tag_name && item.ems_tag_desc ==  this.dataSource[index].ems_tag_desc && item.opc_initial_value ==  this.dataSource[index].opc_initial_value && item.ems_tag_name ==  this.dataSource[index].ems_tag_name&& item.opc_last_value ==  this.dataSource[index].opc_last_value)
