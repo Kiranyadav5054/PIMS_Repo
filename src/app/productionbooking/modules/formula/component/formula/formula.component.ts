@@ -1,12 +1,15 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { FormulaApiService } from '../../service/formula-api.service';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { Table } from 'primeng/table';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { PlantApiService } from '../../../plants/service/plant-api.service';
 import { SectionApiService } from '../../../section/service/section-api.service';
 import * as moment from 'moment';
+import { LineApiService } from '../../../line/service/line-api.service';
+import { MaterialApiService } from '../../../material/service/material-api.service';
+import { ResourceApiService } from '../../../resource/service/resource-api.service';
 
 @Component({
   selector: 'app-formula',
@@ -17,6 +20,7 @@ export class FormulaComponent implements OnInit {
 
   registartionForm: FormGroup;
   registartionForm1: FormGroup;
+  registartionForm2: FormGroup;
   editableId: any;
 
   isLoading = false;
@@ -30,6 +34,11 @@ export class FormulaComponent implements OnInit {
   bookingDate = new Date(this.defaultFromDateMoment)
   maxDate = new Date();
   materialMasterList: any;
+  lineMasterList: any;
+  resourceMasterList: any;
+  sourceList=[{value:'EMS'},{value:'PROD'}]
+  moveTypeList = [{id:'201',name:'201'},{id:'309',name:'309'},{id:'501',name:'501'}];
+  isDisabled: boolean = false;
   
   // ---------Table Content---------------
   displayedColumns = [
@@ -46,6 +55,7 @@ export class FormulaComponent implements OnInit {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  saveFormVisible: boolean=false;
 
 
   constructor(private fb: FormBuilder,
@@ -53,6 +63,9 @@ export class FormulaComponent implements OnInit {
     private formulaAPI: FormulaApiService,
     private plantAPI: PlantApiService,
     private sectionApi: SectionApiService,
+    private lineAPI: LineApiService,
+    private materialAPI: MaterialApiService,
+    private resourceAPI: ResourceApiService,
   ) {
   }
 
@@ -61,6 +74,7 @@ export class FormulaComponent implements OnInit {
     this.getMaster();
     this.getData();
     this.initForm();
+    this.initSaveForm();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -95,6 +109,42 @@ export class FormulaComponent implements OnInit {
     });
   }
 
+
+  initSaveForm() {
+    this.registartionForm2 = this.fb.group({
+      fkPlantId: ['', [
+        Validators.required
+      ]],
+      fkLineId: [''],
+      fkSectionId: ['', [
+        Validators.required
+      ]],
+      fkResourceId: ['', [
+        Validators.required
+      ]],
+      fkMaterialId: [''],
+      source: ['', [
+        Validators.required,
+      ]],
+      classification: ['', [
+        Validators.required,
+      ]],
+      displayName: [''],
+      costCenter: [''],
+      moveType: [''],
+      tagFormula: ['', [
+        Validators.required,
+      ]],
+      tagDescription: ['', [
+        Validators.required
+      ]],
+     
+      isActive: [true, [Validators.nullValidator]],
+      isUtility: [true, [Validators.nullValidator]]
+
+    });
+  }
+
   get f() {
     return this.registartionForm.controls;
   }
@@ -105,7 +155,8 @@ export class FormulaComponent implements OnInit {
 
   handleClose() {
     this.editableId = null;
-    this.registartionForm.reset();
+    this.registartionForm2.reset();
+    this.resetForm()
   }
 
   clear(table: Table) {
@@ -171,16 +222,50 @@ export class FormulaComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
-    this.editableId = editRow.formula_id;
-    this.addFormVisible = true;
-    console.log('editRow',editRow);
-    this.registartionForm1.setValue({
-      "sectionId": editRow.fk_section_id,
-      "tagDescription": editRow.tag_description,
-      "tagFormula": editRow.tag_formula,
-      isActive: editRow.is_active == 1 ? true : false,
-    })
-
+     this.editableId = editRow.formula_id;
+     this.isDisabled = !this.isDisabled;
+    // this.addFormVisible = true;
+    // console.log('editRow',editRow);
+    // this.registartionForm1.setValue({
+    //   "sectionId": editRow.fk_section_id,
+    //   "tagDescription": editRow.tag_description,
+    //   "tagFormula": editRow.tag_formula,
+    //   isActive: editRow.is_active == 1 ? true : false,
+    // })
+    let plant = this.plantMasterList.find((element) => element.plant_code === editRow.plant_code);
+    this.saveFormVisible=true
+    // this.registartionForm2.setValue({
+    //   "fkPlantId": plant.plant_id,
+    //   "fkLineId": plant.plant_id,
+    //   "fkSectionId": editRow.fk_section_id,
+    //   "fkResourceId": editRow.fk_resource_id,
+    //   "fkMaterialId": editRow.fk_material_id,
+    //   "source": editRow.source,
+    //   "classification": editRow.classification,
+    //   "displayName": editRow.display_name,
+    //   "costCenter": editRow.cost_center,
+    //   "moveType": editRow.move_type,
+    //   "tagFormula": editRow.tag_formula,
+    //   "tagDescription": editRow.tag_description,
+    //   isUtility: editRow.is_utility == 1 ? true : false,
+    //   isActive: editRow.is_active == 1 ? true : false,
+    // })
+    this.registartionForm2 = new FormGroup({
+      fkPlantId: new FormControl({value: plant.plant_id, disabled: true}, Validators.required),
+      fkLineId: new FormControl({value: plant.plant_id, disabled: true}),
+      fkSectionId: new FormControl({value:editRow.fk_section_id, disabled: true}),
+      fkResourceId: new FormControl({value: editRow.fk_resource_id, disabled: true}),
+      fkMaterialId: new FormControl({value: editRow.fk_material_id, disabled: true}),
+      source: new FormControl({value: editRow.source, disabled: true}),
+      classification: new FormControl({value: editRow.classification, disabled: true}),
+      displayName: new FormControl({value:editRow.display_name, disabled: true}),
+      costCenter: new FormControl({value: editRow.cost_center, disabled: true}),
+      moveType: new FormControl({value: editRow.move_type, disabled: true}),
+      tagFormula: new FormControl({value: editRow.tag_formula, disabled: false}),
+      tagDescription: new FormControl({value: editRow.tag_description, disabled: false}),
+      isUtility: new FormControl({value: editRow.is_utility == 1 ? true : false, disabled: true}),
+      isActive: new FormControl({value: editRow.is_active == 1 ? true : false, disabled: false}),
+    });
   }
 
   editData() {
@@ -188,16 +273,18 @@ export class FormulaComponent implements OnInit {
     if (this.registartionForm1.valid) {
       let payload = {
         "formulaId" : this.editableId,
-        "tagFormula":this.registartionForm1.value.tagFormula,
-        "tagDescription":this.registartionForm1.value.tagDescription,
-        "isActive":this.registartionForm1.value.isActive,
+        "tagFormula":this.registartionForm2.value.tagFormula,
+        "tagDescription":this.registartionForm2.value.tagDescription,
+        "isActive":this.registartionForm2.value.isActive,
         "updatedBy":1
       }
       this.formulaAPI.updateFormula(payload).subscribe({
         next: (res: any) => {
           this.editableId = null;
           this.dialog.successDialog(GlobalConstants.editSuccess);
-          this.addFormVisible = false;
+          this.saveFormVisible = false;
+          this.resetForm()
+         // this.formVisibleStateForSave();
           this.getData();
         },
         error: (error) => {
@@ -214,4 +301,183 @@ export class FormulaComponent implements OnInit {
 
   }
 
+  formVisibleState() {
+    this.addFormVisible = this.addFormVisible == true ? false : true;
+    // this.initForm();
+  }
+
+  formVisibleStateForSave() {
+    this.saveFormVisible = this.saveFormVisible == true ? false : true;
+    // this.initForm();
+  }
+
+  getLine(plantId) {
+    let payload = {
+      fk_plant_id: plantId
+    }
+    this.lineAPI.getAllParam(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.lineMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+
+
+    this.materialAPI.getAllMaterialParams({ fk_plant_id: plantId }).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.materialMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
+
+  getResource() {
+    let payload = {
+      "fkPlantId": this.registartionForm2.value.fkPlantId,
+      "fkLineId": this.registartionForm2.value.fkLineId,
+      "fkSectionId": this.registartionForm2.value.fkSectionId,
+    }
+    this.resourceAPI.getAllResourceParams(payload).subscribe({
+      next: (res) => {
+        let resultData = res['result']['rows'];
+        this.resourceMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+  }
+
+  addEditOperation() {
+    if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
+      this.addData();
+    }
+    else {
+      this.editData();
+    }
+  }
+
+  addData() {
+    try {
+      this.registartionForm2.markAllAsTouched();
+      if (this.registartionForm2.valid) {
+
+        let plant = this.plantMasterList.find((element) => element.plant_id === this.registartionForm2.value.fkPlantId);
+         let payload = {
+          "plantCode": plant.plant_code,
+          "sectionId": this.registartionForm2.value.fkSectionId,
+          "resourceId": this.registartionForm2.value.fkResourceId,
+          "materialId": this.registartionForm2.value.fkMaterialId,
+          "source": this.registartionForm2.value.source,
+          "tagDescription": this.registartionForm2.value.tagDescription,
+          "tagFormula": this.registartionForm2.value.tagFormula,
+          "classification": this.registartionForm2.value.classification,
+          "displayName": this.registartionForm2.value.displayName,
+          "costCenter": this.registartionForm2.value.costCenter,
+          "moveType": this.registartionForm2.value.moveType,
+          "isUtility": this.registartionForm2.value.isUtility,
+          "isActive": this.registartionForm2.value.isActive,
+        }
+
+        let isValid = this.validateBrackets(this.registartionForm2.value.tagDescription);
+        if (!isValid) {
+          // Show error message or take other actions
+          console.log('Invalid bracket arrangement!');
+          this.dialog.warningDialog('Invalid bracket arrangement in Tag Description!');
+          return false;
+        }
+
+         isValid = this.validateBrackets(this.registartionForm2.value.tagFormula);
+        if (!isValid) {
+          // Show error message or take other actions
+          console.log('Invalid bracket arrangement!');
+          this.dialog.warningDialog('Invalid bracket arrangement in Tag Formula!');
+          return false;
+        }
+
+        this.formulaAPI.addFormula(payload).subscribe({
+          next: (res: any) => {
+            if (res?.result?.message) {
+              this.dialog.warningDialog(res.result.message);
+            }
+            else {
+              this.registartionForm.value.plantId=this.registartionForm2.value.fkPlantId
+              this.registartionForm.value.sectionId=this.registartionForm2.value.fkSectionId
+              this.registartionForm2.reset();
+              this.dialog.successDialog(GlobalConstants.addSuccess);
+              this.formVisibleStateForSave();
+          
+              this.getData();
+             // location.reload();
+            }
+          },
+          error: (error) => {
+            console.log(GlobalConstants.apiError, error);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          }
+        });
+
+
+      }
+      else {
+        this.dialog.warningDialog(GlobalConstants.formFieldMissing)
+      }
+
+    }
+    catch (err) {
+      console.log(GlobalConstants.functionError, err);
+    }
+  }
+
+  
+   validateBrackets(textarea) {
+    const stack = [];
+    const brackets = {
+      '(': ')',
+      '[': ']',
+      '{': '}'
+    };
+  
+    for (let char of textarea) {
+      if (char in brackets) {
+        // Opening bracket, push onto stack
+        stack.push(char);
+      } else if (Object.values(brackets).includes(char)) {
+        // Closing bracket, check if it matches the last opening bracket on the stack
+        if (stack.length === 0 || brackets[stack.pop()] !== char) {
+          return false;
+        }
+      }
+    }
+    return stack.length === 0;
+}
+
+
+resetForm(){
+  this.registartionForm2 = new FormGroup({
+    fkPlantId: new FormControl({value: '', disabled: false}, Validators.required),
+    fkLineId: new FormControl({value:'', disabled: false}),
+    fkSectionId: new FormControl({value:'', disabled: false}, Validators.required),
+    fkResourceId: new FormControl({value:'', disabled: false}, Validators.required),
+    fkMaterialId: new FormControl({value:'', disabled: false}),
+    source: new FormControl({value:'', disabled: false}, Validators.required),
+    classification: new FormControl({value:'', disabled: false}, Validators.required),
+    displayName: new FormControl({value:'', disabled: false}),
+    costCenter: new FormControl({value:'', disabled: false}),
+    moveType: new FormControl({value:'', disabled: false}),
+    tagFormula: new FormControl({value:'', disabled: false}, Validators.required),
+    tagDescription: new FormControl({value:'', disabled: false}, Validators.required),
+    isUtility: new FormControl({value:  true , disabled: false}, Validators.required),
+    isActive: new FormControl({value: true , disabled: false}, Validators.required),
+ })
+}
 }

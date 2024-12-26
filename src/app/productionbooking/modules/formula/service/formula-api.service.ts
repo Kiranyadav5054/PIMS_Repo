@@ -15,9 +15,6 @@ export class FormulaApiService {
     return this.http.getCallByParams(APIConstant.getAllFormula, payload);
   }
 
-  addFormula<T>(payload: AddFormula): Observable<T> {
-    return this.http.postMethod(APIConstant.addFormula, payload);
-  }
 
   updateFormula<T>(payload: UpdateMapping): Observable<T> {
     return this.http.putMethod(APIConstant.updateFormula, payload);
@@ -25,5 +22,9 @@ export class FormulaApiService {
 
   deleteFormula<T>(payload: DeleteMapping): Observable<T> {
     return this.http.deleteMethod(APIConstant.deleteFormula, payload);
+  }
+
+  addFormula<T>(payload: any): Observable<T> {
+    return this.http.postMethod(APIConstant.addFormula, payload);
   }
 }
