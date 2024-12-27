@@ -111,7 +111,7 @@ export class BookingManagementComponent implements OnInit {
     let outputDetailsData = this.dataFromOutputDetails.map(data => data.returnDataToBooking());
     let powerConsuptionData = this.dataFromPowerConsuption.map(data => data.returnDataToBooking());
     let productionDetailsData: any = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
-
+    
 
     let componentDetails = Array();
 

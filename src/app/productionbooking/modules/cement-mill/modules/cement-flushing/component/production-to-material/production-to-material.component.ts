@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, QueryList, ViewChildren } from '@angular/core';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, take, takeUntil } from 'rxjs';
 import * as moment from 'moment';
+import { ProductionDetailsComponent } from '../production-details/production-details.component';
 
 @Component({
   selector: 'app-production-to-material',
@@ -25,6 +26,13 @@ export class ProductionToMaterialComponent {
   runHrsOfDay:any;
   advBooking: number;
   toProdQtyPostFlush: number;
+  tph: string;
+  specificPower: string;
+  calculatedWetProduction: any;
+  @ViewChildren(ProductionDetailsComponent) dataFromProductionDetails: QueryList<ProductionDetailsComponent>;
+  runHrsToPostFlushing: number;
+  runHrsPostFlushing: number;
+
 
   constructor(private communicationService: CommunicationService) {
 
@@ -63,14 +71,33 @@ export class ProductionToMaterialComponent {
     this.communicationService.bookToSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((res:any) =>{
         console.log('response from post api to material',res);
-        this.runHr = moment.duration((res.productionDetails[0].itemValue)).hours();
+        this.runHr = moment.duration(res.productionDetails[0].itemValue).asHours().toFixed(2);
         this.advBooking = res.advancedBookQty;
+        this.runHrsPostFlushing = parseFloat(res.dataFromMaterial[0]?.runHr)
       }) 
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
-        this.calculatedProduction = finalQty;
-        this.toProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
+        this.calculatedProduction = finalQty?.dry;
+        this.calculatedWetProduction = finalQty?.wet;
+        this.toProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
+        this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
+        this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
+
+
+        //let dataFromMaterial = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+         //console.log("data From material runHrs",dataFromMaterial[0].runHr,"result from api",result);
+                  //let runHrsPostFlushing = parseFloat(dataFromMaterial[0]?.runHr);
+                   //let runHrsToPostFlushing = parseFloat(moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2));
+                  //this.runHrsToPostFlushing = (this.toProdQtyPostFlush/this.calculatedProduction)*this.runHr;
+                  this.runHrsToPostFlushing = 25;
+                  let totalRunHrs = this.runHrsPostFlushing + this.runHrsToPostFlushing;
+                  if(totalRunHrs > 24){
+                    let toTotalRunHrs = 24 - this.runHrsPostFlushing;
+                    //result.productionDetails[0].itemValue = toTotalRunHrs;
+                    this.runHrsToPostFlushing = toTotalRunHrs;
+                  }
+
       });
 
     this.communicationService.workCenterSubjectToMaterial.pipe(takeUntil(this.destroy$), debounceTime(300))
