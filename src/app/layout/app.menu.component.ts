@@ -117,7 +117,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Material Mix', visible: await this.permissionService.hasPermission('MATERIAL_MIX_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
                             { label: 'Material Mapping', visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
                             { label: 'Stoppage TPH', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] },
-
+                            { label: 'Formula', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/formula/formula'] },
                         ]
                     },
 

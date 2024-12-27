@@ -115,6 +115,12 @@ export class APIConstant {
   public static updateStoppageTph = 'api/v1/stoppage/updateStoppage';
   public static deleteStoppageTph= 'api/v1/stoppage/deleteStoppage';
 
+  //Formula 
+  public static getAllFormula = 'api/v1/powerCalculation/formulaList';
+  public static addFormula = 'api/v1/powerCalculation/addFormula';
+  public static updateFormula = 'api/v1/powerCalculation/updateFormula';
+  public static deleteFormula= 'api/v1/formula/deleteFormula';
+
 
   //Booking
   public static booking= 'api/v1/booking';
