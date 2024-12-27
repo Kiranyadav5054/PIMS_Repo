@@ -2,6 +2,7 @@ export enum GlobalConstants {
 
     appVersion = "v1",
     formFieldMissing = "Please check required parameters are missing",
+    notSameWorkCenter = "Work center is not same",
     
     somethingWentWrong = "Oops, Something went wrong.",
     apiError = "API Error",

@@ -1,0 +1,72 @@
+<div class="col-12 pt-0 mt-3">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>
+           
+               </h3> 
+            <div>
+              
+            </div>
+        </div>
+
+        <!-- <form [formGroup]="registartionForm"> -->
+
+            <div class="p-fluid p-formgrid grid">
+
+                <div class="field col-4 md:col-4">
+                    <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
+                    <p-calendar  name="bookingDate"  id="bookingDate" placeholder="Posting Date"
+                    appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
+
+                </div>
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
+                    <p-dropdown name="plantId" [options]="plantList" optionLabel="plant_code"
+                        placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']"
+                        filterPlaceholder="Search" optionValue="plant_code" appendTo="body"  id="plantId" [(ngModel)]="selectedPlant"
+                      (onChange)="refresh()" >
+                        <ng-template let-item pTemplate="item">
+                            {{item.plant_code}} - {{item.plant_name}}
+                        </ng-template>
+                    </p-dropdown>
+
+                </div>
+
+                 <div class="field col-5 md:col-5">
+                        <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="Cement" value="Cement" inputId="mode1" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}" ></p-radioButton>
+                        <label>Cement</label>
+        
+                        <p-radioButton class="mx-3"   [(ngModel)]="isActive"    name="Other" value="Other" inputId="mode2" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}"></p-radioButton>
+                        <label for="mode1" class="pt-5">Other</label>
+                </div>
+
+
+                
+
+                
+
+                <div class="col-1 md:col-1 mt-6">
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                     (click)="refresh()" >
+                    </button>
+                </div>
+
+            </div>
+
+        <!-- </form> -->
+        <!-- </p-dialog> -->
+
+    </div>
+    <div class="card d-flex w-100 h-100 flex-column">
+        <div class="d-flex w-60 h-100">
+            <div class="d-flex w-90 h-100 flex-column">
+                <div class="h-50" *ngIf="isActive==='Cement'">
+                    <app-ems-details [cementEMSData]="data"></app-ems-details>
+                </div>
+                <div class="h-50" *ngIf="isActive==='Other'">
+                    <app-ems-details [otherEMSData]="data"></app-ems-details>
+                </div>
+            </div>
+        </div>
+    </div>

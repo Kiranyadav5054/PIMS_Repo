@@ -305,6 +305,7 @@ currentDate: any;
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       //if(this.isActive==='ADVANCE_BOOKING'){
+      if(payload.fromWorkCenter === payload.toWorkCenter){
         this.httpService.postMethod(APIConstant.sendAllDataToSAP, payload).subscribe(res => {
           this.dialog.successDialog("Data Send.")
           const sapResponse = res?.['result']?.['fromMaterialData']?.['return'];
@@ -344,6 +345,10 @@ currentDate: any;
           console.log("sendDataTOSAP", err);
   
         });
+      }else{
+        this.dialog.warningDialog(GlobalConstants.notSameWorkCenter);
+      }
+       
       // }else if(this.isActive==='ACTIVITY_BLACKFLUSH'){
       //   this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
       //     this.dialog.successDialog("Data Send.")
@@ -619,6 +624,8 @@ currentDate: any;
       workCenter:this.workCenterTomaterial
       
     }
+    let dataFromMaterial = this.dataFromProductionDetails.map(data => data.returnDataToBooking());
+
       if(this.registartionForm.controls['materialToId'].valid  && this.registartionForm.controls['flushingQty'].valid && this.registartionForm.controls['productionVersionToMaterial'].valid){
         if(this.registartionForm.value.materialId?.['material_code']!=this.registartionForm.value.materialToId?.['material_code']){
           this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payload).subscribe(res=>{
@@ -626,7 +633,18 @@ currentDate: any;
                 if (result?.data?.length == 0) {
                   this.dialog.warningDialog(result?.message);
                 }else{
-              
+                  
+                  // console.log("data From material runHrs",dataFromMaterial[0].runHr,"result from api",result);
+                  // let runHrsPostFlushing = parseFloat(dataFromMaterial[0]?.runHr);
+                  //  //let runHrsToPostFlushing = parseFloat(moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2));
+                  // let runHrsToPostFlushing = 25;
+
+                  // let totalRunHrs = runHrsPostFlushing + runHrsToPostFlushing;
+                  // if(totalRunHrs > 24){
+                  //   let toTotalRunHrs = 24 - runHrsPostFlushing;
+                  //   result.productionDetails[0].itemValue = toTotalRunHrs;
+                  // }
+                  result.dataFromMaterial = dataFromMaterial;
                   this.communicationService.sendBookingDetailsToMaterial(result);
                   //this.communicationService.sendbookingDetailsFromMaterial(result);
                   //sendBookingDetailsToMaterial

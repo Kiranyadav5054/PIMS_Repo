@@ -23,6 +23,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   productionQuantity: any;
   totalQuantity;
   runHrsOfDay:any;
+  tph: any;
+  specificPower: any;
+  calculatedWetProduction: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -38,7 +41,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
         let productionDetail = bookingDetail['productionDetails'];
 
-        this.calculatedProduction = productionDetail[0]['itemValue'];
+        this.calculatedProduction = productionDetail[0]?.['itemValue'];
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
@@ -79,6 +82,11 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         
         this.productionDataActivityFlushing.runHrsOfDay = 0;
         this.productionDataActivityFlushing.activityRunHrs = 0;
+        this.calculatedWetProduction = 0;
+        this.tph = 0;
+        this.specificPower = 0;
+
+
       }
       if(this.cementBlackFlushing === 'ADVANCE_BOOKING'){
        
@@ -93,7 +101,10 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
     this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((finalQty: any) => {
-        this.calculatedProduction = finalQty;
+        this.calculatedProduction = finalQty?.dry;
+        this.calculatedWetProduction = finalQty?.wet?.toFixed(3);
+        this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
+        this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))

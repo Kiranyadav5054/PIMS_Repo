@@ -2,6 +2,7 @@ import { Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeLast, takeUntil } from 'rxjs';
+import { MaterialConstant } from '../../../../service/label.constant';
 @Component({
   selector: 'app-component-consumption-details-to-material',
   templateUrl: './component-consumption-details-to-material.component.html',
@@ -123,7 +124,10 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
+        const componentSumWet = this.materialWetSum(this.dataSource);
+
         const finaProductionQuantity = await this.sumObject(componentSum);
+        const finalProductionWetQuantity = await this.sumObject(componentSumWet);
 
         //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
        // console.log("quantityToBeBooked", quantityToBeBooked);
@@ -134,13 +138,25 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         const productionQtyPostFlushing = (finaProductionQuantity+this.flushingQty)-this.advanceBookedQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
-          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
-          // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+          if(item['material']!=MaterialConstant.POWER_COMMON){
+            item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+            item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
+            // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+          }else{
+            item['proportion'] = 0.00
+            item['tobeConsumed'] = item?.finalQuantity;
+          }
+         
         });
 
+        const finalQuanity = {
+          dry:finaProductionQuantity,
+          wet:finalProductionWetQuantity,
+          powerCommon:componentSum?.[MaterialConstant.POWER_COMMON]
+        }
 
-        this.communicationService.sendProductionQuantity(finaProductionQuantity);
+
+        this.communicationService.sendProductionQuantity(finalQuanity);
 
        
 
@@ -153,6 +169,20 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
 
       //   })
+  }
+
+  materialWetSum(feedingData){
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      if (acc[curr.material]) {
+        acc[curr.material] += curr.finalQuantity;
+      }
+      else {
+        acc[curr.material] = curr.finalQuantity;
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
   }
 
   materialSum(feedingData) {

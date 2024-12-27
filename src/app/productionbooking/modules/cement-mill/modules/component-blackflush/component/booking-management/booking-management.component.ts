@@ -169,7 +169,7 @@ currentDate: any;
 
     if(this.isActive==='ADVANCE_BOOKING'){
       let sapPayload = {
-        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+        "postingDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
         "documentDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
         "headerDesp": this.registartionForm.value.header,
         "plant": this.registartionForm.value.plantId,
@@ -204,7 +204,7 @@ currentDate: any;
         "materialId": this.registartionForm.value.materialId?.['material_id'],
         "material" : this.registartionForm.value.materialId?.['material_code'],
         "runningHours" : this.componentFlush.runHrs,
-        "productionQty" : this.componentFlush.prodQty,
+        "productionQty" : this.componentFlush.prodQty.dry,
         "workCenter" : this.workCenterCompBckFlush,
         "sectionId" : this.section,
         "dayAdvanceBookQty" :this.componentFlush.totalQuantity,
@@ -474,10 +474,11 @@ currentDate: any;
 
   async getProductionVersion() {
     //Get Production Version
+    console.log(this.registartionForm.value.bookingDate)
     let productionVersionPayload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
-      postingDate:  moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
+      postingDate:  moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD')
     } 
 
     await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
@@ -548,14 +549,14 @@ currentDate: any;
               this.dialog.warningDialog(result?.message);
             }else{
               //console.log('bdmsccactivity blackflush',result['productionDetails']);
-              let hrs = moment.duration(result.productionDetails[0].itemValue).asHours().toFixed(2);
+              let hrs = moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2);
               console.log(hrs,'hours in millissceonds');
               //this.communicationService.sendbookingDetails(result);
               // this.activityRunHrs = hrs;
               // this.activityFlush.activityRunHrs = this.activityRunHrs;
               // this.activityFlush.activityProductionQty = result.productionDetails[0].productionQty;
               this.activityFlush.activityRunHrs = hrs;
-              this.activityFlush.prodQty = result.dayAdvancedBookQty
+              this.activityFlush.prodQty = result.dayAdvancedBookQty;
               this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
               this.activityFlush.runHrsOfDay = ( this.activityFlush?.activityRunHrs / this.activityFlush?.componentBackFlushQty ) * this.activityFlush?.prodQty;
   
@@ -583,7 +584,7 @@ currentDate: any;
             if (result?.data?.length == 0) {
               this.dialog.warningDialog(result?.message);
             }else{
-              let hrs = moment.duration(result.productionDetails[0].itemValue).asHours().toFixed(2);
+              let hrs = moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2);
               this.componentFlush.runHrs = hrs;
               this.communicationService.sendbookingDetails(result);
               // let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
@@ -649,7 +650,12 @@ currentDate: any;
     
   loadHeaderText() {
     let materialCode = this.registartionForm.value.materialId?.['material_code'];
-    let bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    let bookingDate = '';
+    if(this.isActive === 'ADVANCE_BOOKING'){
+      bookingDate = moment(this.registartionForm.value.currentDate).format('DD-MM-YYYY');
+    }else{
+      bookingDate = moment(this.registartionForm.value.bookingDate).format('DD-MM-YYYY');
+    }
     if (materialCode && bookingDate) {
       const headerTxt = bookingDate + ' ' + materialCode;
       this.registartionForm.patchValue({ header: headerTxt.length > 25 ? headerTxt.substring(0, 25) : headerTxt })
