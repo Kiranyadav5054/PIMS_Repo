@@ -175,11 +175,23 @@
                                 <i class="pi pi-pencil table-icon-css" pTooltip="Edit" (click)="prepareFormEdit(data)"></i>
                             </ng-container>
 
-                            
+                            <ng-container *ngSwitchCase="'tag_description'">
+                                <div style="word-wrap: break-word;">
+                                    <textarea [rows]="5" [cols]="50" pInputTextarea 
+                                    type="text" value="{{data[columnData?.def]}}" disabled></textarea>
+                                 </div>  
+                            </ng-container>
+                            <ng-container *ngSwitchCase="'tag_formula'">
+                                <div style="word-wrap: break-word;">
+                                    <textarea [rows]="5" [cols]="50" pInputTextarea 
+                                    type="text" value="{{data[columnData?.def]}}" disabled></textarea>
+                                 </div>  
+                            </ng-container>
 
                             <ng-container *ngSwitchDefault  [pRowToggler]="data" >
-                                <div style="word-wrap: break-word;">  {{data[columnData?.def]}} </div> 
-                                <!-- {{data[columnData?.def]}} -->
+                                <!-- <div style="word-wrap: break-word;"><input pInputText 
+                                    type="text" value="{{data[columnData?.def]}}" /> </div>  -->
+                                {{data[columnData?.def]}}
                             </ng-container>
 
                         </ng-container>

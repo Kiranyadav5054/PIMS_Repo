@@ -56,7 +56,8 @@ export class FormulaComponent implements OnInit {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   saveFormVisible: boolean=false;
-  editDataValues: any;
+  editDataValues: any=[];
+updateValues: any=[];
 
 
   constructor(private fb: FormBuilder,
@@ -290,13 +291,31 @@ export class FormulaComponent implements OnInit {
   editData() {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm2.valid) {
+
+     
+
+    let data={
+      "fk_resource_id":this.registartionForm2.value.fkResourceId,
+      "fk_section_id":this.editDataValues.fk_section_id,
+      "source":this.registartionForm2.value.source,
+      "tag_description":this.registartionForm2.value.tagDescription,
+      "tag_formula":this.registartionForm2.value.tagFormula,
+      "is_active":this.registartionForm2.value.isActive,
+      "classification":this.registartionForm2.value.classification,
+      "is_utility":this.registartionForm2.value.isUtility,
+      "cost_center":this.registartionForm2.value.costCenter,
+      "move_type":this.registartionForm2.value.moveType,
+      "fk_material_id":this.registartionForm2.value.fkMaterialId,
+      "display_name":this.registartionForm2.value.displayName}
+    
+
       let payload = {
         "formulaId" : this.editableId,
         "tagFormula":this.registartionForm2.value.tagFormula,
         "tagDescription":this.registartionForm2.value.tagDescription,
         "isActive":this.registartionForm2.value.isActive,
         "updatedBy":1,
-        "data": this.editDataValues
+        "data": data
       }
       this.formulaAPI.updateFormula(payload).subscribe({
         next: (res: any) => {
