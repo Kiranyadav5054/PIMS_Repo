@@ -1,11 +1,12 @@
-<div class="col-12 pt-0">
+<div class="col-12 ">
     <p-toast></p-toast>
-    <div class="card">
+    <!-- <div class="card"> -->
 
         <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
             [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
             [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
-            [rowsPerPageOptions]="[10, 15, 25]">
+            [rowsPerPageOptions]="[10, 15, 25]" [tableStyle]="{'width.px': 200}"
+            >
             <ng-template pTemplate="caption">
                 <div class="flex justify-content-between flex-column sm:flex-row">
                     <span class="p-input-icon-left mb-2">
@@ -14,7 +15,7 @@
                             placeholder="Search Keyword" class="w-full" />
                     </span>
                     <button pButton label="Save" class="p-button-primary mb-2" icon="pi pi-save"
-                        (click)="save()">
+                        (click)="save()"  [disabled]="!enableFlag">
                         <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                     </button>
                     <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
@@ -34,7 +35,7 @@
             </ng-template>
             <ng-template pTemplate="body" let-data let-i="rowIndex">
                 <tr>
-                    <td *ngFor="let columnData of displayedColumns">
+                    <td *ngFor="let columnData of displayedColumns"> 
 
                         <ng-container [ngSwitch]="columnData.def">
 
@@ -71,5 +72,5 @@
             </ng-template>
         </p-table>
 
-    </div>
+    <!-- </div> -->
 </div>

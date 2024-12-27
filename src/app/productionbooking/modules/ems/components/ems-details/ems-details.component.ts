@@ -24,6 +24,7 @@ export class EmsDetailsComponent {
   plant_code: any;
   posting_date: any;
   type: any;
+  enableFlag: boolean=false;
   constructor( private communicationService: CommunicationService, private dialog: DialogService,) {
    
   }
@@ -98,6 +99,9 @@ calculatedValues(data,value){
        }
        }
 
+       if(this.updatedArray.length !=0){
+        this.enableFlag=true
+       }
         // if(this.updatedArray.length==0){
         //   this.updatedArray.push(this.dataSource[index])
         // }
