@@ -132,7 +132,7 @@
         <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
             [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
             [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
-            [rowsPerPageOptions]="[10, 15, 25]">
+            [rowsPerPageOptions]="[10, 15, 25]" >
             <ng-template pTemplate="caption">
                 <div class="flex justify-content-between flex-column sm:flex-row">
                     <span class="p-input-icon-left mb-2">
@@ -177,8 +177,9 @@
 
                             
 
-                            <ng-container *ngSwitchDefault>
-                                {{data[columnData?.def]}}
+                            <ng-container *ngSwitchDefault  [pRowToggler]="data" >
+                                <div style="word-wrap: break-word;">  {{data[columnData?.def]}} </div> 
+                                <!-- {{data[columnData?.def]}} -->
                             </ng-container>
 
                         </ng-container>
@@ -246,7 +247,7 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="fkResourceId">Select Resource<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="fkResourceId" [options]="resourceMasterList"
-                            optionLabel="resource_name" placeholder="Click to view" [filter]="true"
+                            [optionLabel]="['resource_name']" placeholder="Click to view" [filter]="true"
                             filterBy="resource_name" filterPlaceholder="Search" optionValue="resource_id"
                             appendTo="body" ></p-dropdown>
 

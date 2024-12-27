@@ -56,6 +56,7 @@ export class FormulaComponent implements OnInit {
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
   saveFormVisible: boolean=false;
+  editDataValues: any;
 
 
   constructor(private fb: FormBuilder,
@@ -183,14 +184,24 @@ export class FormulaComponent implements OnInit {
       }
     });
 
+    // this.sectionApi.getAllSectionMaster().subscribe({
+    //   next: (res) => {
+    //     let resultData = res['result']['rows'];
+    //     // this.sectionMasterList = resultData;
+    //     this.sectionMasterList = resultData.filter(function (el) {
+    //       return el.section_id >= 1 &&
+    //              el.section_id <= 5
+    //     });
+    //   },
+    //   error: (error) => {
+    //     console.log(GlobalConstants.apiError, error);
+    //     this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+    //   }
+    // });
     this.sectionApi.getAllSectionMaster().subscribe({
       next: (res) => {
         let resultData = res['result']['rows'];
-        // this.sectionMasterList = resultData;
-        this.sectionMasterList = resultData.filter(function (el) {
-          return el.section_id >= 1 &&
-                 el.section_id <= 5
-        });
+        this.sectionMasterList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -222,6 +233,7 @@ export class FormulaComponent implements OnInit {
   }
 
   prepareFormEdit(editRow) {
+   this.editDataValues=editRow
      this.editableId = editRow.formula_id;
      this.isDisabled = !this.isDisabled;
     // this.addFormVisible = true;
@@ -233,6 +245,12 @@ export class FormulaComponent implements OnInit {
     //   isActive: editRow.is_active == 1 ? true : false,
     // })
     let plant = this.plantMasterList.find((element) => element.plant_code === editRow.plant_code);
+    this.getLine(plant.plant_id)
+    this.registartionForm2.value.fkPlantId=plant.plant_id
+     this.registartionForm2.value.fkLineId=''
+    this.registartionForm2.value.fkSectionId=editRow.fk_section_id
+    this.getResource()
+  
     this.saveFormVisible=true
     // this.registartionForm2.setValue({
     //   "fkPlantId": plant.plant_id,
@@ -253,19 +271,20 @@ export class FormulaComponent implements OnInit {
     this.registartionForm2 = new FormGroup({
       fkPlantId: new FormControl({value: plant.plant_id, disabled: true}, Validators.required),
       fkLineId: new FormControl({value: plant.plant_id, disabled: true}),
-      fkSectionId: new FormControl({value:editRow.fk_section_id, disabled: true}),
-      fkResourceId: new FormControl({value: editRow.fk_resource_id, disabled: true}),
-      fkMaterialId: new FormControl({value: editRow.fk_material_id, disabled: true}),
-      source: new FormControl({value: editRow.source, disabled: true}),
-      classification: new FormControl({value: editRow.classification, disabled: true}),
-      displayName: new FormControl({value:editRow.display_name, disabled: true}),
-      costCenter: new FormControl({value: editRow.cost_center, disabled: true}),
-      moveType: new FormControl({value: editRow.move_type, disabled: true}),
-      tagFormula: new FormControl({value: editRow.tag_formula, disabled: false}),
-      tagDescription: new FormControl({value: editRow.tag_description, disabled: false}),
-      isUtility: new FormControl({value: editRow.is_utility == 1 ? true : false, disabled: true}),
+      fkSectionId: new FormControl({value:editRow.fk_section_id, disabled: true},Validators.required),
+      fkResourceId: new FormControl({value: editRow.fk_resource_id, disabled: false},Validators.required),
+      fkMaterialId: new FormControl({value: parseFloat(editRow.fk_material_id), disabled: false},Validators.required),
+      source: new FormControl({value: editRow.source, disabled: false},Validators.required),
+      classification: new FormControl({value: editRow.classification, disabled: false},Validators.required),
+      displayName: new FormControl({value:editRow.display_name, disabled: false}),
+      costCenter: new FormControl({value: editRow.cost_center, disabled: false}),
+      moveType: new FormControl({value: editRow.move_type, disabled: false}),
+      tagFormula: new FormControl({value: editRow.tag_formula, disabled: false},Validators.required),
+      tagDescription: new FormControl({value: editRow.tag_description, disabled: false},Validators.required),
+      isUtility: new FormControl({value: editRow.is_utility == 1 ? true : false, disabled: false}),
       isActive: new FormControl({value: editRow.is_active == 1 ? true : false, disabled: false}),
     });
+   
   }
 
   editData() {
@@ -276,7 +295,8 @@ export class FormulaComponent implements OnInit {
         "tagFormula":this.registartionForm2.value.tagFormula,
         "tagDescription":this.registartionForm2.value.tagDescription,
         "isActive":this.registartionForm2.value.isActive,
-        "updatedBy":1
+        "updatedBy":1,
+        "data": this.editDataValues
       }
       this.formulaAPI.updateFormula(payload).subscribe({
         next: (res: any) => {
