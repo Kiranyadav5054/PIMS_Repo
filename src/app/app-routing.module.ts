@@ -99,6 +99,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'silo-all-elog', loadChildren: () => import('./productionbooking/modules/silo-all-elog/silo-all-elog.module').then(m => m.SiloAllElogModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'SILO_LEVEL_ELOG_ALL'
+                        }
+                    },
+                    {
                         path: 'quality-elog', loadChildren: () => import('./productionbooking/modules/quality-elog/quality-elog.module').then(m => m.QualityElogModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'QUALITY_ELOG'
@@ -112,6 +118,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     },
                     {
                         path: 'material-weighing-elog', loadChildren: () => import('./productionbooking/modules/material-weighing-elog/material-weighing-elog.module').then(m => m.MaterialWeighingElogModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MATERIAL_WEIGHING_ELOG'
+                        }
+                    },
+                    {
+                        path: 'material-weighing-elog-new', loadChildren: () => import('./productionbooking/modules/material-weighing-elog-new/material-weighing-elog-new.module').then(m => m.MaterialWeighingElogNewModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'MATERIAL_WEIGHING_ELOG'
                         }

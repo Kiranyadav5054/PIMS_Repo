@@ -40,11 +40,11 @@ export class TabComponent implements OnInit {
           this.router.navigate(['/home/booking/manage/clinker']);
         }//routerLink: '/home/booking/manage/clinker'
       },
-      {
-        label: 'Cement', command:()=>{
-          this.router.navigate(['/home/booking/manage/cement-mill']);
-        }//routerLink: '/home/booking/manage/cement-mill'
-      },
+      // {
+      //   label: 'Cement', command:()=>{
+      //     this.router.navigate(['/home/booking/manage/cement-mill']);
+      //   }//routerLink: '/home/booking/manage/cement-mill'
+      // },
     ];
 
     this.activeItem = this.tabs[0];
@@ -75,9 +75,9 @@ export class TabComponent implements OnInit {
         this.activeItem = this.tabs[3]
       }
 
-      if(currentPage.includes('/home/booking/manage/cement-mill')){
-        this.activeItem = this.tabs[4]
-      }
+      // if(currentPage.includes('/home/booking/manage/cement-mill')){
+      //   this.activeItem = this.tabs[4]
+      // }
     })
 
     // this.activeItem = this.tabs[0];

@@ -29,6 +29,7 @@ export class ResourceManagementComponent implements OnInit {
   locationList: any;
 
   sectionMasterList: any;
+  resourceTypeList:any;
   plantMasterList: any;
   lineMasterList: any;
 
@@ -44,6 +45,8 @@ export class ResourceManagementComponent implements OnInit {
     { label: 'Section Master', def: 'section_name' },
     // { label: 'Section Type', def: 'section_type_name' },
     { label: 'Line Name', def: 'line_name' },
+    { label: 'Resource Type', def: 'resource_type_name' },
+    { label: 'Manual/Auto', def: 'is_manual' },
     { label: 'Status', def: 'status' },
     { label: 'Action', def: 'action' }
   ];
@@ -103,8 +106,11 @@ export class ResourceManagementComponent implements OnInit {
       fkLineId: ['', [
         Validators.nullValidator
       ]],
+      resourceTypeId:['', [
+        Validators.required
+      ]],
+      isManual: [true, [Validators.nullValidator]],
       isActive: [true, [Validators.nullValidator]]
-
     });
   }
 
@@ -149,6 +155,17 @@ export class ResourceManagementComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.sectionMasterList = resultData;
+      },
+      error: (error) => {
+        console.log(GlobalConstants.apiError, error);
+        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+      }
+    });
+
+    this.resourceAPI.getAllResourceType().subscribe({
+      next: (res) => {
+        let resultData = res['result'];
+        this.resourceTypeList = resultData;
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -207,6 +224,8 @@ export class ResourceManagementComponent implements OnInit {
       fkSectionId: editRow.fk_section_id,
       fkPlantId: editRow.fk_plant_id,
       fkLineId: editRow.fk_line_id,
+      resourceTypeId:editRow.resource_type_id,
+      isManual: editRow.is_manual == 1 ? true : false,
       isActive: editRow.is_active == 1 ? true : false
     })
 
@@ -231,6 +250,8 @@ export class ResourceManagementComponent implements OnInit {
           "fkSectionId": this.registartionForm.value.fkSectionId,
           "fkPlantId": this.registartionForm.value.fkPlantId,
           "fkLineId": this.registartionForm.value.fkLineId,
+          "ResourceType": this.registartionForm.value.resourceTypeId,
+          "isManual": this.registartionForm.value.isManual,
           "isActive": this.registartionForm.value.isActive,
         }
 
@@ -275,6 +296,8 @@ export class ResourceManagementComponent implements OnInit {
         "fkSectionId": this.registartionForm.value.fkSectionId,
         "fkPlantId": this.registartionForm.value.fkPlantId,
         "fkLineId": this.registartionForm.value.fkLineId,
+        "ResourceType": this.registartionForm.value.resourceTypeId,
+        "isManual": this.registartionForm.value.isManual,
         "isActive": this.registartionForm.value.isActive,
 
       }

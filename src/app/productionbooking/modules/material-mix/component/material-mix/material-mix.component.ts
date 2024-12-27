@@ -97,7 +97,7 @@ export class MaterialMixComponent implements OnInit {
       ]],
       proportion: ['', [
         Validators.required,
-        Validators.min(0.01), 
+        Validators.min(0), 
         Validators.max(100),
         Validators.pattern("[0-9]*[.,]?[0-9]*")
       ]],

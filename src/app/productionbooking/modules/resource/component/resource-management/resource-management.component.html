@@ -131,7 +131,28 @@
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
                         <!-- Error Code END -->
-                    </div>              
+                    </div> 
+                    
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="resourceTypeId">Select Resource Type<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="resourceTypeId" [options]="resourceTypeList"
+                            optionLabel="resource_type_name" placeholder="Click to view" [filter]="true"
+                            filterBy="resource_type_name" filterPlaceholder="Search" optionValue="resource_type_id"
+                            appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('resourceTypeId').hasError('required') && registartionForm.get('resourceTypeId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div> 
+
+                    <div class="field col-2 md:col-2">
+                        <label htmlFor="isManual">IsManual</label><br>
+                        <p-checkbox class="mt-2" formControlName="isManual" variant="filled" [binary]="true"
+                            inputId="binary" id="isManual" />
+                    </div>
 
                     <div class="field col-2 md:col-2">
                         <label htmlFor="isActive">Active</label><br>
@@ -193,10 +214,15 @@
                                 {{i+1}}
                             </ng-container>
 
+                            <ng-container *ngSwitchCase="'is_manual'">
+                                {{data.is_manual == 1 ? 'Manual' : 'Auto'}}
+                            </ng-container>
+                            
                             <ng-container *ngSwitchCase="'status'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                             </ng-container>
+
 
                             <ng-container *ngSwitchCase="'action'">
                                 <i class="pi pi-pencil table-icon-css" pTooltip="Edit"
