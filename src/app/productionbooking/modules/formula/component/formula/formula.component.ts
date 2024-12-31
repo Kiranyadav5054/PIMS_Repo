@@ -142,7 +142,7 @@ updateValues: any=[];
       ]],
      
       isActive: [true, [Validators.nullValidator]],
-      isUtility: [true, [Validators.nullValidator]]
+      isUtility: [false, [Validators.nullValidator]]
 
     });
   }
@@ -292,7 +292,27 @@ updateValues: any=[];
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm2.valid) {
 
-     
+      if(this.registartionForm2.value.isUtility){
+        if( this.registartionForm2.value.costCenter=='' || this.registartionForm2.value.costCenter=='undefined'){
+          this.dialog.warningDialog('Please add the Cost Center');
+          return false;
+        }
+       else if(this.registartionForm2.value.displayName=='' || this.registartionForm2.value.displayName=='undefined'){
+          this.dialog.warningDialog('Please add the cost center description');
+          return false;
+        }
+        else if(this.registartionForm2.value.moveType=='' || this.registartionForm2.value.moveType=='undefined'){
+          this.dialog.warningDialog('Please select movement type');
+          return false;
+        }
+        else if(this.registartionForm2.value.fkMaterialId=='' || this.registartionForm2.value.fkMaterialId=='undefined'){
+          this.dialog.warningDialog('Please select material');
+          return false;
+        }
+        else{
+          console.log("true")
+        }
+      }
 
     let data={
       "fk_resource_id":this.registartionForm2.value.fkResourceId,
@@ -409,6 +429,29 @@ updateValues: any=[];
     try {
       this.registartionForm2.markAllAsTouched();
       if (this.registartionForm2.valid) {
+
+        if(this.registartionForm2.value.isUtility){
+          if( this.registartionForm2.value.costCenter=='' || this.registartionForm2.value.costCenter=='undefined'){
+            this.dialog.warningDialog('Please add the Cost Center');
+            return false;
+          }
+         else if(this.registartionForm2.value.displayName=='' || this.registartionForm2.value.displayName=='undefined'){
+            this.dialog.warningDialog('Please add the cost center description');
+            return false;
+          }
+          else if(this.registartionForm2.value.moveType=='' || this.registartionForm2.value.moveType=='undefined'){
+            this.dialog.warningDialog('Please select movement type');
+            return false;
+          }
+          else if(this.registartionForm2.value.fkMaterialId=='' || this.registartionForm2.value.fkMaterialId=='undefined'){
+            this.dialog.warningDialog('Please select material');
+            return false;
+          }
+          else{
+            console.log("true")
+          }
+        }
+
 
         let plant = this.plantMasterList.find((element) => element.plant_id === this.registartionForm2.value.fkPlantId);
          let payload = {
