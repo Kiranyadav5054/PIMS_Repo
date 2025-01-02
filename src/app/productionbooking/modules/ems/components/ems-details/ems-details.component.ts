@@ -54,33 +54,23 @@ export class EmsDetailsComponent {
     });
   }
 
-  
-
-  
-
-
-
-
   displayedColumns = [
     { label: 'No', def: 'no' },
-   
     { label: 'EMS Tag Name', def: 'ems_tag_name' },
     { label: 'EMS Tag Description', def: 'ems_tag_desc' },
+    { label: 'EMS Tag Formula Key', def: 'ems_tag_formula_key' },
     { label: 'Initial Counter Value', def: 'opc_initial_value' },
     { label: 'Final Counter Value', def: 'opc_last_value' },
     { label: 'Difference', def: 'final_value' },
     { label: 'Updated Final Counter Value', def: 'updated_opc_last_value' },
     { label: 'Updated Difference', def: 'updated_final_value' },
   
-    
-    
   ];
 
 
 calculatedValues(data,value){
   let index=this.dataSource.findIndex(item => item.ems_tag_name ==  data.ems_tag_name && item.ems_tag_desc ==  data.ems_tag_desc && item.opc_initial_value ==  data.opc_initial_value && item.ems_tag_name ==  data.ems_tag_name&& item.opc_last_value ==  data.opc_last_value)
   
-
   this.dataSource[index].updated_opc_last_value=parseFloat(value)
   this.dataSource[index].updated_final_value= this.dataSource[index].updated_opc_last_value  - this.dataSource[index].opc_initial_value
       if(parseFloat(value) !=0){
@@ -145,11 +135,6 @@ calculatedValues(data,value){
     
       this.dialog.successDialog(res.result.message);
       console.log(res)
-      // this.dataSource.map(item=>{
-      //   if (item['isDisabled'] == false ) {
-      //     item['isDisabled'] = true;
-      //   }
-      // })
     },
     error: (error) => {
       console.log(GlobalConstants.apiError, error);
