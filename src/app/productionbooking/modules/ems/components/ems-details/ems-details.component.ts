@@ -66,6 +66,7 @@ export class EmsDetailsComponent {
    
     { label: 'EMS Tag Name', def: 'ems_tag_name' },
     { label: 'EMS Tag Description', def: 'ems_tag_desc' },
+    { label: 'EMS Tag Formula Key', def: 'ems_tag_formula_key' },
     { label: 'Initial Counter Value', def: 'opc_initial_value' },
     { label: 'Final Counter Value', def: 'opc_last_value' },
     { label: 'Difference', def: 'final_value' },
