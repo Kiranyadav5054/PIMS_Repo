@@ -81,6 +81,7 @@ export class SiloLevelElogComponent implements OnInit {
     });
   }
 
+  
   initForm() {
     this.registartionForm = this.fb.group({
       bookingDate: [, [
@@ -106,6 +107,7 @@ export class SiloLevelElogComponent implements OnInit {
       ]],
       quantity: ['', [
         Validators.required,
+        this.decimalValidator
       ]],
     });
     this.registartionForm.get('uom')?.disable();
@@ -113,6 +115,15 @@ export class SiloLevelElogComponent implements OnInit {
 
   get f() {
     return this.registartionForm.controls;
+  }
+
+  decimalValidator(control: any) { 
+    const value = control.value; 
+    const regex = /^\d+$/; 
+    if (value && !regex.test(value)) { 
+      return { 'invalidDecimal': true }; 
+    } 
+    return null; 
   }
 
   clear(table: Table) {
@@ -138,7 +149,6 @@ export class SiloLevelElogComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
-        console.log('plantMasterList',this.plantMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -180,7 +190,6 @@ export class SiloLevelElogComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.materialMasterList = resultData;
-        console.log('this.materialMasterList',this.materialMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);
@@ -310,7 +319,7 @@ export class SiloLevelElogComponent implements OnInit {
   addData() {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-      // console.log('this.registartionForm',this.registartionForm)
+      console.log('this.registartionForm',this.registartionForm)
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         let payload = {

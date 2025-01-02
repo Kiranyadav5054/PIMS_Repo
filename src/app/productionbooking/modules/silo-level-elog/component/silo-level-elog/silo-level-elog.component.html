@@ -14,22 +14,13 @@
                             <label htmlFor="bookingDate">Date<span class="text-red"> *</span></label>
                             <p-calendar formControlName="bookingDate" id="bookingDate"
                             [hourFormat]="12" [showTime]="false" dateFormat="dd/mm/yy" [(ngModel)]="bookingDate"
-                            placeholder="Enter Date" />
+                            placeholder="Enter Date" [readonlyInput]="true" />
                             <!-- <input  type="text" /> -->
     
                             <!-- Error Code Start -->
                             <span class="input-error"
                                 *ngIf="registartionForm.get('bookingDate').hasError('required') && registartionForm.get('bookingDate').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['bookingDate'].errors?.['minlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['bookingDate'].errors?.['maxlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['bookingDate'].errors?.['pattern']">
-                                {{"validation.errormessage.pattern1" | translate}}
                             </span>
                             <!-- Error Code END -->
                         </div>
@@ -121,14 +112,8 @@
                                 *ngIf="registartionForm.get('quantity').hasError('required') && registartionForm.get('quantity').touched">
                                 {{"validation.errormessage.mandatory" | translate}}
                             </span>
-                            <span class="input-error" *ngIf="f['quantity'].errors?.['minlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['quantity'].errors?.['maxlength']">
-                                {{"validation.errormessage.minmaxlength1" | translate}}
-                            </span>
-                            <span class="input-error" *ngIf="f['quantity'].errors?.['pattern']">
-                                {{"validation.errormessage.pattern1" | translate}}
+                            <span class="input-error" *ngIf="registartionForm.get('quantity').hasError('invalidDecimal') && registartionForm.get('quantity').touched"> 
+                                {{"Please enter a valid number.No decimal allowed!"}} 
                             </span>
                             <!-- Error Code END -->
                         </div>

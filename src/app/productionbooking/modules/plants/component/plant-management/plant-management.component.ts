@@ -87,21 +87,43 @@ export class PlantManagementComponent implements OnInit {
         UsernameValidator.noNumbersValidator
       ]],
       locationId: ['', [
-        Validators.required
+        Validators.required,
+
       ]],
       latitude: ['', [
-        Validators.nullValidator
+        this.latitudeValidator
       ]],
       longitude: ['', [
-        Validators.nullValidator
+        this.longitudeValidator
       ]],
       isActive: [true, [Validators.nullValidator]]
-
     });
   }
 
   get f() {
     return this.registartionForm.controls;
+  }
+  latitudeValidator(control: any) { 
+    const value = control.value; 
+    if(value === '' || value==null) { 
+      return null; // Return null if the field is empty (optional)
+    }
+    const parsedValue = parseFloat(value); 
+    if (isNaN(parsedValue) || parsedValue < -90 || parsedValue > 90) { 
+      return { 'invalidLatitude': true }; 
+    } 
+    return null;
+  }
+  longitudeValidator(control: any) { 
+    const value = control.value; 
+    if(value === '' || value==null) { 
+      return null; // Return null if the field is empty (optional)
+    }
+    const parsedValue = parseFloat(value); 
+    if (isNaN(parsedValue) || parsedValue < -180 || parsedValue > 180) { 
+      return { 'invalidLongitude': true }; 
+    } 
+    return null; 
   }
 
   clear(table: Table) {

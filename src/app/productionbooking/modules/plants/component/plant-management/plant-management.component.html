@@ -151,18 +151,11 @@
                             type="number" />
 
                         <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('latitude').hasError('required') && registartionForm.get('latitude').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
+                        <span class="input-error" *ngIf="f['latitude'].errors?.['invalidLatitude'] && registartionForm.get('latitude').touched">
+                            {{"Latitude should be in between -90 to 90!"}}
                         </span>
-                        <span class="input-error" *ngIf="f['latitude'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['latitude'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['latitude'].errors?.['pattern']">
-                            {{"validation.errormessage.pattern1" | translate}}
+                        <span class="input-error" *ngIf="f['latitude'].errors?.['nullValidator']">
+                            {{"validation.errormessage.nullValidator" | translate}}
                         </span>
                         <!-- Error Code END -->
                     </div>
@@ -173,18 +166,8 @@
                             type="number" />
 
                         <!-- Error Code Start -->
-                        <span class="input-error"
-                            *ngIf="registartionForm.get('longitude').hasError('required') && registartionForm.get('longitude').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['longitude'].errors?.['minlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['longitude'].errors?.['maxlength']">
-                            {{"validation.errormessage.minmaxlength1" | translate}}
-                        </span>
-                        <span class="input-error" *ngIf="f['longitude'].errors?.['pattern']">
-                            {{"validation.errormessage.pattern1" | translate}}
+                        <span class="input-error" *ngIf="f['longitude'].errors?.['invalidLongitude'] && registartionForm.get('longitude').touched">
+                            {{"Longitude should be in between -180 to 180!"}}
                         </span>
                         <!-- Error Code END -->
                     </div>
