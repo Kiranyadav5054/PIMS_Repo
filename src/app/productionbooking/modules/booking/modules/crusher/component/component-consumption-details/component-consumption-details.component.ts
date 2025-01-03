@@ -133,9 +133,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
         await this.dataSource.map(async(item) => {
-          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked)/100) : 0;
 
           //!Load Batch if to be comsumned is 0
           const storageBatch = item?.component_storage_location?.mstock

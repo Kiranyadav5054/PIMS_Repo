@@ -549,15 +549,16 @@ currentDate: any;
               this.dialog.warningDialog(result?.message);
             }else{
               //console.log('bdmsccactivity blackflush',result['productionDetails']);
-              let hrs = moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2);
-              console.log(hrs,'hours in millissceonds');
+              // let hrs = moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2);
+              // console.log(hrs,'hours in millissceonds');
               //this.communicationService.sendbookingDetails(result);
               // this.activityRunHrs = hrs;
               // this.activityFlush.activityRunHrs = this.activityRunHrs;
               // this.activityFlush.activityProductionQty = result.productionDetails[0].productionQty;
-              this.activityFlush.activityRunHrs = hrs;
-              this.activityFlush.prodQty = result.dayAdvancedBookQty;
-              this.activityFlush.componentBackFlushQty = result.componentBackFlushQty;
+              // this.activityFlush.activityRunHrs = hrs;
+              this.activityFlush.activityRunHrs = result?.runningHrs;
+              this.activityFlush.prodQty = result?.dayAdvancedBookQty;
+              this.activityFlush.componentBackFlushQty = result?.componentBackFlushQty;
               this.activityFlush.runHrsOfDay = ( this.activityFlush?.activityRunHrs / this.activityFlush?.componentBackFlushQty ) * this.activityFlush?.prodQty;
   
               //console.log('activity blackflush', this.runHrs)

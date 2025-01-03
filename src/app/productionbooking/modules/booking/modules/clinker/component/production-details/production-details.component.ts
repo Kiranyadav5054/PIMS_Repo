@@ -62,21 +62,21 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.workCenter = workCenter;
       });
 
-      this.communicationService.afrTotalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.afrTotalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((qty: any) => {
         this.totalAFRHeat = qty;
-        
+
         this.totalSpecificHeat = this.totalAFRHeat + this.totalCoalHeat;
 
-        this.thermalSubsitutionRate = this.totalAFRHeat/this.totalSpecificHeat;
+        this.thermalSubsitutionRate = (this.totalAFRHeat / this.totalSpecificHeat) * 100;
       });
 
-      this.communicationService.coalTotalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+    this.communicationService.coalTotalSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((qty: any) => {
         this.totalCoalHeat = qty;
 
         this.totalSpecificHeat = this.totalAFRHeat + this.totalCoalHeat;
-        this.thermalSubsitutionRate = this.totalAFRHeat/this.totalSpecificHeat
+        this.thermalSubsitutionRate = (this.totalAFRHeat / this.totalSpecificHeat) * 100;
       });
   }
 
