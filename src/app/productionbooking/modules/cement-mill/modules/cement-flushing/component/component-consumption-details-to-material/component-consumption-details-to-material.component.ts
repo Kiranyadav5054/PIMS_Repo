@@ -148,7 +148,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        const productionQtyPostFlushing = (finaProductionQuantity+this.flushingQty)-this.advanceBookedQty;
+        const productionQtyPostFlushing = (finaProductionQuantity - this.flushingQty)-this.advanceBookedQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
           if(item['material']!=MaterialConstant.POWER_COMMON){
