@@ -68,12 +68,14 @@ export class SectionMasterManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        Validators.pattern(/^[a-zA-Z0-9\s]+$/),
       ]],
       sectionDescription: ['', [
         Validators.required,
-        Validators.maxLength(32),
+        Validators.maxLength(64),
         Validators.minLength(2),
+        Validators.pattern(/^[a-zA-Z0-9\s]+$/),
       ]],
       fkSectionTypeId: ['', [
         Validators.required

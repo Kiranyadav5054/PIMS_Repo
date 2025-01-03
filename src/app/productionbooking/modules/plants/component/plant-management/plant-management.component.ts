@@ -108,10 +108,10 @@ export class PlantManagementComponent implements OnInit {
     if(value === '' || value==null) { 
       return null; // Return null if the field is empty (optional)
     }
-    const parsedValue = parseFloat(value); 
-    if (isNaN(parsedValue) || parsedValue < -90 || parsedValue > 90) { 
-      return { 'invalidLatitude': true }; 
-    } 
+    const regex = /^-?([1-8]?[0-9](\.\d{1,6})?|90(\.0{1,6})?)$/; // Validates latitude with up to 6 decimal places 
+    if (!regex.test(value)) { 
+    return { 'invalidLatitude': true };
+    }
     return null;
   }
   longitudeValidator(control: any) { 
@@ -119,10 +119,10 @@ export class PlantManagementComponent implements OnInit {
     if(value === '' || value==null) { 
       return null; // Return null if the field is empty (optional)
     }
-    const parsedValue = parseFloat(value); 
-    if (isNaN(parsedValue) || parsedValue < -180 || parsedValue > 180) { 
-      return { 'invalidLongitude': true }; 
-    } 
+    const regex = /^-?((1[0-7][0-9]|[1-9]?[0-9])(\.\d{1,6})?|180(\.0{1,6})?)$/; // Validates longitude with up to 6 decimal places 
+    if (!regex.test(value)) { 
+    return { 'invalidLongitude': true }; 
+    }
     return null; 
   }
 

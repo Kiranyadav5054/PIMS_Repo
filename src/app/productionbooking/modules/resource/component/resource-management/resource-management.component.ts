@@ -83,19 +83,22 @@ export class ResourceManagementComponent implements OnInit {
         Validators.required,
         Validators.maxLength(100),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        Validators.pattern(/^[a-zA-Z0-9\s]+$/),
       ]],
       sapWorkCenter: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        Validators.pattern(/^[a-zA-Z0-9\s]+$/),
       ]],
       sapCostCenter: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        Validators.pattern(/^[a-zA-Z0-9\s]+$/),
       ]],
       fkSectionId: ['', [
         Validators.required

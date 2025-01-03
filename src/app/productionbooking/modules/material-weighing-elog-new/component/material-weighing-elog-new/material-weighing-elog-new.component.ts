@@ -109,7 +109,8 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         Validators.required
       ]],
       workCenter:['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
     });
     // this.bookingDate =new Date(moment(new Date()).subtract(1, 'days').format('DD-MM-YY'));

@@ -17,9 +17,7 @@
         [style]="{ padding: '10px' }" 
         [(visible)]="addFormVisible" (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
-
                 <div class="p-fluid p-formgrid grid">
-
                     <div class="field col-4 md:col-4">
                         <label htmlFor="materialId">Material<span class="text-red"> *</span></label>
                         <!-- <input pInputText formControlName="materialId" id="materialId" placeholder="Enter Material"
@@ -27,7 +25,6 @@
                         <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                             [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                             optionValue="material_id" appendTo="body" ></p-dropdown>
-
                         <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
@@ -140,7 +137,7 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="baseQuantity">Base Quantity<span class="text-red"> *</span></label>
                         <input pInputText formControlName="baseQuantity" id="baseQuantity"
-                            placeholder="Enter Base Quantity" type="text" />
+                            placeholder="Enter Base Quantity" type="number" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"
@@ -294,7 +291,7 @@
                     <div class="field col-4 md:col-4">
                         <label htmlFor="quantity">Quantity<span class="text-red"> *</span></label>
                         <input pInputText formControlName="quantity" id="quantity"
-                            placeholder="Enter Quantity" type="text" />
+                            placeholder="Enter Quantity" type="number" />
 
                         <!-- Error Code Start -->
                         <span class="input-error"

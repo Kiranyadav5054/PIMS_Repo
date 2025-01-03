@@ -75,7 +75,8 @@ export class FactorManagementComponent {
         Validators.max(100000)
       ]],
       uom: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
       plantId: ['', [
         Validators.required

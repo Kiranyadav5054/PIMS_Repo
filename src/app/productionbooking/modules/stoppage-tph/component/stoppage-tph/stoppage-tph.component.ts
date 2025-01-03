@@ -100,6 +100,7 @@ export class StoppageTphComponent implements OnInit {
       ]],
       workCenter: ['', [
         Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
       tphTag: ['', [
         Validators.required

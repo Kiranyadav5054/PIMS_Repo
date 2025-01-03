@@ -152,7 +152,7 @@
 
                         <!-- Error Code Start -->
                         <span class="input-error" *ngIf="f['latitude'].errors?.['invalidLatitude'] && registartionForm.get('latitude').touched">
-                            {{"Latitude should be in between -90 to 90!"}}
+                            {{"Latitude should be in between -90 to 90 and up to 6 decimal places."}}
                         </span>
                         <span class="input-error" *ngIf="f['latitude'].errors?.['nullValidator']">
                             {{"validation.errormessage.nullValidator" | translate}}
@@ -167,7 +167,7 @@
 
                         <!-- Error Code Start -->
                         <span class="input-error" *ngIf="f['longitude'].errors?.['invalidLongitude'] && registartionForm.get('longitude').touched">
-                            {{"Longitude should be in between -180 to 180!"}}
+                            {{"Longitude should be in between -180 to 180 and up to 6 decimal places."}}
                         </span>
                         <!-- Error Code END -->
                     </div>

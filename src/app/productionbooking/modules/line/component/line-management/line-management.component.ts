@@ -60,7 +60,7 @@ export class LineManagementComponent {
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        Validators.pattern(/^[a-zA-Z0-9\s]+$/),
       ]],
       plantId: ['', [
         Validators.required

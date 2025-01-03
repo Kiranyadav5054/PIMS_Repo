@@ -102,6 +102,9 @@
                         *ngIf="registartionForm.get('workCenter').hasError('required') && registartionForm.get('workCenter').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+                    <span class="input-error" *ngIf="f['workCenter'].errors?.['pattern']">
+                        {{"validation.errormessage.pattern1" | translate}}
+                    </span>
                     <!-- Error Code END -->
                 </div>
                 
