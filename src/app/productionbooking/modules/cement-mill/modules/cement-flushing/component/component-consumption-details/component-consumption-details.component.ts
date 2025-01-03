@@ -29,8 +29,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
-  @Input() dataFromBooking : any
-  @Input() flushingQty : any
+  @Input() dataFromBooking: any
+  @Input() flushingQty: any
 
   advanceBookedQty: any;
 
@@ -46,7 +46,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-    console.log('data from get api of consumption',this.flushingQty);
+    console.log('data from get api of consumption', this.flushingQty);
     this.communicationService.bookingFromFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
@@ -142,37 +142,37 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const finaProductionQuantitywet = await this.sumObject(componentSumWet);
 
         //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
-       // console.log("quantityToBeBooked", quantityToBeBooked);
+        // console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
-        console.log("advanceBookedQty",finaProductionQuantity);
+        console.log("advanceBookedQty", finaProductionQuantity);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        const productionQtyPostFlushing = (finaProductionQuantity-this.flushingQty)-this.advanceBookedQty;
+        const productionQtyPostFlushing = (finaProductionQuantity + this.flushingQty) - this.advanceBookedQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
-          if(item['material']!=MaterialConstant.POWER_COMMON){
+          if (item['material'] != MaterialConstant.POWER_COMMON) {
             item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-            item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing) / 100; 
+            item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing) / 100;
 
-          // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
-          }else{
+            // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+          } else {
             item['proportion'] = 0.00
-            item['tobeConsumed'] = item?.finalQuantity; 
-          // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+            item['tobeConsumed'] = item?.finalQuantity;
+            // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
           }
-          
+
         });
 
         const finalQuanity = {
-          dry:finaProductionQuantity,
-          wet:finaProductionQuantitywet,
-          powerCommon:componentSum?.[MaterialConstant.POWER_COMMON]
+          dry: finaProductionQuantity,
+          wet: finaProductionQuantitywet,
+          powerCommon: componentSum?.[MaterialConstant.POWER_COMMON]
         }
 
         // this.communicationService.sendFromProductionQuantity(finaProductionQuantity);
         this.communicationService.sendFromProductionQuantity(finalQuanity);
 
-       
+
 
 
       });
@@ -230,7 +230,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
-   async sumObject(data) {
+  async sumObject(data) {
 
     console.log("sumObject", data);
 
@@ -321,13 +321,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
         console.log("stock :- I am In Batch");
-        
+
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
-            
+
             const batchQuantity = stockBatchArray?.[j].clabs;
-            
+
 
             if (batchQuantity > finalQuantity) {
               let newItem = { ...componentData[i] };
@@ -358,8 +358,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       }
       else {
-        const getBatchIndex = await this.getGreaterBatch(stockBatchArray,finalQuantity);
-        
+        const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
+
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
