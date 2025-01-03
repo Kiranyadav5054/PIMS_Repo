@@ -155,9 +155,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
         await this.dataSource.map(item => {
-          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          // item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+          //   quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+          item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked)/100) : 0;
         });
 
         // ----------------------Quanity To Be Comsume Calculation------------------

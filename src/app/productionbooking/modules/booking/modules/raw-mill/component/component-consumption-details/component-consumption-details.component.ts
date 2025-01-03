@@ -249,15 +249,19 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
     await this.dataSource.map(item => {
-      item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+      // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+      // item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+      //   quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+
+      item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
       item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-        quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+        quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked) / 100) : 0;
     });
 
     const finalQuanity = {
-      dry:finaProductionQuantity,
-      wet:finaProductionQuantityWet,
-      powerCommon:productionMap?.[MaterialConstant.POWER_COMMON]
+      dry: finaProductionQuantity,
+      wet: finaProductionQuantityWet,
+      powerCommon: productionMap?.[MaterialConstant.POWER_COMMON]
     }
     this.communicationService.sendProductionQuantity(finalQuanity);
   }
@@ -291,8 +295,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let material = componentData?.[i]?.material;
       let moisture = componentData?.[i]?.moisture;
 
-      console.log("finalQuantity" , finalQuantity);
-      
+      console.log("finalQuantity", finalQuantity);
+
 
       let batchSumation = 0;
       let batchConsumed = 0;
@@ -307,7 +311,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             const batchQuantity = stockBatchArray?.[j].clabs;
             const indexZeroQty = stockBatchArray?.[0].clabs;
 
-            console.log("batchSumation > batchConsumed" , batchSumation ," ", batchConsumed);
+            console.log("batchSumation > batchConsumed", batchSumation, " ", batchConsumed);
 
             //! -------------This Condition Tobe checked on zero index------------
             if (indexZeroQty > finalQuantity) {
@@ -320,9 +324,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newStock.push(newItem);
               break;
             }
-            
 
-            if (batchQuantity > batchConsumed && batchConsumed !=0 ) {
+
+            if (batchQuantity > batchConsumed && batchConsumed != 0) {
 
               console.log("Split batchQuantity", batchQuantity);
               console.log("Split finalQuantity", finalQuantity);
@@ -347,13 +351,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.batch = stockBatchArray?.[j]?.charg;
               newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
-              console.log("Split batchSumation", j , batchSumation);
-              console.log("Split batchConsumed" ,j , batchConsumed);
-              
+              console.log("Split batchSumation", j, batchSumation);
+              console.log("Split batchConsumed", j, batchConsumed);
+
             }
             console.log("Split batchSumation", batchSumation);
             console.log("Split batchConsumed", batchConsumed);
-            
+
           }
         }
       }

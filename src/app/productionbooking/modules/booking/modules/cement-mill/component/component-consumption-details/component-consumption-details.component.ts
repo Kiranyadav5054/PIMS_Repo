@@ -142,9 +142,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //Calculate Proportion
         await this.dataSource.map(item => {
-          item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          // item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
+          //   quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+
+          item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked)/100) : 0;
         });
 
         const finalQuanity = {
@@ -173,7 +177,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-        componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
+        componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
 
         if (Object.keys(mix).length != 0) {
           for (let mixMaterial of Object.keys(mix)) {

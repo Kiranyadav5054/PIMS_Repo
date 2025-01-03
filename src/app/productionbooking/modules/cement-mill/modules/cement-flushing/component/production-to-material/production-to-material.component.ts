@@ -89,8 +89,8 @@ export class ProductionToMaterialComponent {
          //console.log("data From material runHrs",dataFromMaterial[0].runHr,"result from api",result);
                   //let runHrsPostFlushing = parseFloat(dataFromMaterial[0]?.runHr);
                    //let runHrsToPostFlushing = parseFloat(moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2));
-                  //this.runHrsToPostFlushing = (this.toProdQtyPostFlush/this.calculatedProduction)*this.runHr;
-                  this.runHrsToPostFlushing = 25;
+                  this.runHrsToPostFlushing = (this.toProdQtyPostFlush/this.calculatedProduction)*this.runHr;
+                  // this.runHrsToPostFlushing = 25;
                   let totalRunHrs = this.runHrsPostFlushing + this.runHrsToPostFlushing;
                   if(totalRunHrs > 24){
                     let toTotalRunHrs = 24 - this.runHrsPostFlushing;
