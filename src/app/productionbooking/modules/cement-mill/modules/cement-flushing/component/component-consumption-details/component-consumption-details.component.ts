@@ -34,6 +34,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   advanceBookedQty: any;
 
+  mixData: any;
+
   private destroy$ = new Subject<void>();
 
 
@@ -51,6 +53,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
+
+        this.mixData = bookingDetails?.['mixData'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -90,6 +94,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("Feeder Data", feederData);
         const feeder = feederData;
+        const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
         await this.dataSource.map(async componentData => {
@@ -104,11 +109,18 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           // For Mega Mix Calculation
-          if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
-            const mixCal = feederData['MEGAMIX'] ? feederData['MEGAMIX'] / 2 : 0;
-            componentData['quantity'] = mixCal
-            // componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
-            componentData['finalQuantity'] = mixCal;
+          // if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
+          //   const mixCal = feederData['MEGAMIX'] ? feederData['MEGAMIX'] / 2 : 0;
+          //   componentData['quantity'] = mixCal
+          //   // componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
+          //   componentData['finalQuantity'] = mixCal;
+          // }
+
+          if (Object.keys(componentMix).length != 0) {
+            if (componentMix.hasOwnProperty(material)) {
+              componentData['quantity'] = componentMix[material];
+              componentData['finalQuantity'] = componentMix[material];
+            }
           }
 
           if (material == 'CLINKER') {
@@ -139,8 +151,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //Calculate Proportion
         await this.dataSource.map(item => {
           if(item['material']!=MaterialConstant.POWER_COMMON){
-            item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-            item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
+            item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+            item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing) / 100; 
+
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
           }else{
             item['proportion'] = 0.00
@@ -164,6 +177,31 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       });
   }
+
+
+  async checkMaterialWeigingDataHaveMix(feederData) {
+    const mixData = this.mixData;
+
+
+    const componentMix = mixData?.reduce((acc, curr) => {
+      if (feederData.hasOwnProperty(curr.mix_name)) {
+        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        if (acc[curr.material_code]) {
+          acc[curr.material_code] += calculation;
+        }
+        else {
+          acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
+        }
+      }
+
+      return acc;
+    }, {});
+    console.log("componentMix", componentMix);
+
+    return componentMix;
+
+  }
+
   materialSumWet(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       if (acc[curr.material]) {

@@ -118,7 +118,8 @@ export class BookingManagementComponent implements OnInit {
     let components = componentConsuptionData?.[0]?.data;
     let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
 
-    if (this.bookingData['isMoistureUploaded'] && this.bookingData['isSiloUploaded']) {
+    // if (this.bookingData['isMoistureUploaded'] && this.bookingData['isSiloUploaded']) {
+      if (this.bookingData['isMoistureUploaded']) {
       if (bom_and_material_match) {
         for (let i = 0; i < components?.length; i++) {
           const data = components[i];
