@@ -20,7 +20,7 @@
 
                 </div>
 
-                <div class="field col-2 md:col-2">
+                <div class="field col-4 md:col-4">
                     <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
                     <p-dropdown name="plantId" [options]="plantList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']"
@@ -33,12 +33,12 @@
 
                 </div>
 
-                 <div class="field col-5 md:col-5">
-                        <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="Cement" value="Cement" inputId="mode1" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}" ></p-radioButton>
+                 <div class="field col-2 md:col-2">
+                        <!-- <p-radioButton class="mx-3"  [(ngModel)]="isActive"  name="Cement" value="Cement" inputId="mode1" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}" ></p-radioButton>
                         <label>Cement</label>
         
                         <p-radioButton class="mx-3"   [(ngModel)]="isActive"    name="Other" value="Other" inputId="mode2" (ngModelChange)="isSelected($event)" [ngModelOptions]="{standalone: true}"></p-radioButton>
-                        <label for="mode1" class="pt-5">Other</label>
+                        <label for="mode1" class="pt-5">Other</label> -->
                 </div>
 
 
@@ -46,7 +46,8 @@
 
                 
 
-                <div class="col-1 md:col-1 mt-6">
+                <div class="field col-1 md:col-1">
+                    <br><br>
                     <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
                      (click)="refresh()" >
                     </button>
