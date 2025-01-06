@@ -91,6 +91,7 @@ export class SiloLevelElogComponent implements OnInit {
         Validators.required
       ]],
       lineId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       sectionId: ['', [
