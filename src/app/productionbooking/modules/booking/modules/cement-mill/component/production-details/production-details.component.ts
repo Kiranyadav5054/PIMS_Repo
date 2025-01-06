@@ -83,11 +83,13 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     
     if (this.backFlush) {
       if (this.backFlush?.from_material_id == this.materialId) {
-        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
+        // return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
+        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0);
       }
 
       if (this.backFlush?.to_material_id == this.materialId) {
-        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
+        // return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
+        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0)
       }
     }
     else {
