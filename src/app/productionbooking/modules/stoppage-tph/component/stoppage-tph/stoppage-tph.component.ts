@@ -87,6 +87,7 @@ export class StoppageTphComponent implements OnInit {
         Validators.required
       ]],
       lineId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       sectionId: ['', [

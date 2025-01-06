@@ -88,7 +88,7 @@ export class FactorManagementComponent {
         Validators.required
       ]],
     });
-    this.registartionForm.get('plantName')?.disable();
+    // this.registartionForm.get('plantName')?.disable();
   }
 
   get f() {

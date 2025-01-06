@@ -127,9 +127,11 @@ export class MigoComponent implements OnInit {
       ]],
       grGislipno:['', [
         Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
       headerTxt:['', [
         Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
       moveType:['',[
         Validators.required,
@@ -162,12 +164,14 @@ export class MigoComponent implements OnInit {
         Validators.required
       ]],
       itemText:['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
       grRcpt:['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
-      glAccount:['', ],
+      glAccount:['', Validators.pattern(/^[a-zA-Z0-9\s-]+$/)],
     });
     this.updateValidation(['uom']);
     this.registartionForm.get('uom').disable();

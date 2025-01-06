@@ -113,7 +113,13 @@
                         <div class="field col-4 md:col-4">
                             <label htmlFor="plantName">Plant Name<span class="text-red"> *</span></label>
                             <input pInputText formControlName="plantName" id="plantName" [(ngModel)]="plantName"
-                                type="text" />
+                                type="text" [disabled]="true" [readOnly]="true"/>
+                            <!-- Error Code Start -->
+                            <span class="input-error"
+                                *ngIf="registartionForm.get('plantName').hasError('required') && registartionForm.get('plantName').touched">
+                                {{"validation.errormessage.mandatory" | translate}}
+                            </span>
+                            <!-- Error Code END -->
                         </div>
                        
                         <div class="field col-4 md:col-4">

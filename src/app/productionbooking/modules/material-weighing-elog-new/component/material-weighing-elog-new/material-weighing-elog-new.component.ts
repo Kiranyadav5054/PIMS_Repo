@@ -100,6 +100,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         Validators.required
       ]],
       materialId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       sectionId: ['', [

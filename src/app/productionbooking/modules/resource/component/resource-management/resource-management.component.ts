@@ -107,6 +107,7 @@ export class ResourceManagementComponent implements OnInit {
         Validators.required
       ]],
       fkLineId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       resourceTypeId:['', [

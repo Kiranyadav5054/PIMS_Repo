@@ -114,7 +114,8 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       header: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
       ]],
       plantId: ['', [
         Validators.required

@@ -16,7 +16,8 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar  name="bookingDate"  id="bookingDate" placeholder="Posting Date"
-                    appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"/>
+                    appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate"  dateFormat="dd/mm/yy"
+                    [readonlyInput]="true"/>
 
                 </div>
 
