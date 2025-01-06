@@ -110,31 +110,39 @@ calculatedValues(data,value){
 
  save() {
    console.log(this.updatedArray)
-   if(this.type=="Other"){
-    for(let i=0;i<this.updatedArray.length; i++){
-      if( this.updatedArray[i] && this.updatedArray[i].ems_tag_name ){
-        this.updatedArray[i].plant_code=this.plant_code;
-        this.updatedArray[i].posting_date=this.posting_date;
-        this.updatedArray[i].is_cement= 0;
-      }
+  //  if(this.type=="Other"){
+  //   for(let i=0;i<this.updatedArray.length; i++){
+  //     if( this.updatedArray[i] && this.updatedArray[i].ems_tag_name ){
+  //       this.updatedArray[i].plant_code=this.plant_code;
+  //       this.updatedArray[i].posting_date=this.posting_date;
+  //       this.updatedArray[i].is_cement= 0;
+  //     }
      
-    }
-   }else{
-    for(let i=0;i<this.updatedArray.length; i++){
-      if( this.updatedArray[i] && this.updatedArray[i].ems_tag_name ){
+  //   }
+  //  }else{
+  //   for(let i=0;i<this.updatedArray.length; i++){
+  //     if( this.updatedArray[i] && this.updatedArray[i].ems_tag_name ){
+  //     this.updatedArray[i].plant_code=this.plant_code;
+  //     this.updatedArray[i].posting_date=this.posting_date;
+  //     this.updatedArray[i].is_cement= 1;
+  //     }
+  //   }
+  //  }
+
+  for(let i=0;i<this.updatedArray.length; i++){
+    if( this.updatedArray[i] && this.updatedArray[i].ems_tag_name ){
       this.updatedArray[i].plant_code=this.plant_code;
       this.updatedArray[i].posting_date=this.posting_date;
-      this.updatedArray[i].is_cement= 1;
-      }
     }
-   }
-
-
+   
+  }
    this.communicationService.saveEmsData(this.updatedArray).subscribe({
     next: (res: any) => {
     
       this.dialog.successDialog(res.result.message);
       console.log(res)
+      this.updatedArray=[]
+
     },
     error: (error) => {
       console.log(GlobalConstants.apiError, error);
