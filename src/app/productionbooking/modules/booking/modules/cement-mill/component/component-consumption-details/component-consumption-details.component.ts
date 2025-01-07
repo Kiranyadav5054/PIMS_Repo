@@ -39,6 +39,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   bomAndMaterialMatch: boolean = false;
 
+  isMixVaildated = true;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -203,6 +205,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const mixData = this.mixData;
 
 
+    let mixProptionTotal = await this.checkProportion(mixData);
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
         const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
@@ -211,16 +214,31 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
         else {
           acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
+          this.isMixVaildated = mixProptionTotal[curr.mix_name] == 100; //!This Validate Mix Should Be 100 %
         }
       }
 
       return acc;
     }, {});
     console.log("componentMix", componentMix);
+    console.log("Mix Validate", this.isMixVaildated);
 
     return componentMix;
 
   }
+
+  async checkProportion(mixData) {
+    const total = mixData
+      .reduce((acc, item) => {
+        acc[item.mix_name] = (acc[item.mix_name] || 0) + item.proportion;
+        return acc;
+      }, {});;
+
+    console.log('Mix total', total);
+    return total;
+
+  }
+
 
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
@@ -256,7 +274,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let summation = 0;
     Object?.keys(data)?.reduce((acc, curr) => {
-      if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+      // if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON' && !curr.includes('AID') && !curr.includes('FBC')) {
+        if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
         summation += data[curr];
       }
       return 0;
@@ -314,7 +333,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch };
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch , isMixVaildated:this.isMixVaildated};
   }
 
   onGlobalFilter(table: Table, event: Event) {

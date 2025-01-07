@@ -120,7 +120,10 @@ export class BookingManagementComponent implements OnInit {
     let components = componentConsuptionData?.[0]?.data;
     let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
 
-    if (this.bookingData['isMoistureUploaded']) {
+
+    let isMixVaildated = componentConsuptionData?.[0]?.isMixVaildated;
+
+    if (this.bookingData['isMoistureUploaded'] && isMixVaildated) {
       if (bom_and_material_match) {
         for (let i = 0; i < components?.length; i++) {
           const data = components[i];
@@ -163,6 +166,7 @@ export class BookingManagementComponent implements OnInit {
     else {
       const message =
         this.bookingData['isMoistureUploaded'] == false ? 'Please upload Moisture Data' :
+        isMixVaildated == false ? 'Please check the Mix Proportion':
             'Please check data is missing.';
       this.dialog.infoDialog(message);
     }
