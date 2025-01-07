@@ -123,7 +123,7 @@ export class BookingManagementComponent implements OnInit {
 
     let isMixVaildated = componentConsuptionData?.[0]?.isMixVaildated;
 
-    if (this.bookingData['isMoistureUploaded']  && this.bookingData['isSiloUploaded'] && isMixVaildated) {
+    if (this.bookingData['isMoistureUploaded'] && isMixVaildated) {
       if (bom_and_material_match) {
         for (let i = 0; i < components?.length; i++) {
           const data = components[i];
