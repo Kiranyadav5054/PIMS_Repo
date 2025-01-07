@@ -62,30 +62,30 @@ export class ELogsComponent implements OnInit, OnDestroy {
   reconcilition(feedingData, mb, silo, cementSilo) {
     const materialSumation = this.materialSum(feedingData);
 
-    console.log("materialSumation Reconsilation" , materialSumation);
-    
+    console.log("materialSumation Reconsilation", materialSumation);
+
 
     const arrayAfterRemoveSilo = this.removeSilofromMaterial(materialSumation, cementSilo ?? 0);
-    
-    console.log("arrayAfterRemoveSilo Reconsilation" , arrayAfterRemoveSilo);
-    
-    
+
+    console.log("arrayAfterRemoveSilo Reconsilation", arrayAfterRemoveSilo);
+
+
     const totalSummation = this.sumObject(arrayAfterRemoveSilo);
 
-    console.log("totalSummation Reconsilation" , totalSummation);
+    console.log("totalSummation Reconsilation", totalSummation);
 
 
     const mb51Data = mb;
-    console.log("mb51Data" , mb51Data);
-    
+    console.log("mb51Data", mb51Data);
+
     const valuesOf261 = mb51Data?.findIndex(item =>
       item.bwart == '261'
     );
 
-    const valuesOf262 = mb51Data?.findIndex(item => 
+    const valuesOf262 = mb51Data?.findIndex(item =>
       item.bwart == '262'
     );
-    
+
 
     const mb_261 = mb51Data?.[valuesOf261]?.['menge'] ? mb51Data?.[valuesOf261]?.['menge'] : 0;
     const mb_262 = mb51Data?.[valuesOf262]?.['menge'] ? mb51Data?.[valuesOf262]?.['menge'] : 0;
@@ -140,15 +140,23 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
-      if (acc[curr.materialCode]) {
-        acc[curr.materialCode] += curr.finalQuantity;
+      console.log("acc[curr.resource]", curr.resourceName);
+      const aid = 'AID';
+      const fbc = 'FBC';
+      if (!curr.resourceName.toLowerCase().includes(aid.toLowerCase()) && !curr.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+        if (acc[curr.materialCode]) {
+          acc[curr.materialCode] += curr.finalQuantity;
+        }
+        else {
+          acc[curr.materialCode] = curr.finalQuantity;
+        }
       }
-      else {
-        acc[curr.materialCode] = curr.finalQuantity;
-      }
+
       return acc;
     }, {});
 
+    console.log("acc",materialFeederSumation);
+    
     return materialFeederSumation;
   }
 
