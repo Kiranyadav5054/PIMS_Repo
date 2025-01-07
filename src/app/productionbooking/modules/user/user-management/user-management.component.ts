@@ -68,6 +68,7 @@ export class UserManagementComponent implements OnInit {
       // ]],
       email: ['', [
         Validators.required,
+        Validators.email,
         // Validators.maxLength(32),
         // Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator
