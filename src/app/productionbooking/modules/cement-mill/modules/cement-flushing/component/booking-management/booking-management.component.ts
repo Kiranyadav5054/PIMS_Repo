@@ -403,7 +403,6 @@ currentDate: any;
 
 
     this.registartionForm = this.fb.group({
-
       bookingDate: ['', [
         Validators.required
       ]],
@@ -416,21 +415,12 @@ currentDate: any;
       plantId: ['', [
         Validators.required
       ]],
-      // lineId: ['', [
-      //   Validators.required
-      // ]],
-      // sectionId: ['', [
-      //   Validators.required
-      // ]],
       materialId: ['', [
         Validators.required
       ]],
       materialToId: ['', [
         Validators.required
       ]],
-      // resourceId: ['', [
-      //   Validators.required
-      // ]],
       productionVersion: ['', [
         Validators.required
       ]],
@@ -438,13 +428,15 @@ currentDate: any;
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       flushingQty:['',[
         Validators.required
       ]],
       storageToLocation:['',[
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
 

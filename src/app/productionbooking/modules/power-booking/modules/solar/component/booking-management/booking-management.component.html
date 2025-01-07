@@ -23,7 +23,7 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
+                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy" />
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -57,7 +57,7 @@
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                     <span class="input-error" *ngIf="f['header'].errors?.['pattern']">
-                        {{"validation.errormessage.pattern1" | translate}}
+                        {{"Allows alphanumeric characters, spaces, hyphens, and underscores."}}
                     </span>
                     <!-- Error Code END -->
                 </div>

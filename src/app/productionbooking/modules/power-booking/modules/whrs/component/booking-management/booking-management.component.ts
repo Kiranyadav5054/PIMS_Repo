@@ -89,10 +89,7 @@ export class BookingManagementComponent implements OnInit {
   }
 
   initForm() {
-
-
     this.registartionForm = this.fb.group({
-
       bookingDate: ['', [
         Validators.required
       ]],
@@ -100,7 +97,8 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       header: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       plantId: ['', [
         Validators.required
@@ -121,7 +119,8 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
     this.registartionForm.get('documentDate').disable();
