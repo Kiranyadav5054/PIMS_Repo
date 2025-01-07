@@ -104,7 +104,7 @@ export class BomsManagementComponent {
       ]],
       uom: ['', [
         Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       bomSt: ['', [
         Validators.required,
@@ -114,19 +114,19 @@ export class BomsManagementComponent {
       ]],
       component: ['', [
         Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       ict: ['', [
         Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       item: ['', [
         Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       uom2: ['', [
         Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       quantity: ['', [
         Validators.required,
@@ -136,7 +136,7 @@ export class BomsManagementComponent {
       ]],
       PrLoc: ['', [
         Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
     });
   }

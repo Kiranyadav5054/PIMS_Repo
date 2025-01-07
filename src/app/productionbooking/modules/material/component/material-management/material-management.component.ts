@@ -73,14 +73,14 @@ export class MaterialManagementComponent implements OnInit {
         Validators.maxLength(32),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       materialDescription: ['', [
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
         UsernameValidator.noWhitespaceValidator,
-        Validators.pattern(/^[a-zA-Z0-9\s-]+$/)
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       materialType: ['', [
         Validators.required,
