@@ -136,16 +136,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //Calculate Proportion
         await this.dataSource.map(item => {
-          if(item['material']!=MaterialConstant.POWER_COMMON){
+          // if(item['material']!=MaterialConstant.POWER_COMMON){
             // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
             // item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
 
             item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
             item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty) / 100; 
-          }else{
-            item['proportion'] = 0.000;
-            item['tobeConsumed'] = item?.finalQuantity; 
-          }
+          // }else{
+          //   item['proportion'] = 0.000;
+          //   item['tobeConsumed'] = item?.finalQuantity; 
+          // }
          
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
