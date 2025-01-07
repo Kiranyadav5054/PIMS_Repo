@@ -151,16 +151,16 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         const productionQtyPostFlushing = (finaProductionQuantity - this.flushingQty)-this.advanceBookedQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
-          if(item['material']!=MaterialConstant.POWER_COMMON){
+          // if(item['material']!=MaterialConstant.POWER_COMMON){
             // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
             // item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
             item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
             item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing) / 100; 
             // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
-          }else{
-            item['proportion'] = 0.00
-            item['tobeConsumed'] = item?.finalQuantity;
-          }
+          // }else{
+          //   item['proportion'] = 0.00
+          //   item['tobeConsumed'] = item?.finalQuantity;
+          // }
          
         });
 
