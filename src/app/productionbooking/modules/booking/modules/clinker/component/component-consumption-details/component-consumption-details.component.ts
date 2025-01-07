@@ -37,6 +37,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   bomAndMaterialMatch: boolean = false;
 
+  isMixVaildated = true;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -123,14 +125,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             if (componentMix.hasOwnProperty(material)) {
               componentData['quantity'] = componentMix[material];
               componentData['finalQuantity'] = componentMix[material];
-               afrSpecificHeat.push({
+              afrSpecificHeat.push({
                 materialCode: componentData['material'],
                 finalQuanity: (componentData['finalQuantity'] * (1 - (moisture / 100))).toFixed(3),
-              // finalQuanity: componentMix[material].toFixed(3),
+                // finalQuanity: componentMix[material].toFixed(3),
                 ncv: componentData['ncv'],
                 //shc: Number((componentMix[material].toFixed(3) * componentData['ncv'] / finaProductionQuantity).toFixed(3))
-              //  shc: Number((((componentMix[material].toFixed(3)) * (componentData['ncv'])) / (finaProductionQuantity)).toFixed(3))
-                shc: Number(((parseFloat( (componentData['finalQuantity'] * (1 - (moisture / 100))).toFixed(3)) * (componentData['ncv'])) / (finaProductionQuantity)).toFixed(3))
+                //  shc: Number((((componentMix[material].toFixed(3)) * (componentData['ncv'])) / (finaProductionQuantity)).toFixed(3))
+                shc: Number(((parseFloat((componentData['finalQuantity'] * (1 - (moisture / 100))).toFixed(3)) * (componentData['ncv'])) / (finaProductionQuantity)).toFixed(3))
 
               })
             }
@@ -160,7 +162,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           //   quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked)/100) : 0;
+            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked) / 100) : 0;
         });
 
         // ----------------------Quanity To Be Comsume Calculation------------------
@@ -202,6 +204,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async checkMaterialWeigingDataHaveMix(feederData) {
     const mixData = this.mixData;
 
+    console.log("Mix feederData", feederData);
+
+    let mixProptionTotal = await this.checkProportion(mixData);
+    console.log("Mix mixProptionTotal", mixProptionTotal);
+
 
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
@@ -212,13 +219,28 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         else {
           acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
         }
+
+        this.isMixVaildated = mixProptionTotal[curr.mix_name] == 100; //!This Validate Mix Should Be 100 %
       }
 
       return acc;
     }, {});
     console.log("componentMix", componentMix);
+    console.log("Mix Validate", this.isMixVaildated);
 
     return componentMix;
+
+  }
+
+  async checkProportion(mixData) {
+    const total = mixData
+      .reduce((acc, item) => {
+        acc[item.mix_name] = (acc[item.mix_name] || 0) + item.proportion;
+        return acc;
+      }, {});;
+
+    console.log('Mix total', total);
+    return total;
 
   }
 
@@ -233,7 +255,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch };
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch , isMixVaildated:this.isMixVaildated };
   }
 
 
