@@ -84,17 +84,6 @@
                     </span>
                 </div>
 
-                <!-- <div class="field col-2 md:col-2">
-                    <label htmlFor="lineId">Select Line<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="lineId" [options]="userList" optionLabel="email_id"
-                        placeholder="Click to view" [filter]="true" filterBy="email_id" filterPlaceholder="Search"
-                        optionValue="user_id" appendTo="body"></p-dropdown>
-                    <span class="input-error"
-                        *ngIf="registartionForm.get('lineId').hasError('required') && registartionForm.get('lineId').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span>
-                </div> -->
-
                 <div class="field col-2 md:col-2">
                     <label htmlFor="materialId">Select Material<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
@@ -130,6 +119,9 @@
                     <span class="input-error"
                         *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['storageLocation'].errors?.['pattern']">
+                        {{"validation.errormessage.pattern1" | translate}}
                     </span>
                 </div>
 
