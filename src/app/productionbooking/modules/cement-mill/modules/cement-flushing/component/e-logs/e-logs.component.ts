@@ -62,17 +62,17 @@ export class ELogsComponent implements OnInit, OnDestroy {
   reconcilition(feedingData, mb, silo, cementSilo) {
     const materialSumation = this.materialSum(feedingData);
 
-    console.log("materialSumation Reconsilation" , materialSumation);
-    
+    console.log("materialSumation Reconsilation", materialSumation);
+
 
     const arrayAfterRemoveSilo = this.removeSilofromMaterial(materialSumation, cementSilo ?? 0);
-    
-    console.log("arrayAfterRemoveSilo Reconsilation" , arrayAfterRemoveSilo);
-    
-    
+
+    console.log("arrayAfterRemoveSilo Reconsilation", arrayAfterRemoveSilo);
+
+
     const totalSummation = this.sumObject(arrayAfterRemoveSilo);
 
-    console.log("totalSummation Reconsilation" , totalSummation);
+    console.log("totalSummation Reconsilation", totalSummation);
 
 
     const mb51Data = mb?.['mb51'];
@@ -137,11 +137,15 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
-      if (acc[curr.materialCode]) {
-        acc[curr.materialCode] += curr.finalQuantity;
-      }
-      else {
-        acc[curr.materialCode] = curr.finalQuantity;
+      const aid = 'AID';
+      const fbc = 'FBC';
+      if (!curr.resourceName.toLowerCase().includes(aid.toLowerCase()) && !curr.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+        if (acc[curr.materialCode]) {
+          acc[curr.materialCode] += curr.finalQuantity;
+        }
+        else {
+          acc[curr.materialCode] = curr.finalQuantity;
+        }
       }
       return acc;
     }, {});
