@@ -177,7 +177,9 @@ currentDate: any;
     const productionVer = this.registartionForm.value.productionVersion;
     const storageLocation = this.registartionForm.value.storageLocation;
 
-    let components = componentConsuptionData?.[0];
+    let components = componentConsuptionData?.[0]?.data;
+    let isMixVaildated = componentConsuptionData?.[0]?.isMixVaildated;
+
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
       //let details = {};

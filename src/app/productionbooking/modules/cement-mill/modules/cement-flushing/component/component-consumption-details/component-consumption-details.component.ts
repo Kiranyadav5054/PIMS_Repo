@@ -38,6 +38,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  isMixVaildated = true;
+
 
   constructor(private communicationService: CommunicationService) {
 
@@ -179,8 +181,36 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
 
+  // async checkMaterialWeigingDataHaveMix(feederData) {
+  //   const mixData = this.mixData;
+
+
+  //   const componentMix = mixData?.reduce((acc, curr) => {
+  //     if (feederData.hasOwnProperty(curr.mix_name)) {
+  //       const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+  //       if (acc[curr.material_code]) {
+  //         acc[curr.material_code] += calculation;
+  //       }
+  //       else {
+  //         acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
+  //       }
+  //     }
+
+  //     return acc;
+  //   }, {});
+  //   console.log("componentMix", componentMix);
+
+  //   return componentMix;
+
+  // }
+
   async checkMaterialWeigingDataHaveMix(feederData) {
     const mixData = this.mixData;
+
+    console.log("Mix feederData", feederData);
+
+    let mixProptionTotal = await this.checkProportion(mixData);
+    console.log("Mix mixProptionTotal", mixProptionTotal);
 
 
     const componentMix = mixData?.reduce((acc, curr) => {
@@ -192,13 +222,28 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         else {
           acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
         }
+
+        this.isMixVaildated = mixProptionTotal[curr.mix_name] == 100; //!This Validate Mix Should Be 100 %
       }
 
       return acc;
     }, {});
     console.log("componentMix", componentMix);
+    console.log("Mix Validate", this.isMixVaildated);
 
     return componentMix;
+
+  }
+
+  async checkProportion(mixData) {
+    const total = mixData
+      .reduce((acc, item) => {
+        acc[item.mix_name] = (acc[item.mix_name] || 0) + item.proportion;
+        return acc;
+      }, {});;
+
+    console.log('Mix total', total);
+    return total;
 
   }
 
@@ -294,7 +339,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return this.dataSource;
+    // return this.dataSource;
+    return { data: this.dataSource , isMixVaildated:this.isMixVaildated };
   }
 
   onGlobalFilter(table: Table, event: Event) {
