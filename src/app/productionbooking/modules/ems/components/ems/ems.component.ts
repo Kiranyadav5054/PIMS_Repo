@@ -13,7 +13,7 @@ import { CommunicationService } from '../../service/communication.service';
 })
 export class EmsComponent {
 
-defaultBookingDate: any;
+
 maxDate: any;
   
   plantList: any;
@@ -24,6 +24,11 @@ maxDate: any;
  
   sectionType: any='Cement';
   isActive: any;
+  defaultBookingDateMoment = moment().subtract(1, 'days').format();
+    defaultDocumentDateMoment = moment().format();
+  
+  defaultBookingDate = new Date(this.defaultBookingDateMoment);
+  defaultDocumentDate = new Date(this.defaultDocumentDateMoment);
 
 constructor(
   private plantAPI: PlantApiService,
@@ -71,9 +76,12 @@ getBookingDetails() {
 
 getData() {
   console.log(this.registartionForm)
+  let plant=this.plantList.find(item => item.plant_code == this.selectedPlant)
+  
   let payload = {
     plantCode:this.selectedPlant,
     postingDate:moment(this.defaultBookingDate).format('YYYY-MM-DD'),
+    displayName:plant.display_name
 
   }
   this.communicationService.getAllEMSData(payload).subscribe((res:any)=>{
@@ -115,11 +123,12 @@ getData() {
   }
 
   refresh(){
-    if(this.isActive=='Cement'){
-      this.getCementData();
-    }else{
-      this.getData();
-    }
+    this.getData();
+    // if(this.isActive=='Cement'){
+    //   this.getCementData();
+    // }else{
+    //   this.getData();
+    // }
    
 
   }
