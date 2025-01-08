@@ -140,7 +140,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
-      console.log("acc[curr.resource]", curr.resourceName);
+      // console.log("acc[curr.resource]", curr.resourceName);
       const aid = 'AID';
       const fbc = 'FBC';
       // if (!curr.resourceName.toLowerCase().includes(aid.toLowerCase()) && !curr.resourceName.toLowerCase().includes(fbc.toLowerCase())) {

@@ -40,6 +40,11 @@ export class CommunicationService {
   public bookToSubject = new Subject<void>();
   public bookingToFunction = this.bookToSubject.asObservable();
 
+  public RunHrsFromFlushingSubject = new Subject<void>();
+  public RunHrsFromFlushingSubjectFunction = this.RunHrsFromFlushingSubject.asObservable();
+
+  public requestRunHrsFromFlushingSubject = new Subject<void>();
+  public requestRunHrsFromFlushingSubjectFunction = this.requestRunHrsFromFlushingSubject.asObservable();
 
   constructor() { }
 
@@ -87,5 +92,13 @@ export class CommunicationService {
 
   sendWorkCenterToMaterial(data){
     this.workCenterSubjectToMaterial.next(data);
+  }
+
+  sendRunHrsFromFlushing(data){
+    this.RunHrsFromFlushingSubject.next(data);
+  }
+
+  requestRunHrsFromFlushing(data){
+    this.requestRunHrsFromFlushingSubject.next(data);
   }
 }

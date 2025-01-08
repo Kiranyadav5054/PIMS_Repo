@@ -40,6 +40,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   bomAndMaterialMatch: boolean = false;
 
   isMixVaildated = true;
+  elogData: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -53,6 +54,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
+        this.elogData = bookingDetails['eLog'];
 
         this.mixData = bookingDetails?.['mixData'];
         //!This Function bind the existing Storage Location in SAP Array();
@@ -150,17 +152,17 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked)/100) : 0;
+            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked) / 100) : 0;
         });
 
         const finalQuanity = {
-          dry:finaProductionQuantity,
-          wet:finaProductionQuantitywet,
-          powerCommon:componentSum?.[MaterialConstant.POWER_COMMON]
+          dry: finaProductionQuantity,
+          wet: finaProductionQuantitywet,
+          powerCommon: componentSum?.[MaterialConstant.POWER_COMMON]
         }
 
-        console.log("finalQuanityfinalQuanity,finalQuanity" ,finalQuanity);
-        
+        console.log("finalQuanityfinalQuanity,finalQuanity", finalQuanity);
+
 
         this.communicationService.sendProductionQuantity(finalQuanity);
 
@@ -242,12 +244,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      const materialCode = curr.material;
       if (acc[curr.material]) {
         acc[curr.material] += curr.finalQuantity;
       }
       else {
         acc[curr.material] = curr.finalQuantity;
       }
+
       return acc;
     }, {});
 
@@ -256,16 +260,31 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   materialSumWet(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      console.log("acc[curr.resource]", curr.resourceName);
       if (acc[curr.material]) {
         acc[curr.material] += curr.quantity;
       }
       else {
         acc[curr.material] = curr.quantity;
       }
+
       return acc;
+
     }, {});
 
     return materialFeederSumation;
+  }
+
+  hasAIDInResourceName(materialCode: string): boolean {
+    const material = this.elogData.find(m => m.materialCode === materialCode);
+    const aid = 'AID';
+    const fbc = 'FBC';
+    if (material.resourceName.toLowerCase().includes(aid.toLowerCase()) && material.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+      return true;
+    }
+    else {
+      return false;
+    }
   }
 
   async sumObject(data) {
@@ -275,7 +294,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     let summation = 0;
     Object?.keys(data)?.reduce((acc, curr) => {
       // if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON' && !curr.includes('AID') && !curr.includes('FBC')) {
-        if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+      if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
         summation += data[curr];
       }
       return 0;
@@ -333,7 +352,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch , isMixVaildated:this.isMixVaildated};
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch, isMixVaildated: this.isMixVaildated };
   }
 
   onGlobalFilter(table: Table, event: Event) {
@@ -420,8 +439,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let material = componentData?.[i]?.material;
       let moisture = componentData?.[i]?.moisture;
 
-      console.log("finalQuantity" , finalQuantity);
-      
+      console.log("finalQuantity", finalQuantity);
+
 
       let batchSumation = 0;
       let batchConsumed = 0;
@@ -436,7 +455,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             const batchQuantity = stockBatchArray?.[j].clabs;
             const indexZeroQty = stockBatchArray?.[0].clabs;
 
-            console.log("batchSumation > batchConsumed" , batchSumation ," ", batchConsumed);
+            console.log("batchSumation > batchConsumed", batchSumation, " ", batchConsumed);
 
             //! -------------This Condition Tobe checked on zero index------------
             if (indexZeroQty > finalQuantity) {
@@ -449,9 +468,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newStock.push(newItem);
               break;
             }
-            
 
-            if (batchQuantity > batchConsumed && batchConsumed !=0 ) {
+
+            if (batchQuantity > batchConsumed && batchConsumed != 0) {
 
               console.log("Split batchQuantity", batchQuantity);
               console.log("Split finalQuantity", finalQuantity);
@@ -476,13 +495,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.batch = stockBatchArray?.[j]?.charg;
               newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
-              console.log("Split batchSumation", j , batchSumation);
-              console.log("Split batchConsumed" ,j , batchConsumed);
-              
+              console.log("Split batchSumation", j, batchSumation);
+              console.log("Split batchConsumed", j, batchConsumed);
+
             }
             console.log("Split batchSumation", batchSumation);
             console.log("Split batchConsumed", batchConsumed);
-            
+
           }
         }
       }

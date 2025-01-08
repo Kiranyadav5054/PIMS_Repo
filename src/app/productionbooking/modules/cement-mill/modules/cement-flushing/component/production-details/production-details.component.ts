@@ -11,7 +11,7 @@ import * as moment from 'moment';
 export class ProductionDetailsComponent implements OnInit, OnDestroy {
   // @Input() cementBlackFlushing:any;
   // @Input() productionDataActivityFlushing:any;
-     @Input() flushingQty:any;
+  @Input() flushingQty: any;
 
   @Output() childButtonEvent = new EventEmitter();
 
@@ -22,13 +22,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   workCenter: any;
   productionQuantity: any;
   totalQuantity;
-  runHrsOfDay:any;
-  advBooking:any;
+  runHrsOfDay: any;
+  advBooking: any;
   runHrsPostFlushing: number;
   fromProdQtyPostFlush: number;
   tph: string;
   specificPower: string;
   calculatedWetProduction: any;
+
+  fromRunhrsDiff : any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -38,7 +40,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
   ngOnInit(): void {
-   
+
     // this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
     //   .subscribe((bookingDetail: any) => {
 
@@ -50,11 +52,11 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     //   });
 
     this.communicationService.bookingFromSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe((res:any)=>{
-      console.log('repsonse from material',res);
-      this.runHr=moment.duration(res.productionDetails[0].itemValue).asHours().toFixed(2);
-      this.advBooking = res.advancedBookQty;
-    })
+      .subscribe((res: any) => {
+        console.log('repsonse from material', res);
+        this.runHr = moment.duration(res.productionDetails[0].itemValue).asHours().toFixed(2);
+        this.advBooking = res.advancedBookQty;
+      })
 
 
     this.communicationService.sendFromProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -63,7 +65,13 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.calculatedWetProduction = finalQty?.wet;
         this.fromProdQtyPostFlush = (this.calculatedProduction + this.flushingQty) - this.advBooking;
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
-        this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
+        this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
+
+        this.runHrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr;
+
+        this.fromRunhrsDiff = (this.runHr - this.runHrsPostFlushing).toFixed(2);
+
+        this.communicationService.sendRunHrsFromFlushing(this.fromRunhrsDiff);
       });
 
     this.communicationService.workCenterSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
@@ -71,18 +79,29 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.workCenter = workCenter;
       });
 
-    
+    this.communicationService.requestRunHrsFromFlushingSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((diff: any) => {
+        console.log("Request Run Hrs-----------------------");
+        
+        this.communicationService.sendRunHrsFromFlushing(this.fromRunhrsDiff);
+      });
 
-      //console.log('cementBlackflushing',this.cementBlackFlushing);
-      //this.runHrsPostFlushing = ((this.calculatedProduction - this.flushingQty - this.advBooking)/this.calculatedProduction)*this.runHr
+
+
+    //console.log('cementBlackflushing',this.cementBlackFlushing);
+    //this.runHrsPostFlushing = ((this.calculatedProduction - this.flushingQty - this.advBooking)/this.calculatedProduction)*this.runHr
   }
 
   returnDataToBooking() {
-    console.log("flushingQty",this.flushingQty);
-    const runhrsPostFlushing = (this.fromProdQtyPostFlush/this.calculatedProduction)*this.runHr 
+    console.log("flushingQty", this.flushingQty);
+    const runhrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr
     // this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
-   
-   return { 'calculatedProduction': this.calculatedProduction, 'runHr': runhrsPostFlushing.toFixed(2), 'workCenter': this.workCenter, 'fromProdQtyPostFlush': this.fromProdQtyPostFlush};
+    const fromRunhrsDiff = (this.runHr - this.runHrsPostFlushing);
+    return {
+      'calculatedProduction': this.calculatedProduction,
+      'runHr': runhrsPostFlushing.toFixed(2), 'workCenter': this.workCenter,
+      'fromProdQtyPostFlush': this.fromProdQtyPostFlush, fromrunHrsDiff: fromRunhrsDiff
+    };
   }
 
 
