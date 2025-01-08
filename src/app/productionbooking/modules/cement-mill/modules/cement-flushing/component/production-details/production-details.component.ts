@@ -32,6 +32,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   fromRunhrsDiff : any;
 
+  tphpostflush:any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -68,6 +69,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
 
         this.runHrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr;
+        
+
+        this.tphpostflush = (this.fromProdQtyPostFlush / this.runHrsPostFlushing).toFixed(3);
 
         this.fromRunhrsDiff = (this.runHr - this.runHrsPostFlushing).toFixed(2);
 

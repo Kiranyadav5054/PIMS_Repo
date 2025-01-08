@@ -34,6 +34,8 @@ export class ProductionToMaterialComponent {
   runHrsToPostFlushing: number;
   runHrsPostFlushing: number;
 
+  tphpostflush: any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -95,10 +97,11 @@ export class ProductionToMaterialComponent {
 
     this.communicationService.RunHrsFromFlushingSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((diff: any) => {
-        console.log('Run Hrs Received-------------------------' , diff);
-        console.log('Run Hrs Received this.runHr + (diff)-------------------------' , Number(this.runHr) + Number(diff));
-        
+        console.log('Run Hrs Received-------------------------', diff);
+        console.log('Run Hrs Received this.runHr + (diff)-------------------------', Number(this.runHr) + Number(diff));
+
         this.runHrsToPostFlushing = Number(this.runHr) + Number(diff);
+        this.tphpostflush = (this.toProdQtyPostFlush / this.runHrsToPostFlushing).toFixed(3);
       });
 
     //console.log('cementBlackflushing',this.cementBlackFlushing);

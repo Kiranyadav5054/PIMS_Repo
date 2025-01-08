@@ -74,7 +74,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Silo All Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG_ALL'), icon: 'pi pi-discord', routerLink: ['/home/silo-all-elog/silo-all-elog'] },
                             { label: 'Quality Elog', visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
                             { label: 'Material Weighing Elog', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
-                            { label: 'Material Weighing Elog New', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog-new/material-weighing-elog-new'] },
+                            { label: 'Material Weighing Elog New', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG_ALL'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog-new/material-weighing-elog-new'] },
 
                         ]
                     }
@@ -91,7 +91,7 @@ export class AppMenuComponent implements OnInit {
                             [
                                 { label: 'Power Booking', visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
                                 { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
-                                { label: 'Ems', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/ems/ems'] },
+                                { label: 'Ems', visible: await this.permissionService.hasPermission('EMS'), icon: 'pi pi-discord', routerLink: ['/home/ems/ems'] },
                             ]
                     }
 
@@ -117,7 +117,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Material Mix', visible: await this.permissionService.hasPermission('MATERIAL_MIX_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/material-mix/material-mix'] },
                             { label: 'Material Mapping', visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
                             { label: 'Stoppage TPH', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] },
-                            { label: 'Formula', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/formula/formula'] },
+                            { label: 'Formula', visible: await this.permissionService.hasPermission('FORMULA'), icon: 'pi pi-discord', routerLink: ['/home/formula/formula'] },
                         ]
                     },
 

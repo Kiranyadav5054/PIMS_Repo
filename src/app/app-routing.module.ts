@@ -95,7 +95,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     {
                         path: 'formula', loadChildren: () => import('./productionbooking/modules/formula/formula.module').then(m => m.FormulaModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'STOPPAGE_TPH_MANAGE'
+                            access: 'FORMULA'
                         }
                     },
                     {
@@ -131,7 +131,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     {
                         path: 'material-weighing-elog-new', loadChildren: () => import('./productionbooking/modules/material-weighing-elog-new/material-weighing-elog-new.module').then(m => m.MaterialWeighingElogNewModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'MATERIAL_WEIGHING_ELOG'
+                            access: 'MATERIAL_WEIGHING_ELOG_ALL'
                         }
                     },
                     {
@@ -161,7 +161,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     {
                         path : 'ems', loadChildren: () => import('./productionbooking/modules/ems/ems.module').then(m => m.EmsModule), canActivate: [AuthGuardService],
                         data: {
-                            access: 'BOOKING'
+                            access: 'EMS'
                         }
                     }
                     

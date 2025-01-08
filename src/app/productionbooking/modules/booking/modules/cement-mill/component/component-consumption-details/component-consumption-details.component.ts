@@ -245,12 +245,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const materialCode = curr.material;
-      if (acc[curr.material]) {
-        acc[curr.material] += curr.finalQuantity;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode);
+      if (!hasAIDInResourceName) {
+        console.log("I am not having AID as resource", curr.material);
+        if (acc[curr.material]) {
+          acc[curr.material] += curr.finalQuantity;
+        }
+        else {
+          acc[curr.material] = curr.finalQuantity;
+        }
       }
       else {
-        acc[curr.material] = curr.finalQuantity;
+        console.log("I am Having AID as resource", curr.material);
       }
+
 
       return acc;
     }, {});
@@ -260,12 +268,18 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   materialSumWet(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
-      console.log("acc[curr.resource]", curr.resourceName);
-      if (acc[curr.material]) {
-        acc[curr.material] += curr.quantity;
+      const materialCode = curr.material;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode);
+      if (!hasAIDInResourceName) {
+        if (acc[curr.material]) {
+          acc[curr.material] += curr.quantity;
+        }
+        else {
+          acc[curr.material] = curr.quantity;
+        }
       }
       else {
-        acc[curr.material] = curr.quantity;
+        console.log("I am Having AID as resource", curr.material);
       }
 
       return acc;
@@ -279,7 +293,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const material = this.elogData.find(m => m.materialCode === materialCode);
     const aid = 'AID';
     const fbc = 'FBC';
-    if (material.resourceName.toLowerCase().includes(aid.toLowerCase()) && material.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+    if (material?.resourceName.toLowerCase().includes(aid.toLowerCase()) && material?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
       return true;
     }
     else {
