@@ -229,5 +229,10 @@ export class APIConstant {
   public static emsCementGetData = 'api/v1/emsMeter/cement';
   public static saveEmsData = 'api/v1/emsMeter/updateEmsMeter';
 
+  //DATA SYNC
+  public static getMaterialSync = 'api/v1/material/cronForSapMaterialData';
+  public static getBomSync = 'api/v1/bom/getSapBomData';
+  public static getRateRoutingSync = 'api/v1/bom/getSapRateRoutingData';
+  public static getProductionVersionSync = 'api/v1/productionVersion/getSapProductionData';
 
 } //end of 'api' block
