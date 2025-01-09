@@ -64,7 +64,7 @@
     
                         <div class="field col-4 md:col-4">
                             <label htmlFor="email">Email Id<span class="text-red"> *</span></label>
-                            <input pInputText formControlName="email" id="email" placeholder="Enter Email Id" type="text" />
+                            <input pInputText formControlName="email" id="email" placeholder="Enter Email Id" type="email" />
     
                             <!-- Error Code Start -->
                             <span class="input-error"
@@ -79,6 +79,9 @@
                             </span>
                             <span class="input-error" *ngIf="f['email'].errors?.['pattern']">
                                 {{"validation.errormessage.pattern1" | translate}}
+                            </span>
+                            <span class="input-error" *ngIf="f['email'].errors?.['email']">
+                                {{"Please enter valid email."}}
                             </span>
                             <!-- Error Code END -->
                         </div>

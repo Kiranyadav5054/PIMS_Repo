@@ -23,7 +23,8 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/>
+                        appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"
+                        [readonlyInput]="true" />
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -53,8 +54,11 @@
                         type="text" />
                     <!-- Error Code Start -->
                     <span class="input-error"
-                        *ngIf="registartionForm.get('documentDate').hasError('required') && registartionForm.get('documentDate').touched">
+                        *ngIf="registartionForm.get('header').hasError('required') && registartionForm.get('header').touched">
                         {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['header'].errors?.['pattern']">
+                        {{"Allows alphanumeric characters, spaces, hyphens, and underscores."}}
                     </span>
                     <!-- Error Code END -->
                 </div>
@@ -138,17 +142,6 @@
                     </span>
                 </div>
 
-                <!-- <div class="field col-2 md:col-2">
-                    <label htmlFor="storageLocation">Storage Location<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="storageLocation" [options]="sectionList" optionLabel="role_name"
-                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
-                        optionValue="role_id" appendTo="body" [(ngModel)]="selectedRole"></p-dropdown>
-                    <span class="input-error"
-                        *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span>
-                </div> -->
-
                 <div class="field col-2 md:col-2">
                     <label htmlFor="storageLocation">Storage Location <span class="text-red"> *</span></label>
                     <input pInputText id="storageLocation" placeholder="Storage Location" type="text" maxlength="4"
@@ -156,6 +149,9 @@
                     <span class="input-error"
                         *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['storageLocation'].errors?.['pattern']">
+                        {{"Allows alphanumeric characters, spaces, hyphens, and underscores."}}
                     </span>
                 </div>
 

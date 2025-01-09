@@ -138,7 +138,6 @@ export class SiloAllElogComponent implements OnInit {
       next: (res) => {
         let resultData = res['result']['rows'];
         this.plantMasterList = resultData;
-        console.log('plantMasterList',this.plantMasterList)
       },
       error: (error) => {
         console.log(GlobalConstants.apiError, error);

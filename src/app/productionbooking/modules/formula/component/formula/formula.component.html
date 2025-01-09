@@ -298,6 +298,9 @@
                             *ngIf="registartionForm2.get('classification').hasError('required') && registartionForm2.get('classification').touched">
                             {{"validation.errormessage.mandatory" | translate}}
                         </span>
+                        <span class="input-error" *ngIf="registartionForm2.get('classification').hasError('pattern')">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
                         <!-- Error Code END -->
                     </div>
 
@@ -307,10 +310,9 @@
                             type="text" />
 
                         <!-- Error Code Start -->
-                        <!-- <span class="input-error"
-                            *ngIf="registartionForm2.get('costCenter').hasError('required') && registartionForm2.get('costCenter').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span> -->
+                        <span class="input-error" *ngIf="registartionForm2.get('costCenter').hasError('pattern')">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
                         <!-- Error Code END -->
                     </div>
 
@@ -320,10 +322,9 @@
                             type="text" />
 
                         <!-- Error Code Start -->
-                        <!-- <span class="input-error"
-                            *ngIf="registartionForm2.get('displayName').hasError('required') && registartionForm2.get('displayName').touched">
-                            {{"validation.errormessage.mandatory" | translate}}
-                        </span> -->
+                        <span class="input-error" *ngIf="registartionForm2.get('displayName').hasError('pattern')">
+                            {{"validation.errormessage.pattern1" | translate}}
+                        </span>
                         <!-- Error Code END -->
                     </div>
 

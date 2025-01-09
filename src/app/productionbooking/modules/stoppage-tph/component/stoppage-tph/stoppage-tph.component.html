@@ -17,9 +17,7 @@
         [style]="{ padding: '10px' }" 
         [(visible)]="addFormVisible" (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="addFormVisible">
-
                 <div class="p-fluid p-formgrid grid">
-
                     <div class="field col-4 md:col-4">
                         <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
@@ -29,7 +27,6 @@
                                 {{item.plant_code}} - {{item.plant_name}}
                             </ng-template>
                         </p-dropdown>
-
                         <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
@@ -43,7 +40,6 @@
                         <p-dropdown formControlName="lineId" [options]="lineMasterList" optionLabel="line_name"
                             placeholder="Click to view" [filter]="true" filterBy="line_name" filterPlaceholder="Search"
                             optionValue="line_id" appendTo="body"></p-dropdown>
-
                         <!-- Error Code Start -->
                         <span class="input-error"
                             *ngIf="registartionForm.get('lineId').hasError('required') && registartionForm.get('lineId').touched">

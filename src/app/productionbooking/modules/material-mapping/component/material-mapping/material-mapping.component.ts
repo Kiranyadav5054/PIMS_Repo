@@ -98,6 +98,7 @@ export class MaterialMappingComponent implements OnInit {
         Validators.required
       ]],
       fkLineId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       fkSectionId: ['', [

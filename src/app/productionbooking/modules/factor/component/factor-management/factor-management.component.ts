@@ -75,7 +75,8 @@ export class FactorManagementComponent {
         Validators.max(100000)
       ]],
       uom: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       plantId: ['', [
         Validators.required
@@ -87,7 +88,7 @@ export class FactorManagementComponent {
         Validators.required
       ]],
     });
-    this.registartionForm.get('plantName')?.disable();
+    // this.registartionForm.get('plantName')?.disable();
   }
 
   get f() {

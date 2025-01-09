@@ -54,18 +54,28 @@ export class LocationManagementComponent implements OnInit{
         Validators.required,
         Validators.maxLength(32),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        Validators.pattern(/^[a-zA-Z\s-]+$/),
       ]],
       locationDescription: ['', [
         Validators.required,
-        Validators.maxLength(32),
+        Validators.maxLength(64),
         Validators.minLength(2),
-        UsernameValidator.noWhitespaceValidator
+        UsernameValidator.noWhitespaceValidator,
+        Validators.pattern(/^[a-zA-Z\s-]+$/),
       ]],
       isActive: [false, [Validators.nullValidator]]
     });
   }
 
+  regionValidator(control: any) { 
+    const value = control.value; 
+    const regex = /^[a-zA-Z\s-]+$/; // Only letters, spaces, and hyphens 
+    if (value && !regex.test(value)) { 
+     return { 'invalidRegion': true }; 
+    } 
+    return null; 
+  }
   get f() {
     return this.registartionForm.controls;
   }

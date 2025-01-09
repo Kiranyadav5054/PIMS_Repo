@@ -107,17 +107,12 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       header: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       plantId: ['', [
         Validators.required
       ]],
-      // lineId: ['', [
-      //   Validators.required
-      // ]],
-      // sectionId: ['', [
-      //   Validators.required
-      // ]],
       materialId: ['', [
         Validators.required
       ]],
@@ -128,7 +123,8 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
     this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')

@@ -87,6 +87,7 @@ export class StoppageTphComponent implements OnInit {
         Validators.required
       ]],
       lineId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       sectionId: ['', [
@@ -100,6 +101,7 @@ export class StoppageTphComponent implements OnInit {
       ]],
       workCenter: ['', [
         Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       tphTag: ['', [
         Validators.required

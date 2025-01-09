@@ -130,9 +130,10 @@ updateValues: any=[];
       ]],
       classification: ['', [
         Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
-      displayName: [''],
-      costCenter: [''],
+      displayName: ['',Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)],
+      costCenter: ['',Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)],
       moveType: [''],
       tagFormula: ['', [
         Validators.required,

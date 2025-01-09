@@ -232,10 +232,7 @@ export class BookingManagementComponent implements OnInit {
   }
 
   initForm() {
-
-
     this.registartionForm = this.fb.group({
-
       bookingDate: ['', [
         Validators.required
       ]],
@@ -248,23 +245,15 @@ export class BookingManagementComponent implements OnInit {
       plantId: ['', [
         Validators.required
       ]],
-      // lineId: ['', [
-      //   Validators.required
-      // ]],
-      // sectionId: ['', [
-      //   Validators.required
-      // ]],
       materialId: ['', [
         Validators.required
       ]],
-      // resourceId: ['', [
-      //   Validators.required
-      // ]],
       productionVersion: ['', [
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
 

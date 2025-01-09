@@ -124,7 +124,7 @@ export class BookingManagementComponent implements OnInit {
 
     let isMixVaildated = componentConsuptionData?.[0]?.isMixVaildated;
 
-    if (this.bookingData['isMoistureUploaded'] && this.bookingData['isSiloUploaded'] && isMixVaildated) {
+    if (this.bookingData?.['isMoistureUploaded'] && this.bookingData?.['isSiloUploaded'] && isMixVaildated) {
       if (bom_and_material_match) {
         for (let i = 0; i < components?.length; i++) {
           const data = components[i];
@@ -165,8 +165,8 @@ export class BookingManagementComponent implements OnInit {
     }
     else {
       const message =
-        this.bookingData['isMoistureUploaded'] == false ? 'Please upload Moisture Data' :
-          this.bookingData['isSiloUploaded'] == false ? 'Please upload Silo Data' :
+        this.bookingData?.['isMoistureUploaded'] == false ? 'Please upload Moisture Data' :
+          this.bookingData?.['isSiloUploaded'] == false ? 'Please upload Silo Data' :
             isMixVaildated == false ? 'Please check the Mix Proportion' :
               'Please check data is missing.';
       this.dialog.infoDialog(message);
@@ -273,7 +273,8 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
 

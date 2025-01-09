@@ -81,6 +81,7 @@ export class MaterialMixComponent implements OnInit {
         Validators.required
       ]],
       lineId: ['', [
+        Validators.required,
         Validators.nullValidator
       ]],
       consumptionMaterialId: ['', [
@@ -94,12 +95,15 @@ export class MaterialMixComponent implements OnInit {
       ]],
       mixName: ['', [
         Validators.required,
+        Validators.maxLength(128),
+        Validators.minLength(2),
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       proportion: ['', [
         Validators.required,
         Validators.min(0), 
         Validators.max(100),
-        Validators.pattern("[0-9]*[.,]?[0-9]*")
+        Validators.pattern(/^\d+(\.\d{1,2})?$/)
       ]],
     });
   }

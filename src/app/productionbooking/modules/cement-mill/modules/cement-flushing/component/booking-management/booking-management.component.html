@@ -57,7 +57,7 @@
                         type="text" readonly />
                     <!-- Error Code Start -->
                     <span class="input-error"
-                        *ngIf="registartionForm.get('documentDate').hasError('required') && registartionForm.get('documentDate').touched">
+                        *ngIf="registartionForm.get('header').hasError('required') && registartionForm.get('header').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                     <!-- Error Code END -->
@@ -78,8 +78,6 @@
                         *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
-
-
                 </div>
 
                 <div class="field col-3 md:col-3">
@@ -127,6 +125,9 @@
                         *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+                    <span class="input-error" *ngIf="f['storageLocation'].errors?.['pattern']">
+                        {{"validation.errormessage.pattern1" | translate}}
+                    </span>
                 </div>
 
                 <div class="field col-1">
@@ -166,12 +167,15 @@
                 
 
                 <div class="field col-1 sm:col-1">
-                    <label htmlFor="storageLocation">To Str Loc<span class="text-red"> *</span></label>
+                    <label htmlFor="storageToLocation">To Str Loc<span class="text-red"> *</span></label>
                     <input pInputText id="storageToLocation" placeholder="Storage Location" type="text" maxlength="4"
                         formControlName="storageToLocation" />
                     <span class="input-error"
                         *ngIf="registartionForm.get('storageToLocation').hasError('required') && registartionForm.get('storageToLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['storageToLocation'].errors?.['pattern']">
+                        {{"validation.errormessage.pattern1" | translate}}
                     </span>
                 </div>
 

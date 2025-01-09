@@ -365,10 +365,7 @@ currentDate: any;
   }
 
   initForm() {
-
-
     this.registartionForm = this.fb.group({
-
       bookingDate: ['', [
         Validators.required
       ]],
@@ -376,28 +373,21 @@ currentDate: any;
         Validators.required
       ]],
       header: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       plantId: ['', [
         Validators.required
       ]],
-      // lineId: ['', [
-      //   Validators.required
-      // ]],
-      // sectionId: ['', [
-      //   Validators.required
-      // ]],
       materialId: ['', [
         Validators.required
       ]],
-      // resourceId: ['', [
-      //   Validators.required
-      // ]],
       productionVersion: ['', [
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
 

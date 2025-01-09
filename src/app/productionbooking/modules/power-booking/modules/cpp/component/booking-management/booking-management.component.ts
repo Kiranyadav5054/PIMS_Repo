@@ -114,28 +114,21 @@ export class BookingManagementComponent implements OnInit {
         Validators.required
       ]],
       header: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       plantId: ['', [
         Validators.required
       ]],
-      // lineId: ['', [
-      //   Validators.required
-      // ]],
-      // sectionId: ['', [
-      //   Validators.required
-      // ]],
       materialId: ['', [
         Validators.required
       ]],
-      // resourceId: ['', [
-      //   Validators.required
-      // ]],
       productionVersion: ['', [
         Validators.required
       ]],
       storageLocation: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]]
     });
     // this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')
@@ -402,20 +395,20 @@ export class BookingManagementComponent implements OnInit {
         console.log(`${item.componentMaterial}: Both qty and prodqty are non-negative.`);
       }
     }
-
-    for (const item of componentData) {
-      // if (item?.material != 'POWER-COMMON') {
-      const storage = item?.selectedStorage?.clabs;
-      const qty = item?.tobeConsumed
-      // console.log(storage, " ", qty, "storage < qty", storage < qty);
-      if (storage < qty) {
-        await this.dialog.infoDialog(LabelConstant.COMP_LESS_STOARGE);
-        return false;
+    if(componentData){
+      for (const item of componentData) {
+        // if (item?.material != 'POWER-COMMON') {
+        const storage = item?.selectedStorage?.clabs;
+        const qty = item?.tobeConsumed
+        // console.log(storage, " ", qty, "storage < qty", storage < qty);
+        if (storage < qty) {
+          await this.dialog.infoDialog(LabelConstant.COMP_LESS_STOARGE);
+          return false;
+        }
+        // }
+  
       }
-      // }
-
     }
-
     return true;
   }
   sendDataTOSAP(payload) {
@@ -449,6 +442,7 @@ export class BookingManagementComponent implements OnInit {
       }
     }
     else {
+      console.log('data ,missing')
       this.dialog.warningDialog(GlobalConstants.formFieldMissing);
     }
 

@@ -87,21 +87,43 @@ export class PlantManagementComponent implements OnInit {
         UsernameValidator.noNumbersValidator
       ]],
       locationId: ['', [
-        Validators.required
+        Validators.required,
+
       ]],
       latitude: ['', [
-        Validators.nullValidator
+        this.latitudeValidator
       ]],
       longitude: ['', [
-        Validators.nullValidator
+        this.longitudeValidator
       ]],
       isActive: [true, [Validators.nullValidator]]
-
     });
   }
 
   get f() {
     return this.registartionForm.controls;
+  }
+  latitudeValidator(control: any) { 
+    const value = control.value; 
+    if(value === '' || value==null) { 
+      return null; // Return null if the field is empty (optional)
+    }
+    const regex = /^-?([1-8]?[0-9](\.\d{1,6})?|90(\.0{1,6})?)$/; // Validates latitude with up to 6 decimal places 
+    if (!regex.test(value)) { 
+    return { 'invalidLatitude': true };
+    }
+    return null;
+  }
+  longitudeValidator(control: any) { 
+    const value = control.value; 
+    if(value === '' || value==null) { 
+      return null; // Return null if the field is empty (optional)
+    }
+    const regex = /^-?((1[0-7][0-9]|[1-9]?[0-9])(\.\d{1,6})?|180(\.0{1,6})?)$/; // Validates longitude with up to 6 decimal places 
+    if (!regex.test(value)) { 
+    return { 'invalidLongitude': true }; 
+    }
+    return null; 
   }
 
   clear(table: Table) {

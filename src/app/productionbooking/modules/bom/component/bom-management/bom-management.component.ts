@@ -103,7 +103,8 @@ export class BomsManagementComponent {
         Validators.max(100000)
       ]],
       uom: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       bomSt: ['', [
         Validators.required,
@@ -112,16 +113,20 @@ export class BomsManagementComponent {
         Validators.max(100000)
       ]],
       component: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       ict: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       item: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       uom2: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
       quantity: ['', [
         Validators.required,
@@ -130,7 +135,8 @@ export class BomsManagementComponent {
         Validators.max(100000)
       ]],
       PrLoc: ['', [
-        Validators.required
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
       ]],
     });
   }

@@ -45,12 +45,13 @@
                 <div class="field col-4 md:col-4">
                     <label htmlFor="header">Header Text</label><span class="text-red"> *</span>
                     <input pInputText id="header" placeholder="Header Text" maxlength="25" formControlName="header"
-                        type="text" />
+                        type="text" readonly/>
                     <!-- Error Code Start -->
                     <span class="input-error"
                         *ngIf="registartionForm.get('header').hasError('required') && registartionForm.get('header').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
+
                     <!-- Error Code END -->
                 </div>
 
@@ -110,6 +111,9 @@
                     <span class="input-error"
                         *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
                         {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['storageLocation'].errors?.['pattern']">
+                        {{"Allows alphanumeric characters, spaces, hyphens, and underscores."}}
                     </span>
                 </div>
 
