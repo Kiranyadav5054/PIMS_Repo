@@ -35,6 +35,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  elogData:any;
+  mixData: any;
+
 
   constructor(private communicationService: CommunicationService) {
 
@@ -50,6 +53,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.dayAdvanceBookQuantity;
+
+        this.mixData = bookingDetails?.['mixData'];
+        this.elogData = bookingDetails['eLog'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -168,26 +174,62 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
   materialSumWet(feedingData: any) {
+    // const materialFeederSumation = feedingData.reduce((acc, curr) => {
+    //   if (acc[curr.material]) {
+    //     acc[curr.material] += curr.quantity;
+    //   }
+    //   else {
+    //     acc[curr.material] = curr.quantity;
+    //   }
+    //   return acc;
+    // }, {});
+
+    // return materialFeederSumation;
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
-      if (acc[curr.material]) {
-        acc[curr.material] += curr.quantity;
+      const materialCode = curr.material;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
+      if (!hasAIDInResourceName) {
+        if (acc[curr.material]) {
+          acc[curr.material] += curr.quantity;
+        }
+        else {
+          acc[curr.material] = curr.quantity;
+        }
       }
       else {
-        acc[curr.material] = curr.quantity;
+        console.log("I am Having AID as resource", curr.material);
       }
       return acc;
-    }, {});
+    }, {});    
 
     return materialFeederSumation;
   }
 
   materialSum(feedingData) {
+    // const materialFeederSumation = feedingData.reduce((acc, curr) => {
+    //   if (acc[curr.material]) {
+    //     acc[curr.material] += curr.finalQuantity;
+    //   }
+    //   else {
+    //     acc[curr.material] = curr.finalQuantity;
+    //   }
+    //   return acc;
+    // }, {});
+
+    // return materialFeederSumation;
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
-      if (acc[curr.material]) {
-        acc[curr.material] += curr.finalQuantity;
+      const materialCode = curr.material;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
+      if (!hasAIDInResourceName) {
+        if (acc[curr.material]) {
+          acc[curr.material] += curr.finalQuantity;
+        }
+        else {
+          acc[curr.material] = curr.finalQuantity;
+        }
       }
       else {
-        acc[curr.material] = curr.finalQuantity;
+        console.log("I am Having AID as resource", curr.material);
       }
       return acc;
     }, {});
@@ -208,6 +250,46 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }, 0);
 
     return summation;
+  }
+
+  hasAIDInResourceName(materialCode: string, feedingData): boolean {
+    const material = this.elogData.find(m => m.materialCode === materialCode);
+    const mixData = this.mixData;
+    // console.log("hasAIDInResourceName mixData", mixData, "feedingData", this.elogData);
+
+    const aid = 'AID';
+    const fbc = 'FBC';
+    if (material?.resourceName.toLowerCase().includes(aid.toLowerCase()) || material?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+      return true;
+    }
+    else {
+      let materialwithAIXDMix = Array();
+      const componentMix = mixData?.reduce((acc, curr) => {
+        const mix = this.elogData.find(m => m.materialCode === curr.mix_name);
+        const aid = 'AID';
+        const fbc = 'FBC';
+        if (mix) {
+          if (mix?.resourceName.toLowerCase().includes(aid.toLowerCase()) || mix?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+            // console.log("hasAIDInResourceName mix", mix, curr.mix_name);
+            materialwithAIXDMix.push(curr.material_code)
+            console.log("hasAIDInResourceName curr.material_code == materialCode" , curr.material_code , materialCode);
+          
+            // return true;
+          }
+        }
+        return acc;
+      }, {});
+
+      console.log("hasAIDInResourceName materialwithAIXDMix", materialwithAIXDMix);
+
+      if(materialwithAIXDMix.includes(materialCode)){
+        return true;
+      }
+      else{
+        return false;
+      }
+      // return false;
+    }
   }
 
   async calculationClinker(feederData) {
