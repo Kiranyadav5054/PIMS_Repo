@@ -62,11 +62,12 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
         this.dataSource = this.coalData;
 
         let summation = await this.materialSum();
+        let summationfinalQty = await this.materialSumfinalQuanity();
 
         if (this.coalData.length > 0) {
           this.coalData.push({
             materialCode: "Total-Coal-SHC",
-            finalQuanity: '-',
+            finalQuanity: summationfinalQty.toFixed(3),
             coalNCV: '-',
             shc: summation
           })
@@ -86,6 +87,16 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
 
     return quantity;
   }
+
+  materialSumfinalQuanity() {
+
+    let quantity = this.dataSource.reduce((acc, curr, index) => {
+      return acc + (Number(curr?.finalQuanity) ?? 0)
+    }, 0)
+
+    return quantity;
+  }
+  
 
   ngOnDestroy(): void {
     this.destroy$.next();
