@@ -38,6 +38,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   elogData:any;
   mixData: any;
 
+  isMixVaildated:any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -95,6 +96,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("Feeder Data", feederData);
         const feeder = feederData;
+        const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
+        //! Add all the Material Quantity and Final quanity reveived from the Elog Component
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
         await this.dataSource.map(async componentData => {
@@ -109,11 +112,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           // For Mega Mix Calculation
-          if (material == 'DRYBLUEMETAL' || material == 'DRYGRANITEDUST') {
-            const mixCal = feederData['MEGAMIX'] ? feederData['MEGAMIX'] / 2 : 0;
-            componentData['quantity'] = mixCal
-            // componentData['finalQuantity'] = mixCal * (1 - (moisture / 100))
-            componentData['finalQuantity'] = mixCal;
+          if (Object.keys(componentMix).length != 0) {
+            if (componentMix.hasOwnProperty(material)) {
+              componentData['quantity'] = componentMix[material];
+              componentData['finalQuantity'] = componentMix[material];
+            }
           }
 
           if (material == 'CLINKER') {
@@ -173,6 +176,45 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       });
   }
+
+  async checkMaterialWeigingDataHaveMix(feederData) {
+    const mixData = this.mixData;
+
+
+    let mixProptionTotal = await this.checkProportion(mixData);
+    const componentMix = mixData?.reduce((acc, curr) => {
+      if (feederData.hasOwnProperty(curr.mix_name)) {
+        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        if (acc[curr.material_code]) {
+          acc[curr.material_code] += calculation;
+        }
+        else {
+          acc[curr.material_code] = calculation + (feederData[curr.material_code] ?? 0);
+          this.isMixVaildated = mixProptionTotal[curr.mix_name] == 100; //!This Validate Mix Should Be 100 %
+        }
+      }
+
+      return acc;
+    }, {});
+    console.log("componentMix", componentMix);
+    console.log("Mix Validate", this.isMixVaildated);
+
+    return componentMix;
+
+  }
+
+  async checkProportion(mixData) {
+    const total = mixData
+      .reduce((acc, item) => {
+        acc[item.mix_name] = (acc[item.mix_name] || 0) + item.proportion;
+        return acc;
+      }, {});;
+
+    console.log('Mix total', total);
+    return total;
+
+  }
+
   materialSumWet(feedingData: any) {
     // const materialFeederSumation = feedingData.reduce((acc, curr) => {
     //   if (acc[curr.material]) {
