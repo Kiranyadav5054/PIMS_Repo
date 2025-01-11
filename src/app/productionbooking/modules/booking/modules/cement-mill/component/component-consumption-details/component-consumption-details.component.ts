@@ -183,10 +183,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
 
+        // console.log("BOM",feederMaterial);
+        
         if (Object.keys(mix).length != 0) {
+          console.log("BOM mix",mix);
           for (let mixMaterial of Object.keys(mix)) {
             const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
-            componentPresent[mixMaterial] = checkMaterial;
+            const findmaterial = this.dataSource.find(m => m.material === mixMaterial);
+            if(findmaterial?.finalQuantity > 1){
+              componentPresent[mixMaterial] = checkMaterial;
+            }            
           }
         }
         console.log(`Material Status ${feederMaterial}`, checkMaterial);
