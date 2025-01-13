@@ -10,51 +10,20 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
   templateUrl: './data-sync.component.html',
   styleUrl: './data-sync.component.scss'
 })
-export class DataSyncComponent implements OnInit {
-
+export class DataSyncComponent  {
   registartionForm: FormGroup;
-
   isLoading = false;
-  buttonDisable = false;
+  isSubmitting = false;
   dataSync = [{label:'Material Sync',type:'MaterialSync'},
     {label:'BOM Sync',type:'BomSync'},
     {label:'Rate Routing Sync',type:'RateRoutingSync'},
     {label:'Production Version Sync',type:'ProductionVersionSync'}]
   // ---------Table Content---------------
   
-  dataSource: any
-  loading = false;
-  @ViewChild('filter') filter!: ElementRef;
-  showMessageDialog = false;
-  concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
-
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
     private dataSyncAPI: DataSyncApiService,
   ) {
-  }
-
-  ngOnInit(): void {
-    this.initForm();
-  }
-
-  initForm() {
-    this.registartionForm = this.fb.group({
-    });
-  }
-
-  get f() {
-    return this.registartionForm.controls;
-  }
-
-  clear(table: Table) {
-    table.clear();
-    this.filter.nativeElement.value = '';
-  }
-
-  onGlobalFilter(table: Table, event: Event) {
-    table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 
   enableAllButton(){
@@ -66,14 +35,22 @@ export class DataSyncComponent implements OnInit {
   // ----------------------------NetworkCall------------------------
 
   getDataSync(type=''){
+    if (this.isSubmitting) { return; // Prevent multiple submissions 
+      }
+      this.isSubmitting = true;
     try {
+      this.isLoading = true;
       this.dataSyncAPI.getDataSync(type).subscribe({
         next: (res) => {
           res['result']?this.enableAllButton():this.disableAllButton();
+          this.isLoading = false;
+          this.isSubmitting = false;
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+          this.isSubmitting = false;
+          this.isLoading = false;
         }
       });
     }
@@ -83,30 +60,7 @@ export class DataSyncComponent implements OnInit {
   
   deleteConfirm(item) {
     this.dialog.confirmDialog("Confirm", "You want to delete this DataSync?", () => {
-      this.delete(item);
+      // this.delete(item);
     });
   }
-
-  delete(item) {
-    try {
-      // let payload = {
-      //   "dataSyncId": item.dataSyncId,
-      // }
-
-      // this.dataSyncAPI.deleteDataSync(payload).subscribe({
-      //   next: (res: any) => {
-      //     this.dialog.successDialog(GlobalConstants.deleteSuccess);
-      //   },
-      //   error: (error) => {
-      //     console.log(GlobalConstants.apiError, error);
-      //     this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      //   }
-      // })
-    }
-    catch (err) {
-      console.log(GlobalConstants.functionError, err);
-
-    }
-  }
-
 }

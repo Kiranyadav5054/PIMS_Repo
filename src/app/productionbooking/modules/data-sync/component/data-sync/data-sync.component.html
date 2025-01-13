@@ -9,14 +9,14 @@
         <form [formGroup]="registartionForm" >
             <div class="p-fluid p-formgrid grid">
                 <div class="field col-4 md:col-2" style="align-content: end;" *ngFor="let data of dataSync">
-                    <button pButton pRipple type="button" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
+                    <button pButton pRipple type="button" [disabled]="isSubmitting" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
                         (click)="getDataSync(data.type)">
                         <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                     </button>
                 </div>
                 <div class="field col-4 md:col-2" style="align-content: end;">
-                    <button pButton pRipple type="button" label="Delete" icon="pi pi-sync" class="p-button-primary"
-                        (click)="getDataSync('')">
+                    <button pButton pRipple type="button" [disabled]="isSubmitting" label="Delete" icon="pi pi-sync" class="p-button-primary"
+                        >
                         <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                     </button>
                 </div>
