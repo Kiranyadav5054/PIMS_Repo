@@ -33,10 +33,10 @@
         </div>
         <div class="w-100 border p-2">
             <!-- {{runHr > 23.97 && runHr <= 24 ? '24.00' : runHr | number:'1.2-2'}} -->
-            <input pInputText [(ngModel)]="runHr" type="number" pSize="small" placeholder="Run Hours"
-            pattern="^[0-9]*$"
-            [disabled]="runHrManual == 1 ? false:true"  
-            (change)="calculateRunHrs()" (input)="validateValue()"/>
+            <input pInputText [(ngModel)]="runHr" type="text"  pSize="small" placeholder="Run Hours"
+            pattern="^\d*\.?\d*$"
+            maxlength="6"
+                [disabled]="runHrManual == 1 ? false:true" (change)="calculateRunHrs()" (input)="validateValue($event)" />
             <div *ngIf="runHr < 0" style="color: red;">Negative values are not allowed</div>
         </div>
         <!-- <div class="w-100 border p-2">

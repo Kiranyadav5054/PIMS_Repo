@@ -33,10 +33,9 @@
         </div>
         <div class="w-100 border p-2">
             <!-- {{runHr > 23.98 && runHr <= 24 ? '24.00' : runHr | number:'1.2-2'}} -->
-            <input pInputText [(ngModel)]="runHr" type="number" pSize="small" placeholder="Run Hours"
-            pattern="^[0-9]*$"
-            [disabled]="runHrManual == 1 ? false:true"  
-            (change)="calculateRunHrs()" (input)="validateValue()"/>
+            <input pInputText [(ngModel)]="runHr" type="text" pSize="small" placeholder="Run Hours"
+                pattern="^\d*\.?\d*$" maxlength="6" [disabled]="runHrManual == 1 ? false:true"
+                (change)="calculateRunHrs()" (input)="validateValue($event)" />
             <div *ngIf="runHr < 0" style="color: red;">Negative values are not allowed</div>
         </div>
         <!-- <div class="w-100 border p-2">
@@ -52,16 +51,15 @@
             Run Hr to be Booked.
         </div>
         <div class="w-100 border p-2">
-            {{runHrtobebooked > 23.98 && runHrtobebooked <= 24 ? '24.00' : runHrtobebooked | number:'1.2-2'}}
+            {{runHrtobebooked > 23.98 && runHrtobebooked <= 24 ? '24.00' : runHrtobebooked | number:'1.2-2'}} </div>
         </div>
-    </div>
 
-    <div class="d-flex w-100 border">
-        <div class="w-100 border p-2">
-            Work Center
-        </div>
-        <div class="w-100 border p-2">
-            {{workCenter}}
+        <div class="d-flex w-100 border">
+            <div class="w-100 border p-2">
+                Work Center
+            </div>
+            <div class="w-100 border p-2">
+                {{workCenter}}
+            </div>
         </div>
     </div>
-</div>

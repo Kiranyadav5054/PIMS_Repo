@@ -107,13 +107,12 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     }
   }
 
-  validateValue() {
-    const regex = /^[0-9]*$/;
-    if (!regex.test(this.runHr)) {
-      this.runHr = '';
-    }
-    if (parseInt(this.runHr, 10) < 0) {
-      this.runHr = '0';
+  validateValue(event:any) {
+    const value = event.target.value;
+    event.target.value = value.replace(/[^0-9.]/g,'');
+
+    if((value.match(/\./g) || []).length > 1){
+      event.target.value = value.substring(0,value.length -1);
     }
   }
 
