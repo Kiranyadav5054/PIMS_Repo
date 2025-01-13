@@ -11,4 +11,6 @@ export enum GlobalConstants {
     editSuccess = "Data edited successfully!",
     deleteSuccess = "Data deleted successfully!",
 
+    greaterRUNHrs = "Run Hrs greater than 23.97 will convert in 24"
+
 } //end of 'GlobalConstants' class

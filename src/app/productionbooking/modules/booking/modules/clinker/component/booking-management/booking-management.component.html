@@ -104,29 +104,20 @@
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
-                        (onChange)="getBookingDetails();loadHeaderText()"></p-dropdown>
+                        (onChange)="getProductionVersion();loadHeaderText()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
                     </span>
                 </div>
 
-                <!-- <div class="field col-2 md:col-2">
-                    <label htmlFor="resourceId">Select Resource<span class="text-red"> *</span></label>
-                    <p-dropdown formControlName="resourceId" [options]="resourceList" optionLabel="resource_name"
-                        placeholder="Click to view" [filter]="true" filterBy="role_name" filterPlaceholder="Search"
-                        optionValue="resource_id" appendTo="body"></p-dropdown>
-                    <span class="input-error"
-                        *ngIf="registartionForm.get('resourceId').hasError('required') && registartionForm.get('resourceId').touched">
-                        {{"validation.errormessage.mandatory" | translate}}
-                    </span>
-                </div> -->
+            
 
                 <div class="field col-2 md:col-2">
                     <label htmlFor="productionVersion">Production version<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
                         optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
-                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value)">
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);getBookingDetails()">
                         <ng-template let-item pTemplate="item">
                             {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
                         </ng-template>

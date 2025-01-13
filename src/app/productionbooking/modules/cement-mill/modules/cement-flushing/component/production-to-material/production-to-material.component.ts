@@ -3,6 +3,8 @@ import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, take, takeUntil } from 'rxjs';
 import * as moment from 'moment';
 import { ProductionDetailsComponent } from '../production-details/production-details.component';
+import { DialogService } from 'src/app/core/services/dialog/dialog.service';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 
 
 @Component({
@@ -36,7 +38,10 @@ export class ProductionToMaterialComponent {
 
   tphpostflush: any;
 
-  constructor(private communicationService: CommunicationService) {
+  runHrManual = 0;
+
+  runHrsDifferenceFrom = 0;
+  constructor(private communicationService: CommunicationService , public dialogService: DialogService) {
 
   }
   ngOnDestroy(): void {
@@ -53,6 +58,9 @@ export class ProductionToMaterialComponent {
         this.calculatedProduction = productionDetail[0]['itemValue'];
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
+
+        this.runHrManual = productionDetail?.[getIndex]?.['is_manual'];
+        this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr;
       });
 
 
@@ -97,6 +105,7 @@ export class ProductionToMaterialComponent {
 
     this.communicationService.RunHrsFromFlushingSubject.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((diff: any) => {
+        this.runHrsDifferenceFrom = diff;
         console.log('Run Hrs Received-------------------------', diff);
         console.log('Run Hrs Received this.runHr + (diff)-------------------------', Number(this.runHr) + Number(diff));
 
@@ -117,6 +126,26 @@ export class ProductionToMaterialComponent {
     const runhrsToPostFlushing = (this.toProdQtyPostFlush / this.calculatedProduction) * this.runHr;
 
     return { 'calculatedProduction': this.calculatedProduction, 'runHr': runhrsToPostFlushing.toFixed(2), 'workCenter': this.workCenter, 'toProdQtyPostFlush': this.toProdQtyPostFlush };
+  }
+
+  calculateRunHrs() {
+    this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
+
+    this.runHrsToPostFlushing = Number(this.runHr) + Number(this.runHrsDifferenceFrom);
+    // this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+
+    if (this.runHr > 23.97) {
+      this.dialogService.infoDialog(GlobalConstants.greaterRUNHrs)
+    }
+  }
+
+  validateValue(event:any) {
+    const value = event.target.value;
+    event.target.value = value.replace(/[^0-9.]/g,'');
+
+    if((value.match(/\./g) || []).length > 1){
+      event.target.value = value.substring(0,value.length -1);
+    }
   }
 
 

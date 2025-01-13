@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angu
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
+import { DialogService } from 'src/app/core/services/dialog/dialog.service';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
 
 @Component({
   selector: 'app-production-details-cement-mill',
@@ -33,7 +35,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   fromRunhrsDiff : any;
 
   tphpostflush:any;
-  constructor(private communicationService: CommunicationService) {
+
+  runHrManual = 0;
+  constructor(private communicationService: CommunicationService , public dialogService: DialogService) {
 
   }
   ngOnDestroy(): void {
@@ -57,6 +61,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         console.log('repsonse from material', res);
         this.runHr = moment.duration(res.productionDetails[0].itemValue).asHours().toFixed(2);
         this.advBooking = res.advancedBookQty;
+
+        this.runHrManual = res.productionDetails?.[0]?.['is_manual'];
+        this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr;
       })
 
 
@@ -104,8 +111,28 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     return {
       'calculatedProduction': this.calculatedProduction,
       'runHr': runhrsPostFlushing.toFixed(2), 'workCenter': this.workCenter,
-      'fromProdQtyPostFlush': this.fromProdQtyPostFlush, fromrunHrsDiff: fromRunhrsDiff
+      'fromProdQtyPostFlush': this.fromProdQtyPostFlush, fromrunHrsDiff: fromRunhrsDiff,
+      'runHrValidate': this.runHr ? true : false
     };
+  }
+
+  calculateRunHrs() {
+    this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
+    this.runHrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr;
+    // this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+
+    if (this.runHr > 23.97) {
+      this.dialogService.infoDialog(GlobalConstants.greaterRUNHrs)
+    }
+  }
+
+  validateValue(event:any) {
+    const value = event.target.value;
+    event.target.value = value.replace(/[^0-9.]/g,'');
+
+    if((value.match(/\./g) || []).length > 1){
+      event.target.value = value.substring(0,value.length -1);
+    }
   }
 
 

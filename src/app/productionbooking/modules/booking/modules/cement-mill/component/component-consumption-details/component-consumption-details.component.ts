@@ -42,6 +42,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   isMixVaildated = true;
   elogData: any;
 
+  moistureData: any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -57,6 +59,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.elogData = bookingDetails['eLog'];
 
         this.mixData = bookingDetails?.['mixData'];
+
+        this.moistureData = bookingDetails?.['moisture'];
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
 
@@ -183,10 +187,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
 
+        // console.log("BOM",feederMaterial);
+
         if (Object.keys(mix).length != 0) {
+          console.log("BOM mix", mix);
           for (let mixMaterial of Object.keys(mix)) {
             const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
-            componentPresent[mixMaterial] = checkMaterial;
+            const findmaterial = this.dataSource.find(m => m.material === mixMaterial);
+            if (findmaterial?.finalQuantity > 1) {
+              componentPresent[mixMaterial] = checkMaterial;
+            }
           }
         }
         console.log(`Material Status ${feederMaterial}`, checkMaterial);
@@ -245,7 +255,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const materialCode = curr.material;
-      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode);
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
       if (!hasAIDInResourceName) {
         console.log("I am not having AID as resource", curr.material);
         if (acc[curr.material]) {
@@ -269,7 +279,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   materialSumWet(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const materialCode = curr.material;
-      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode);
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
       if (!hasAIDInResourceName) {
         if (acc[curr.material]) {
           acc[curr.material] += curr.quantity;
@@ -279,7 +289,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       }
       else {
-        console.log("I am Having AID as resource", curr.material);
+        console.log("hasAIDInResourceName I am Having AID as resource", curr.material);
       }
 
       return acc;
@@ -289,15 +299,43 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
-  hasAIDInResourceName(materialCode: string): boolean {
+  hasAIDInResourceName(materialCode: string, feedingData): boolean {
     const material = this.elogData.find(m => m.materialCode === materialCode);
+    const mixData = this.mixData;
+    // console.log("hasAIDInResourceName mixData", mixData, "feedingData", this.elogData);
+
     const aid = 'AID';
     const fbc = 'FBC';
-    if (material?.resourceName.toLowerCase().includes(aid.toLowerCase()) && material?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+    if (material?.resourceName.toLowerCase().includes(aid.toLowerCase()) || material?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
       return true;
     }
     else {
-      return false;
+      let materialwithAIXDMix = Array();
+      const componentMix = mixData?.reduce((acc, curr) => {
+        const mix = this.elogData.find(m => m.materialCode === curr.mix_name);
+        const aid = 'AID';
+        const fbc = 'FBC';
+        if (mix) {
+          if (mix?.resourceName.toLowerCase().includes(aid.toLowerCase()) || mix?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+            // console.log("hasAIDInResourceName mix", mix, curr.mix_name);
+            materialwithAIXDMix.push(curr.material_code)
+            console.log("hasAIDInResourceName curr.material_code == materialCode", curr.material_code, materialCode);
+
+            // return true;
+          }
+        }
+        return acc;
+      }, {});
+
+      console.log("hasAIDInResourceName materialwithAIXDMix", materialwithAIXDMix);
+
+      if (materialwithAIXDMix.includes(materialCode)) {
+        return true;
+      }
+      else {
+        return false;
+      }
+      // return false;
     }
   }
 
@@ -321,26 +359,35 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
+    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+
+    const moisture = getCrushedLineStoneData?.moisture ?? 0;
+    const crushedLimeStone = feederData?.CRUSHEDLIMESTONE * (1 - (moisture / 100));
+
+    console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
+      "crushedLimeStone with moisture", crushedLimeStone , 
+      "moisture" , moisture , "getCrushedLineStoneData" , getCrushedLineStoneData ,"moistureData" , this.moistureData);
+
 
     if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
 
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-      const qty = (feederData?.CLINKER ?? 0) + (feederData?.CRUSHEDLIMESTONE ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+      const qty = (feederData?.CLINKER ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
       console.log("qty", qty);
-      console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", feederData?.CRUSHEDLIMESTONE ?? 0);
+      console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
       await this.updateQuantity('CLINKER', qty);
     }
     else {
       if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
 
-        const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0;
+        const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
         await this.updateQuantity('CLINKER', qty);
       }
 
       if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-        const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+        const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
         await this.updateQuantity('CLINKER', qty);
       }
     }
