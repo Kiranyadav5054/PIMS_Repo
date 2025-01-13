@@ -21,7 +21,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   workCenter: any;
   advanceBookedQty = 0;
   qtytobebooked = 0;
-  runHrtobebooked = 0;
+  runHrtobebooked :any;
 
   backFlush: any;
   materialId: any;
@@ -73,7 +73,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         console.log("this.qtytobebooked", this.qtytobebooked);
         
 
-        this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+        this.runHrtobebooked = ((this.qtytobebooked / this.calculatedProduction) * this.runHr).toFixed(2);
 
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
         this.specificPower = (finalQty?.powerCommon/this.calculatedProduction).toFixed(3);
@@ -127,7 +127,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   calculateRunHrs() {
     this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
-    this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+    this.runHrtobebooked = ((this.qtytobebooked / this.calculatedProduction) * this.runHr).toFixed(2);
 
     if (this.runHr > 23.97) {
       this.dialogService.infoDialog(GlobalConstants.greaterRUNHrs)
