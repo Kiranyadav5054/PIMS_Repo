@@ -119,8 +119,9 @@ export class BookingManagementComponent implements OnInit {
     let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
 
     let isMixVaildated = componentConsuptionData?.[0]?.isMixVaildated;
+    const runHrValidate = productionDetailsData?.[0]?.runHrValidate
 
-    if (this.bookingData?.['isMoistureUploaded'] && this.bookingData?.['isSiloUploaded'] && isMixVaildated) {
+    if (this.bookingData?.['isMoistureUploaded'] && this.bookingData?.['isSiloUploaded'] && isMixVaildated && runHrValidate) {
       if (bom_and_material_match) {
         for (let i = 0; i < components?.length; i++) {
           const data = components[i];
@@ -166,6 +167,7 @@ export class BookingManagementComponent implements OnInit {
         this.bookingData?.['isMoistureUploaded'] == false ? 'Please upload Moisture Data' :
           this.bookingData?.['isSiloUploaded'] == false ? 'Please upload Silo Data' :
           isMixVaildated == false ? 'Please check the Mix Proportion':
+          runHrValidate == false ? 'Please add value in Run Hrs' :
             'Please check data is missing.';
       this.dialog.infoDialog(message);
     }
