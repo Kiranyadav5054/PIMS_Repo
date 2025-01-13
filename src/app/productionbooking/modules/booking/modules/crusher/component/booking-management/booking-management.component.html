@@ -78,7 +78,7 @@
                     <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
                         appendTo="body" [(ngModel)]="selectedRole"
-                        (onChange)="getBookingDetails();loadHeaderText()"></p-dropdown>
+                        (onChange)="loadHeaderText();getProductionVersion()"></p-dropdown>
                     <span class="input-error"
                         *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
                         {{"validation.errormessage.mandatory" | translate}}
@@ -92,7 +92,7 @@
                         [options]="productionList" optionLabel="production_version_text" [filter]="true"
                         filterPlaceholder="Search" appendTo="body"
                         [filterFields]="['production_version_text','description']"
-                        (onChange)="sendWorkCenter($event.value)">
+                        (onChange)="sendWorkCenter($event.value);getBookingDetails()">
                         <ng-template let-item pTemplate="item">
                             {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
                         </ng-template>

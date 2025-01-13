@@ -372,6 +372,7 @@ export class BookingManagementComponent implements OnInit {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialId?.['material_id'],
       // sectionId: this.registartionForm.value.sectionId,
+      workCenter: this.registartionForm.value.productionVersion?.work_ctr,
       sectionId: this.section,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
@@ -385,7 +386,7 @@ export class BookingManagementComponent implements OnInit {
     //   postingDate: '2024-10-25',
     // }
 
-    this.getProductionVersion();
+    
 
     this.bookingData = [];
 

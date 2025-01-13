@@ -2,6 +2,8 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import * as moment from 'moment';
+import { GlobalConstants } from 'src/app/core/constants/global.constants';
+import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 
 @Component({
   selector: 'app-production-details-coal-mill',
@@ -23,9 +25,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   tph: any = 0;
   specificPower: any = 0;
 
+  runHrManual = 0;
 
-
-  constructor(private communicationService: CommunicationService) {
+  constructor(private communicationService: CommunicationService,public dialogService: DialogService) {
 
   }
   ngOnInit(): void {
@@ -39,6 +41,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         let getIndex = productionDetail?.findIndex(element => element?.tag_description.includes('Run Hrs'));
 
         this.runHr = moment.duration(productionDetail?.[getIndex]?.['itemValue']).asHours().toFixed(2);
+
+        this.runHrManual = productionDetail?.[getIndex]?.['is_manual'];
+        this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr;
 
       });
 
@@ -60,9 +65,29 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHrtobebooked, 'workCenter': this.workCenter };
+    // return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHrtobebooked, 'workCenter': this.workCenter };
+    return { 'calculatedProduction': this.qtytobebooked, 'runHr': this.runHrtobebooked, 
+      'workCenter': this.workCenter , 'runHrValidate': this.runHr ? true : false};
   }
 
+  calculateRunHrs() {
+    this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
+    this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
+
+    if (this.runHr > 23.97) {
+      this.dialogService.infoDialog(GlobalConstants.greaterRUNHrs)
+    }
+  }
+
+  validateValue() {
+    const regex = /^[0-9]*$/;
+    if (!regex.test(this.runHr)) {
+      this.runHr = '';
+    }
+    if (parseInt(this.runHr, 10) < 0) {
+      this.runHr = '0';
+    }
+  }
 
   ngOnDestroy() {
     this.destroy$.next();

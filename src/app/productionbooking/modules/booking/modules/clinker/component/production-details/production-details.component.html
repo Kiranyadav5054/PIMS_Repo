@@ -32,7 +32,11 @@
             Run Hr.
         </div>
         <div class="w-100 border p-2">
-            {{runHr > 23.98 && runHr <= 24 ? 24 : runHr | number:'1.2-2'}}
+            <input pInputText [(ngModel)]="runHr" type="number" pSize="small" placeholder="Run Hours"
+                pattern="^[0-9]*$"
+                [disabled]="runHrManual == 1 ? false:true"  
+                (change)="calculateRunHrs()" (input)="validateValue()"/>
+                <div *ngIf="runHr < 0" style="color: red;">Negative values are not allowed</div>
         </div>
     </div>
 
@@ -41,7 +45,7 @@
             Run Hr to be Booked.
         </div>
         <div class="w-100 border p-2">
-            {{runHrtobebooked > 23.98 && runHrtobebooked <= 24 ? 24 : runHrtobebooked | number:'1.2-2'}}
+            {{runHrtobebooked > 23.97 && runHrtobebooked <= 24 ? 24 : runHrtobebooked | number:'1.2-2'}}
         </div>
     </div>
 

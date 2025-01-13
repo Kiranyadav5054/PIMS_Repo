@@ -71,7 +71,12 @@
             Run Hrs Day Total
         </div>
         <div class="w-100 border p-2" >
-            {{runHr | number:'1.2-2'}}
+            <!-- {{runHr | number:'1.2-2'}} -->
+            <input pInputText [(ngModel)]="runHr" type="number" pSize="small" placeholder="Run Hours"
+            pattern="^[0-9]*$"
+            [disabled]="runHrManual == 1 ? false:true"  
+            (change)="calculateRunHrs()" (input)="validateValue()"/>
+            <div *ngIf="runHr < 0" style="color: red;">Negative values are not allowed</div>
              <!-- 0.001 -->
              <!-- {{productionDataActivityFlushing[0]?.productionDetails[0]?.itemValue}} -->
         </div>
@@ -97,24 +102,11 @@
             Run Hrs post Flushing
         </div>
         <div class="w-100 border p-2">
-            {{(fromProdQtyPostFlush/calculatedProduction)*runHr | number: '1.2-2'}}
+            <!-- {{(fromProdQtyPostFlush/calculatedProduction)*runHr | number: '1.2-2'}} -->
+             {{runHrsPostFlushing | number:'1.2-2'}}
              <!-- 0.01 -->
         </div>
-        <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
-            {{productionDataActivityFlushing.runHrsOfDay | number:'1.2-2'}}
-             0.01
-        </div>
-        <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
-            {{componentProductiondata.runHrs}}
-             0.01
-        </div> -->
-
-        <!-- <div class="w-100 border p-2">
-            UOM
-        </div>
-        <div class="w-100 border p-2">
-            TO
-        </div> -->
+        
     </div>
 
 

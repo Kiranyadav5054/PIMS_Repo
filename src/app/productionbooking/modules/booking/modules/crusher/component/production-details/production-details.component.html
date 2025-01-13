@@ -42,14 +42,12 @@
             Run Hr.
         </div>
         <div class="w-100 border p-2">
-            {{runHr > 23.98 && runHr <= 24 ? 24 : runHr | number:'1.2-2'}}
+            <input pInputText [(ngModel)]="runHr" type="number" pSize="small" placeholder="Run Hours"
+                pattern="^[0-9]*$"
+                [disabled]="runHrManual == 1 ? false:true"  
+                (change)="calculateRunHrs()" (input)="validateValue()"/>
+                <div *ngIf="runHr < 0" style="color: red;">Negative values are not allowed</div>
         </div>
-        <!-- <div class="w-100 border p-2">
-            UOM
-        </div>
-        <div class="w-100 border p-2">
-            TO
-        </div> -->
     </div>
 
     <div class="d-flex w-100 border">
@@ -57,34 +55,33 @@
             Run Hr to be Booked.
         </div>
         <div class="w-100 border p-2">
-            {{runHrtobebooked > 23.98 && runHrtobebooked <= 24 ? 24 : runHrtobebooked | number:'1.2-2'}}
+            {{runHrtobebooked > 23.97 && runHrtobebooked <= 24 ? 24 : runHrtobebooked | number:'1.2-2'}} </div>
         </div>
-    </div>
 
-    <div class="d-flex w-100 border">
-        <div class="w-100 border p-2">
-            Work Center
+        <div class="d-flex w-100 border">
+            <div class="w-100 border p-2">
+                Work Center
+            </div>
+            <div class="w-100 border p-2">
+                {{workCenter}}
+            </div>
         </div>
-        <div class="w-100 border p-2">
-            {{workCenter}}
-        </div>
-    </div>
 
-    <div class="d-flex w-100 border">
-        <div class="w-100 border p-2">
-            TPH
+        <div class="d-flex w-100 border">
+            <div class="w-100 border p-2">
+                TPH
+            </div>
+            <div class="w-100 border p-2">
+                {{tph}}
+            </div>
         </div>
-        <div class="w-100 border p-2">
-            {{tph}}
-        </div>
-    </div>
 
-    <div class="d-flex w-100 border">
-        <div class="w-100 border p-2">
-            Specific Power
-        </div>
-        <div class="w-100 border p-2">
-            {{specificPower}}
+        <div class="d-flex w-100 border">
+            <div class="w-100 border p-2">
+                Specific Power
+            </div>
+            <div class="w-100 border p-2">
+                {{specificPower}}
+            </div>
         </div>
     </div>
-</div>
