@@ -93,6 +93,7 @@ export class AppMenuComponent implements OnInit {
                                 { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
                                 { label: 'Ems', visible: await this.permissionService.hasPermission('EMS'), icon: 'pi pi-discord', routerLink: ['/home/ems/ems'] },
                                 { label: 'Data Sync', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/data-sync/data-sync'] },
+                                { label: 'Reverse', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/reverse/reverse'] },
                             ]
                     }
 
