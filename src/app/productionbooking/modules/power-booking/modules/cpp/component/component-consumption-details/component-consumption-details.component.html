@@ -13,7 +13,7 @@
         <tr>
             
             <td *ngFor="let columnData of displayedColumns"
-            [ngClass]="data?.selectedStorage?.clabs < data?.['finalQuantity'] ? 'highlighted-row':'' || 
+            [ngClass]="data?.selectedStorage?.clabs < data?.['tobeConsumed'] ? 'highlighted-row':'' || 
             data?.['finalQuantity'] < 0 ?'highlighted-row':''">
 
                 <ng-container [ngSwitch]="columnData.def">

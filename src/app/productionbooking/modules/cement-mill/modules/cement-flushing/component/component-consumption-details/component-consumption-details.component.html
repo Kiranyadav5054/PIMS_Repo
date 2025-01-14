@@ -12,7 +12,7 @@
     <ng-template pTemplate="body" let-data let-i="rowIndex">
         <tr>
             <td *ngFor="let columnData of displayedColumns" 
-            [ngClass]="data?.selectedStorage?.clabs < data?.['finalQuantity'] ? 'highlighted-row':''">
+            [ngClass]="data?.selectedStorage?.clabs < data?.['tobeConsumed'] ? 'highlighted-row':''">
 
                 <ng-container [ngSwitch]="columnData.def">
 
