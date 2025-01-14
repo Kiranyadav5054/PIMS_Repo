@@ -42,6 +42,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   moistureData: any;
 
+  bomAndMaterialMatch: boolean = false;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -172,6 +174,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
 
+         //!This function check all the Material Present in BOM available in Component and Mix.
+         await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
         // this.communicationService.sendProductionQuantity(finaProductionQuantity);
         this.communicationService.sendProductionQuantity(finalQuanity);
 
@@ -179,6 +183,78 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
       });
+  }
+
+  // async checkWeighingDataPresentInComponent(data) {
+  //   const feeder = data?.feeder;
+  //   const mix = data?.mix;
+
+  //   let componentPresent = {};
+  //   for (let feederMaterial of Object.keys(feeder)) {
+  //     if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
+  //       const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+
+  //       componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
+
+  //       // console.log("BOM",feederMaterial);
+
+  //       if (Object.keys(mix).length != 0) {
+  //         console.log("BOM mix", mix);
+  //         for (let mixMaterial of Object.keys(mix)) {
+  //           const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
+  //           const findmaterial = this.dataSource.find(m => m.material === mixMaterial);
+  //           if (findmaterial?.finalQuantity > 1) {
+  //             componentPresent[mixMaterial] = checkMaterial;
+  //           }
+  //         }
+  //       }
+  //       console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
+  //     }
+  //   }
+
+  //   const values = await Object.values(componentPresent);
+
+  //   this.bomAndMaterialMatch = values.length > 0 && values.every(value => value === true);
+
+  //   console.log("Final BOM Status", componentPresent);
+  //   console.log("Can we send to SAP", await Object.values(componentPresent).every(value => value === true));
+
+
+  // }
+
+  async checkWeighingDataPresentInComponent(data) {
+    const feeder = data?.feeder;
+    const mix = data?.mix;
+
+    let componentPresent = {};
+
+    console.log("Bom Mix" , mix);
+    
+    for (let feederMaterial of Object.keys(feeder)) {
+      if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
+        const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
+
+        if (Object.keys(mix).length != 0) 
+        {
+          if(mix[feederMaterial]){
+            feeder[feederMaterial] = feeder[feederMaterial] + (mix[feederMaterial]);
+          }
+        }
+        componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
+
+        console.log("BOM", feederMaterial , feeder[feederMaterial]);
+        console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
+      }
+    }
+
+    const values = await Object.values(componentPresent);
+
+    this.bomAndMaterialMatch = values.length > 0 && values.every(value => value === true);
+
+    console.log("Final BOM Status", componentPresent);
+    console.log("Can we send to SAP", await Object.values(componentPresent).every(value => value === true));
+
+
   }
 
   async checkMaterialWeigingDataHaveMix(feederData) {
@@ -220,17 +296,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   materialSumWet(feedingData: any) {
-    // const materialFeederSumation = feedingData.reduce((acc, curr) => {
-    //   if (acc[curr.material]) {
-    //     acc[curr.material] += curr.quantity;
-    //   }
-    //   else {
-    //     acc[curr.material] = curr.quantity;
-    //   }
-    //   return acc;
-    // }, {});
-
-    // return materialFeederSumation;
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const materialCode = curr.material;
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
@@ -252,17 +317,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   materialSum(feedingData) {
-    // const materialFeederSumation = feedingData.reduce((acc, curr) => {
-    //   if (acc[curr.material]) {
-    //     acc[curr.material] += curr.finalQuantity;
-    //   }
-    //   else {
-    //     acc[curr.material] = curr.finalQuantity;
-    //   }
-    //   return acc;
-    // }, {});
-
-    // return materialFeederSumation;
+    
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const materialCode = curr.material;
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
@@ -338,36 +393,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }
   }
 
-  // async calculationClinker(feederData) {
-
-  //   console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
-
-
-  //   if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
-
-  //   }
-  //   else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-  //     const qty = (feederData?.CLINKER ?? 0) + (feederData?.CRUSHEDLIMESTONE ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
-  //     console.log("qty", qty);
-  //     console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", feederData?.CRUSHEDLIMESTONE ?? 0);
-
-  //     await this.updateQuantity('CLINKER', qty);
-  //   }
-  //   else {
-  //     if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
-
-  //       const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0;
-  //       await this.updateQuantity('CLINKER', qty);
-  //     }
-
-  //     if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-  //       const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-  //       await this.updateQuantity('CLINKER', qty);
-  //     }
-  //   }
-
-
-  // }
 
   async calculationClinker(feederData) {
 
@@ -427,7 +452,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   returnDataToBooking() {
-    return this.dataSource;
+    return { data: this.dataSource, componentMatchingWithWeighing: this.bomAndMaterialMatch, isMixVaildated: this.isMixVaildated };
+
   }
 
   onGlobalFilter(table: Table, event: Event) {
@@ -586,7 +612,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
-        newItem.selectedStorage = stockBatchArray[getBatchIndex];
+        // newItem.selectedStorage = stockBatchArray[getBatchIndex];
+        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
+        stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
     }
 
