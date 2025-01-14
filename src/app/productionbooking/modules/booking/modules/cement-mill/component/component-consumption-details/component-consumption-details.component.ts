@@ -102,8 +102,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
-        //!This function check all the Material Present in BOM available in Component and Mix.
-        await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
+       
 
         await this.dataSource.map(async componentData => {
           const material = componentData['material']
@@ -138,6 +137,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialSumWet(this.dataSource);
+      
+        console.log("componentSumWet" , componentSumWet);
+        
 
         const finaProductionQuantity = await this.sumObject(componentSum);
         const finaProductionQuantitywet = await this.sumObject(componentSumWet);
@@ -167,6 +169,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("finalQuanityfinalQuanity,finalQuanity", finalQuanity);
 
+         //!This function check all the Material Present in BOM available in Component and Mix.
+         await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
 
         this.communicationService.sendProductionQuantity(finalQuanity);
 
@@ -181,25 +185,23 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const mix = data?.mix;
 
     let componentPresent = {};
+
+    console.log("Bom Mix" , mix);
+    
     for (let feederMaterial of Object.keys(feeder)) {
       if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-        componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
-
-        // console.log("BOM",feederMaterial);
-
-        if (Object.keys(mix).length != 0) {
-          console.log("BOM mix", mix);
-          for (let mixMaterial of Object.keys(mix)) {
-            const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
-            const findmaterial = this.dataSource.find(m => m.material === mixMaterial);
-            if (findmaterial?.finalQuantity > 1) {
-              componentPresent[mixMaterial] = checkMaterial;
-            }
+        if (Object.keys(mix).length != 0) 
+        {
+          if(mix[feederMaterial]){
+            feeder[feederMaterial] = feeder[feederMaterial] + (mix[feederMaterial]);
           }
         }
-        console.log(`Material Status ${feederMaterial}`, checkMaterial);
+        componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
+
+        console.log("BOM", feederMaterial , feeder[feederMaterial]);
+        console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
       }
     }
 
@@ -572,7 +574,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
-        newItem.selectedStorage = stockBatchArray[getBatchIndex];
+        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
+        stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
     }
 
