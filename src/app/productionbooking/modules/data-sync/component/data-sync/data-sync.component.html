@@ -3,25 +3,30 @@
 <div class="col-12 pt-0 mt-3">
     <div class="card">
         <div class="flex justify-content-between flex-column sm:flex-row">
-            <h3>Data Sync </h3>
+            <h3>Master Sync </h3>
             
         </div>
-        <form [formGroup]="registartionForm" >
+        <!-- <form [formGroup]="registartionForm" > -->
             <div class="p-fluid p-formgrid grid">
-                <div class="field col-4 md:col-2" style="align-content: end;" *ngFor="let data of dataSync">
-                    <button pButton pRipple type="button" [disabled]="isSubmitting" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
-                        (click)="getDataSync(data.type)">
-                        <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
-                    </button>
+                <div class="col-4">
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of dataSync">
+                        <button pButton pRipple type="button" [disabled]="isSubmitting" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
+                            (click)="getDataSync(data.type)">
+                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                        </button>
+                    </div>
+                    <div class="field col-12 md:col-12" style="align-content: end;">
+                        <button pButton pRipple type="button" [disabled]="isSubmitting" label="Delete" icon="pi pi-sync" class="p-button-primary"
+                            >
+                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="field col-4 md:col-2" style="align-content: end;">
-                    <button pButton pRipple type="button" [disabled]="isSubmitting" label="Delete" icon="pi pi-sync" class="p-button-primary"
-                        >
-                        <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
-                    </button>
+                <div class="card col-7">
+                    some
                 </div>
             </div>
-        </form>
+        <!-- </form> -->
     </div>
 </div>
 

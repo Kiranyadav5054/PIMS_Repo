@@ -11,7 +11,7 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
   styleUrl: './data-sync.component.scss'
 })
 export class DataSyncComponent  {
-  registartionForm: FormGroup;
+  // registartionForm: FormGroup;
   isLoading = false;
   isSubmitting = false;
   dataSync = [{label:'Material Sync',type:'MaterialSync'},
