@@ -151,7 +151,8 @@ currentDate: any;
     const productionVer = this.registartionForm.value.productionVersion;
     const storageLocation = this.registartionForm.value.storageLocation;
 
-    let components = componentConsuptionData?.[0];
+    let components = componentConsuptionData?.[0]?.data;
+    let bom_and_material_match = componentConsuptionData?.[0]?.componentMatchingWithWeighing;
     for (let i = 0; i < components?.length; i++) {
       const data = components[i];
       componentDetails.push({
@@ -190,27 +191,33 @@ currentDate: any;
   
       this.sendDataTOSAP(sapPayload);
     }else if(this.isActive === 'COMPONENT_BLACKFLUSH'){
-      let sapPayload = {
-        "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
-        "documentDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
-        "headerDesp": this.registartionForm.value.header,
-        "plant": this.registartionForm.value.plantId,
-        "planningPlant": this.registartionForm.value.plantId,
-        "storageLocation": storageLocation,
-        "compPlant": this.registartionForm.value.plantId,
-        "productionVersion": productionVer?.production_version_id,
-        "backflushType": this.isActive,
-        // "details": componentDetails
-        "materialId": this.registartionForm.value.materialId?.['material_id'],
-        "material" : this.registartionForm.value.materialId?.['material_code'],
-        "runningHours" : this.componentFlush.runHrs,
-        "productionQty" : this.componentFlush.prodQty.dry,
-        "workCenter" : this.workCenterCompBckFlush,
-        "sectionId" : this.section,
-        "dayAdvanceBookQty" :this.componentFlush.totalQuantity,
-        "details": componentDetails
+
+      if (bom_and_material_match) {
+        let sapPayload = {
+          "postingDate": moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
+          "documentDate": moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
+          "headerDesp": this.registartionForm.value.header,
+          "plant": this.registartionForm.value.plantId,
+          "planningPlant": this.registartionForm.value.plantId,
+          "storageLocation": storageLocation,
+          "compPlant": this.registartionForm.value.plantId,
+          "productionVersion": productionVer?.production_version_id,
+          "backflushType": this.isActive,
+          // "details": componentDetails
+          "materialId": this.registartionForm.value.materialId?.['material_id'],
+          "material" : this.registartionForm.value.materialId?.['material_code'],
+          "runningHours" : this.componentFlush.runHrs,
+          "productionQty" : this.componentFlush.prodQty.dry,
+          "workCenter" : this.workCenterCompBckFlush,
+          "sectionId" : this.section,
+          "dayAdvanceBookQty" :this.componentFlush.totalQuantity,
+          "details": componentDetails
+        }
+        this.sendDataTOSAP(sapPayload);
       }
-      this.sendDataTOSAP(sapPayload);
+      else {
+        this.dialog.infoDialog("Please check and correct BOM material.");
+      }
 
     }else if(this.isActive === 'ACTIVITY_BLACKFLUSH'){
       let sapPayload = {
