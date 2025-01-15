@@ -70,7 +70,17 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
             finalQuanity: summationfinalQty.toFixed(3),
             coalNCV: '-',
             shc: summation
+          });
+
+          this.dataSource.push({
+            materialCode: "Average-NCV",
+            finalQuanity: '-',
+            coalNCV: ((summation * productionQty)/summationfinalQty).toFixed(3),
+            shc: '-'
           })
+
+          console.log(" ((summation * productionQty)/summationfinalQty).toFixed(3)" ,  ((summation * productionQty)/summationfinalQty).toFixed(3));
+          
         }
 
         await this.communicationService.sendTotalCoalSpecificHeat(summation);

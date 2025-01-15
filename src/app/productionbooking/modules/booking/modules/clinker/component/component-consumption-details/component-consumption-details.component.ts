@@ -141,7 +141,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
         let afrHeat = {
-          afrSpecificHeat: afrSpecificHeat
+          afrSpecificHeat: afrSpecificHeat,
+          finalProductionQuantity:finaProductionQuantity
         }
         await this.communicationService.sendToARFSpecificHeat(afrHeat);
 
