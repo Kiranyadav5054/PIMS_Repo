@@ -2,6 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Table } from 'primeng/table';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
+import { MaterialConstant } from 'src/app/productionbooking/modules/cement-mill/service/label.constant';
 
 @Component({
   selector: 'app-e-logs-coal-mill',
@@ -30,16 +31,32 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  powerData:any;
+  powerData: any;
+
+  //Fuel Table Variables
+  fuelDataSource: any;
+
+  fueldisplayedColumns = [
+    { label: 'Fuels', def: 'fuel' },
+    { label: 'Input WET Qty', def: 'inputwetQty' },
+    { label: '%Proportion', def: 'proportion' },
+    { label: '%Moisture', def: 'moisture' },
+    { label: 'Input Dry Qty', def: 'inputdryqty' }
+  ];
+
+  moisture: any;
+
 
   constructor(private communicationService: CommunicationService) {
 
   }
   ngOnInit(): void {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe(async(bookingDetails: any) => {
+      .subscribe(async (bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];
+
+        this.moisture = bookingDetails?.['moisture'];
 
         this.powerData = bookingDetails['powerComponent'];
 
@@ -60,19 +77,25 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Send Calculated Data to Component Table
         const materialCalculation = this.componentCalculation(feederData);
-        
 
         
+
+        await this.initfuelDataSource(materialCalculation);
         //!Send to reconcilition
         await this.reconcilition(feederData, silo);
 
         //!Send to Production
         const prductionQuantity = await this.production(feederData, silo);
 
+        const materialCalculationFuel = await this.materialSumFuelCalculation(prductionQuantity);
         const data = {
-          feederData:materialCalculation,
-          productionQuantity:prductionQuantity
+          feederData: materialCalculationFuel,
+          productionQuantity: prductionQuantity
         }
+
+        console.log("materialCalculation coal", materialCalculation);
+        console.log("materialCalculation materialCalculationFuel", materialCalculationFuel);
+        
         //!send to Material
         this.communicationService.sendToComponentTable(data);
       });
@@ -155,9 +178,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const materialSumPower = await this.materialSumPower();
     const finalQuanity = {
-      dry:finaProductionQuantity,
-      wet:0,
-      powerCommon:materialSumPower
+      dry: finaProductionQuantity,
+      wet: 0,
+      powerCommon: materialSumPower
     }
 
     this.communicationService.sendProductionQuantity(finalQuanity);
@@ -211,14 +234,33 @@ export class ELogsComponent implements OnInit, OnDestroy {
     return materialFeederSumation;
   }
 
+  async materialSumFuelCalculation(prductionQuantity) {
+    const materialFeederSumation = this.fuelDataSource.reduce((acc, curr) => {
+      console.log("materialCalculation finalProductionQty" , prductionQuantity);
+      console.log("materialCalculation" , curr.proportion);
+      console.log("materialCalculation" , curr.moisture);
+      
+      if (acc[curr.fuel]) {
+        acc[curr.fuel] += curr.inputwetQty;
+      }
+      else {
+        acc[curr.fuel] = ((prductionQuantity * (curr.proportion)) / (100 - (curr.moisture)));
+      }
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
+  }
+
   materialSumPower() {
-     
+
     let powerQuantity = this.powerData.reduce((acc, curr, index) => {
       return acc + (curr?.quantity ?? 0)
     }, 0)
 
     return powerQuantity;
   }
+
 
   ngOnDestroy() {
     this.destroy$.next();
@@ -233,5 +275,69 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   onGlobalFilter(table: Table, event: Event) {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
+  }
+
+  //Fuel Table Functions
+
+  async initfuelDataSource(feederData) {
+
+    let totalFuelConsume = await this.materialSumfuelwetfinalQuanity(feederData);
+
+    const fuelArray = [];
+    for (let material of Object.keys(feederData)) {
+      console.log("Fuel feeder", feederData);
+
+      if (material != MaterialConstant.FINECOAL) {
+        const getMoisture = this.moisture.find(item => item.material_code === material);
+        const moisture = getMoisture?.moisture ?? 0;
+        const proportion = Number(((feederData[material] / totalFuelConsume) * 100).toFixed(2))
+
+        const inputDry = Number(((feederData[material] * (100 - moisture)) / 100).toFixed(3))
+        fuelArray.push({
+          'fuel': material,
+          'inputwetQty': Number(feederData[material].toFixed(3)),
+          'proportion': proportion,
+          'moisture': moisture,
+          'inputdryqty': inputDry
+        });
+      }
+    }
+    this.fuelDataSource = fuelArray;
+
+    const totaldryQty = await this.materialSumfueldryfinalQuanity();
+    if (this.fuelDataSource.length > 0) {
+      this.fuelDataSource.push({
+        'fuel': 'Total',
+        'inputwetQty': totalFuelConsume.toFixed(3),
+        'proportion': 0,
+        'moisture': 0,
+        'inputdryqty': totaldryQty.toFixed(3)
+      })
+    }
+
+    console.log("this.fuelDataSource", this.fuelDataSource);
+
+
+  }
+
+  async materialSumfuelwetfinalQuanity(feederData) {
+
+    let summation = 0;
+    Object?.keys(feederData)?.reduce((acc, curr) => {
+      if (curr !== MaterialConstant.FINECOAL && curr !== 'POWER-COMMON') {
+        summation += feederData[curr];
+      }
+      return 0;
+    }, 0);
+
+    return summation;
+  }
+
+  async materialSumfueldryfinalQuanity() {
+    let quantity = this.fuelDataSource.reduce((acc, curr, index) => {
+      return acc + (Number(curr?.inputdryqty) ?? 0)
+    }, 0)
+
+    return quantity;
   }
 }
