@@ -49,16 +49,16 @@ export class AfrSpecificHeatComponent implements OnInit, OnDestroy {
         this.dataSource.push({
           materialCode: "Total-AFR-SHC",
           finalQuanity: summationfinalQty.toFixed(3),
-          ncv: '-',
+          ncv: ((summation * clinkerProduction)/summationfinalQty).toFixed(3),
           shc: summation.toFixed(3)
         })
 
-        this.dataSource.push({
-          materialCode: "Average-NCV",
-          finalQuanity: '-',
-          ncv: ((summation * clinkerProduction)/summationfinalQty).toFixed(3),
-          shc: '-'
-        })
+        // this.dataSource.push({
+        //   materialCode: "Average-NCV",
+        //   finalQuanity: '-',
+        //   ncv: ,
+        //   shc: '-'
+        // })
       }
 
       await this.communicationService.sendTotalARFSpecificHeat(summation);
