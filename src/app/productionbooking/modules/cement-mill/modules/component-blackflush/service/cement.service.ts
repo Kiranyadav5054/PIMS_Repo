@@ -13,10 +13,6 @@ export class CementApiService {
   constructor(public http: HttpServiceService, public globalService:GlobalSharedService) { }
 
   getAdvancedBooking<T>(): Observable<T> {
-    // let user = {
-    //   userId:this.globalService.getLoggedInUser()?.user_id
-    // }
-    // console.log("user",user);
     
     return this.http.getCall(APIConstant.advancedBookingCement);
   }
