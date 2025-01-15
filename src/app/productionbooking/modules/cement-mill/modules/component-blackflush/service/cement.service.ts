@@ -12,9 +12,11 @@ export class CementApiService {
 
   constructor(public http: HttpServiceService, public globalService:GlobalSharedService) { }
 
-  getAdvancedBooking<T>(): Observable<T> {
+  // getAdvancedBooking<T>(): Observable<T> {
     
-    return this.http.getCall(APIConstant.advancedBookingCement);
+  //   return this.http.getCall(APIConstant.advancedBookingCement);
+  // }
+  getAdvancedBooking<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.advancedBookingCement, payload);
   }
-
 }

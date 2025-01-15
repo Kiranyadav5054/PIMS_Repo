@@ -188,11 +188,14 @@
                 <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill>
             </div>
         </div>
-
-        <div class="d-flex w-100" *ngIf="isActive==='ADVANCE_BOOKING'">
-            <div class="p-2 w-100">
-                <span><b>Advanced Booking Details</b></span>
-                <app-advanced-booking-details class="mt-2"></app-advanced-booking-details>
+    </div>
+    <div class="card d-flex w-100 h-100 flex-column">
+        <div class="d-flex w-100 h-100">
+            <div class="d-flex w-100" *ngIf="isActive==='ADVANCE_BOOKING'">
+                <div class="p-2 w-100">
+                    <span><b>Advanced Booking Details</b></span>
+                    <app-advanced-booking-details class="mt-2"></app-advanced-booking-details>
+                </div>
             </div>
         </div>
     </div>
