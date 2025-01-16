@@ -29,7 +29,7 @@ export class AdvancedBookingDetails implements OnInit {
     { label: 'Material', def: 'material' },
     { label: 'Production Quantity', def: 'production_qty' },
     { label: 'Work Center', def: 'work_center' },
-    { label: 'Booking Completed By', def: 'first_name' },
+    { label: 'Booking Completed By', def: 'fullname' },
   ];
 
   dataSource: any
@@ -112,7 +112,6 @@ export class AdvancedBookingDetails implements OnInit {
           this.dataSource = resultData;
           this.dataSource.map(item=>{
             item.posting_date = moment(new Date(item.posting_date)).format('DD-MM-YYYY')
-            item.first_name = item.first_name+' '+item.last_name;
           })
         },
         error: (error) => {
