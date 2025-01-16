@@ -237,7 +237,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         if (Object.keys(mix).length != 0) 
         {
           if(mix[feederMaterial]){
-            feeder[feederMaterial] = feeder[feederMaterial] + (mix[feederMaterial]);
+            feeder[feederMaterial] = (mix[feederMaterial]);
           }
         }
         componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
