@@ -50,6 +50,16 @@ export class HttpServiceService {
 
   }//end of getMethod.
 
+  // timeout 5 minutes
+  getCallTimeout(endPoint) {
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
+      'Content-Type': 'application/json'
+    });
+    return this.httpService.get<any>(this.baseUrl + endPoint, { headers: headers }).pipe(timeout(300000), retry(1))
+
+  }//end of getMethod.
+
   postMethodAuth(endpoint, payload) {
     const headers = new HttpHeaders({
       'Authorization': 'Bearer ' + this.globalService.getJwtToken(),

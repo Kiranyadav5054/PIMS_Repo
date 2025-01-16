@@ -8,22 +8,22 @@
         </div>
         <!-- <form [formGroup]="registartionForm" > -->
             <div class="p-fluid p-formgrid grid">
-                <div class="col-4">
+                <div class="col-3">
                     <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of dataSync">
-                        <button pButton pRipple type="button" [disabled]="isSubmitting" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
+                        <button pButton pRipple type="button" [disabled]="data.disabled" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
                             (click)="getDataSync(data.type)">
                             <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                         </button>
                     </div>
-                    <div class="field col-12 md:col-12" style="align-content: end;">
-                        <button pButton pRipple type="button" [disabled]="isSubmitting" label="Delete" icon="pi pi-sync" class="p-button-primary"
-                            >
-                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
-                        </button>
+                </div>
+                <div class="card col-3">
+                    <!-- <p-button label="Success" variant="outlined" severity="success" > <p-button icon="pi pi-check" severity="success" /></p-button> -->
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of filteredDataSync">
+                        <p-button [label]="data.label+' completed'" icon="pi pi-check" severity="success" iconPos="right" />
                     </div>
                 </div>
-                <div class="card col-7">
-                    some
+                <div class="col-3" *ngFor="let data of filteredDataSync">
+                    <li >{{data.status}}</li>
                 </div>
             </div>
         <!-- </form> -->

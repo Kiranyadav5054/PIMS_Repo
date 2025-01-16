@@ -13,44 +13,53 @@ import { GlobalConstants } from 'src/app/core/constants/global.constants';
 export class DataSyncComponent  {
   // registartionForm: FormGroup;
   isLoading = false;
-  isSubmitting = false;
-  dataSync = [{label:'Material Sync',type:'MaterialSync'},
-    {label:'BOM Sync',type:'BomSync'},
-    {label:'Rate Routing Sync',type:'RateRoutingSync'},
-    {label:'Production Version Sync',type:'ProductionVersionSync'}]
+  dataSync = [{label:'Material Sync',type:'MaterialSync',disabled:false,status:'pending'},
+    {label:'BOM Sync',type:'BomSync',disabled:true,status:'pending'},
+    {label:'Rate Routing Sync',type:'RateRoutingSync',disabled:true,status:'pending'},
+    {label:'Production Version Sync',type:'ProductionVersionSync',disabled:true,status:'pending'},
+    {label:'Delete',type:'Delete',disabled:true,status:'pending'}];
+  filteredDataSync:any;
   // ---------Table Content---------------
   
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
     private dataSyncAPI: DataSyncApiService,
   ) {
+    this.filteredProducts();
+  }
+  filteredProducts() { 
+    this.filteredDataSync=this.dataSync.filter(item => item.status === 'completed'); 
   }
 
-  enableAllButton(){
-//this.registartionForm.get('entryQnt').disable();
+  findAndUpdateStatus(type){
+    let index = this.dataSync.findIndex(value => value.type === type);
+    Object.assign(this.dataSync[index], {status: 'completed', disabled:true })
+    if(index<this.dataSync.length){
+      Object.assign(this.dataSync[index+1], { disabled:false })
+    }
+    this.filteredProducts();
   }
-  disableAllButton(){
-    //disable
-  }
+  
   // ----------------------------NetworkCall------------------------
 
   getDataSync(type=''){
-    if (this.isSubmitting) { return; // Prevent multiple submissions 
+    if (this.isLoading) { return; // Prevent multiple submissions 
       }
-      this.isSubmitting = true;
+      this.isLoading = true;
     try {
       this.isLoading = true;
       this.dataSyncAPI.getDataSync(type).subscribe({
         next: (res) => {
-          res['result']?this.enableAllButton():this.disableAllButton();
+          if(res?.['message'] =='Success'){
+            this.findAndUpdateStatus(type);
+          }
           this.isLoading = false;
-          this.isSubmitting = false;
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-          this.isSubmitting = false;
           this.isLoading = false;
+          this.findAndUpdateStatus(type);
         }
       });
     }

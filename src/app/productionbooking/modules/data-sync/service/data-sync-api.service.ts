@@ -14,27 +14,27 @@ export class DataSyncApiService {
   getDataSync<T>(payload): Observable<T> {
     switch(payload){
       case 'MaterialSync':
-        return this.http.getCall(APIConstant.getMaterialSync);
+        return this.http.getCallTimeout(APIConstant.getMaterialSync);
         break;
       case 'BomSync':
-        return this.http.getCall(APIConstant.getBomSync);
+        return this.http.getCallTimeout(APIConstant.getBomSync);
         break;
       case 'RateRoutingSync':
-        return this.http.getCall(APIConstant.getRateRoutingSync);
+        return this.http.getCallTimeout(APIConstant.getRateRoutingSync);
         break;
       case 'ProductionVersionSync':
-        return this.http.getCall(APIConstant.getProductionVersionSync);
+        return this.http.getCallTimeout(APIConstant.getProductionVersionSync);
         break;
     }
   }
   // getBomSync<T>(): Observable<T> {
-  //   return this.http.getCall(APIConstant.getBomSync);
+  //   return this.http.getCallTimeout(APIConstant.getBomSync);
   // }
   // getRateRoutingSync<T>(): Observable<T> {
-  //   return this.http.getCall(APIConstant.getRateRoutingSync);
+  //   return this.http.getCallTimeout(APIConstant.getRateRoutingSync);
   // }
   // getProductionVersionSync<T>(): Observable<T> {
-  //   return this.http.getCall(APIConstant.getProductionVersionSync);
+  //   return this.http.getCallTimeout(APIConstant.getProductionVersionSync);
   // }
 
   // deleteDataSync<T>(payload: DeleteMapping): Observable<T> {
