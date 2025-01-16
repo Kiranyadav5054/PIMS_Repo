@@ -125,6 +125,7 @@ export class APIConstant {
   //Booking
   public static booking= 'api/v1/booking';
   public static bookingCement= 'api/v1/booking/cement/getBooking';
+  public static advancedBookingCement= 'api/v1/cement/getAdvanceBooking';
 
 
   //Booking

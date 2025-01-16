@@ -37,6 +37,7 @@ export class AfrSpecificHeatComponent implements OnInit, OnDestroy {
     this.communicationService.afrSpecificHeatFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
     .subscribe(async (data: any) => {
       let elogData = data?.['afrSpecificHeat'];
+      const clinkerProduction = data?.['finalProductionQuantity'];
 
       
       this.dataSource = elogData;
@@ -48,13 +49,36 @@ export class AfrSpecificHeatComponent implements OnInit, OnDestroy {
         this.dataSource.push({
           materialCode: "Total-AFR-SHC",
           finalQuanity: summationfinalQty.toFixed(3),
-          ncv: '-',
+          ncv: ((summation * clinkerProduction)/summationfinalQty).toFixed(3),
           shc: summation.toFixed(3)
         })
+
+        // this.dataSource.push({
+        //   materialCode: "Average-NCV",
+        //   finalQuanity: '-',
+        //   ncv: ,
+        //   shc: '-'
+        // })
       }
 
       await this.communicationService.sendTotalARFSpecificHeat(summation);
-    })
+    });
+
+    // this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+    // .subscribe(async(finalQty: any) => {
+    //   let shcsummation = await this.materialSum();
+    //   let summationfinalQty = await this.materialSumfinalQuanity();
+
+    //   if (this.dataSource.length > 0) {
+    //     this.dataSource.push({
+    //       materialCode: "Average-NVC",
+    //       finalQuanity: '-',
+    //       ncv: (shcsummation * clinkerProduction)/summationfinalQty,
+    //       shc: '-'
+    //     })
+    //   }
+      
+    // });
   }
 
   materialSum() {

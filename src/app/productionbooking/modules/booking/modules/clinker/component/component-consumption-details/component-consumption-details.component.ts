@@ -141,7 +141,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
         let afrHeat = {
-          afrSpecificHeat: afrSpecificHeat
+          afrSpecificHeat: afrSpecificHeat,
+          finalProductionQuantity:finaProductionQuantity
         }
         await this.communicationService.sendToARFSpecificHeat(afrHeat);
 
@@ -410,7 +411,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
-        newItem.selectedStorage = stockBatchArray[getBatchIndex];
+        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
+        stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
     }
 

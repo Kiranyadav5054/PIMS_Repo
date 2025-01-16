@@ -28,6 +28,7 @@ import { PowerConsumptionDetailsComponent } from './component/power-consumption-
 import { ProductionDetailsComponent } from './component/production-details/production-details.component';
 import { OutputDetailsComponent } from './component/output-details/output-details.component';
 import { ComponentConsumptionDetailsComponent } from './component/component-consumption-details/component-consumption-details.component';
+import { AdvancedBookingDetails } from './component/advanced-booking-details/app-advanced-booking-details.component';
 import { ELogsComponent } from './component/e-logs/e-logs.component';
 
 @NgModule({
@@ -37,7 +38,8 @@ import { ELogsComponent } from './component/e-logs/e-logs.component';
     ProductionDetailsComponent,
     OutputDetailsComponent,
     ComponentConsumptionDetailsComponent,
-    ELogsComponent
+    ELogsComponent,
+    AdvancedBookingDetails
   ],
   imports: [
     CommonModule,
