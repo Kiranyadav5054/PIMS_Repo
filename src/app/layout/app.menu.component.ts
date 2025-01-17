@@ -92,8 +92,6 @@ export class AppMenuComponent implements OnInit {
                                 { label: 'Power Booking', visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
                                 { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
                                 { label: 'Ems', visible: await this.permissionService.hasPermission('EMS'), icon: 'pi pi-discord', routerLink: ['/home/ems/ems'] },
-                                { label: 'Master Sync', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/data-sync/data-sync'] },
-                                { label: 'Reverse', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/reverse/reverse'] },
                             ]
                     }
 
@@ -120,6 +118,8 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Material Mapping', visible: await this.permissionService.hasPermission('MATERIAL_MAPPING'), icon: 'pi pi-th-large', routerLink: ['/home/material-mapping/material-mapping'] },
                             { label: 'Stoppage TPH', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-tph/stoppage-tph'] },
                             { label: 'Formula', visible: await this.permissionService.hasPermission('FORMULA'), icon: 'pi pi-discord', routerLink: ['/home/formula/formula'] },
+                            { label: 'Master Sync', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/data-sync/data-sync'] },
+                            { label: 'Reverse', visible: await this.permissionService.hasPermission('REVERSE'), icon: 'pi pi-discord', routerLink: ['/home/reverse/reverse'] },
                         ]
                     },
 

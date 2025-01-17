@@ -17,27 +17,37 @@ export class DataSyncComponent  {
     {label:'BOM Sync',type:'BomSync',disabled:true,status:'pending'},
     {label:'Rate Routing Sync',type:'RateRoutingSync',disabled:true,status:'pending'},
     {label:'Production Version Sync',type:'ProductionVersionSync',disabled:true,status:'pending'},
-    {label:'Delete',type:'Delete',disabled:true,status:'pending'}];
-  filteredDataSync:any;
+    {label:'Final Sync',type:'Delete',disabled:true,status:'pending'}];
+  filteredCompletedDataSync:any;
+  filteredRejectedDataSync:any;
   // ---------Table Content---------------
   
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
     private dataSyncAPI: DataSyncApiService,
   ) {
-    this.filteredProducts();
+    this.filteredStatus();
   }
-  filteredProducts() { 
-    this.filteredDataSync=this.dataSync.filter(item => item.status === 'completed'); 
+  filteredStatus() { 
+    this.filteredCompletedDataSync=this.dataSync.filter(item => item.status === 'completed'); 
+    this.filteredRejectedDataSync=this.dataSync.filter(item => item.status === 'rejected'); 
+  }
+  reload(){
+    window.location.reload();
   }
 
   findAndUpdateStatus(type){
     let index = this.dataSync.findIndex(value => value.type === type);
     Object.assign(this.dataSync[index], {status: 'completed', disabled:true })
-    if(index<this.dataSync.length){
+    if(index<this.dataSync.length-1){
       Object.assign(this.dataSync[index+1], { disabled:false })
     }
-    this.filteredProducts();
+    this.filteredStatus();
+  }
+  findAndUpdateStatusRejected(type){
+    let index = this.dataSync.findIndex(value => value.type === type);
+    Object.assign(this.dataSync[index], {status: 'rejected' })
+    this.filteredStatus();
   }
   
   // ----------------------------NetworkCall------------------------
@@ -52,6 +62,8 @@ export class DataSyncComponent  {
         next: (res) => {
           if(res?.['message'] =='Success'){
             this.findAndUpdateStatus(type);
+          }else{
+            this.findAndUpdateStatusRejected(type);
           }
           this.isLoading = false;
         },
@@ -59,7 +71,6 @@ export class DataSyncComponent  {
           console.log(GlobalConstants.apiError, error);
           this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
           this.isLoading = false;
-          this.findAndUpdateStatus(type);
         }
       });
     }

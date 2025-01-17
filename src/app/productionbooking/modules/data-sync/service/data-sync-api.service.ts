@@ -25,6 +25,9 @@ export class DataSyncApiService {
       case 'ProductionVersionSync':
         return this.http.getCallTimeout(APIConstant.getProductionVersionSync);
         break;
+      case 'Delete':
+        return this.http.deleteMethodTimeout(APIConstant.getFinalSync,{});
+        break;
     }
   }
   // getBomSync<T>(): Observable<T> {

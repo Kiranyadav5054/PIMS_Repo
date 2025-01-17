@@ -11,9 +11,8 @@ export class ReverseApiService {
 
   constructor(public http: HttpServiceService) { }
 
-  getAllReverse<T>(payload): Observable<T> {
-    // return this.http.getCallByParams(APIConstant.getAllReverse, payload);
-    return ;
+  getAllReverseDoc<T>(payload): Observable<T> {
+    return this.http.getCallByParams(APIConstant.getAllReverseDoc, payload);
   }
   getReverseQuantity<T>(payload): Observable<T> {
     return this.http.getCallByParams(APIConstant.getMigoQuantity, payload);

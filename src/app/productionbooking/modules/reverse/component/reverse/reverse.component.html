@@ -17,7 +17,7 @@
                     <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
                     appendTo="body" [dateFormat]="'dd/mm/yy'" [(ngModel)]="bookingDate" [maxDate]="maxDate"
-                    (onSelect)="getData()" [readonlyInput]="true"/>
+                     [readonlyInput]="true"/>
 
                     <!-- Error Code Start -->
                     <span class="input-error"
@@ -41,7 +41,7 @@
                     <p-dropdown formControlName="plantId" [options]="plantMasterList" optionLabel="plant_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
-                        optionValue="plant_id" appendTo="body" >
+                        optionValue="plant_id" appendTo="body" (onChange)="getData()">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>

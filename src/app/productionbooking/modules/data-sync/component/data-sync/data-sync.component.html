@@ -12,18 +12,26 @@
                     <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of dataSync">
                         <button pButton pRipple type="button" [disabled]="data.disabled" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
                             (click)="getDataSync(data.type)">
-                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                         </button>
                     </div>
+                    <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                 </div>
-                <div class="card col-3">
+                <div class="card col-4">
                     <!-- <p-button label="Success" variant="outlined" severity="success" > <p-button icon="pi pi-check" severity="success" /></p-button> -->
-                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of filteredDataSync">
-                        <p-button [label]="data.label+' completed'" icon="pi pi-check" severity="success" iconPos="right" />
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of filteredCompletedDataSync">
+                        <p-button [label]="data.label+' completed.'" icon="pi pi-check" severity="success" iconPos="right" />
+                    </div>
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of filteredRejectedDataSync">
+                        <p-button [label]="data.label+' got error.Please try once more.'" icon="pi pi-times" severity="danger" iconPos="right" />
                     </div>
                 </div>
-                <div class="col-3" *ngFor="let data of filteredDataSync">
-                    <li >{{data.status}}</li>
+                <div class="col-3">
+                    <div class="field col-12 md:col-12" style="align-content: end;">
+                    <button pButton pRipple type="button"  label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                            (click)="reload()">
+                        </button>
+                    </div>
+                    <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
                 </div>
             </div>
         <!-- </form> -->

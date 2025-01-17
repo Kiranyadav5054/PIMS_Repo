@@ -30,39 +30,23 @@ export class ReverseComponent implements OnInit {
   buttonDisable = false;
 
   filterColumn: any;
-  uom:string='TO';  
-  sectionMasterList: any;
   plantMasterList: any;
-  lineMasterList: any;
-  fromMaterialMasterList: any;
-  destMaterialMasterList: any;
-  moveTypeList:any;
-  resourceMasterList: any;
-  fromStorageLocationList:any;
-  destStorageLocationList:any;
-  migoQuantity:any;
-  migoDetails:any;
-  migoDetailsFlag:boolean=false;
-  costCenterList:any;
+
   bookingDate:Date = new Date(); //= moment(new Date()).format('DD-MM-YY');
   defaultDocumentDateMoment = moment().format();
   docDate = new Date(this.defaultDocumentDateMoment);
-  // docDate: Date = new Date();//= moment(new Date()).format('DD-MM-YY');
   maxDate = new Date();
-  mtypeId:any;
-  cost_center:any;
-  currentDate:any;
+  
   // ---------Table Content---------------
   displayedColumns = [
-
     { label: 'No', def: 'no' },
-    { label: 'CheckBox Column', def: 'document_date' },
-    { label: 'Posting Date', def: 'migo_posting_date' },
-    { label: 'Document No', def: 'migo_gr_gislip_no' },
-    { label: 'Material', def: 'migo_header_txn' },
-    { label: 'WorkCenter/Production Line', def: 'migo_move_type' },
-    { label: 'Production Qty', def: 'plant_code' },
-    { label: 'Type of Booking', def: 'material_code' },
+    { label: 'CheckBox Column', def: 'no' },
+    { label: 'Posting Date', def: 'postingDate' },
+    { label: 'Document No', def: 'DocumentNumber' },
+    { label: 'Material', def: 'material' },
+    { label: 'WorkCenter/Production Line', def: 'workCenter' },
+    { label: 'Production Qty', def: 'productionQuantity' },
+    { label: 'Type of Booking', def: 'typeOfBooking' },
     // { label: 'Action', def: 'action' }
   ];
 
@@ -73,32 +57,19 @@ export class ReverseComponent implements OnInit {
   concatMessage: any;
   successMessageNumber: any = [0,186,188,191,193];
 
-  private destroy$ = new Subject<void>();
-
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
     private reverseAPI: ReverseApiService,
     private plantAPI: PlantApiService,
-    private lineAPI: LineApiService,
-    private sectionApi: SectionApiService,
-    private resourceAPI: ResourceApiService,
-    private materialAPI: MaterialApiService,
     private datePipe:DatePipe,
     private globalService:GlobalSharedService
   ) {
-    console.log(this.moveTypeList)
   }
 
 
   ngOnInit(): void {
-    this.uom = 'TO';
-    this.moveTypeList = [{id:'201',name:'201'},{id:'309',name:'309'},{id:'501',name:'501'}];
-    // this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
-
     this.getMaster();
     this.initForm();
-    // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
-    this.getData();
     this.filterColumn = this.displayedColumns.map(item => {
       return item.def
     });
@@ -111,109 +82,10 @@ export class ReverseComponent implements OnInit {
       bookingDate: ['', [
         Validators.required,
       ]],
-      docDate: ['', [
-        Validators.required,
-      ]],
-      grGislipno:['', [
-        Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
-      ]],
-      headerTxt:['', [
-        Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
-      ]],
-      moveType:['',[
-        Validators.required,
-      ]],
       plantId: ['', [
         Validators.required
       ]],
-      dPlantId: ['', [
-        Validators.required
-      ]],
-      materialId:['', [
-        Validators.required
-      ]],
-      dMaterialId:['', [
-        Validators.required
-      ]],
-      storageLocation:['', [
-        Validators.required
-      ]],
-      dStorageLocation:['', [
-        Validators.required
-      ]],
-      costCenter:['', [
-        Validators.required
-      ]],
-      entryQnt:['', [
-        Validators.required
-      ]],
-      uom:['TO', [
-        Validators.required
-      ]],
-      itemText:['', [
-        Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
-      ]],
-      grRcpt:['', [
-        Validators.required,
-        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
-      ]],
-      glAccount:['', Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)],
     });
-    this.updateValidation(['uom']);
-    this.registartionForm.get('uom').disable();
-    this.registartionForm.get('entryQnt').disable();
-    this.registartionForm.get('docDate')?.disable();
-    this.currentDate = this.datePipe.transform(new Date(),'dd/MM/yyyy')
-  }
-  resetForm(){
-    let bookingDateTemp:Date = this.bookingDate;
-    let docDateTemp = this.docDate;
-    let moveTypeTemp = this.registartionForm.value.moveType;
-    let plantIdTemp = this.registartionForm.value.plantId;
-    let dPlantIdTemp = this.registartionForm.value.dPlantId;
-    this.registartionForm.reset();
-    this.bookingDate = new Date();
-    this.docDate = new Date();
-    // this.docDate=new Date(Date.now());
-    // this.bookingDate.setDate(this.docDate.getDate() - 1);
-    this.bookingDate.setDate(bookingDateTemp.getDate())
-    this.docDate.setDate(docDateTemp.getDate())
-    this.registartionForm.controls['moveType'].setValue(moveTypeTemp)
-    this.registartionForm.controls['plantId'].setValue(plantIdTemp)
-    this.registartionForm.controls['dPlantId'].setValue(dPlantIdTemp)
-    this.hideShowField(moveTypeTemp)
-    this.getData();
-  }
-
-  updateValidation(controls){
-    controls.map(control=>{
-      this.registartionForm.get(control).reset();//controls['costCenter'].reset()
-      this.registartionForm.get(control).clearValidators();//201,501
-      this.registartionForm.get(control).updateValueAndValidity();
-    })
-  }
-  
-  hideShowField(mtypeId){
-    this.mtypeId = mtypeId;
-    console.log('abc',mtypeId)
-    // this.registartionForm.get('dPlantId').validator(null)
-    switch(this.mtypeId){
-      case '201':
-        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation']);
-        this.registartionForm.get('glAccount').enable();
-        break;
-      case '501':
-        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);
-        this.registartionForm.get('glAccount').enable();
-        break;
-      case '309':
-        this.updateValidation(['costCenter','glAccount']);
-        this.registartionForm.get('glAccount').disable();
-        break;
-    }
   }
   
   get f() {
@@ -243,183 +115,21 @@ export class ReverseComponent implements OnInit {
         console.log(GlobalConstants.apiError, error);
       }
     });
-
-    this.sectionApi.getAllSectionMaster().subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.sectionMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.lineAPI.getAllParam({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.lineMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.materialAPI.getAllMaterialParams({}).subscribe({
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.fromMaterialMasterList = resultData;
-        this.destMaterialMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-    this.resourceAPI.getAllResourceParams({}).subscribe({
-      //resorce should be those whoes type is silo
-      next: (res) => {
-        let resultData = res['result']['rows'];
-        this.resourceMasterList = resultData;
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
   }
-  getMaterial(plantId,fromOrDestMaterial) {
-    let payload = {
-      "fk_plant_id": plantId,
-      // "materialControl": 2
-    }
-
-    this.reverseAPI.getSfgRawMaterial(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result'];
-        if(fromOrDestMaterial=='from'){
-          this.fromMaterialMasterList = resultData;
-        }else{
-          this.destMaterialMasterList = resultData;
-        }
-        console.log('this.materialMasterList',this.fromMaterialMasterList)
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-      }
-    })
-  }
-  getReverseCostCenter(plantId='') {
-    let payload = {
-      "plantId": plantId?plantId:this.registartionForm.value.plantId,
-      "momentType" : this.registartionForm.value.moveType || null,
-      "materialId" : this.registartionForm.value.materialId || null
-    }
-
-    this.reverseAPI.getReverseCostCenter(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result'];
-        this.costCenterList = resultData?resultData:[{cost_center:'1302178300'},{cost_center:'1302178311'}];
-        this.cost_center = resultData?.[0]?.cost_center;
-          console.log('this.materialMasterList',this.fromMaterialMasterList)
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-      }
-    })
-  }
-  
-  getStorageLocation(fromOrDestination){
-    try {
-        let payload = {
-          "materialId": fromOrDestination=='from'?this.registartionForm.value.materialId:this.registartionForm.value.dMaterialId,
-          "plantId": fromOrDestination=='from'?this.registartionForm.value.plantId:this.registartionForm.value.dPlantId,
-          "createdBy":1
-        }
-    this.reverseAPI.getStorageLocation(payload).subscribe({
-      next: (res) => {
-        let resultData = res['result'];
-        if(fromOrDestination=='from'){
-          this.fromStorageLocationList = resultData;
-          this.registartionForm.controls['storageLocation'].setValue(resultData?.[0]?.lgort)
-        }
-        else{
-          this.destStorageLocationList = resultData;
-          this.registartionForm.controls['dStorageLocation'].setValue(resultData?.[0]?.lgort)
-        }
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
-  catch(e){
-    console.log(e)
-  }
-  }
-  moveTypeQtyCall(){
-    this.getStorageLocation('from')
-    if(this.registartionForm.value.moveType!='201'){
-      this.getReverseQuantity();
-    }
-  }
-  addItem(migoDetailsEvent){
-    this.migoQuantity=migoDetailsEvent.reduce((total, obj) => parseFloat(obj.quantity) + parseFloat(total),0.0)
-    this.migoQuantity = Number.parseFloat(this.migoQuantity).toFixed(2);
-  }
-  getReverseQuantity(){
-    try {
-      this.migoDetailsFlag = true;
-      let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-        let payload = {
-          "bookingDate": bookDate,
-          "plantId": this.registartionForm.value.plantId,
-          "cost_center":this.registartionForm.value.moveType=='201'?this.registartionForm.value.costCenter:null,
-          "moveType":this.registartionForm.value.moveType,
-          "materialId":this.registartionForm.value.materialId,
-        }
-    this.reverseAPI.getReverseQuantity(payload).subscribe({
-      next: (res) => {
-        this.updateValidation(['entryQnt']);
-        let resultData = res['result']['allRecord'];
-        this.migoQuantity = res['result']['totalCalculation']
-        let plant_code = res['result']['plant_code']
-
-        this.migoDetails = resultData;
-        this.uom = resultData?.[0]?.['uom']
-        this.migoDetails.map(item=>{
-          item['migo_posting_date'] = bookDate
-          item['plant_code']=plant_code;
-        })
-      },
-      error: (error) => {
-        console.log(GlobalConstants.apiError, error);
-        this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-      }
-    });
-  }
-  catch(e){
-    console.log(e)
-  }
-  }
-
-
 
   getData() {
     try {
-      // if(!postingDate){
-        let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
-        // let postingDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-      // }
-      this.reverseAPI.getAllReverse({postingDate:postingDate}).subscribe({
+      let payload = {
+        "postingDate":moment(new Date(this.bookingDate)).format('YYYY-MM-DD'),
+        "plantId":this.registartionForm.value.plantId,
+      }
+      this.reverseAPI.getAllReverseDoc(payload).subscribe({
         next: (res) => {
-          let resultData = res['result']['rows'];
+          let resultData = res['result'];
           this.dataSource = resultData;
           this.dataSource.map(item=>{
-            item.migo_posting_date = moment(new Date(item.migo_posting_date)).format('DD-MM-YYYY')
-            item.document_date = moment(new Date(item.document_date)).format('DD-MM-YYYY')
+            item.postingDate = moment(new Date(item.postingDate)).format('DD-MM-YYYY')
           })
-          this.dataSource.filter(item=>item.migo_posting_date == this.bookingDate)
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -428,7 +138,6 @@ export class ReverseComponent implements OnInit {
       });
     }
     catch (err) {
-
     }
   }
 
@@ -450,153 +159,6 @@ export class ReverseComponent implements OnInit {
 
   // }
   addEditOperation() {
-    // if (this.editableId == undefined || this.editableId == '' || this.editableId == null) {
-      // this.addData();
-    // }
-    // else {
-    //   this.editData(data);
-    // }
+    console.log('add/edit ')
   }
-
-  // addData() {
-  //   try {
-  //     let bookDate = moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD')
-  //     let docuDate = moment(this.registartionForm.value.docDate).format('YYYY-MM-DD')
-  //     console.log('this.registartionForm',this.registartionForm.value)
-  //     this.registartionForm.markAllAsTouched();
-  //     let sectionID = this.registartionForm.value.costCenter;
-  //     if (this.registartionForm.valid) {
-  //       let payload = {
-  //         "docDate":docuDate,
-  //         "pstngDate":bookDate,
-  //         "headerTxt": this.registartionForm.value.headerTxt,
-  //         "grGislipno": this.registartionForm.value.grGislipno,
-  //         // "item":[{
-  //           "matnr": this.registartionForm.value.materialId,
-  //           "plant": this.registartionForm.value.plantId,
-  //           "stgeLoc":this.registartionForm.value.storageLocation,
-  //           "moveType":this.registartionForm.value.moveType,
-  //           "entryQnt": this.registartionForm.value.entryQnt?this.registartionForm.value.entryQnt:this.migoQuantity,
-  //           "itemText":this.registartionForm.value.itemText,
-  //           "grRcpt":this.registartionForm.value.grRcpt,
-  //           "moveMat":this.registartionForm.value.dMaterialId?this.registartionForm.value.dMaterialId:0,
-  //           "movePlant":this.registartionForm.value.dPlantId?this.registartionForm.value.dPlantId:0,
-  //           "moveStloc":this.registartionForm.value.dStorageLocation,
-  //           "costcenter":this.registartionForm.value.costCenter?this.registartionForm.value.costCenter:'',
-  //           "glAccount":this.registartionForm.value.glAccount?this.registartionForm.value.glAccount:'',
-  //           "migoDetails":this.migoDetails,
-  //           // "fk_section_id":this.sectionId
-  //         // }]
-  //       }
-  //       console.log(payload)
-        
-  //       this.reverseAPI.addReverse(payload).subscribe({
-  //         next: (res: any) => {
-  //           if (res?.result?.message) {
-  //             this.dialog.warningDialog(res.result.message);
-  //           }
-  //           else {
-  //             // this.ngOnInit();
-  //             // this.registartionForm.reset();
-  //             this.dialog.successDialog(GlobalConstants.addSuccess);
-  //             // this.resetForm();
-  //             // this.initForm();
-  //             // let postingDate = moment(new Date(this.bookingDate)).format('YYYY-MM-DD')
-  //             // this.getData();
-  //           }
-  //           const sapResponse = res?.result?.['return'];
-  //           this.concatMessage = sapResponse;
-  //           this.showMessageDialog = true;
-  //         },
-  //         error: (error) => {
-  //           // console.log( error?.error?.message);
-  //           if(error?.error?.message){
-  //             this.dialog.warningDialog(error?.error?.message);
-  //           }else{
-  //             this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-  //           }
-  //         }
-  //       });
-
-
-  //     }
-  //     else {
-  //       this.dialog.warningDialog(GlobalConstants.formFieldMissing)
-  //     }
-  //     this.migoDetailsFlag =false;
-  //   }
-  //   catch (err) {
-  //     console.log(GlobalConstants.functionError, err);
-  //   }
-  // }
-
-  // editData(data) {
-  //   this.registartionForm.markAllAsTouched();
-  //   // let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-  //   if (this.registartionForm.valid) {
-  //     let payload = data.map(item=>{
-  //       return {
-  //         "materialWeighingId":item.material_weighing_elog_id,
-  //         "entryQnt":item.entryQnt,
-  //         "calculatedQuantity":item.calculated_quantity,
-  //         "updatedBy":1
-  //       }
-  //     })
-  //     console.log('data',payload)
-  //     this.reverseAPI.updateReverse(payload).subscribe({
-  //       next: (res: any) => {
-  //         this.editableId = null;
-  //         // this.registartionForm.reset();
-  //         // this.initForm();
-  //         // this.getData();
-  //         this.dialog.successDialog(GlobalConstants.editSuccess);
-  //         this.dataSource.map(item=>{
-  //           if (item['isDisabled'] == false ) {
-  //             item['isDisabled'] = true;
-  //           }
-  //         })
-  //       },
-  //       error: (error) => {
-  //         console.log(GlobalConstants.apiError, error);
-  //         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-  //       }
-  //     });
-
-
-  //   }
-  //   else {
-  //     this.dialog.warningDialog(GlobalConstants.formFieldMissing)
-  //   }
-
-  // }
-
-  deleteConfirm(item) {
-    this.dialog.confirmDialog("Confirm", "You want to delete this Reverse?", () => {
-      // this.delete(item);
-    });
-  }
-
-  // delete(item) {
-  //   try {
-  //     let payload = {
-  //       "migoId": item.migoId,
-  //     }
-
-  //     this.reverseAPI.deleteReverse(payload).subscribe({
-  //       next: (res: any) => {
-  //         this.dialog.successDialog(GlobalConstants.deleteSuccess);
-  //         // this.getData();
-  //       },
-  //       error: (error) => {
-  //         console.log(GlobalConstants.apiError, error);
-  //         this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
-  //       }
-  //     })
-  //   }
-  //   catch (err) {
-  //     console.log(GlobalConstants.functionError, err);
-
-  //   }
-  // }
-
 }

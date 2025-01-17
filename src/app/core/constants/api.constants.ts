@@ -235,5 +235,10 @@ export class APIConstant {
   public static getBomSync = 'api/v1/bom/getSapBomData';
   public static getRateRoutingSync = 'api/v1/bom/getSapRateRoutingData';
   public static getProductionVersionSync = 'api/v1/productionVersion/getSapProductionData';
+  public static getFinalSync = 'api/v1/bom/deleteAllOldData';
+  
+
+  //Reverse Selected Document 
+  public static getAllReverseDoc = 'api/v1/reverse/reverseDocuments';
 
 } //end of 'api' block
