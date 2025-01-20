@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgxPermissionsService } from 'ngx-permissions';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -13,30 +14,31 @@ export class TabComponent implements OnInit {
 
   activeItem: MenuItem | undefined;
 
-  constructor(public router: Router, private route: ActivatedRoute) {
+  constructor(public router: Router, private route: ActivatedRoute , public permissionService: NgxPermissionsService) {
 
   }
 
 
-  ngOnInit() {
+  async ngOnInit() {
+
     this.tabs = [
       {
-        label: 'Crusher', command:()=>{
+        label: 'Crusher',visible: await this.permissionService.hasPermission('CRUSHER'), command:()=>{
           this.router.navigate(['/home/booking/manage/crusher']);
         } //routerLink: '/home/booking/manage/crusher'
       },
       {
-        label: 'Raw Mill', command:()=>{
+        label: 'Raw Mill',visible: await this.permissionService.hasPermission('RAWMILL'), command:()=>{
           this.router.navigate(['/home/booking/manage/raw-mill']);
         }//routerLink: '/home/booking/manage/raw-mill'
       },
       {
-        label: 'Coal Mill', command:()=>{
+        label: 'Coal Mill',visible: await this.permissionService.hasPermission('COALMILL'), command:()=>{
           this.router.navigate(['/home/booking/manage/coal-mill']);
         }//routerLink: '/home/booking/manage/coal-mill'
       },
       {
-        label: 'Clinker', command:()=>{
+        label: 'Clinker',visible: await this.permissionService.hasPermission('CLINKER'), command:()=>{
           this.router.navigate(['/home/booking/manage/clinker']);
         }//routerLink: '/home/booking/manage/clinker'
       },
