@@ -147,6 +147,18 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'data-sync', loadChildren: () => import('./productionbooking/modules/data-sync/data-sync.module').then(m => m.DataSyncModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MASTER_SYNC'
+                        }
+                    },
+                    {
+                        path: 'reverse', loadChildren: () => import('./productionbooking/modules/reverse/reverse.module').then(m => m.ReverseModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'REVERSE'
+                        }
+                    },
+                    {
                         path: 'cement-booking', loadChildren: () => import('./productionbooking/modules/cement-mill/cement.module').then(m => m.CementModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'BOOKING'

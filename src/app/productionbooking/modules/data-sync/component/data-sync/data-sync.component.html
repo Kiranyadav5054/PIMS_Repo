@@ -1,0 +1,51 @@
+<div class="grid"></div>
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-3">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>Master Sync </h3>
+            
+        </div>
+        <!-- <form [formGroup]="registartionForm" > -->
+            <div class="p-fluid p-formgrid grid">
+                <div class="col-3">
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of dataSync">
+                        <button pButton pRipple type="button" [disabled]="data.disabled" [label]="data.label" icon="pi pi-sync" class="p-button-primary"
+                            (click)="getDataSync(data.type)">
+                        </button>
+                    </div>
+                    <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                </div>
+                <div class="card col-4">
+                    <!-- <p-button label="Success" variant="outlined" severity="success" > <p-button icon="pi pi-check" severity="success" /></p-button> -->
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of filteredCompletedDataSync">
+                        <p-button [label]="data.label+' completed.'" icon="pi pi-check" severity="success" iconPos="right" />
+                    </div>
+                    <div class="field col-12 md:col-12" style="align-content: end;" *ngFor="let data of filteredRejectedDataSync">
+                        <p-button [label]="data.label+' got error.Please try once more.'" icon="pi pi-times" severity="danger" iconPos="right" />
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="field col-12 md:col-12" style="align-content: end;">
+                    <button pButton pRipple type="button"  label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                            (click)="reload()">
+                        </button>
+                    </div>
+                    <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                </div>
+            </div>
+        <!-- </form> -->
+    </div>
+</div>
+
+<!-- <p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true" *ngFor="let message of concatMessage">
+    <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
+        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+        <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
+            <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </span>
+    </p>
+</p-dialog> -->
+

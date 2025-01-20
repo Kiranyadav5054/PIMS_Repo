@@ -50,6 +50,32 @@ export class HttpServiceService {
 
   }//end of getMethod.
 
+  // timeout 5 minutes used for data sync
+  getCallTimeout(endPoint) {
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
+      'Content-Type': 'application/json'
+    });
+    return this.httpService.get<any>(this.baseUrl + endPoint, { headers: headers }).pipe(timeout(300000), retry(1))
+
+  }//end of getMethod.
+
+  //added 5 minute timeout for data sync
+  deleteMethodTimeout(endPoint: string, params) {
+    // Retrieving the bearer token dynamically
+    const token = this.globalService.getJwtToken();
+
+    // Creating headers with Authorization header containing Bearer token
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    });
+    
+    // Constructing the complete URL with query parameters
+    const url = this.baseUrl + endPoint ;
+    return this.httpService.delete<any>(url, { headers: headers }).pipe(timeout(60000), retry(1))
+  }//end of putMethod
+
   postMethodAuth(endpoint, payload) {
     const headers = new HttpHeaders({
       'Authorization': 'Bearer ' + this.globalService.getJwtToken(),
