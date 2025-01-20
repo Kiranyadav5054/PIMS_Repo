@@ -16,7 +16,7 @@ export class AccessManagementComponent implements OnInit {
 
   displayedColumns = [
     { label: 'No', def: 'no' },
-    // { label: 'Section', def: 'section' },
+    { label: 'Menu', def: 'section' },
     { label: 'Access Name', def: 'label' },
     { label: 'Has Access', def: 'has_role_access' }]
 
@@ -65,6 +65,20 @@ export class AccessManagementComponent implements OnInit {
       }
     })
   }
+
+  calculateSectionTotal(section: string) {
+    let total = 0;
+
+    if (this.dataSource) {
+        for (let data of this.dataSource) {
+            if (data.section === section) {
+                total++;
+            }
+        }
+    }
+
+    return total;
+}
 
   selectAllCheckbox() {
 
