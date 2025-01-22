@@ -101,6 +101,7 @@
         <tr>
             <th rowspan="2">Main Unit/Section</th>
             <th rowspan="2">Work Center</th>
+            <th rowspan="2">Material</th>
             <th rowspan="2">Sub Classifications</th>
             <th colspan="4">On Date</th>
             <th colspan="4">Month To Date</th>
@@ -129,6 +130,7 @@
         <tr *ngFor="let item of dailyReport;let i=index">
             <td >{{item.section_name}}</td>
             <td>{{item.work_center}}</td>
+            <td>{{item.material_code}}</td>
             <td>{{item.classification}}</td>
             <td>{{(item.running_hours ===null || item.running_hours === undefined) ? 0 : item.running_hours | number:'1.3-3'}}</td>
             <td>{{(item.KWH ===null || item.KWH === undefined) ? 0 : item.KWH | number:'1.3-3'}}</td>
@@ -143,6 +145,15 @@
             <td>{{(item.yearly_KW === null || item.yearly_KW === undefined) ? 0 : item.yearly_KW | number:'1.3-3'}}</td>
             <td>{{(item.yearly_KWHTE === null || item.yearly_KWHTE === undefined) ? 0 : item.yearly_KWHTE | number:'1.3-3'}}</td>
           
+        </tr>
+        <tr>
+            <td colspan="4" >{{"Total Generation"}}</td>
+            <td colspan="12" style="text-align: left;">{{totalGeneration}}</td>
+        </tr>
+        <tr>
+            <td colspan="4">{{"Total Consumption"}}</td>
+            <td colspan="12" style="text-align: left;">{{totalConsumption}}</td>
+            <!-- <td colspan="6" style="border: transparent;"></td> -->
         </tr>
     </tbody>
 

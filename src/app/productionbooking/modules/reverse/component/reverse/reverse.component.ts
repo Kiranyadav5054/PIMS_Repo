@@ -40,7 +40,7 @@ export class ReverseComponent implements OnInit {
   // ---------Table Content---------------
   displayedColumns = [
     { label: 'No', def: 'no' },
-    { label: 'CheckBox Column', def: 'no' },
+    { label: 'CheckBox Column', def: 'checkbox' },
     { label: 'Posting Date', def: 'postingDate' },
     { label: 'Document No', def: 'DocumentNumber' },
     { label: 'Material', def: 'material' },
@@ -55,7 +55,7 @@ export class ReverseComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,186,188,191,193];
+  successMessageNumber: any = [0,132,186,188,191,193,195];
 
   constructor(private fb: FormBuilder,
     private dialog: DialogService,
@@ -91,7 +91,7 @@ export class ReverseComponent implements OnInit {
   get f() {
     return this.registartionForm.controls;
   }
-
+  
   clear(table: Table) {
     table.clear();
     this.filter.nativeElement.value = '';
@@ -129,7 +129,14 @@ export class ReverseComponent implements OnInit {
           this.dataSource = resultData;
           this.dataSource.map(item=>{
             item.postingDate = moment(new Date(item.postingDate)).format('DD-MM-YYYY')
+            item.checkbox = false
+            if(item.workCenter){
+              item.workCenter = item.workCenter+'/'+item.productionLine
+            }else{
+              item.workCenter = item.productionLine
+            }
           })
+          console.log("append",this.dataSource)
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
@@ -139,6 +146,10 @@ export class ReverseComponent implements OnInit {
     }
     catch (err) {
     }
+  }
+  onStatusChange(i){
+    this.dataSource[i]['checkbox']=!this.dataSource[i]['checkbox'];
+    console.log('checked',this.dataSource)
   }
 
   // prepareFormEdit(editRow) {
@@ -159,6 +170,41 @@ export class ReverseComponent implements OnInit {
 
   // }
   addEditOperation() {
-    console.log('add/edit ')
+    console.log('add/edit ',this.dataSource)
+    try {
+      let response = this.dataSource.filter(option=>option.checkbox===true).map((item)=>{
+        return { responseNumber: item.DocumentNumber, 
+          date: moment(new Date(this.bookingDate)).format('YYYY-MM-DD'),
+          typeOfBooking:item.typeOfBooking
+         }
+      })
+      const payload = Object.keys(response).map(key => response[key]);
+      console.log(payload)
+      this.reverseAPI.postReverseDoc(payload).subscribe({
+        next: (res: any) => {
+          if (res?.message!='Success') {
+            this.dialog.warningDialog(res.message);
+          }
+          else {
+            this.dialog.successDialog(GlobalConstants.addSuccess);
+          }
+          if(res?.result?.length>0){
+            this.concatMessage=[];
+            for(let i=0;i<res?.result?.length;i++){
+              let sapResponse = res?.result?.[i]?.['return']?.[0];
+              this.concatMessage.push(sapResponse);
+              this.showMessageDialog = true;
+            }
+          }
+          console.log('response ',this.concatMessage)
+        },
+        error: (error) => {
+          console.log(GlobalConstants.apiError, error);
+          this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+        }
+      });
+    }
+    catch (err) {
+    }
   }
 }

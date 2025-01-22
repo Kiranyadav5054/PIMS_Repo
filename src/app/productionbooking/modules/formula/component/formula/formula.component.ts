@@ -38,6 +38,7 @@ export class FormulaComponent implements OnInit {
   resourceMasterList: any;
   sourceList=[{value:'EMS'},{value:'PROD'}]
   moveTypeList = [{id:'201',name:'201'},{id:'309',name:'309'},{id:'501',name:'501'}];
+  formulaTypeList = [{id:'GENERATION',name:'Generation'},{id:'CONSUMPTION',name:'Consumption'},{id:'TRANSFER',name:'Transfer'},{id:'REFERENCE',name:'Reference'}];
   isDisabled: boolean = false;
   
   // ---------Table Content---------------
@@ -45,6 +46,7 @@ export class FormulaComponent implements OnInit {
     { label: 'No', def: 'no' },
     { label: 'Plant Code', def: 'plant_code' },
     { label: 'Classification', def: 'classification' },
+    { label: 'Formula Type', def: 'formulaType' },
     { label: 'Tag Description', def: 'tag_description' },
     { label: 'Tag Formula', def: 'tag_formula' },
     { label: 'IsActive', def: 'is_active' },
@@ -135,6 +137,10 @@ updateValues: any=[];
       displayName: ['',Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)],
       costCenter: ['',Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)],
       moveType: [''],
+      formulaType:['',[
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9\s-_]+$/)
+      ]],
       tagFormula: ['', [
         Validators.required,
       ]],
@@ -221,6 +227,13 @@ updateValues: any=[];
       this.formulaAPI.getAllFormula(payload).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
+          resultData=resultData.map(item=>{
+            if(!item.formula_type){
+              return {...item,formulaType : ''}
+            }else{
+              return {...item,formulaType : item.formula_type}
+            }
+          })
           this.dataSource = resultData;
         },
         error: (error) => {
@@ -236,6 +249,7 @@ updateValues: any=[];
 
   prepareFormEdit(editRow) {
    this.editDataValues=editRow
+   console.log(editRow)
      this.editableId = editRow.formula_id;
      this.isDisabled = !this.isDisabled;
     // this.addFormVisible = true;
@@ -281,6 +295,7 @@ updateValues: any=[];
       displayName: new FormControl({value:editRow.display_name, disabled: false}),
       costCenter: new FormControl({value: editRow.cost_center, disabled: false}),
       moveType: new FormControl({value: editRow.move_type, disabled: false}),
+      formulaType: new FormControl({value: editRow.formulaType, disabled: false}),
       tagFormula: new FormControl({value: editRow.tag_formula, disabled: false},Validators.required),
       tagDescription: new FormControl({value: editRow.tag_description, disabled: false},Validators.required),
       isUtility: new FormControl({value: editRow.is_utility == 1 ? true : false, disabled: false}),
@@ -306,6 +321,10 @@ updateValues: any=[];
           this.dialog.warningDialog('Please select movement type');
           return false;
         }
+        else if(this.registartionForm2.value.formulaType=='' || this.registartionForm2.value.formulaType=='undefined'){
+          this.dialog.warningDialog('Please select formula type');
+          return false;
+        }
         else if(this.registartionForm2.value.fkMaterialId=='' || this.registartionForm2.value.fkMaterialId=='undefined'){
           this.dialog.warningDialog('Please select material');
           return false;
@@ -326,6 +345,7 @@ updateValues: any=[];
       "is_utility":this.registartionForm2.value.isUtility,
       "cost_center":this.registartionForm2.value.costCenter,
       "move_type":this.registartionForm2.value.moveType,
+      "formulaType":this.registartionForm2.value.formulaType,
       "fk_material_id":this.registartionForm2.value.fkMaterialId,
       "display_name":this.registartionForm2.value.displayName}
     
@@ -444,6 +464,10 @@ updateValues: any=[];
             this.dialog.warningDialog('Please select movement type');
             return false;
           }
+          else if(this.registartionForm2.value.formulaType=='' || this.registartionForm2.value.formulaType=='undefined'){
+            this.dialog.warningDialog('Please select formula type');
+            return false;
+          }
           else if(this.registartionForm2.value.fkMaterialId=='' || this.registartionForm2.value.fkMaterialId=='undefined'){
             this.dialog.warningDialog('Please select material');
             return false;
@@ -467,6 +491,7 @@ updateValues: any=[];
           "displayName": this.registartionForm2.value.displayName,
           "costCenter": this.registartionForm2.value.costCenter,
           "moveType": this.registartionForm2.value.moveType,
+          "formulaType": this.registartionForm2.value.formulaType,
           "isUtility": this.registartionForm2.value.isUtility,
           "isActive": this.registartionForm2.value.isActive,
         }
@@ -557,6 +582,7 @@ resetForm(){
     displayName: new FormControl({value:'', disabled: false}),
     costCenter: new FormControl({value:'', disabled: false}),
     moveType: new FormControl({value:'', disabled: false}),
+    formulaType: new FormControl({value:'', disabled: false}),
     tagFormula: new FormControl({value:'', disabled: false}, Validators.required),
     tagDescription: new FormControl({value:'', disabled: false}, Validators.required),
     isUtility: new FormControl({value:  true , disabled: false}, Validators.required),
