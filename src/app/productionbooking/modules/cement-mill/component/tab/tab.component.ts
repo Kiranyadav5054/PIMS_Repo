@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgxPermissionsService } from 'ngx-permissions';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -13,24 +14,24 @@ export class TabComponent {
 
   activeItem: MenuItem | undefined;
 
-  constructor(public router: Router, private route: ActivatedRoute) {
+  constructor(public router: Router, private route: ActivatedRoute , public permissionService: NgxPermissionsService) {
 
   }
 
-  ngOnInit(){
+  async ngOnInit(){
     this.tabs = [
       {
-        label: 'Cement Mill', command:()=>{
+        label: 'Cement Mill',visible: await this.permissionService.hasPermission('CEMENT_BOOKING'), command:()=>{
           this.router.navigate(['/home/cement-booking/manage/cement-mill']);
         } 
       },
       {
-        label: 'Advance Booking', command:()=>{
+        label: 'Advance Booking',visible: await this.permissionService.hasPermission('CEMENT_ADVANCE_BOOKING'), command:()=>{
            this.router.navigate(['/home/cement-booking/manage/cement-blackflushing']);
         }
       },
       {
-        label: 'Cement Flushing', command:()=>{
+        label: 'Cement Flushing',visible: await this.permissionService.hasPermission('CEMENT_FLUSHING'), command:()=>{
            this.router.navigate(['/home/cement-booking/manage/cement-flushing']);
         }
       }

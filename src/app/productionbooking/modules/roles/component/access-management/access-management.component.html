@@ -7,7 +7,7 @@
         </button>
     </div>
 </div>
-
+<!-- 
 <p-table #dt1 [value]="this.dataSource" dataKey="id" [resizableColumns]="true" [autoLayout]="true" [rowHover]="true"
     styleClass="p-datatable-striped" responsiveLayout="scroll"
     sortMode="single"
@@ -46,6 +46,38 @@
                 </ng-container>
 
             </td>
+        </tr>
+
+    </ng-template>
+</p-table> -->
+
+<p-table #dt1 [value]="this.dataSource" rowGroupMode="rowspan" groupRowsBy="section" sortField="section"
+    sortMode="single">
+    <ng-template pTemplate="header">
+        <tr>
+            <th *ngFor="let header of displayedColumns">
+                <div class="flex align-items-center">
+                    {{header.label}}
+                    <p-checkbox class="ml-2" [(ngModel)]="allSelection" (onChange)="selectAllCheckbox()"
+                        *ngIf="header.def == 'has_role_access'" binary="true" />
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-i="rowIndex" let-rowgroup="rowgroup" let-rowspan="rowspan">
+        <tr>
+            <td> {{i+1}}</td>
+
+            <td *ngIf="rowgroup" [attr.rowspan]="rowspan">
+                <div class="flex items-center gap-2">
+                    <span>{{ data.section == '1' ? 'Production' :
+                        data.section == '2' ? 'Power' :
+                        data.section == '3'?'Configuration':''}}</span>
+                </div>
+            </td>
+            <td>{{data['label']}}</td>
+            <td><p-checkbox [(ngModel)]="data.has_role_access" binary="true" /></td>
+
         </tr>
 
     </ng-template>

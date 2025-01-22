@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { NgxPermissionsService } from 'ngx-permissions';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -13,25 +14,25 @@ export class TabComponent implements OnInit {
 
   activeItem: MenuItem | undefined;
 
-  constructor(public router: Router) {
+  constructor(public router: Router,public permissionService: NgxPermissionsService) {
 
   }
 
 
-  ngOnInit() {
+  async ngOnInit() {
     this.tabs = [
       {
-        label: 'Cpp' , command: () => {          
+        label: 'Cpp' ,visible: await this.permissionService.hasPermission('POWER_CPP'), command: () => {          
           this.router.navigate(['/home/power-booking/manage/cpp'])
         }
       },
       {
-        label: 'Solar', command: () => {
+        label: 'Solar',visible: await this.permissionService.hasPermission('POWER_SOLAR'), command: () => {
           this.router.navigate(['/home/power-booking/manage/solar'])
         }
       },
       {
-        label: 'WHRS', command: () => {
+        label: 'WHRS',visible: await this.permissionService.hasPermission('POWER_WHRS'), command: () => {
           this.router.navigate(['/home/power-booking/manage/whrs'])
         }
       },
