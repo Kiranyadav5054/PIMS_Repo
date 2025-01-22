@@ -354,10 +354,12 @@ updateValues: any=[];
         "formulaId" : this.editableId,
         "tagFormula":this.registartionForm2.value.tagFormula,
         "tagDescription":this.registartionForm2.value.tagDescription,
+        "plantCode":this.editDataValues.plant_code,
         "isActive":this.registartionForm2.value.isActive,
         "updatedBy":1,
         "data": data
       }
+      // console.log('payload',payload)
       this.formulaAPI.updateFormula(payload).subscribe({
         next: (res: any) => {
           this.editableId = null;
