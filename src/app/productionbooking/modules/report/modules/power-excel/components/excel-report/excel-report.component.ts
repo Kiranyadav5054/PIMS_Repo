@@ -22,6 +22,8 @@ export class ExcelReportComponent {
   dailyReport: any;
   monthlyReport: any;
   yearlyReport: any;
+  totalGeneration: any;
+  totalConsumption: any;
   fileName: string;
   plantName: any;
   EnableButton: boolean=false;
@@ -80,6 +82,8 @@ getDataForReport() {
       this.dailyReport = result['dailyReport'];
       this.monthlyReport = result['monthlyReport'];
       this.yearlyReport = result['yearlyReport'];
+      this.totalGeneration = result['totalGeneration'];
+      this.totalConsumption = result['totalConsumption'];
   
       console.log(this.monthlyReport,"monthy data report");
       console.log(this.yearlyReport,"yearly data report");
