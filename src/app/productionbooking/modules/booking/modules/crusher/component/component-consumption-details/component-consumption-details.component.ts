@@ -336,6 +336,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let stockBatchArray = componentData?.[i]?.component_storage_location?.mstock;
       let finalQuantity = componentData?.[i]?.finalQuantity;
       let material = componentData?.[i]?.material;
+      let moisture = componentData?.[i]?.moisture;
 
       let batchSumation = 0;
       let batchConsumed = 0;
@@ -359,7 +360,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = finalQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = finalQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
               break;
             }
@@ -372,7 +373,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = last;
-              newItem.finalQuantity = last * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = last * (1 - (moisture / 100));
               newStock.push(newItem);
               // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
 
@@ -386,7 +387,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = batchQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
               // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
             }
