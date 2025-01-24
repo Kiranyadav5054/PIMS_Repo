@@ -367,7 +367,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = finalQuantity * (1 - (this.dataSource[0]['moisture'] / 100));
+              newItem.finalQuantity = finalQuantity * (1 - (moisture / 100));
               newStock.push(newItem);
               break;
             }
