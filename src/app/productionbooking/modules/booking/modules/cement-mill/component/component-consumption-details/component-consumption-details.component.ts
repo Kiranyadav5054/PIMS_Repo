@@ -124,7 +124,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           if (material == 'CLINKER') {
-            await this.calculationClinker(feederData);
+            
+            await this.calculationClinker(feederData,componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
             componentData['finalQuantity'] = componentData['quantity'];
             console.log("componentData['finalQuantity']", componentData['finalQuantity']);
@@ -357,7 +358,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return summation;
   }
 
-  async calculationClinker(feederData) {
+  async calculationClinker(feederData,mix) {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
@@ -365,6 +366,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const crushedLimeStone = feederData?.CRUSHEDLIMESTONE * (1 - (moisture / 100));
+
+    let clinker = 0;
+    if (mix.hasOwnProperty(MaterialConstant.CLINKER)) {
+      clinker = mix[MaterialConstant.CLINKER];
+    }
+    else{
+      clinker = feederData?.CLINKER;
+    }
 
     console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
       "crushedLimeStone with moisture", crushedLimeStone , 
@@ -375,7 +384,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-      const qty = (feederData?.CLINKER ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+      const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
       console.log("qty", qty);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
@@ -384,12 +393,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     else {
       if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
 
-        const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
+        const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
         await this.updateQuantity('CLINKER', qty);
       }
 
       if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-        const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+        const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
         await this.updateQuantity('CLINKER', qty);
       }
     }
