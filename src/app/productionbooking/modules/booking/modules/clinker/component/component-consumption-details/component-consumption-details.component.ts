@@ -236,7 +236,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async checkProportion(mixData) {
     const total = mixData
       .reduce((acc, item) => {
-        acc[item.mix_name] = (acc[item.mix_name] || 0) + item.proportion;
+        acc[item.mix_name] = Number(((acc[item.mix_name] || 0) + item.proportion).toFixed(2));
         return acc;
       }, {});;
 
