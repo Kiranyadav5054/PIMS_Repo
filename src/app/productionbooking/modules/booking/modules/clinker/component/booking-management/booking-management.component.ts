@@ -121,7 +121,7 @@ export class BookingManagementComponent implements OnInit {
 
     const runHrValidate = productionDetailsData?.[0]?.runHrValidate
 
-    if (this.bookingData?.['isMoistureUploaded'] && this.bookingData?.['isSiloUploaded'] && runHrValidate) {
+    if (this.bookingData?.['isMoistureUploaded'] && this.bookingData?.['isSiloUploaded'] && isMixVaildated && runHrValidate) {
       if (bom_and_material_match) {
         for (let i = 0; i < components?.length; i++) {
           const data = components[i];
