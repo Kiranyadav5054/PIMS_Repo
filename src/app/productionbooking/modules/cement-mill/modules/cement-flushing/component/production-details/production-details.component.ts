@@ -37,6 +37,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   tphpostflush:any;
 
   runHrManual = 0;
+  runHrsPostFlushingActual:any;
   constructor(private communicationService: CommunicationService , public dialogService: DialogService) {
 
   }
@@ -76,11 +77,15 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
 
         this.runHrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr;
+        this.runHrsPostFlushingActual = ((this.fromProdQtyPostFlush+this.advBooking) / this.calculatedProduction) * this.runHr;
+        
+        console.log("runHrsPostFlushing",this.runHrsPostFlushing);
+        console.log("runHrsPostFlushingActual",this.runHrsPostFlushingActual);
         
 
         this.tphpostflush = (this.fromProdQtyPostFlush / this.runHrsPostFlushing).toFixed(3);
 
-        this.fromRunhrsDiff = (this.runHr - this.runHrsPostFlushing).toFixed(2);
+        this.fromRunhrsDiff = (this.runHr - this.runHrsPostFlushingActual).toFixed(2);
 
         this.communicationService.sendRunHrsFromFlushing(this.fromRunhrsDiff);
       });
@@ -103,11 +108,14 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     //this.runHrsPostFlushing = ((this.calculatedProduction - this.flushingQty - this.advBooking)/this.calculatedProduction)*this.runHr
   }
 
+  
+
   returnDataToBooking() {
     console.log("flushingQty", this.flushingQty);
     const runhrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr
+    const runhrsPostFlushingActual = ((this.fromProdQtyPostFlush+this.advBooking) / this.calculatedProduction) * this.runHr;
     // this.fromProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
-    const fromRunhrsDiff = (this.runHr - this.runHrsPostFlushing);
+    const fromRunhrsDiff = (this.runHr - runhrsPostFlushingActual);
     return {
       'calculatedProduction': this.calculatedProduction,
       'runHr': runhrsPostFlushing.toFixed(2), 'workCenter': this.workCenter,
@@ -118,7 +126,8 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
   calculateRunHrs() {
     this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
-    this.runHrsPostFlushing = (this.fromProdQtyPostFlush / this.calculatedProduction) * this.runHr;
+    this.runHrsPostFlushing = ((this.fromProdQtyPostFlush) / this.calculatedProduction) * this.runHr;
+    this.runHrsPostFlushingActual = ((this.fromProdQtyPostFlush+this.advBooking) / this.calculatedProduction) * this.runHr;
     // this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
 
     if (this.runHr > 23.97) {

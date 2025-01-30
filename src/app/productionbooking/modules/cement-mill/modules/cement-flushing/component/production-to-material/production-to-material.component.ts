@@ -41,7 +41,8 @@ export class ProductionToMaterialComponent {
   runHrManual = 0;
 
   runHrsDifferenceFrom = 0;
-  constructor(private communicationService: CommunicationService , public dialogService: DialogService) {
+  runHrsToPostFlushingActual: any;
+  constructor(private communicationService: CommunicationService, public dialogService: DialogService) {
 
   }
   ngOnDestroy(): void {
@@ -77,6 +78,9 @@ export class ProductionToMaterialComponent {
         this.calculatedProduction = finalQty?.dry;
         this.calculatedWetProduction = finalQty?.wet;
         this.toProdQtyPostFlush = (this.calculatedProduction - this.flushingQty) - this.advBooking;
+
+        this.runHrsToPostFlushingActual = ((this.calculatedProduction - this.advBooking) * this.runHr) / this.calculatedProduction;
+
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
         this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
 
@@ -107,10 +111,11 @@ export class ProductionToMaterialComponent {
       .subscribe((diff: any) => {
         this.runHrsDifferenceFrom = diff;
         console.log('Run Hrs Received-------------------------', diff);
-        console.log('Run Hrs Received this.runHr + (diff)-------------------------', Number(this.runHr) + Number(diff));
+        console.log('Run Hrs Received this.runHr + (diff)-------------------------', Number(this.runHrsToPostFlushingActual) + Number(diff));
 
-        this.runHrsToPostFlushing = Number(this.runHr) + Number(diff);
+        this.runHrsToPostFlushing = Number(this.runHrsToPostFlushingActual) + Number(diff);
         this.tphpostflush = (this.toProdQtyPostFlush / this.runHrsToPostFlushing).toFixed(3);
+        
       });
 
     //console.log('cementBlackflushing',this.cementBlackFlushing);
@@ -123,8 +128,8 @@ export class ProductionToMaterialComponent {
 
   returnDataToBooking() {
     console.log("flushingQty", this.flushingQty);
-    const runhrsToPostFlushing = (this.toProdQtyPostFlush / this.calculatedProduction) * this.runHr;
-
+    // const runhrsToPostFlushing = (this.toProdQtyPostFlush / this.calculatedProduction) * this.runHr;
+    const runhrsToPostFlushing = Number(this.runHrsToPostFlushingActual) + Number(this.runHrsDifferenceFrom);
     return { 'calculatedProduction': this.calculatedProduction, 'runHr': runhrsToPostFlushing.toFixed(2), 'workCenter': this.workCenter, 'toProdQtyPostFlush': this.toProdQtyPostFlush };
   }
 
@@ -139,12 +144,12 @@ export class ProductionToMaterialComponent {
     }
   }
 
-  validateValue(event:any) {
+  validateValue(event: any) {
     const value = event.target.value;
-    event.target.value = value.replace(/[^0-9.]/g,'');
+    event.target.value = value.replace(/[^0-9.]/g, '');
 
-    if((value.match(/\./g) || []).length > 1){
-      event.target.value = value.substring(0,value.length -1);
+    if ((value.match(/\./g) || []).length > 1) {
+      event.target.value = value.substring(0, value.length - 1);
     }
   }
 
