@@ -103,7 +103,7 @@ export class ExcelReportComponent {
 
             for(let i=0;i<=this.dailyReport.length;i++){
               if(this.dailyReport[i]){
-                const user = this.monthlyReport.find(user => user.material_code === this.dailyReport[i].material_code)
+                const user = this.monthlyReport.find(user => user.material_code === this.dailyReport[i].material_code && user.work_center === this.dailyReport[i].work_center)
                    this.dailyReport[i].monthly_running_hrs = user.running_hours;
                    this.dailyReport[i].monthly_prod_qty = user.prod_qty;
                    this.dailyReport[i].monthly_tph = user.tph;
@@ -113,7 +113,7 @@ export class ExcelReportComponent {
 
             for(let i=0;i<=this.dailyReport.length;i++){
               if(this.dailyReport[i]){
-                const user = this.yearlyReport.find(user => user.material_code === this.dailyReport[i].material_code)
+                const user = this.yearlyReport.find(user => user.material_code === this.dailyReport[i].material_code && user.work_center === this.dailyReport[i].work_center)
                    this.dailyReport[i].yearly_running_hrs = user.running_hours;
                    this.dailyReport[i].yearly_prod_qty = user.prod_qty;
                    this.dailyReport[i].yearly_tph = user.tph;
