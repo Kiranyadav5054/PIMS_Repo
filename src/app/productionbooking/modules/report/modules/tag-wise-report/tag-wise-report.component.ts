@@ -37,8 +37,8 @@ export class TagWiseReportComponent implements OnInit {
   dataSource: any;
   plantMasterList: any;
 
-  defaultFromDateMoment = moment('2024-12-01 12:00:00').format();
-  defaultToDateMoment = moment('2024-12-31 11:59:00').format();
+  defaultFromDateMoment = moment(new Date()).format();
+  defaultToDateMoment = moment(new Date()).format();
 
 
   defaultFromDate = new Date(this.defaultFromDateMoment);
