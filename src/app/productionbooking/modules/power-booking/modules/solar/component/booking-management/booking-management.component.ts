@@ -246,9 +246,10 @@ export class BookingManagementComponent implements OnInit {
       sectionId: this.sectionSolar,
       bookingDate: moment(this.registartionForm.value.bookingDate).format('YYYY-MM-DD'),
       postingDate: moment(this.registartionForm.value.documentDate).format('YYYY-MM-DD'),
+      workCenter: this.registartionForm.value.productionVersion?.work_ctr
     }
 
-    this.getProductionVersion();
+    // this.getProductionVersion();
    
 
     this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
