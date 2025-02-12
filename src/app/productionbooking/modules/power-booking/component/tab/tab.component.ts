@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgxPermissionsService } from 'ngx-permissions';
 import { MenuItem } from 'primeng/api';
 
@@ -14,7 +14,13 @@ export class TabComponent implements OnInit {
 
   activeItem: MenuItem | undefined;
 
-  constructor(public router: Router,public permissionService: NgxPermissionsService) {
+  routesPath = [
+    '/home/power-booking/manage/cpp',
+    '/home/power-booking/manage/solar',
+    '/home/power-booking/manage/whrs',
+  ];
+
+  constructor(public router: Router, private route: ActivatedRoute,public permissionService: NgxPermissionsService) {
 
   }
 
@@ -38,7 +44,33 @@ export class TabComponent implements OnInit {
       },
     ];
 
-    this.activeItem = this.tabs[0];
+    const index = this.tabs.findIndex(tab => tab.visible === true);
+    this.activeItem = this.tabs[index];
+
+    this.route.url.subscribe(urlSegment => {
+      const currentPage = this.router.url;
+
+      if (currentPage == '/home/power-booking/manage') {
+
+        this.router.navigate([this.routesPath[index]]);
+        this.activeItem = this.tabs[index];
+      }
+
+      if (currentPage.includes('/home/power-booking/manage/cpp')) {
+        this.activeItem = this.tabs[0]
+      }
+
+      if (currentPage.includes('/home/power-booking/manage/solar')) {
+        this.activeItem = this.tabs[1]
+      }
+
+      if (currentPage.includes('/home/power-booking/manage/whrs')) {
+        this.activeItem = this.tabs[2]
+      }
+
+      
+
+    })
   }
 
 }

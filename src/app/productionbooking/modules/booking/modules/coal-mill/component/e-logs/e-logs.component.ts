@@ -46,6 +46,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   moisture: any;
 
+  reconsilationDRYQty = 0;
+
 
   constructor(private communicationService: CommunicationService) {
 
@@ -65,7 +67,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
           if (item.materialCode == 'FINECOAL') {
-            item['finalQuanity'] = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
+            const removeMoistureQty = (1 - item['coalMoisture'] / 100) * item['quantity'];
+            const finalAfterDustRemovalQty = (1 - item['dustDilution'] / 100) * removeMoistureQty;
+            item['finalQuanity'] = finalAfterDustRemovalQty.toFixed(3);
+            // item['finalQuanity'] = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
           }
           else {
             item['finalQuanity'] = item['quantity'];
@@ -165,7 +170,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const value = summationValue ? (summationValue) : 0;
 
     const recon = {
-      reconcilation: value,
+      // reconcilation: value,
+      reconcilation: this.reconsilationDRYQty,
       silo: silo
     }
     this.communicationService.sendToReconcilitionQty(recon);
@@ -315,6 +321,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
       })
     }
 
+    this.reconsilationDRYQty = totaldryQty.toFixed(3);
     console.log("this.fuelDataSource", this.fuelDataSource);
 
 

@@ -54,10 +54,14 @@ export class ELogsComponent implements OnInit, OnDestroy {
           // item['nvc'] = item['nvc']
           if (item.materialCode == 'FINECOAL') {
             // item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
-            const fineCoalCalc = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
-            console.log("fineCoalCalc",fineCoalCalc);
+            // const fineCoalCalc = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
+            // console.log("fineCoalCalc",fineCoalCalc);
+
+            const removeMoistureQty = (1 - item['coalMoisture'] / 100) * item['quantity'];
+            const finalAfterDustRemovalQty = (1 - item['dustDilution'] / 100) * removeMoistureQty;
+            item['finalQuanity'] = finalAfterDustRemovalQty.toFixed(3);
             
-            item['finalQuanity'] = fineCoalCalc.toFixed(3);
+            // item['finalQuanity'] = fineCoalCalc.toFixed(3);
           }
           else {
             item['finalQuanity'] = item['quantity'];
