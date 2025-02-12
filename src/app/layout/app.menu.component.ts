@@ -68,12 +68,12 @@ export class AppMenuComponent implements OnInit {
                         label: 'Production',
                         icon: 'pi pi-book',
                         items: [
-                            { label: 'Booking', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/booking/manage/crusher'] },
-                            { label: 'Cement', visible: await this.permissionService.hasPermission('CEMENT_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/cement-booking/manage/cement-mill'] },
-                            { label: 'Silo Level Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
+                            { label: 'Booking', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/booking/manage'] },
+                            { label: 'Cement', visible: await this.permissionService.hasPermission('CEMENT_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/cement-booking/manage'] },
+                            // { label: 'Silo Level Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
                             { label: 'Silo All Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG_ALL'), icon: 'pi pi-discord', routerLink: ['/home/silo-all-elog/silo-all-elog'] },
                             { label: 'Quality Elog', visible: await this.permissionService.hasPermission('QUALITY_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/quality-elog/quality-elog'] },
-                            { label: 'Material Weighing Elog', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
+                            // { label: 'Material Weighing Elog', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog/material-weighing-elog'] },
                             { label: 'Material Weighing Elog New', visible: await this.permissionService.hasPermission('MATERIAL_WEIGHING_ELOG_ALL'), icon: 'pi pi-discord', routerLink: ['/home/material-weighing-elog-new/material-weighing-elog-new'] },
 
                         ]
@@ -89,7 +89,7 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-bolt',
                         items:
                             [
-                                { label: 'Power Booking', visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage/cpp'] },
+                                { label: 'Power Booking', visible: await this.permissionService.hasPermission('POWER_BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/power-booking/manage'] },
                                 { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
                                 { label: 'Ems', visible: await this.permissionService.hasPermission('EMS'), icon: 'pi pi-discord', routerLink: ['/home/ems/ems'] },
                             ]
