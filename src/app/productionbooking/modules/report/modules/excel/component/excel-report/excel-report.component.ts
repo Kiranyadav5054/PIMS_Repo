@@ -33,6 +33,7 @@ export class ExcelReportComponent {
   yearlyConsumptionReport: any;
   plantName: any;
   EnableButton: boolean=false;
+  reportDate: any;
   
 
     constructor(
@@ -47,6 +48,7 @@ export class ExcelReportComponent {
 
     defaultFromDate = moment().subtract(1, 'days').format();
     fromDate = new Date(this.defaultFromDate);
+   
 
     ngOnInit() {
         this.getMaster();
@@ -87,7 +89,8 @@ export class ExcelReportComponent {
             postingDate:moment(this.fromDate).format('YYYY-MM-DD'),
             plantCode:this.selectedPlant
         };
-
+        this.reportDate= moment(this.fromDate).format('YYYY-MM-DD'),
+ 
         this.httpService.getCallByParams(APIConstant.downloadDailyReport, payload).subscribe(res=>{
           let result = res['result'];
           if (result?.data?.length == 0) {
