@@ -254,7 +254,7 @@ export class BookingManagementComponent implements OnInit {
       workCenter:this.workCenter?this.workCenter:''
     } 
     console.log("--",this.registartionForm.value.documentDate)
-    this.getProductionVersion();
+    // this.getProductionVersion();
 
     this.httpService.getCallByParams(APIConstant.powerBooking, payload).subscribe(res => {
 

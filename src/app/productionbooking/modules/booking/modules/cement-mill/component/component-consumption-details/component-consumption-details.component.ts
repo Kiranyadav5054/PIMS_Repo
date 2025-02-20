@@ -88,8 +88,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
 
-        this.dataSource[getIndex]['quantity'] = powerQuantity;
-        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        this.dataSource[getIndex]['quantity'] = Number(powerQuantity.toFixed(3));
+        this.dataSource[getIndex]['finalQuantity'] = Number(finalPower.toFixed(3));
 
         //!Calculate the Power  END
       });
@@ -110,16 +110,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           const moisture = componentData['moisture']
 
           if (feederValue) {
-            componentData['quantity'] = feederValue;
-            componentData['finalQuantity'] = feederValue;
+            componentData['quantity'] = Number(feederValue.toFixed(3));
+            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
             // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
           }
 
           // For Mega Mix Calculation
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = componentMix[material];
-              componentData['finalQuantity'] = componentMix[material];
+              componentData['quantity'] = Number(componentMix[material].toFixed(3));
+              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
@@ -127,8 +127,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             
             await this.calculationClinker(feederData,componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = componentData['quantity'];
-            console.log("componentData['finalQuantity']", componentData['finalQuantity']);
+            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
+            console.log("componentData['finalQuantity']", Number(componentData['finalQuantity'].toFixed(3)));
 
           }
         });
@@ -145,6 +145,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const finaProductionQuantity = await this.sumObject(componentSum);
         const finaProductionQuantitywet = await this.sumObject(componentSumWet);
 
+        console.log("finaProductionQuantitywet",finaProductionQuantitywet);
+        
+
         const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
         console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
@@ -159,7 +162,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? ((item['proportion'] * quantityToBeBooked) / 100) : 0;
+            quantityToBeBooked >= 0 ? Number((((item['proportion'] * quantityToBeBooked) / 100).toFixed(3))) : 0;
         });
 
         const finalQuanity = {
