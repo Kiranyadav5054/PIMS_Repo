@@ -95,7 +95,7 @@ getDataForReport() {
           const user = this.monthlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification))
              this.dailyReport[i].monthly_KWH = user.KWH;
              this.dailyReport[i].monthly_KW = user.KW;
-             this.dailyReport[i].monthly_KWHTE = user.tph;
+             this.dailyReport[i].monthly_KWHTE = user.KWHTE;
              this.dailyReport[i].monthly_workCenter = user.work_center;
              this.dailyReport[i].monthly_running_hours = user.running_hours;
         }
@@ -108,7 +108,7 @@ getDataForReport() {
           const user = this.yearlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification))
              this.dailyReport[i].yearly_KWH = user.KWH;
              this.dailyReport[i].yearly_KW = user.KW;
-             this.dailyReport[i].yearly_KWHTE = user.tph;
+             this.dailyReport[i].yearly_KWHTE = user.KWHTE;
              this.dailyReport[i].yearly_workCenter = user.work_center;
              this.dailyReport[i].yearly_running_hours = user.running_hours;
         }
