@@ -159,6 +159,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'section-mapping', loadChildren: () => import('./productionbooking/modules/section-mapping/section-mapping.module').then(m => m.SectionMappingModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'BOOKING'
+                        }
+                    },
+                    {
                         path: 'cement-booking', loadChildren: () => import('./productionbooking/modules/cement-mill/cement.module').then(m => m.CementModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'BOOKING'

@@ -120,6 +120,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Formula', visible: await this.permissionService.hasPermission('FORMULA'), icon: 'pi pi-discord', routerLink: ['/home/formula/formula'] },
                             { label: 'Master Sync', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/data-sync/data-sync'] },
                             { label: 'Reverse', visible: await this.permissionService.hasPermission('REVERSE'), icon: 'pi pi-discord', routerLink: ['/home/reverse/reverse'] },
+                            { label: 'Section Mapping', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/section-mapping/section-mapping'] },
                         ]
                     },
 

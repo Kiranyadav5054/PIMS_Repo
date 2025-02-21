@@ -242,4 +242,10 @@ export class APIConstant {
   public static getAllReverseDoc = 'api/v1/reverse/reverseDocuments';
   public static postReverseDoc = 'api/v1/reverse/sapReverseResponse'
 
+  //section mapping
+  public static getSectionMapping = 'api/v1/sectionMaterialMapping/getAllMapping';
+  public static addSectionMapping = 'api/v1/sectionMaterialMapping/NewMapping';
+  public static updateSectionMapping = 'api/v1/sectionMaterialMapping/updateMapping';
+  public static deleteSectionMapping = 'api/v1/sectionMaterialMapping/deleteMapping/deleteMapping';
+
 } //end of 'api' block
