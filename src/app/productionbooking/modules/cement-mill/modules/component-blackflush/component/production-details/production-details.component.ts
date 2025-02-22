@@ -27,6 +27,9 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
   specificPower: any;
   calculatedWetProduction: any;
 
+  alreadyBackFlushQty :any;
+  backflushtoBeBooked:any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -40,7 +43,8 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetail: any) => {
 
         let productionDetail = bookingDetail['productionDetails'];
-
+        this.alreadyBackFlushQty = bookingDetail?.['alreadyBackFlushQty'] ?? 0;
+        this.backflushtoBeBooked = this.componentProductiondata?.totalQuantity - this.alreadyBackFlushQty;
         this.calculatedProduction = productionDetail[0]?.['itemValue'];
 
         let getIndex = productionDetail.findIndex(element => element?.tag_description.includes('Run Hrs'));
@@ -75,6 +79,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
 
       } 
       if(this.cementBlackFlushing === 'COMPONENT_BLACKFLUSH'){
+        
         this.componentProductiondata.prodQty = 0;
         this.componentProductiondata.totalQuantity = 0;
         this.componentProductiondata.runHrs = 0;
