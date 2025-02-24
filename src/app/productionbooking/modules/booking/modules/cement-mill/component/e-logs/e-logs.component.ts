@@ -2,6 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Table } from 'primeng/table';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
+import { MaterialConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-e-logs-cement-mill',
@@ -27,6 +28,22 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
+  calculatedProduction: any;
+  calculatedProductionWet: any;
+  coalData = Array();
+
+  displayedColumnsCoal = [
+    { label: 'Material', def: 'materialCode' },
+    { label: 'quantity', def: 'quantity' },
+    { label: 'Moisture', def: 'coalMoisture' },
+    { label: 'Dust Dilution', def: 'dustDilution' },
+    { label: 'Final Qty', def: 'finalQuanity' },
+    { label: 'NCV', def: 'coalNCV' },
+    { label: 'SHC', def: 'shc' },
+  ];
+
+  dataSourceCoal: any;
+  moistureData: any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -37,6 +54,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let silo = bookingDetails['silo'];
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
         const cementSilo = bookingDetails?.['siloCement'];
+        this.moistureData = bookingDetails?.['moisture'];
 
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
@@ -57,6 +75,89 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.reconcilition(feederData, mb51, silo, cementSilo);
 
       });
+
+
+    this.communicationService.sendToProductionQtySubject.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe(async (finalQty: any) => {
+        this.dataSourceCoal = [];
+        this.coalData = [];
+        this.calculatedProduction = Number(finalQty?.dry);
+        this.calculatedProductionWet = Number(finalQty?.wet?.toFixed(3));
+
+
+
+        this.dataSource.map(item => {
+          const resource = item['resourceName'].toLowerCase();
+          if (item['materialCode'] == MaterialConstant.FINECOAL) {
+            
+            const removeMoistureQty = (1 - item['coalMoisture'] / 100) * item['quantity'];
+            const finalAfterDustRemovalQty = (1 - item['dustDilution'] / 100) * removeMoistureQty;
+
+            this.coalData.push({
+              materialCode: item['materialCode'],
+              quantity: item['quantity'],
+              coalMoisture: item['coalMoisture'],
+              dustDilution: item['dustDilution'],
+              finalQuanity: Number(finalAfterDustRemovalQty.toFixed(3)),
+              coalNCV: item['coalNCV'],
+              shc: Number(((item['finalQuantity'] * item['coalNCV']) / this.calculatedProduction).toFixed(3))
+            })
+          }
+
+          if(resource.includes('fbc')){
+            console.log("I am in FBC");
+            
+            const getMaterialMoisture = this.moistureData.find(data => data.material_code === item['materialCode']);
+            const moisture = getMaterialMoisture?.moisture ?? 0;
+            
+            const finalQty = (1 - (moisture + item['dustDilution']) / 100) * item['quantity'];
+            const shc = Number(((finalQty * item['coalNCV']) / this.calculatedProduction).toFixed(3));
+
+            this.coalData.push({
+              materialCode: item['materialCode'],
+              quantity: item['quantity'],
+              coalMoisture: moisture,
+              dustDilution: item['dustDilution'],
+              finalQuanity: finalQty.toFixed(3),
+              coalNCV: item['coalNCV'],
+              shc: shc.toFixed(3)
+            })
+          }
+        });
+
+        this.dataSourceCoal = this.coalData;
+
+        let summation = await this.materialSumCoal();
+        let summationfinalQty = await this.materialSumfinalQuanityCoal();
+
+        if (this.coalData.length > 0) {
+          this.coalData.push({
+            materialCode: "Total-Coal-SHC",
+            finalQuanity: summationfinalQty.toFixed(3),
+            coalNCV: ((summation * this.calculatedProduction) / summationfinalQty).toFixed(3),
+            shc: summation
+          });
+        }
+
+      });
+  }
+
+  materialSumCoal() {
+
+    let quantity = this.coalData.reduce((acc, curr, index) => {
+      return acc + (curr?.shc ?? 0)
+    }, 0)
+
+    return quantity;
+  }
+
+  materialSumfinalQuanityCoal() {
+
+    let quantity = this.dataSourceCoal.reduce((acc, curr, index) => {
+      return acc + (Number(curr?.finalQuanity) ?? 0)
+    }, 0)
+
+    return quantity;
   }
 
   reconcilition(feedingData, mb, silo, cementSilo) {
@@ -144,19 +245,19 @@ export class ELogsComponent implements OnInit, OnDestroy {
       const aid = 'AID';
       const fbc = 'FBC';
       // if (!curr.resourceName.toLowerCase().includes(aid.toLowerCase()) && !curr.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
-        if (acc[curr.materialCode]) {
-          acc[curr.materialCode] += curr.finalQuantity;
-        }
-        else {
-          acc[curr.materialCode] = curr.finalQuantity;
-        }
+      if (acc[curr.materialCode]) {
+        acc[curr.materialCode] += curr.finalQuantity;
+      }
+      else {
+        acc[curr.materialCode] = curr.finalQuantity;
+      }
       // }
 
       return acc;
     }, {});
 
-    console.log("acc",materialFeederSumation);
-    
+    console.log("acc", materialFeederSumation);
+
     return materialFeederSumation;
   }
 

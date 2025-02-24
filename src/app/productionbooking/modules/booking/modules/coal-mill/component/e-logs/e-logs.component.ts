@@ -229,10 +229,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
   materialSum(feedingData) {
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       if (acc[curr.materialCode]) {
-        acc[curr.materialCode] += curr.finalQuanity;
+        acc[curr.materialCode] += Number(curr.finalQuanity);
       }
       else {
-        acc[curr.materialCode] = curr.finalQuanity;
+        acc[curr.materialCode] = Number(curr.finalQuanity);
       }
       return acc;
     }, {});

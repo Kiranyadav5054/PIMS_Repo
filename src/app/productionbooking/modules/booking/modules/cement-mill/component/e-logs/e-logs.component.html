@@ -53,3 +53,51 @@
         </tr>
     </ng-template> -->
 </p-table>
+
+<!-- <div style="margin-top: 5px;"></div>
+<span><b>Coal Consumption Details</b></span>
+<p-table #dt1 [value]="this.dataSourceCoal" dataKey="id" [resizableColumns]="true" [autoLayout]="true" [loading]="loading"
+    [rowHover]="true" styleClass="p-datatable-striped" responsiveLayout="scroll" [showCurrentPageReport]="true">
+    <ng-template pTemplate="header">
+        <tr>
+            <th *ngFor="let header of displayedColumnsCoal">
+                <div class="flex align-items-center">
+                    {{header.label}}
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-i="rowIndex">
+        <tr>
+            <td *ngFor="let columnData of displayedColumnsCoal">
+
+                <ng-container [ngSwitch]="columnData.def">
+
+                    <ng-container *ngSwitchCase="'no'">
+                        {{i+1}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'status'">
+                        <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
+                            [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'quantity'">
+                        {{data.quantity | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'quantityinit'">
+                        {{data.quantityinit | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchDefault>
+                        {{data[columnData?.def]}}
+                    </ng-container>
+
+                </ng-container>
+
+            </td>
+        </tr>
+
+    </ng-template>
+</p-table> -->

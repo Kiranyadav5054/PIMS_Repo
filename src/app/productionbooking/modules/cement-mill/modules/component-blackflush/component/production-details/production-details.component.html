@@ -56,17 +56,32 @@
 
     <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
         <div class="w-100 border p-2">
-            <!-- Day Adv Booking Qty  -->
             Advance Booked Qty
         </div>
         <div class="w-100 border p-2">
              {{componentProductiondata.totalQuantity | number:'1.2-2'}}
-            <!-- <input type="text" class="w-100 border p-2" [(ngModel)]="productionQuantity" placeholder="Enter the Quantity"> -->
         </div>
-        <!-- <div class="w-100 border p-2" *ngIf="cementBlackFlushing==='ACTIVITY_BLACKFLUSH'">
-            {{calculatedProduction | number:'1.2-2'}}
-             
-        </div> -->
+        
+    </div>
+
+    <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
+        <div class="w-100 border p-2">
+            Already Backflushed Qty
+        </div>
+        <div class="w-100 border p-2">
+             {{alreadyBackFlushQty | number:'1.2-2'}}
+        </div>
+        
+    </div>
+
+    <div class="d-flex w-100 border" *ngIf="cementBlackFlushing==='COMPONENT_BLACKFLUSH'">
+        <div class="w-100 border p-2">
+            Back flush to be booked
+        </div>
+        <div class="w-100 border p-2">
+             {{backflushtoBeBooked | number:'1.2-2'}}
+        </div>
+        
     </div>
 
     <div class="d-flex w-100 border">
