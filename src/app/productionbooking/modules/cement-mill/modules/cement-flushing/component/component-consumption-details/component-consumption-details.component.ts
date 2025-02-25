@@ -93,8 +93,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
 
-        this.dataSource[getIndex]['quantity'] = powerQuantity;
-        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        this.dataSource[getIndex]['quantity'] = Number(powerQuantity.toFixed(3));
+        this.dataSource[getIndex]['finalQuantity'] = Number(finalPower.toFixed(3));
 
         //!Calculate the Power  END
       });
@@ -113,8 +113,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           const moisture = componentData['moisture']
 
           if (feederValue) {
-            componentData['quantity'] = feederValue;
-            componentData['finalQuantity'] = feederValue;
+            componentData['quantity'] = Number(feederValue.toFixed(3));
+            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
             // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
           }
 
@@ -128,15 +128,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = componentMix[material];
-              componentData['finalQuantity'] = componentMix[material];
+              componentData['quantity'] = Number(componentMix[material].toFixed(3));
+              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
           if (material == 'CLINKER') {
-            await this.calculationClinker(feederData);
+            await this.calculationClinker(feederData,componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = componentData['quantity'];
+            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
             console.log("componentData['finalQuantity']", componentData['finalQuantity']);
 
           }
@@ -333,10 +333,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
       if (!hasAIDInResourceName) {
         if (acc[curr.material]) {
-          acc[curr.material] += curr.finalQuantity;
+          acc[curr.material] += Number(curr.finalQuantity.toFixed(3));
         }
         else {
-          acc[curr.material] = curr.finalQuantity;
+          acc[curr.material] = Number(curr.finalQuantity.toFixed(3));
         }
       }
       else {
@@ -403,38 +403,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }
   }
 
-  // async calculationClinker(feederData) {
-
-  //   console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
-
-
-  //   if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
-
-  //   }
-  //   else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-  //     const qty = (feederData?.CLINKER ?? 0) + (feederData?.CRUSHEDLIMESTONE ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
-  //     console.log("qty", qty);
-  //     console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", feederData?.CRUSHEDLIMESTONE ?? 0);
-
-  //     await this.updateQuantity('CLINKER', qty);
-  //   }
-  //   else {
-  //     if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
-
-  //       const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0;
-  //       await this.updateQuantity('CLINKER', qty);
-  //     }
-
-  //     if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-  //       const qty = feederData?.CLINKER ?? 0 + feederData?.CRUSHEDLIMESTONE ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-  //       await this.updateQuantity('CLINKER', qty);
-  //     }
-  //   }
-
-
-  // }
-
-  async calculationClinker(feederData) {
+  
+  async calculationClinker(feederData,mix) {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
@@ -442,6 +412,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const crushedLimeStone = feederData?.CRUSHEDLIMESTONE * (1 - (moisture / 100));
+
+    let clinker = 0;
+    if (mix.hasOwnProperty(MaterialConstant.CLINKER)) {
+      clinker = mix[MaterialConstant.CLINKER];
+    }
+    else{
+      clinker = feederData?.CLINKER;
+    }
 
     console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
       "crushedLimeStone with moisture", crushedLimeStone , 
@@ -452,7 +430,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-      const qty = (feederData?.CLINKER ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+      const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
       console.log("qty", qty);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
@@ -461,18 +439,58 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     else {
       if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
 
-        const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
+        const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
         await this.updateQuantity('CLINKER', qty);
       }
 
       if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-        const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+        const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
         await this.updateQuantity('CLINKER', qty);
       }
     }
 
 
   }
+
+  // async calculationClinker(feederData) {
+
+  //   console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
+
+  //   const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+
+  //   const moisture = getCrushedLineStoneData?.moisture ?? 0;
+  //   const crushedLimeStone = feederData?.CRUSHEDLIMESTONE * (1 - (moisture / 100));
+
+  //   console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
+  //     "crushedLimeStone with moisture", crushedLimeStone , 
+  //     "moisture" , moisture , "getCrushedLineStoneData" , getCrushedLineStoneData ,"moistureData" , this.moistureData);
+
+
+  //   if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
+
+  //   }
+  //   else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
+  //     const qty = (feederData?.CLINKER ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+  //     console.log("qty", qty);
+  //     console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
+
+  //     await this.updateQuantity('CLINKER', qty);
+  //   }
+  //   else {
+  //     if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
+
+  //       const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
+  //       await this.updateQuantity('CLINKER', qty);
+  //     }
+
+  //     if (!this.isMaterialCodeAvailable('RAWMEAL')) {
+  //       const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+  //       await this.updateQuantity('CLINKER', qty);
+  //     }
+  //   }
+
+
+  // }
 
   isMaterialCodeAvailable(value) {
     return this.dataSource?.some(item => item.material === value);

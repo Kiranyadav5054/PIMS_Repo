@@ -91,8 +91,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
 
-        this.dataSource[getIndex]['quantity'] = powerQuantity;
-        this.dataSource[getIndex]['finalQuantity'] = finalPower;
+        this.dataSource[getIndex]['quantity'] = Number(powerQuantity.toFixed(3));
+        this.dataSource[getIndex]['finalQuantity'] = Number(finalPower.toFixed(3));
 
         //!Calculate the Power  END
       });
@@ -112,24 +112,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           const moisture = componentData['moisture']
 
           if (feederValue) {
-            componentData['quantity'] = feederValue;
-            componentData['finalQuantity'] = feederValue;
+            componentData['quantity'] = Number(feederValue.toFixed(3));
+            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
             // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
           }
 
           // For Mega Mix Calculation
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = componentMix[material];
-              componentData['finalQuantity'] = componentMix[material];
+              componentData['quantity'] = Number(componentMix[material].toFixed(3));
+              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
           if (material == 'CLINKER') {
             await this.calculationClinker(feederData);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = componentData['quantity'];
-            console.log("componentData['finalQuantity']", componentData['finalQuantity']);
+            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
+            console.log("componentData['finalQuantity']", Number(componentData['quantity'].toFixed(3)));
 
           }
         });
@@ -323,10 +323,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
       if (!hasAIDInResourceName) {
         if (acc[curr.material]) {
-          acc[curr.material] += curr.finalQuantity;
+          acc[curr.material] += Number(curr.finalQuantity.toFixed(3));
         }
         else {
-          acc[curr.material] = curr.finalQuantity;
+          acc[curr.material] = Number(curr.finalQuantity.toFixed(3));
         }
       }
       else {
