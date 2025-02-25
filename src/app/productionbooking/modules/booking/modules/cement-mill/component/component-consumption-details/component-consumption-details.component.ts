@@ -156,9 +156,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //Calculate Proportion
         await this.dataSource.map(item => {
-          // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          // item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-          //   quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
 
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
@@ -388,21 +385,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
       const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+      const toBeFixed = Number(qty.toFixed(3))
       console.log("qty", qty);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
-      await this.updateQuantity('CLINKER', qty);
+      await this.updateQuantity('CLINKER', toBeFixed);
     }
     else {
       if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
 
         const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
-        await this.updateQuantity('CLINKER', qty);
+        const toBeFixed = Number(qty.toFixed(3))
+        await this.updateQuantity('CLINKER', toBeFixed);
       }
 
       if (!this.isMaterialCodeAvailable('RAWMEAL')) {
         const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-        await this.updateQuantity('CLINKER', qty);
+        const toBeFixed = Number(qty.toFixed(3))
+        await this.updateQuantity('CLINKER', toBeFixed);
       }
     }
 
@@ -439,70 +439,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  // async createBatchWiseSplitComponent(componentData) {
-  //   // let remainingQty = data.qty;
-  //   let newStock = [];
-
-  //   for (let i = 0; i < componentData.length; i++) {
-  //     let stockBatchArray = componentData?.[i]?.component_storage_location?.mstock;
-  //     let finalQuantity = componentData?.[i]?.finalQuantity;
-  //     let material = componentData?.[i]?.material;
-  //     let moisture = componentData?.[i]?.moisture;
-
-  //     let batchSumation = 0
-
-  //     let haveBatch = this.hasBatchWithValue(stockBatchArray);
-  //     if (haveBatch) {
-  //       console.log("stock :- I am In Batch");
-
-  //       for (let j = 0; j < stockBatchArray.length; j++) {
-
-  //         if (stockBatchArray?.[j]?.charg) {
-
-  //           const batchQuantity = stockBatchArray?.[j].clabs;
-
-
-  //           if (batchQuantity > finalQuantity) {
-  //             let newItem = { ...componentData[i] };
-  //             const last = finalQuantity - batchSumation;
-
-  //             newItem.quantity = last;
-  //             newItem.selectedStorage = stockBatchArray[j];
-  //             newItem.batch = stockBatchArray?.[j]?.charg;
-  //             // newItem.finalQuantity = last;
-  //             newItem.finalQuantity = last * (1 - (moisture / 100));
-  //             newStock.push(newItem);
-  //             // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
-
-  //             break;
-  //           }
-  //           else {
-  //             batchSumation += batchQuantity;
-  //             let newItem = { ...componentData[i] };
-  //             newItem.quantity = batchQuantity;
-  //             newItem.selectedStorage = stockBatchArray[j];
-  //             newItem.batch = stockBatchArray?.[j]?.charg;
-  //             // newItem.finalQuantity = batchQuantity;
-  //             newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
-  //             newStock.push(newItem);
-  //             // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
-  //           }
-  //         }
-  //       }
-  //     }
-  //     else {
-  //       const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
-
-  //       let newItem = { ...componentData[i] };
-  //       newStock.push(newItem);
-  //       newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
-  //       newItem.selectedStorage = stockBatchArray[getBatchIndex];
-  //     }
-  //   }
-
-  //   this.dataSource = newStock;
-  //   console.log("New Stock---------------", newStock);
-  // }
 
   async createBatchWiseSplitComponent(componentData) {
     // let remainingQty = data.qty;
@@ -539,7 +475,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
               // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = finalQuantity * (1 - (moisture / 100));
+              newItem.finalQuantity = Number((finalQuantity * (1 - (moisture / 100))).toFixed(3));
               newStock.push(newItem);
               break;
             }
@@ -556,7 +492,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.quantity = last;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              newItem.finalQuantity = last * (1 - (moisture / 100));
+              newItem.finalQuantity = Number((last * (1 - (moisture / 100))).toFixed(3));
               newStock.push(newItem);
 
               break;
@@ -568,7 +504,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               newItem.quantity = batchQuantity;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
+              newItem.finalQuantity = Number((batchQuantity * (1 - (moisture / 100))).toFixed);
               newStock.push(newItem);
               console.log("Split batchSumation", j, batchSumation);
               console.log("Split batchConsumed", j, batchConsumed);
@@ -585,7 +521,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
-        newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
+        newItem.finalQuantity = Number(((newItem?.quantity) * (1 - (moisture / 100))).toFixed(3));
         newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
         stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
