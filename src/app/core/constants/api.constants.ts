@@ -248,4 +248,11 @@ export class APIConstant {
   public static updateSectionMapping = 'api/v1/sectionMaterialMapping/updateMapping';
   public static deleteSectionMapping = 'api/v1/sectionMaterialMapping/deleteMapping/deleteMapping';
 
+  //Stoppage Material
+  public static getStoppageMaterials = 'api/v1/stoppageMaterial/getAllstoppageMaterial';
+  public static addStoppageMaterials = 'api/v1/stoppageMaterial/NewStoppageMaterial';
+  public static updateStoppageMaterial = 'api/v1/stoppageMaterial/updateStoppageMaterial';
+  public static deleteStoppageMaterial= 'api/v1/stoppageMaterial/deleteStoppageMaterial';
+  public static getWorkCenter = 'api/v1/stoppageMaterial/getWorkCenter';
+
 } //end of 'api' block
