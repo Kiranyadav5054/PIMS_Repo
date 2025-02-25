@@ -56,7 +56,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe(async (bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
-        let silo = bookingDetails['silo'];
+        let silo = bookingDetails['silo'] ?? 0 ;
 
         this.moisture = bookingDetails?.['moisture'];
 
@@ -181,6 +181,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const materialSum = await this.materialSum(feedingData);
     const finaProductionQuantity = materialSum?.FINECOAL ? (materialSum?.FINECOAL + silo) : 0;
 
+    console.log("production materialSum?.FINECOAL" , materialSum?.FINECOAL);
+    console.log("production silo" , silo);
+    
 
     const materialSumPower = await this.materialSumPower();
     const finalQuanity = {
