@@ -132,7 +132,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
           }
 
           if (material == 'CLINKER') {
-            await this.calculationClinker(feederData,componentMix);
+            await this.calculationClinker(feederData, componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
             componentData['finalQuantity'] = componentData['quantity'];
             console.log("componentData['finalQuantity']", componentData['finalQuantity']);
@@ -162,7 +162,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
           // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
           // item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing); 
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-          item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing) / 100;
+          item['tobeConsumed'] = Number(((item?.proportion * productionQtyPostFlushing) / 100).toFixed(3));
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
           // }else{
           //   item['proportion'] = 0.00
@@ -238,22 +238,21 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
     let componentPresent = {};
 
-    console.log("Bom Mix" , mix);
-    
+    console.log("Bom Mix", mix);
+
     for (let feederMaterial of Object.keys(feeder)) {
       if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-        if (Object.keys(mix).length != 0) 
-        {
-          if(mix[feederMaterial]){
+        if (Object.keys(mix).length != 0) {
+          if (mix[feederMaterial]) {
             feeder[feederMaterial] = (mix[feederMaterial]);
           }
         }
         componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
 
-        console.log("BOM", feederMaterial , feeder[feederMaterial]);
-        console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
+        console.log("BOM", feederMaterial, feeder[feederMaterial]);
+        console.log(`Material Status ${feederMaterial}`, checkMaterial, feeder[feederMaterial]);
       }
     }
 
@@ -389,7 +388,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   }
 
 
-  async calculationClinker(feederData,mix) {
+  async calculationClinker(feederData, mix) {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
@@ -402,13 +401,13 @@ export class ComponentConsumptionDetailsToMaterialComponent {
     if (mix.hasOwnProperty(MaterialConstant.CLINKER)) {
       clinker = mix[MaterialConstant.CLINKER];
     }
-    else{
+    else {
       clinker = feederData?.CLINKER;
     }
 
-    console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
-      "crushedLimeStone with moisture", crushedLimeStone , 
-      "moisture" , moisture , "getCrushedLineStoneData" , getCrushedLineStoneData ,"moistureData" , this.moistureData);
+    console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE,
+      "crushedLimeStone with moisture", crushedLimeStone,
+      "moisture", moisture, "getCrushedLineStoneData", getCrushedLineStoneData, "moistureData", this.moistureData);
 
 
     if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
@@ -416,66 +415,30 @@ export class ComponentConsumptionDetailsToMaterialComponent {
     }
     else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
       const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+      const toBeFixed = Number(qty.toFixed(3))
       console.log("qty", qty);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
-      await this.updateQuantity('CLINKER', qty);
+      await this.updateQuantity('CLINKER', toBeFixed);
     }
     else {
       if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
 
         const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
-        await this.updateQuantity('CLINKER', qty);
+        const toBeFixed = Number(qty.toFixed(3))
+        await this.updateQuantity('CLINKER', toBeFixed);
       }
 
       if (!this.isMaterialCodeAvailable('RAWMEAL')) {
         const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-        await this.updateQuantity('CLINKER', qty);
+        const toBeFixed = Number(qty.toFixed(3))
+        await this.updateQuantity('CLINKER', toBeFixed);
       }
     }
 
 
   }
 
-  // async calculationClinker(feederData) {
-
-  //   console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
-
-  //   const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
-
-  //   const moisture = getCrushedLineStoneData?.moisture ?? 0;
-  //   const crushedLimeStone = feederData?.CRUSHEDLIMESTONE * (1 - (moisture / 100));
-
-  //   console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE,
-  //     "crushedLimeStone with moisture", crushedLimeStone,
-  //     "moisture", moisture, "getCrushedLineStoneData", getCrushedLineStoneData, "moistureData", this.moistureData);
-
-
-  //   if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
-
-  //   }
-  //   else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-  //     const qty = (feederData?.CLINKER ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
-  //     console.log("qty", qty);
-  //     console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
-
-  //     await this.updateQuantity('CLINKER', qty);
-  //   }
-  //   else {
-  //     if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
-
-  //       const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
-  //       await this.updateQuantity('CLINKER', qty);
-  //     }
-
-  //     if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-  //       const qty = feederData?.CLINKER ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
-  //       await this.updateQuantity('CLINKER', qty);
-  //     }
-  //   }
-
-
-  // }
 
   isMaterialCodeAvailable(value) {
     return this.dataSource?.some(item => item.material === value);
@@ -518,44 +481,69 @@ export class ComponentConsumptionDetailsToMaterialComponent {
       let material = componentData?.[i]?.material;
       let moisture = componentData?.[i]?.moisture;
 
-      let batchSumation = 0
+      console.log("finalQuantity", finalQuantity);
+
+
+      let batchSumation = 0;
+      let batchConsumed = 0;
 
       let haveBatch = this.hasBatchWithValue(stockBatchArray);
       if (haveBatch) {
-        console.log("stock :- I am In Batch");
 
         for (let j = 0; j < stockBatchArray.length; j++) {
 
           if (stockBatchArray?.[j]?.charg) {
 
             const batchQuantity = stockBatchArray?.[j].clabs;
+            const indexZeroQty = stockBatchArray?.[0].clabs;
 
+            console.log("batchSumation > batchConsumed", batchSumation, " ", batchConsumed);
 
-            if (batchQuantity > finalQuantity) {
+            //! -------------This Condition Tobe checked on zero index------------
+            if (indexZeroQty > finalQuantity) {
               let newItem = { ...componentData[i] };
+              newItem.quantity = finalQuantity;
+              newItem.selectedStorage = stockBatchArray[j];
+              newItem.batch = stockBatchArray?.[j]?.charg;
+              // newItem.finalQuantity = batchQuantity;
+              newItem.finalQuantity = Number((finalQuantity * (1 - (moisture / 100))).toFixed(3));
+              newStock.push(newItem);
+              break;
+            }
+
+
+            if (batchQuantity > batchConsumed && batchConsumed != 0) {
+
+              console.log("Split batchQuantity", batchQuantity);
+              console.log("Split finalQuantity", finalQuantity);
+              let newItem = { ...componentData[i] };
+              // const last = batchSumation - finalQuantity;
               const last = finalQuantity - batchSumation;
 
               newItem.quantity = last;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              // newItem.finalQuantity = last;
-              newItem.finalQuantity = last * (1 - (moisture / 100));
+              newItem.finalQuantity = Number((last * (1 - (moisture / 100))).toFixed(3));
               newStock.push(newItem);
-              // console.log("stock If batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
 
               break;
             }
             else {
               batchSumation += batchQuantity;
+              batchConsumed = finalQuantity - batchSumation;
               let newItem = { ...componentData[i] };
               newItem.quantity = batchQuantity;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              // newItem.finalQuantity = batchQuantity;
-              newItem.finalQuantity = batchQuantity * (1 - (moisture / 100));
+              newItem.finalQuantity = Number((batchQuantity * (1 - (moisture / 100))).toFixed);
               newStock.push(newItem);
-              // console.log("stock else batchQuantity",batchQuantity , "finalQuantity", finalQuantity , "batchSumation" ,batchSumation);
+              console.log("Split batchSumation", j, batchSumation);
+              console.log("Split batchConsumed", j, batchConsumed);
+
             }
+            console.log("Split batchSumation", batchSumation);
+            console.log("Split batchConsumed", batchConsumed);
+
           }
         }
       }
@@ -564,8 +552,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
-        newItem.finalQuantity = (newItem?.quantity) * (1 - (moisture / 100));
-        // newItem.selectedStorage = stockBatchArray[getBatchIndex];
+        newItem.finalQuantity = Number(((newItem?.quantity) * (1 - (moisture / 100))).toFixed(3));
         newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] :
           stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
