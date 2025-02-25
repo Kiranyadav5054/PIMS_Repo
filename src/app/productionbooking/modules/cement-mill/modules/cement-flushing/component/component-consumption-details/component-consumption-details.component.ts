@@ -162,7 +162,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         await this.dataSource.map(item => {
           // if (item['material'] != MaterialConstant.POWER_COMMON) {
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-          item['tobeConsumed'] = (item?.proportion * productionQtyPostFlushing) / 100;
+          item['tobeConsumed'] = Number(((item?.proportion * productionQtyPostFlushing) / 100).toFixed(3));
 
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
           // } else {
@@ -576,7 +576,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     this.dataSource = newStock;
     console.log("New Stock---------------", newStock);
   }
-  
+
   hasBatchWithValue(dataArray) {
     return dataArray.some(stockItem => stockItem.charg.trim() !== "");
   }
