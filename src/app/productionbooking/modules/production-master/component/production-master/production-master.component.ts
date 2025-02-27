@@ -31,7 +31,7 @@ export class ProductionMasterComponent {
   resourceMasterList: any;
   
   constructor(
-    private fb: FormBuilder,
+          private fb: FormBuilder,
           private dialog: DialogService,
           private plantAPI: PlantApiService,
           private sectionApi: SectionApiService,

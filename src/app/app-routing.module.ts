@@ -2,6 +2,7 @@ import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { AppLayoutComponent } from "./layout/app.layout.component";
 import { AuthGuardService } from './core/services/auth-guard/auth-guard.service';
+import { EmsTagMasterModule } from './productionbooking/modules/ems-tag-master/ems-tag-master.module';
 
 @NgModule({
     imports: [
@@ -173,6 +174,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     },
                     {
                         path: 'production-master', loadChildren: () => import('./productionbooking/modules/production-master/production-master.module').then(m => m.ProductionMasterModule), canActivate: [AuthGuardService],
+                        data: {
+                            access: 'STOPPAGE_TPH_MANAGE'
+                        }
+                    },
+                    {
+                        path: 'ems-tag-master', loadChildren: () => import('./productionbooking/modules/ems-tag-master/ems-tag-master-routing.module').then(m => m.EmsTagMasterRoutingModule), canActivate: [AuthGuardService],
                         data: {
                             access: 'STOPPAGE_TPH_MANAGE'
                         }

@@ -5,7 +5,7 @@
         <div class="card">
             <div class="flex justify-content-between flex-column sm:flex-row">
                 <div>
-                    <h3>Production Master Configuration</h3>
+                    <h3>Production Tag Master Configuration</h3>
                  
                     
                        &nbsp; &nbsp; &nbsp; &nbsp; <label >Select Plant<span class="text-red"> *</span></label> &nbsp; &nbsp; 
@@ -24,7 +24,7 @@
                     <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
                         <i [ngClass]="[saveFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
                             pTooltip="Add New Line" style="font-size:16px;cursor: pointer;"></i>
-                        <span class="ml-2">Add New Section Mapping</span>
+                        <span class="ml-2">Add New Production Tag Master Configuration</span>
                     </div>
                   
                 
@@ -111,7 +111,7 @@
 
 
 
-    <p-dialog header="Add/Edit Formula:" [modal]="true" 
+    <p-dialog header="Add/Edit Production Tag Master Configuration:" [modal]="true" 
         [style]="{ padding: '10px' }" 
         [(visible)]="saveFormVisible" (visibleChange)="handleClose()">
             <form [formGroup]="registartionForm" *ngIf="saveFormVisible">

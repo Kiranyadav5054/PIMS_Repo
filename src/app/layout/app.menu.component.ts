@@ -122,7 +122,8 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Reverse', visible: await this.permissionService.hasPermission('REVERSE'), icon: 'pi pi-discord', routerLink: ['/home/reverse/reverse'] },
                             { label: 'Section Mapping', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/section-mapping/section-mapping'] },
                             { label: 'Cement Grid Details', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-material/stoppage-material'] },
-                            { label: 'Production Master', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/production-master/production-master'] },
+                            { label: 'Production Tag Master', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/production-master/production-master'] },
+                            { label: 'EMS Tag Master', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/ems-tag-master/ems-tag-master'] },
                         ]
                     },
 

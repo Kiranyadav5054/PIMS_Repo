@@ -255,10 +255,16 @@ export class APIConstant {
   public static deleteStoppageMaterial= 'api/v1/stoppageMaterial/deleteStoppageMaterial';
   public static getWorkCenter = 'api/v1/stoppageMaterial/getWorkCenter';
 
-  //Stoppage Material
+  //Production Tag Master
   public static getProductionMaster = 'api/v1/productionMaster/getProductionMasterByPlantId';
   public static addProductionTag = 'api/v1/productionMaster/addProductionTag';
   public static updateProductionTag = 'api/v1/productionMaster/updateProductionTag';
   public static deleteProductionTag= 'api/v1/productionMaster/deleteProductionTag';
+
+  //EMS Tag Master
+  public static getEmsTagMaster = 'api/v1/emsTagMaster/getEmsTagMasterByPlantId';
+  public static addEmsTagMaster = 'api/v1/emsTagMaster/addEmsTagMaster';
+  public static updateEmsTagMaster= 'api/v1/emsTagMaster/updateEmsTagMaster';
+  public static deleteEmsTagMaster= 'api/v1/emsTagMaster/deleteEmsTagMaster';
  
 } //end of 'api' block
