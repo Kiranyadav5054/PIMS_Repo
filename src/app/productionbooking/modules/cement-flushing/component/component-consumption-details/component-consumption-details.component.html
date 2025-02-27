@@ -1,0 +1,61 @@
+<p-table #dt1 [value]="this.dataSource" dataKey="id" [resizableColumns]="true" [autoLayout]="true" [loading]="loading"
+    [rowHover]="true" styleClass="p-datatable-striped" responsiveLayout="scroll" [showCurrentPageReport]="true">
+    <ng-template pTemplate="header">
+        <tr>
+            <th *ngFor="let header of displayedColumns">
+                <div class="flex align-items-center">
+                    {{header.label}}
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-i="rowIndex">
+        <tr>
+            <td *ngFor="let columnData of displayedColumns" 
+            [ngClass]="data?.selectedStorage?.clabs < data?.['tobeConsumed'] ? 'highlighted-row':''">
+
+                <ng-container [ngSwitch]="columnData.def">
+
+                    <ng-container *ngSwitchCase="'no'">
+                        {{i+1}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'status'">
+                        <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
+                            [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'storageLocation'">
+                        <!-- <span *ngIf="data.storageLocation"> {{data[columnData?.def]}}</span> -->
+                        <p-dropdown [options]="data.storageLocation" optionLabel="lgort"
+                            [(ngModel)]="data.selectedStorage" (onChange)="selectStorage(i,data.selectedStorage)"
+                            appendTo="body" placeholder="select storage">
+                            <ng-template let-item pTemplate="item">
+                                {{item.lgort}}- {{item.clabs}} - {{item.charg}}
+                            </ng-template>
+                        </p-dropdown>
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'finalQuantity'">
+                        {{data[columnData?.def] | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'quantity'">
+                        {{data[columnData?.def] | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'tobeConsumed'">
+                        {{data[columnData?.def] | number:'1.3-3'}}
+                    </ng-container>
+
+                    <ng-container *ngSwitchDefault>
+                        {{data[columnData?.def]}}
+                    </ng-container>
+
+                </ng-container>
+
+            </td>
+        </tr>
+
+    </ng-template>
+</p-table>
