@@ -1,0 +1,289 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-3">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3>
+                
+            </h3> 
+          
+            <div>
+                <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+                (click)="getBookingDetails();" style="margin-right: 10px;">
+               </button>
+
+                <button pButton pRipple type="button" label="Send To SAP" icon="pi pi-send" 
+                (click)="getSAPDataFromChild()"
+                class="p-button-primary">
+                </button>
+            </div>
+        </div>
+
+
+        <!-- <p-dialog header="Add/Edit Mapping" [modal]="true" [(visible)]="addFormVisible"> -->
+        <form [formGroup]="registartionForm">
+
+            <div class="p-fluid p-formgrid grid">
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="bookingDate">Posting Date<span class="text-red"> *</span></label>
+                    <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
+                    (onSelect)="loadHeaderText()"  appendTo="body" [(ngModel)]="defaultBookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"
+                        />
+
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('bookingDate').hasError('required') && registartionForm.get('bookingDate').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="documentDate">Document Date<span class="text-red"> *</span></label>
+                    <input pInputText formControlName="documentDate" id="documentDate" placeholder="Document Date"
+                        appendTo="body" [(ngModel)]="currentDate" readonly/>
+
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('documentDate').hasError('required') && registartionForm.get('documentDate').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-2 md:col-2">
+                    <label htmlFor="header">Header Text</label><span class="text-red"> *</span>
+                    <input pInputText id="header" placeholder="Header Text" maxlength="25" formControlName="header"
+                        type="text" readonly />
+                    <!-- Error Code Start -->
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('header').hasError('required') && registartionForm.get('header').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <!-- Error Code END -->
+                </div>
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="plantId" [options]="plantList" optionLabel="plant_code"
+                        placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']"
+                        filterPlaceholder="Search" optionValue="plant_id" appendTo="body" [(ngModel)]="selectedPlant"
+                        (onChange)="getResource();getMaterial();isAllFormSelected()">
+                        <ng-template let-item pTemplate="item">
+                            {{item.plant_code}} - {{item.plant_name}}
+                        </ng-template>
+                    </p-dropdown>
+
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('plantId').hasError('required') && registartionForm.get('plantId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <div class="field col-3 md:col-3">
+                    <label htmlFor="flushingQty">Flushing Quantity</label>
+                    <input pInputText id="flushingQty" formControlName="flushingQty" name="flushingQty" placeholder="Flushing Qty" [(ngModel)]="flushingQty" type="number" (input)="isAllFormSelected()"/>
+                </div>
+            </div>
+               
+            <div class="p-fluid p-formgrid grid">
+                <div class="field col-2 sm:col-2">
+                    <label htmlFor="materialId">From Material<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="materialId" [options]="materialList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
+                        appendTo="body" [(ngModel)]="selectedRole"
+                        (onChange)="getProductionVersion();isAllFormSelected();loadHeaderText()"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('materialId').hasError('required') && registartionForm.get('materialId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+
+                
+                <div class="field col-2 sm:col-2">
+                    <label htmlFor="productionVersion">From Prod Ver<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="productionVersion" placeholder="Click to view" [options]="productionList"
+                        optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenter($event.value);isAllFormSelected();">
+                        <ng-template let-item pTemplate="item">
+                            <!-- {{item.production_version_text}} - {{item.description}} -->
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
+                        </ng-template>
+                    </p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('productionVersion').hasError('required') && registartionForm.get('productionVersion').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                <div class="field col-1 sm:col-1">
+                    <label htmlFor="storageLocation">From StrLoc<span class="text-red">*</span></label>
+                    <input pInputText id="storageFromLocation" placeholder="Storage Location" type="text" maxlength="4"
+                        formControlName="storageLocation" />
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('storageLocation').hasError('required') && registartionForm.get('storageLocation').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['storageLocation'].errors?.['pattern']">
+                        {{"validation.errormessage.pattern1" | translate}}
+                    </span>
+                </div>
+
+                <div class="field col-1">
+                    <label htmlFor="displayName">From UOM</label>
+                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" readonly />
+                </div>
+
+                <div class="field col-2 sm:col-2">
+                    <label htmlFor="materialId">To Material<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="materialToId" [options]="materialToList" optionLabel="material_code"
+                        placeholder="Click to view" [filter]="true" filterBy="material_code" filterPlaceholder="Search"
+                        appendTo="body" [(ngModel)]="toselectedRole"
+                        (onChange)="getProductionVersionToMaterial();isSelectedTo(); loadHeaderText()"></p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('materialToId').hasError('required') && registartionForm.get('materialToId').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                
+                <div class="field col-2 sm:col-2">
+                    <label htmlFor="productionVersion">To Prod Version<span class="text-red"> *</span></label>
+                    <p-dropdown formControlName="productionVersionToMaterial" placeholder="Click to view" [options]="productionToMaterialList"
+                        optionLabel="production_version_text" [filter]="true" filterPlaceholder="Search" appendTo="body"
+                        [filterFields]="['production_version_text','description']" (onChange)="sendWorkCenterToMaterial($event.value);isSelectedTo()">
+                        <ng-template let-item pTemplate="item">
+                            <!-- {{item.production_version_text}} - {{item.description}} -->
+                            {{item?.production_version}} - {{item?.work_ctr}} - {{item?.production_version_text}}
+                        </ng-template>
+                    </p-dropdown>
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('productionVersionToMaterial').hasError('required') && registartionForm.get('productionVersionToMaterial').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                </div>
+
+                
+
+                <div class="field col-1 sm:col-1">
+                    <label htmlFor="storageToLocation">To Str Loc<span class="text-red"> *</span></label>
+                    <input pInputText id="storageToLocation" placeholder="Storage Location" type="text" maxlength="4"
+                        formControlName="storageToLocation" />
+                    <span class="input-error"
+                        *ngIf="registartionForm.get('storageToLocation').hasError('required') && registartionForm.get('storageToLocation').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span>
+                    <span class="input-error" *ngIf="f['storageToLocation'].errors?.['pattern']">
+                        {{"validation.errormessage.pattern1" | translate}}
+                    </span>
+                </div>
+
+                <div class="field col-1">
+                    <label htmlFor="displayName">To UOM</label>
+                    <input pInputText id="displayName" name="uom" placeholder="UOM Tonn(TO)" [value]="uom" type="text" readonly />
+                </div>
+            </div>
+
+           
+
+        </form>
+        <!-- </p-dialog> -->
+
+    </div>
+
+    <div class="card d-flex w-100 h-100 flex-column">
+
+        <div class="d-flex w-60 h-100">
+            <div class="d-flex w-60 h-100 flex-column">
+                <div class="h-50">
+                    <app-production-details-cement-mill [flushingQty]="flushingQty"></app-production-details-cement-mill> 
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <span><b>Material Weighing Details - From Material</b></span>
+                    <app-e-logs-cement-mill></app-e-logs-cement-mill>
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <!-- <span>Material Weighing Details</span>
+                    <app-e-logs-cement-mill></app-e-logs-cement-mill> -->
+                    <span><b>Power Consumption Details - From Material</b></span>
+                    <app-power-consumption-details-cement-mill></app-power-consumption-details-cement-mill>
+                </div>
+                <div class="mt-2 h-50 w-50" style="margin-top: 10px;">
+                    <span><b>Component Consumption Details - From Material</b></span>
+                    <app-component-consumption-details-cement-mill [flushingQty]="flushingQty" class="mt-2"></app-component-consumption-details-cement-mill>
+                </div>
+                
+            </div>
+
+            <div class="d-flex ml-4 w-60 h-100 flex-column">
+                <div class="h-50">
+                    <!-- <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill>  -->
+                     <app-production-to-material [flushingQty]="flushingQty"></app-production-to-material>
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <span><b>Material Weighing Details - To Material</b></span>
+                    <!-- <app-e-logs-cement-mill></app-e-logs-cement-mill> -->
+                     <app-e-logs-to-material></app-e-logs-to-material>
+                </div>
+                <div class="mt-2 h-50" style="margin-top: 10px;">
+                    <!-- <app-output-details-cement-mill></app-output-details-cement-mill> -->
+                    <!-- <span>Material Weighing Details</span>
+                    <app-e-logs-cement-mill></app-e-logs-cement-mill> -->
+                    <span><b>Power Consumption Details - To Material</b></span>
+                    <!-- <app-power-consumption-details-cement-mill></app-power-consumption-details-cement-mill> -->
+                     <app-power-consumption-details-to-material></app-power-consumption-details-to-material>
+                </div>
+                <div class="mt-2 h-50 w-50" style="margin-top: 10px;">
+                    <span><b>Component Consumption Details - To Material</b></span>
+                    <!-- <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill> -->
+                     <app-component-consumption-details-to-material [flushingQty]="flushingQty"></app-component-consumption-details-to-material>
+                </div>
+                
+            </div>
+
+            <!-- <div class="d-flex w-100 h-100 flex-column">
+                <div class="h-50" >
+                    <app-production-details-cement-mill [cementBlackFlushing]="isActive" [productionDataActivityFlushing]="activityFlush" [componentProductiondata]="componentFlush"></app-production-details-cement-mill>  
+                </div>
+
+                <div class="p-2 mt-2 h-50" style="margin-top: 10px;" >
+                   
+                </div>
+            </div> -->
+        </div>
+
+        <!-- <div class="d-flex w-100" >
+            <div class="p-2 w-100">
+                <span>Component Consumption Details</span>
+                <app-component-consumption-details-cement-mill class="mt-2"></app-component-consumption-details-cement-mill>
+            </div>
+        </div> -->
+    </div>
+
+   
+
+  
+
+
+
+
+</div>
+
+<p-dialog header="SAP Response" [modal]="true" [(visible)]="showMessageDialog" [style]="{ width: '70rem' }"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [maximizable]="true">
+    <!-- <p style="font-size: 16px;" *ngFor="let message of concatMessage">
+        <b>Number - {{message?.number}}</b>, Message {{message?.messageV1}}
+        ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+    </p> -->
+    <p [style]="{'font-size':'16px'}" *ngFor="let message of concatMessage">
+        <b [style]="{ color: 'green' }">{{successMessageNumber.includes(message?.number)?" Success - ":''}}</b>
+        <span [ngClass]="{'failed': !successMessageNumber.includes(message?.number) , 'success' :successMessageNumber.includes(message?.number) }">
+            <b >Number - {{message?.number}}</b>, Message {{message?.message}},{{message?.messageV1}}
+            ,{{message?.messageV2}},{{message?.messageV3}},{{message?.messageV4}}
+        </span>
+    </p>
+</p-dialog>

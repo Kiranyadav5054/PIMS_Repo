@@ -165,6 +165,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'cement-flushing', loadChildren: () => import('./productionbooking/modules/cement-flushing/cement-flushing.module').then(m => m.CementFlushingModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'BOOKING'
+                        }
+                    },
+                    {
                         path: 'report', loadChildren: () => import('./productionbooking/modules/report/report.module').then(m => m.ReportModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'BOOKING'
