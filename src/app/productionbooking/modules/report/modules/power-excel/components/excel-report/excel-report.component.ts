@@ -90,20 +90,22 @@ getDataForReport() {
 
       for(let i=0;i<=this.dailyReport.length;i++){
         if(this.dailyReport[i]){
-          const user = this.monthlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification))
+          const user = this.monthlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification)&& (user.material_code  === this.dailyReport[i].material_code ))
              this.dailyReport[i].monthly_KWH = user.KWH;
              this.dailyReport[i].monthly_KW = user.KW;
              this.dailyReport[i].monthly_KWHTE = user.KWHTE;
              this.dailyReport[i].monthly_workCenter = user.work_center;
              this.dailyReport[i].monthly_running_hours = user.running_hours;
         }
+        
       }
 
+      
       
 
       for(let i=0;i<=this.dailyReport.length;i++){
         if(this.dailyReport[i]){
-          const user = this.yearlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification))
+          const user = this.yearlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification) && (user.material_code  === this.dailyReport[i].material_code ))
              this.dailyReport[i].yearly_KWH = user.KWH;
              this.dailyReport[i].yearly_KW = user.KW;
              this.dailyReport[i].yearly_KWHTE = user.KWHTE;
