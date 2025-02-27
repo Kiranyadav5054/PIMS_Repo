@@ -113,23 +113,23 @@ export class ComponentConsumptionDetailsToMaterialComponent {
           const moisture = componentData['moisture']
 
           if (feederValue) {
-            componentData['quantity'] = feederValue;
-            componentData['finalQuantity'] = feederValue;
+            componentData['quantity'] = Number(feederValue.toFixed(3));
+            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
             // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
           }
 
        
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = componentMix[material];
-              componentData['finalQuantity'] = componentMix[material];
+              componentData['quantity'] = Number(componentMix[material].toFixed(3));
+              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
           if (material == 'CLINKER') {
             await this.calculationClinker(feederData,componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = componentData['quantity'];
+            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
             console.log("componentData['finalQuantity']", componentData['finalQuantity']);
 
           }
@@ -158,7 +158,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
           item['tobeConsumed'] = Number((((item['proportion'] * productionQtyPostFlushing) / 100).toFixed(3)));
 
           if(item['material'] == MaterialConstant.POWER_COMMON){
-            const toPowerCalculation = item?.finalQuantity - item['tobeConsumed'];
+            const toPowerCalculation = item['tobeConsumed'] == 0 ? 0 : item?.finalQuantity - item['tobeConsumed'];
             this.communicationService.sendToPower(toPowerCalculation);
             powerToConsume = item['tobeConsumed'];
           }
@@ -269,10 +269,10 @@ export class ComponentConsumptionDetailsToMaterialComponent {
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
       if (!hasAIDInResourceName) {
         if (acc[curr.material]) {
-          acc[curr.material] += curr.finalQuantity;
+          acc[curr.material] += Number(curr.finalQuantity.toFixed(3));
         }
         else {
-          acc[curr.material] = curr.finalQuantity;
+          acc[curr.material] = Number(curr.finalQuantity.toFixed(3));
         }
       }
       else {

@@ -82,7 +82,7 @@ export class ProductionToMaterialComponent {
       .subscribe(async (finalQty: any) => {
         this.calculatedProduction = finalQty?.dry;
         this.calculatedWetProduction = finalQty?.wet;
-        this.toProdQtyPostFlush = (this.calculatedProduction - this.advBooking ) - this.flushingQty;
+        this.toProdQtyPostFlush = Number((this.calculatedProduction - this.flushingQty).toFixed(3));
 
         this.qtytobebooked = (this.calculatedProduction - this.advBooking ) - this.flushingQty;
 
@@ -112,7 +112,8 @@ export class ProductionToMaterialComponent {
 
         // this.runHrsToPostFlushing = Number(this.runHrsToPostFlushingActual) + Number(diff);
         this.runHrsToPostFlushing = Number(this.runHr - runHrstobebookedFromMaterial);
-        this.runHrstobebookedToMaterial = Number(this.runHr - runHrstobebookedFromMaterial);
+        // this.runHrstobebookedToMaterial = Number(this.runHr - runHrstobebookedFromMaterial);
+        this.runHrstobebookedToMaterial = Number(((this.runHrsToPostFlushing/this.toProdQtyPostFlush) * this.qtytobebooked).toFixed(3));
         // this.tphpostflush = (this.toProdQtyPostFlush / this.runHrsToPostFlushing).toFixed(3);
         this.tphpostflush = ((this.calculatedProduction - this.flushingQty) / this.runHrsToPostFlushing).toFixed(3);
         

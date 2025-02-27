@@ -68,7 +68,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       .subscribe((finalQty: any) => {
         this.calculatedProduction = finalQty?.dry;
         this.calculatedWetProduction = finalQty?.wet;
-        this.fromProdQtyPostFlush = (this.calculatedProduction + this.advBooking) + this.flushingQty ; //!Change
+        this.fromProdQtyPostFlush = this.calculatedProduction+ this.flushingQty ; //!Change
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
         this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
 
@@ -123,7 +123,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
       'calculatedProduction': this.calculatedProduction,
       'runHr': this.runHrsBooked.toFixed(2), 
       'workCenter': this.workCenter,
-      'fromProdQtyPostFlush': this.qtytobebooked, 
+      'fromProdQtyPostFlush': this.flushingQty, 
       fromrunHrsDiff: fromRunhrsDiff,
       'runHrValidate': this.runHr ? true : false
     };
@@ -133,7 +133,6 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
     this.runHrsPostFlushing = ((this.fromProdQtyPostFlush) / this.calculatedProduction) * this.runHr;
     this.runHrsPostFlushingActual = ((this.fromProdQtyPostFlush+this.advBooking) / this.calculatedProduction) * this.runHr;
-    // this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
 
     if (this.runHr > 23.97) {
       this.dialogService.infoDialog(GlobalConstants.greaterRUNHrs)
