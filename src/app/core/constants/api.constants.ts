@@ -255,4 +255,10 @@ export class APIConstant {
   public static deleteStoppageMaterial= 'api/v1/stoppageMaterial/deleteStoppageMaterial';
   public static getWorkCenter = 'api/v1/stoppageMaterial/getWorkCenter';
 
+  //Stoppage Material
+  public static getProductionMaster = 'api/v1/productionMaster/getProductionMasterByPlantId';
+  public static addProductionTag = 'api/v1/productionMaster/addProductionTag';
+  public static updateProductionTag = 'api/v1/productionMaster/updateProductionTag';
+  public static deleteProductionTag= 'api/v1/productionMaster/deleteProductionTag';
+ 
 } //end of 'api' block

@@ -172,6 +172,12 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                         }
                     },
                     {
+                        path: 'production-master', loadChildren: () => import('./productionbooking/modules/production-master/production-master.module').then(m => m.ProductionMasterModule), canActivate: [AuthGuardService],
+                        data: {
+                            access: 'STOPPAGE_TPH_MANAGE'
+                        }
+                    },
+                    {
                         path: 'cement-booking', loadChildren: () => import('./productionbooking/modules/cement-mill/cement.module').then(m => m.CementModule), canActivate: [AuthGuardService], 
                         data: {
                             access: 'BOOKING'
