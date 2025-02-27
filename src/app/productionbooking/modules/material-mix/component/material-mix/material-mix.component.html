@@ -55,7 +55,7 @@
                         <label htmlFor="consumptionMaterialId">Consumption Material<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="consumptionMaterialId" [options]="materialMasterList"
                             optionLabel="material_code" placeholder="Click to view" [filter]="true"
-                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
+                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id" (onChange)="getProductionVersionForConsumption($event.value)"
                             appendTo="body"></p-dropdown>
 
                         <!-- Error Code Start -->
@@ -65,20 +65,50 @@
                         </span>
                         <!-- Error Code END -->
                     </div> 
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="consumption_work_ctr">Consumption Material Work Center<span class="text-red"> </span></label>
+                    <p-dropdown formControlName="consumption_work_ctr" placeholder="Click to view" [options]="productionListConsumption"
+                        optionLabel="work_ctr" [filter]="true" filterPlaceholder="Search" appendTo="body" optionValue="work_ctr"
+                        [filterFields]="['production_version_text','description']">
+                        <ng-template let-item pTemplate="item">
+                            {{item?.work_ctr}}
+                        </ng-template>
+                    </p-dropdown>
+                    <!-- <span class="input-error"
+                        *ngIf="registartionForm.get('consumption_work_ctr').hasError('required') && registartionForm.get('consumption_work_ctr').touched">
+                        {{"validation.errormessage.mandatory" | translate}}
+                    </span> -->
+                    </div>
                     
                     <div class="field col-4 md:col-4">
                         <label htmlFor="bookingMaterialId">Booking Material<span class="text-red"> *</span></label>
                         <p-dropdown formControlName="bookingMaterialId" [options]="materialMasterList"
                             optionLabel="material_code" placeholder="Click to view" [filter]="true"
-                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
+                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id" (onChange)="getProductionVersionForBooking($event.value)"
                             appendTo="body"></p-dropdown>
 
                         <!-- Error Code Start -->
-                        <span class="input-error"
+                        <!-- <span class="input-error"
                             *ngIf="registartionForm.get('bookingMaterialId').hasError('required') && registartionForm.get('bookingMaterialId').touched">
                             {{"validation.errormessage.mandatory" | translate}}
-                        </span>
+                        </span> -->
                         <!-- Error Code END -->
+                    </div> 
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="booking_work_ctr">Consumption Material Work Center<span class="text-red"> </span></label>
+                        <p-dropdown formControlName="booking_work_ctr" placeholder="Click to view" [options]="productionList"
+                            optionLabel="work_ctr" [filter]="true" filterPlaceholder="Search" appendTo="body" optionValue="work_ctr"
+                            [filterFields]="['production_version_text','description']">
+                            <ng-template let-item pTemplate="item">
+                               {{item?.work_ctr}}
+                            </ng-template>
+                        </p-dropdown>
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('booking_work_ctr').hasError('required') && registartionForm.get('booking_work_ctr').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
                     </div> 
 
                     <div class="field col-4 md:col-4">
