@@ -8,6 +8,8 @@ import { PlantApiService } from '../../../plants/service/plant-api.service';
 import { LineApiService } from '../../../line/service/line-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import * as moment from 'moment';
+import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { APIConstant } from 'src/app/core/constants/api.constants';
 
 @Component({
   selector: 'app-material-mix',
@@ -37,7 +39,9 @@ export class MaterialMixComponent implements OnInit {
     { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Line Name', def: 'line_name' },
     { label: 'Consumption Material', def: 'consumption_material_id' },
+    { label: 'CM Work Center', def: 'consumption_work_ctr' },
     { label: 'Booking Material', def: 'booking_material_id' },
+    { label: 'BM Work Center', def: 'booking_work_ctr' },
     { label: 'Mix Name', def: 'mix_name' },
     { label: 'Material Code', def: 'material_id' },
     { label: 'Proportion %', def: 'proportion' },
@@ -49,6 +53,9 @@ export class MaterialMixComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
 
   addFormVisible = false;
+  productionList: any;
+  plantId: any;
+  productionListConsumption: any;
 
   //From Date :- 01/01/1990 12:00:00
   //To Date :- 31/12/2100 12:00:00
@@ -59,6 +66,7 @@ export class MaterialMixComponent implements OnInit {
     private plantAPI: PlantApiService,
     private lineAPI: LineApiService,
     private materialAPI: MaterialApiService,
+       private httpService: HttpServiceService,
 
   ) {
 
@@ -105,6 +113,8 @@ export class MaterialMixComponent implements OnInit {
         Validators.max(100),
         Validators.pattern(/^\d+(\.\d{1,2})?$/)
       ]],
+      consumption_work_ctr:[''],
+      booking_work_ctr:[''],
     });
   }
 
@@ -184,6 +194,7 @@ export class MaterialMixComponent implements OnInit {
 
 
   getLine(plantId) {
+    this.plantId=plantId
     let payload = {
       fk_plant_id: plantId
     }
@@ -248,7 +259,14 @@ export class MaterialMixComponent implements OnInit {
       "mixName": editRow.mix_name,
       "materialId": editRow.material_id,
       "proportion": editRow.proportion,
+      "consumption_work_ctr": editRow.consumption_work_ctr,
+      "booking_work_ctr": editRow.booking_work_ctr,
     })
+    this.plantId=editRow.fk_plant_id,
+   
+    this.getLine(editRow.fk_plant_id)
+    this.getProductionVersionForBooking(editRow.booking_material_id);
+    this.getProductionVersionForConsumption(editRow.consumption_material_id)
 
   }
   addEditOperation() {
@@ -272,6 +290,8 @@ export class MaterialMixComponent implements OnInit {
           "mixName": this.registartionForm.value.mixName,
           "materialId": this.registartionForm.value.materialId,
           "proportion": this.registartionForm.value.proportion,
+          "consumption_work_ctr": this.registartionForm.value.consumption_work_ctr,
+          "booking_work_ctr": this.registartionForm.value.booking_work_ctr,
         }
 
         this.materialMixAPI.addMaterialMix(payload).subscribe({
@@ -316,6 +336,8 @@ export class MaterialMixComponent implements OnInit {
         "mixName": this.registartionForm.value.mixName,
         "materialId": this.registartionForm.value.materialId,
         "proportion": this.registartionForm.value.proportion,
+        "consumption_work_ctr": this.registartionForm.value.consumption_work_ctr,
+        "booking_work_ctr": this.registartionForm.value.booking_work_ctr,
       }
 
       this.materialMixAPI.updateMaterialMix(payload).subscribe({
@@ -374,5 +396,49 @@ export class MaterialMixComponent implements OnInit {
 
     }
   }
+
+  async getProductionVersionForBooking(materialId) {
+      //Get Production Version
+      let date = new Date();
+      let productionVersionPayload = {
+        plantId: this.plantId,
+        materialId: materialId,
+        postingDate: moment(date).format('YYYY-MM-DD')
+      }
+  
+      await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
+        //this.productionList = res['result']['rows'];
+        const arr = res['result']['rows'];
+        var result = arr.reduce((unique, o) => {				
+          if(!unique.some(obj => obj.work_ctr === o.work_ctr && obj.work_ctr === o.work_ctr)) {				
+          unique.push(o);				
+          }				
+          return unique;				
+          },[]);				      
+          this.productionList=result
+      });
+    }
+
+    async getProductionVersionForConsumption(materialId) {
+      //Get Production Version
+      let date = new Date();
+      let productionVersionPayload = {
+        plantId: this.plantId,
+        materialId: materialId,
+        postingDate: moment(date).format('YYYY-MM-DD')
+      }
+  
+      await this.httpService.getCallByParams(APIConstant.getProductionVersion, productionVersionPayload).subscribe(res => {
+        //this.productionListConsumption = res['result']['rows'];
+        const arr = res['result']['rows'];
+        var result = arr.reduce((unique, o) => {				
+          if(!unique.some(obj => obj.work_ctr === o.work_ctr && obj.work_ctr === o.work_ctr)) {				
+          unique.push(o);				
+          }				
+          return unique;				
+          },[]);				      
+          this.productionListConsumption=result
+      });
+    }
 
 }

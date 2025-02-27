@@ -240,5 +240,6 @@ export class APIConstant {
 
   //Reverse Selected Document 
   public static getAllReverseDoc = 'api/v1/reverse/reverseDocuments';
+  public static postReverseDoc = 'api/v1/reverse/sapReverseResponse'
 
 } //end of 'api' block
