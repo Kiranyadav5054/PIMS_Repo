@@ -149,7 +149,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("advanceBookedQty", finaProductionQuantity);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        const productionQtyPostFlushing = (finaProductionQuantity + this.flushingQty) - this.advanceBookedQty;
+        // const productionQtyPostFlushing = (finaProductionQuantity + this.flushingQty) - this.advanceBookedQty;
+        const productionQtyPostFlushing = this.flushingQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
           // if (item['material'] != MaterialConstant.POWER_COMMON) {
