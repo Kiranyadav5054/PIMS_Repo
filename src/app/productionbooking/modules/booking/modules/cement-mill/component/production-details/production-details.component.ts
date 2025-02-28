@@ -102,20 +102,6 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
     else {
       return qtyTobebooked;
     }
-
-
-    // let data = [{ from_material: 85, from_qty: 100, to_material: 86, to_qty: 50 }];
-    // let materialId = 85; // Example material ID
-    // let finalQty = 200; // Initial final quantity
-
-    // data.forEach(item => {
-    //   if (item.from_material === materialId) {
-    //     finalQty -= item.from_qty;
-    //   }
-    //   if (item.to_material === materialId) {
-    //     finalQty += item.to_qty;
-    //   }
-    // });
   }
 
   returnDataToBooking() {

@@ -43,7 +43,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   elogData: any;
 
   moistureData: any;
+  backFlush:any;
 
+  materialId:any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -57,7 +59,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
         this.elogData = bookingDetails['eLog'];
-
+        this.backFlush = bookingDetails?.['advancedBookFlush']?.[0];
+        this.materialId = bookingDetails?.['materialId'];
         this.mixData = bookingDetails?.['mixData'];
 
         this.moistureData = bookingDetails?.['moisture'];
@@ -148,7 +151,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("finaProductionQuantitywet",finaProductionQuantitywet);
         
 
-        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+        const quantityToBeBooked = Number(finaProductionQuantity.toFixed(3)) - (this.advanceBookedQty ?? 0);
+
+        const qtytobebooked = await this.calculateBackFlush(quantityToBeBooked);
         console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
@@ -158,8 +163,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         await this.dataSource.map(item => {
 
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-          item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-            quantityToBeBooked >= 0 ? Number((((item['proportion'] * quantityToBeBooked) / 100).toFixed(3))) : 0;
+          item['tobeConsumed'] = qtytobebooked == finaProductionQuantity ? (item?.finalQuantity) :
+          qtytobebooked >= 0 ? Number((((item['proportion'] * qtytobebooked) / 100).toFixed(3))) : 0;
         });
 
         const finalQuanity = {
@@ -179,6 +184,25 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
       });
+  }
+
+  async calculateBackFlush(qtyTobebooked) {
+    console.log("this.backFlush?.length" , this.backFlush?.length);
+    
+    if (this.backFlush) {
+      if (this.backFlush?.from_material_id == this.materialId) {
+        // return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
+        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0);
+      }
+
+      if (this.backFlush?.to_material_id == this.materialId) {
+        // return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
+        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0)
+      }
+    }
+    else {
+      return qtyTobebooked;
+    }
   }
 
   async checkWeighingDataPresentInComponent(data) {
