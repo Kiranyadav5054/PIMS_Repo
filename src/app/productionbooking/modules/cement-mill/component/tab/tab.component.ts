@@ -37,7 +37,7 @@ export class TabComponent {
         }
       },
       {
-        label: 'Cement Flushing', visible: await this.permissionService.hasPermission('CEMENT_FLUSHING'), command: () => {
+        label: 'Cement Flushing', visible: await this.permissionService.hasPermission('CEMENT_FLUSHING_OLD'), command: () => {
           this.router.navigate(['/home/cement-booking/manage/cement-flushing']);
         }
       }
