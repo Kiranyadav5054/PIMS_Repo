@@ -159,7 +159,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           const step2 = this.roundDownToThreeDecimals(step1);
           item['proportion'] = step2;
           
-          item['tobeConsumed'] = this.roundDownToThreeDecimals((item['proportion'] * productionQtyPostFlushing) / 100).toFixed(3);
+          item['tobeConsumed'] = this.roundDownToThreeDecimals((item['proportion'] * productionQtyPostFlushing) / 100);
           console.log("item['proportion']", item['proportion'] , finaProductionQuantity , " " ,productionQtyPostFlushing, " " ,item['tobeConsumed'] );
 
         });
