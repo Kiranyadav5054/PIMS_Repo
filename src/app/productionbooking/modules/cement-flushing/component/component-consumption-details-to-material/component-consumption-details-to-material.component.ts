@@ -163,6 +163,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
             powerToConsume = item['tobeConsumed'];
           }
 
+  
         });
 
         const finalQuanity = {

@@ -12,13 +12,13 @@
     <ng-template pTemplate="body" let-data let-i="rowIndex">
         <tr>
             <td *ngFor="let columnData of displayedColumns" 
-            [ngClass]="data?.selectedStorage?.clabs < data?.['tobeConsumed'] ? 'highlighted-row':'' || 
-            data?.['tobeConsumed'] < 0 ?'highlighted-row':''">
+            [ngClass]="(data?.selectedStorage?.clabs < data?.['tobeConsumed'] || data?.['tobeConsumed'] < 0 
+            || (data?.storageLocation?.length === 0 && data?.['tobeConsumed'] > 0 )) ? 'highlighted-row' : ''">
 
                 <ng-container [ngSwitch]="columnData.def">
 
                     <ng-container *ngSwitchCase="'no'">
-                        {{i+1}}
+                        {{i+1}} 
                     </ng-container>
 
                     <ng-container *ngSwitchCase="'status'">
