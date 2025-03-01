@@ -167,7 +167,7 @@ import { AuthGuardService } from './core/services/auth-guard/auth-guard.service'
                     {
                         path: 'cement-flushing', loadChildren: () => import('./productionbooking/modules/cement-flushing/cement-flushing.module').then(m => m.CementFlushingModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'BOOKING'
+                            access: 'CEMENT_FLUSHING'
                         }
                     },
                     {
