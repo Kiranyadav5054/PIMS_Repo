@@ -178,17 +178,16 @@ export class EmsTagMasterComponent {
 
       prepareFormEdit(editRow) {
           this.saveFormVisible = true;
-          this.editableId = editRow.prod_tag_id;
-        
-    
+          this.editableId = editRow.ems_tag_id;
+          let plant = this.plantMasterList.find((element) => element.plant_id === editRow.plant_id);
           this.registartionForm = new FormGroup({
-          fkPlantId: new FormControl({value: editRow.fk_plant_id, disabled: false} ),
+          fkPlantId: new FormControl({value: editRow.plant_id, disabled: false} ),
           fkSectionId: new FormControl({value: editRow.section_id, disabled: false}),
           fkResourceId: new FormControl({value: editRow.fk_resource_id, disabled: false}),
-          tagName: new FormControl({value: editRow.prod_tag_name, disabled: false} ),
-          tagDescription: new FormControl({value: editRow.prod_tag_description, disabled: false}),
-          tagPath: new FormControl({value: editRow.prod_tag_path, disabled: false} ),
-          tagUom: new FormControl({value: editRow.prod_tag_uom, disabled: false}),
+          tagName: new FormControl({value: editRow.ems_tag_name, disabled: false} ),
+          tagDescription: new FormControl({value: editRow.ems_tag_description, disabled: false}),
+          tagPath: new FormControl({value: editRow.ems_tag_path, disabled: false} ),
+          tagUom: new FormControl({value: editRow.ems_tag_uom, disabled: false}),
           tagFormulaKey: new FormControl({value: editRow.ems_tag_formula_key, disabled: false}),
                 
                 
@@ -260,7 +259,7 @@ export class EmsTagMasterComponent {
     
             let plant = this.plantMasterList.find((element) => element.plant_id === this.registartionForm.value.fkPlantId);
               let payload = {
-                "prod_tag_id": this.editableId,
+                "ems_tag_id": this.editableId,
                 "plant_code": plant.plant_code,
                 "fk_section_id": this.registartionForm.value.fkSectionId,
                 "fk_resource_id": this.registartionForm.value.fkResourceId ,
@@ -302,7 +301,7 @@ export class EmsTagMasterComponent {
         delete(item) {
           try {
             let payload  = {
-              "prod_tag_id": item.prod_tag_id,
+              "ems_tag_id": item.ems_tag_id,
               "plant_code":item.plant_code
             }
             this.EmsTagMasterService.deleteEmsTagMaster(payload).subscribe({
