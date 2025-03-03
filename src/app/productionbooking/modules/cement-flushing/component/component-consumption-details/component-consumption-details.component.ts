@@ -5,6 +5,7 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { MaterialConstant } from '../../../booking/service/label.constant';
 // import { MaterialConstant } from '../service/label.constant';
 
+
 @Component({
   selector: 'app-component-consumption-details-cement-mill',
   templateUrl: './component-consumption-details.component.html',
@@ -149,12 +150,17 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("advanceBookedQty", finaProductionQuantity);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
-        const productionQtyPostFlushing = (finaProductionQuantity + this.flushingQty) - this.advanceBookedQty;
+        // const productionQtyPostFlushing = (finaProductionQuantity + this.flushingQty) - this.advanceBookedQty;
+        const productionQtyPostFlushing = this.flushingQty;
         //Calculate Proportion
         await this.dataSource.map(item => {
           // if (item['material'] != MaterialConstant.POWER_COMMON) {
-          item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-          item['tobeConsumed'] = Number((((item['proportion'] * productionQtyPostFlushing) / 100).toFixed(3)));
+          const step1 = (item?.finalQuantity / finaProductionQuantity) * 100;
+          const step2 = this.roundDownToThreeDecimals(step1);
+          item['proportion'] = step2;
+          
+          item['tobeConsumed'] = this.roundDownToThreeDecimals((item['proportion'] * productionQtyPostFlushing) / 100);
+          console.log("item['proportion']", item['proportion'] , finaProductionQuantity , " " ,productionQtyPostFlushing, " " ,item['tobeConsumed'] );
 
         });
 
@@ -183,6 +189,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
       });
     })
+  }
+
+  roundDownToThreeDecimals(num) {
+    const factor = Math.pow(10,3);
+    return Math.round((num) * factor) / factor;
   }
 
   async checkWeighingDataPresentInComponent(data) {
@@ -230,7 +241,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
-        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        const calculation = Number(((feederData[curr.mix_name] * curr.proportion) / 100).toFixed(3));
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
         }

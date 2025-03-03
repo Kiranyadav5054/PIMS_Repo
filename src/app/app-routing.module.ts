@@ -193,7 +193,7 @@ import { EmsTagMasterModule } from './productionbooking/modules/ems-tag-master/e
                     {
                         path: 'cement-flushing', loadChildren: () => import('./productionbooking/modules/cement-flushing/cement-flushing.module').then(m => m.CementFlushingModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'BOOKING'
+                            access: 'CEMENT_FLUSHING'
                         }
                     },
                     {
