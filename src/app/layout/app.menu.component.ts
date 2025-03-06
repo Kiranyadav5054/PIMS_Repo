@@ -121,10 +121,10 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Formula', visible: await this.permissionService.hasPermission('FORMULA'), icon: 'pi pi-discord', routerLink: ['/home/formula/formula'] },
                             { label: 'Master Sync', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/data-sync/data-sync'] },
                             { label: 'Reverse', visible: await this.permissionService.hasPermission('REVERSE'), icon: 'pi pi-discord', routerLink: ['/home/reverse/reverse'] },
-                            { label: 'Section Mapping', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-discord', routerLink: ['/home/section-mapping/section-mapping'] },
-                            { label: 'Cement Grid Details', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-material/stoppage-material'] },
-                            { label: 'Production Tag Master', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/production-master/production-master'] },
-                            { label: 'EMS Tag Master', visible: await this.permissionService.hasPermission('STOPPAGE_TPH_MANAGE'), icon: 'pi pi-discord', routerLink: ['/home/ems-tag-master/ems-tag-master'] },
+                            { label: 'Section Mapping', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/section-mapping/section-mapping'] },
+                            { label: 'Cement Grid Details', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-material/stoppage-material'] },
+                            { label: 'Production Tag Master', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/production-master/production-master'] },
+                            { label: 'EMS Tag Master', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/ems-tag-master/ems-tag-master'] },
                         ]
                     },
 
