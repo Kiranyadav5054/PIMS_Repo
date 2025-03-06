@@ -162,26 +162,26 @@ import { EmsTagMasterModule } from './productionbooking/modules/ems-tag-master/e
                     {
                         path: 'section-mapping', loadChildren: () => import('./productionbooking/modules/section-mapping/section-mapping.module').then(m => m.SectionMappingModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'BOOKING'
+                            access: 'MASTER_SYNC'
                         }
                     },
 
                     {
                         path: 'stoppage-material', loadChildren: () => import('./productionbooking/modules/stoppage-material/stoppage-material.module').then(m => m.StoppageMaterialModule), canActivate: [AuthGuardService],
                         data: {
-                            access: 'STOPPAGE_TPH_MANAGE'
+                            access: 'MASTER_SYNC'
                         }
                     },
                     {
                         path: 'production-master', loadChildren: () => import('./productionbooking/modules/production-master/production-master.module').then(m => m.ProductionMasterModule), canActivate: [AuthGuardService],
                         data: {
-                            access: 'STOPPAGE_TPH_MANAGE'
+                            access: 'MASTER_SYNC'
                         }
                     },
                     {
                         path: 'ems-tag-master', loadChildren: () => import('./productionbooking/modules/ems-tag-master/ems-tag-master-routing.module').then(m => m.EmsTagMasterRoutingModule), canActivate: [AuthGuardService],
                         data: {
-                            access: 'STOPPAGE_TPH_MANAGE'
+                            access: 'MASTER_SYNC'
                         }
                     },
                     {
