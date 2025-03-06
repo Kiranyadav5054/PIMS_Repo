@@ -55,7 +55,7 @@ export class ReverseComponent implements OnInit {
   @ViewChild('filter') filter!: ElementRef;
   showMessageDialog = false;
   concatMessage: any;
-  successMessageNumber: any = [0,132,186,188,191,193,195];
+  successMessageNumber: any = [0,132,186,188,191,193,195,17];
 
   constructor(private fb: FormBuilder,
     private dialog: DialogService,

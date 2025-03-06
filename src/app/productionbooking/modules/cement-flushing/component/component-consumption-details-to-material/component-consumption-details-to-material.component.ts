@@ -158,7 +158,8 @@ export class ComponentConsumptionDetailsToMaterialComponent {
           item['tobeConsumed'] = Number((((item['proportion'] * productionQtyPostFlushing) / 100).toFixed(3)));
 
           if(item['material'] == MaterialConstant.POWER_COMMON){
-            const toPowerCalculation = item['tobeConsumed'] == 0 ? 0 : item?.finalQuantity - item['tobeConsumed'];
+            // const toPowerCalculation = item['tobeConsumed'] == 0 ? 0 : item?.finalQuantity - item['tobeConsumed'];
+            const toPowerCalculation = item?.finalQuantity - item['tobeConsumed'];
             this.communicationService.sendToPower(toPowerCalculation);
             powerToConsume = item['tobeConsumed'];
           }
