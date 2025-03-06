@@ -27,6 +27,7 @@ export class ExcelReportComponent {
   fileName: string;
   plantName: any;
   EnableButton: boolean=false;
+  reportDate: any;
 
 constructor(
   private plantAPI: PlantApiService, 
@@ -72,6 +73,7 @@ getDataForReport() {
       postingDate:moment(this.fromDate).format('YYYY-MM-DD'),
       plantCode:this.selectedPlant
   };
+   this.reportDate= moment(this.fromDate).format('YYYY-MM-DD'),
 
   this.httpService.getCallByParams(APIConstant.downloadDriveWiseReport, payload).subscribe(res=>{
     let result = res['result'];

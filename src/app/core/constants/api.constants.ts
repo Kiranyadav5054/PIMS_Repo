@@ -242,4 +242,29 @@ export class APIConstant {
   public static getAllReverseDoc = 'api/v1/reverse/reverseDocuments';
   public static postReverseDoc = 'api/v1/reverse/sapReverseResponse'
 
+  //section mapping
+  public static getSectionMapping = 'api/v1/sectionMaterialMapping/getAllMapping';
+  public static addSectionMapping = 'api/v1/sectionMaterialMapping/NewMapping';
+  public static updateSectionMapping = 'api/v1/sectionMaterialMapping/updateMapping';
+  public static deleteSectionMapping = 'api/v1/sectionMaterialMapping/deleteMapping/deleteMapping';
+
+  //Stoppage Material
+  public static getStoppageMaterials = 'api/v1/stoppageMaterial/getAllstoppageMaterial';
+  public static addStoppageMaterials = 'api/v1/stoppageMaterial/NewStoppageMaterial';
+  public static updateStoppageMaterial = 'api/v1/stoppageMaterial/updateStoppageMaterial';
+  public static deleteStoppageMaterial= 'api/v1/stoppageMaterial/deleteStoppageMaterial';
+  public static getWorkCenter = 'api/v1/stoppageMaterial/getWorkCenter';
+
+  //Production Tag Master
+  public static getProductionMaster = 'api/v1/productionMaster/getProductionMasterByPlantId';
+  public static addProductionTag = 'api/v1/productionMaster/addProductionTag';
+  public static updateProductionTag = 'api/v1/productionMaster/updateProductionTag';
+  public static deleteProductionTag= 'api/v1/productionMaster/deleteProductionTag';
+
+  //EMS Tag Master
+  public static getEmsTagMaster = 'api/v1/emsTagMaster/getEmsTagMasterByPlantId';
+  public static addEmsTagMaster = 'api/v1/emsTagMaster/addEmsTagMaster';
+  public static updateEmsTagMaster= 'api/v1/emsTagMaster/updateEmsTagMaster';
+  public static deleteEmsTagMaster= 'api/v1/emsTagMaster/deleteEmsTagMaster';
+ 
 } //end of 'api' block

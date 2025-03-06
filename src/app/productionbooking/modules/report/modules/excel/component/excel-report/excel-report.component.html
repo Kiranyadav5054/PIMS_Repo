@@ -56,6 +56,7 @@
                 <p-calendar  id="ToDate" placeholder="To Date"
                 (onSelect)="loadHeaderText()" appendTo="body" [(ngModel)]="toDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"/> -->
 
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 <label htmlFor="plantId"
                     >Select Plant<span class="text-red"> *</span></label
                 >
@@ -76,6 +77,12 @@
                         {{ item.plant_code }} - {{ item.plant_name }}
                     </ng-template>
                 </p-dropdown>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+             (click)="getDataForReport()"  >
+            </button>
+
             </div>
         </div>
     </div>
@@ -202,6 +209,13 @@ styleClass="p-datatable-gridlines" >
               
                 <th colspan="4"  style="border: transparent;"></th>
                 <th colspan="4"  style="border: transparent;">{{plantName}}</th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"   style="border: transparent;"></th>
+            </tr>
+            <tr>
+              
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"> Date: {{reportDate}}</th>
                 <th colspan="4"  style="border: transparent;"></th>
                 <th colspan="4"   style="border: transparent;"></th>
             </tr>

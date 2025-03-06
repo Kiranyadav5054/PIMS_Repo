@@ -33,11 +33,11 @@
             <span class="topbar-badge">{{notifications.length}}</span>
         </a>
             <p-overlayPanel  #notificationPanel >
-                <div class="flex flex-column gap-3 w-25rem">
+                <div class="flex flex-column gap-3 w-25rem" >
                     <div>
                         <span class="font-medium text-900 block mb-2">Notification</span>
                         <span class="font-medium text-900 block mb-2" *ngIf="notifications.length<= 0">Empty</span>
-                        <ul class="list-none p-0 m-0 flex flex-column gap-2" style="width: fit-content;" *ngIf="notifications.length>0">
+                        <ul class="list-none p-0 m-0 flex flex-column gap-2" style="width: fit-content;height: 600px;overflow-y: scroll" *ngIf="notifications.length>0">
                             <li *ngFor="let note of notifications" (click)="notificationRead(note.notification_id)" class="flex align-items-center gap-2 border-round"
                             [ngStyle]="{'border': '1px solid black','padding': '5px',
                             'background-color': (note.is_read==0) ? '':'#e8e8e8'}"
