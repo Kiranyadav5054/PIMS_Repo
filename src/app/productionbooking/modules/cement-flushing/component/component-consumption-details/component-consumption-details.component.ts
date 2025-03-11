@@ -182,10 +182,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
 
     this.communicationService.receiveToPowerFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-    .subscribe(async (powerQty: any) => {
+    .subscribe(async (powerPropration: any) => {
       await this.dataSource.map(item => {
         if (item['material'] == MaterialConstant.POWER_COMMON) {
-        item['tobeConsumed'] = Number(powerQty.toFixed(3));
+        item['tobeConsumed'] = Number((this.flushingQty * powerPropration).toFixed(3));
         }
       });
     })
