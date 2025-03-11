@@ -91,7 +91,7 @@ export class ProductionToMaterialComponent {
         this.tph = (this.calculatedProduction / this.runHr).toFixed(3);
         this.specificPower = (finalQty?.powerCommon / this.calculatedProduction).toFixed(3);
 
-        this.sepecificPowerPostFlushing = Number((finalQty?.powerCommonTobeConsume / (this.calculatedProduction - this.flushingQty)).toFixed(3));
+        this.sepecificPowerPostFlushing = Number((finalQty?.powerCommonTobeConsume / ((this.calculatedProduction - this.flushingQty) - this.advBooking)).toFixed(3));
 
         this.communicationService.requestRunHrsFromFlushing('send');
 
