@@ -125,6 +125,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Cement Grid Details', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/stoppage-material/stoppage-material'] },
                             { label: 'Production Tag Master', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/production-master/production-master'] },
                             { label: 'EMS Tag Master', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/ems-tag-master/ems-tag-master'] },
+                            { label: 'BIS Norms', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-discord', routerLink: ['/home/bis-norms/bis-norms'] },
                         ]
                     },
 

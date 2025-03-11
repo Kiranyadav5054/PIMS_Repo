@@ -207,7 +207,13 @@ import { EmsTagMasterModule } from './productionbooking/modules/ems-tag-master/e
                         data: {
                             access: 'EMS'
                         }
-                    }
+                    },
+                    {
+                        path: 'bis-norms', loadChildren: () => import('./productionbooking/modules/bis-norms/bis-norms.module').then(m => m.BisNormsModule), canActivate: [AuthGuardService], 
+                        data: {
+                            access: 'MASTER_SYNC'
+                        }
+                    },
                     
                     
 
