@@ -1,4 +1,133 @@
-<p>bis-norms works!</p>
+
 <div class="col-12 ">
     <p-toast></p-toast>
+</div>
+
+
+<div class="col-12 pt-0 mt-3">
+    <div class="card">
+<div class="flex justify-content-between flex-column sm:flex-row">
+    <h3>BIS Norms Configuration</h3>
+    <div class="d-flex align-items-center" (click)="formVisibleState()" style="cursor: pointer;">
+        <i [ngClass]="[saveFormVisible == true ? 'pi pi-minus-circle' : 'pi pi-plus-circle']"
+            pTooltip="Add New Line" style="font-size:16px;cursor: pointer;"></i>
+        <span class="ml-2">Add New BIS Norms</span>
+    </div>
+</div>
+<p-dialog header="Add/Edit Section Mapping:" [modal]="true" 
+        [style]="{ padding: '10px' }" 
+        [(visible)]="saveFormVisible" (visibleChange)="handleClose()">
+            <form [formGroup]="registartionForm" *ngIf="saveFormVisible">
+
+                <div class="p-fluid p-formgrid grid">
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="fkPlantId">Select Plant<span class="text-red"> *</span></label>
+                        <p-dropdown formControlName="fkPlantId" [options]="plantMasterList" [optionLabel]="['plant_name']"
+                            placeholder="Click to view" [filter]="true" [filterFields]="['plant_code','plant_name']" filterPlaceholder="Search"
+                            optionValue="plant_id" appendTo="body" (onChange)="getLine($event.value); getDetails($event.value)" >
+                            <ng-template let-item pTemplate="item">
+                                {{item.plant_name}} - {{item.plant_code}}
+                            </ng-template>
+                        </p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('fkPlantId').hasError('required') && registartionForm.get('fkPlantId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="bookingMaterialId">Select Booking Material<span class="text-red"> </span></label>
+                        <p-dropdown formControlName="bookingMaterialId" [options]="sfgMasterList"
+                            optionLabel="material_code" placeholder="Click to view" [filter]="true"
+                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
+                            appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('bookingMaterialId').hasError('required') && registartionForm.get('bookingMaterialId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div> 
+                   
+                
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="additivesMaterialId">Select Additives(Component)<span class="text-red"> </span></label>
+                        <p-dropdown formControlName="additivesMaterialId" [options]="materialMasterList"
+                            optionLabel="material_code" placeholder="Click to view" [filter]="true"
+                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
+                            appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('additivesMaterialId').hasError('required') && registartionForm.get('additivesMaterialId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div> 
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="min">Min %<span class="text-red"> </span></label>
+                        <input pInputText formControlName="min" id="min" placeholder="Min %"
+                            type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('min').hasError('required') && registartionForm.get('min').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="more">More %<span class="text-red"> </span></label>
+                        <input pInputText formControlName="more" id="more" placeholder="More %"
+                            type="text" />
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('more').hasError('required') && registartionForm.get('more').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div>
+
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="addMaterialId">Add In Component<span class="text-red"> </span></label>
+                        <p-dropdown formControlName="addMaterialId" [options]="addMaterialMasterList"
+                            optionLabel="material_code" placeholder="Click to view" [filter]="true"
+                            filterBy="material_code" filterPlaceholder="Search" optionValue="material_id"
+                            appendTo="body"></p-dropdown>
+
+                        <!-- Error Code Start -->
+                        <span class="input-error"
+                            *ngIf="registartionForm.get('addMaterialId').hasError('required') && registartionForm.get('addMaterialId').touched">
+                            {{"validation.errormessage.mandatory" | translate}}
+                        </span>
+                        <!-- Error Code END -->
+                    </div> 
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="isActive">Active</label><br>
+                        <p-checkbox class="mt-2" formControlName="isActive" variant="filled" [binary]="true"
+                            inputId="binary" id="isActive" />
+                    </div>
+
+                  
+                    <div class="field col-4 md:col-4">
+                        <button pButton pRipple type="button" label="Save" icon="pi pi-save"
+                            (click)="addEditOperation()" class="p-button-primary mr-2 mt-5">
+                            <i *ngIf="isLoading" class="pi pi-spin pi-spinner"></i>
+                        </button>
+                        <br><br>
+                    </div>
+                   
+                </div>
+
+            </form>
+        </p-dialog>
+</div>
 </div>

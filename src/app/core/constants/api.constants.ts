@@ -266,5 +266,12 @@ export class APIConstant {
   public static addEmsTagMaster = 'api/v1/emsTagMaster/addEmsTagMaster';
   public static updateEmsTagMaster= 'api/v1/emsTagMaster/updateEmsTagMaster';
   public static deleteEmsTagMaster= 'api/v1/emsTagMaster/deleteEmsTagMaster';
+
+   //BIS norms 
+   public static getSfgMaterial = 'api/v1/bisNorms/getSfgMaterialByPlantId';
+   public static getAllBisNorms = 'api/v1/bisNorms/getAllBisNorms';
+    public static addBisNorms = 'api/v1/bisNorms/addBisNorms';
+   public static updateBisNorms= 'api/v1/emsTagMaster/updateBisNorms';
+   public static deleteBisNorms= 'api/v1/emsTagMaster/deleteBisNorms';
  
 } //end of 'api' block
