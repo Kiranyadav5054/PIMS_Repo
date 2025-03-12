@@ -150,6 +150,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
 
         const productionQtyPostFlushing = (finaProductionQuantity - this.flushingQty) - this.advanceBookedQty;
+
         //Calculate Proportion
         let powerToConsume = 0;
         await this.dataSource.map(item => {
@@ -159,7 +160,9 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
           if(item['material'] == MaterialConstant.POWER_COMMON){
             // const toPowerCalculation = item['tobeConsumed'] == 0 ? 0 : item?.finalQuantity - item['tobeConsumed'];
-            const toPowerCalculation = item?.finalQuantity - item['tobeConsumed'];
+            // const toPowerCalculation = item?.finalQuantity - item['tobeConsumed'];
+            const proportion = Number((item?.finalQuantity / finaProductionQuantity).toFixed(3))
+            const toPowerCalculation = proportion * this.flushingQty
             this.communicationService.sendToPower(toPowerCalculation);
             powerToConsume = item['tobeConsumed'];
           }
