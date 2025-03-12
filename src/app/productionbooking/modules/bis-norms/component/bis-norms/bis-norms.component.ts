@@ -5,6 +5,7 @@ import { PlantApiService } from '../../../plants/service/plant-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { BisNormsService } from '../../service/bis-norms.service';
+import { Table } from 'primeng/table';
 
 @Component({
   selector: 'app-bis-norms',
@@ -29,6 +30,7 @@ export class BisNormsComponent {
   loading: boolean;
   sfgMasterList: any;
   addMaterialMasterList: any;
+  materialListIdNameMap=new Map<string, string>();
      constructor(private fb: FormBuilder,
         private dialog: DialogService,
         private plantAPI: PlantApiService,
@@ -67,6 +69,15 @@ export class BisNormsComponent {
         });
       }
 
+      onGlobalFilter(table: Table, event: Event) {
+        table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
+      }
+
+      clear(table: Table) {
+        table.clear();
+        this.filter.nativeElement.value = '';
+      }
+
       getDetails(plantId){
         try {
           this.loading = true;
@@ -88,13 +99,34 @@ export class BisNormsComponent {
         }
       }
 
+      getData(){
+        try {
+          this.loading = true;
+          this.BisNormsService.getAllBisNorms().subscribe({
+            next: (res) => {
+              let resultData = res['result'];
+              this.sfgMasterList = resultData;
+            
+            },
+            error: (error) => {
+              this.loading = false;
+              console.log(GlobalConstants.apiError, error);
+              this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
+            }
+          });
+        }
+        catch (err) {
+          console.log('Error ',err)
+        }
+      }
+
       ngOnInit(): void {
+        this.getData();
         this.getMaster();
-       // this.getData();
         this.initForm();
-        // this.filterColumn = this.displayedColumns.map(item => {
-        //   return item.def
-        // });
+        this.filterColumn = this.displayedColumns.map(item => {
+          return item.def
+        });
        
       }
       formVisibleState() {
@@ -116,6 +148,22 @@ export class BisNormsComponent {
           },
           error: (error) => {
             console.log(GlobalConstants.apiError, error);
+          }
+        });
+
+        this.materialAPI.getAllMaterialParams({}).subscribe({
+          next: (res) => {
+            let mat_code = '';
+            let resultData = res['result']['rows'];
+            resultData.map(row=>{
+              this.materialListIdNameMap.set(row.material_id,row.material_code);
+            });
+            console.log('resultData--',resultData)
+            console.log('this.materialListIdNameMap--',this.materialListIdNameMap)
+          },
+          error: (error) => {
+            console.log(GlobalConstants.apiError, error);
+            this.dialog.warningDialog(GlobalConstants.somethingWentWrong);
           }
         });
     
@@ -149,7 +197,7 @@ export class BisNormsComponent {
           if (this.registartionForm.valid) {
             let plant = this.plantMasterList.find((element) => element.plant_id === this.registartionForm.value.fkPlantId);
             let payload = {
-              "fk_plant_id": plant.plant_code,
+              "fk_plant_id":this.registartionForm.value.fkPlantId,
               "fk_booking_material_id": this.registartionForm.value.bookingMaterialId,
               "fk_additives_material_id": this.registartionForm.value.additivesMaterialId ,
               "fk_add_material_id": this.registartionForm.value.addMaterialId ,
@@ -162,12 +210,12 @@ export class BisNormsComponent {
             this.BisNormsService.addBisNorms(payload).subscribe({
               next: (res: any) => {
                 if (res?.result?.message) {
-                  this.dialog.warningDialog(res.result.message);
+                  this.dialog.warningDialog(res.result.message);  
                 }
                 else {
                   this.registartionForm.reset();
                   this.dialog.successDialog(GlobalConstants.addSuccess);
-                this.getDetails(plant.plant_code);
+                this.getDetails(this.registartionForm.value.fkPlantId);
                   this.formVisibleState();
                 }
               },
@@ -188,4 +236,8 @@ export class BisNormsComponent {
           console.log(GlobalConstants.functionError, err);
         }
       }
+
+      prepareFormEdit(s){}
+
+      deleteConfirm(sd){}
 }
