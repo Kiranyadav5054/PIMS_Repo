@@ -39,9 +39,9 @@ export class MaterialMixComponent implements OnInit {
     { label: 'Plant Display Name', def: 'display_name' },
     { label: 'Line Name', def: 'line_name' },
     { label: 'Consumption Material', def: 'consumption_material_id' },
-    // { label: 'CM Work Center', def: 'consumption_work_ctr' },
+     { label: 'CM Work Center', def: 'consumption_work_ctr' },
     { label: 'Booking Material', def: 'booking_material_id' },
-    // { label: 'BM Work Center', def: 'booking_work_ctr' },
+     { label: 'BM Work Center', def: 'booking_work_ctr' },
     { label: 'Mix Name', def: 'mix_name' },
     { label: 'Material Code', def: 'material_id' },
     { label: 'Proportion %', def: 'proportion' },
@@ -113,8 +113,8 @@ export class MaterialMixComponent implements OnInit {
         Validators.max(100),
         Validators.pattern(/^\d+(\.\d{1,2})?$/)
       ]],
-      // consumption_work_ctr:[''],
-      // booking_work_ctr:[''],
+      consumption_work_ctr:[''],
+      booking_work_ctr:[''],
     });
   }
 
@@ -259,8 +259,8 @@ export class MaterialMixComponent implements OnInit {
       "mixName": editRow.mix_name,
       "materialId": editRow.material_id,
       "proportion": editRow.proportion,
-      // "consumption_work_ctr": editRow.consumption_work_ctr,
-      // "booking_work_ctr": editRow.booking_work_ctr,
+      "consumption_work_ctr": editRow.consumption_work_ctr,
+      "booking_work_ctr": editRow.booking_work_ctr,
     })
     this.plantId=editRow.fk_plant_id,
    
@@ -290,8 +290,8 @@ export class MaterialMixComponent implements OnInit {
           "mixName": this.registartionForm.value.mixName,
           "materialId": this.registartionForm.value.materialId,
           "proportion": this.registartionForm.value.proportion,
-          // "consumption_work_ctr": this.registartionForm.value.consumption_work_ctr,
-          // "booking_work_ctr": this.registartionForm.value.booking_work_ctr,
+          "consumption_work_ctr": this.registartionForm.value.consumption_work_ctr,
+          "booking_work_ctr": this.registartionForm.value.booking_work_ctr,
         }
 
         this.materialMixAPI.addMaterialMix(payload).subscribe({
@@ -336,8 +336,8 @@ export class MaterialMixComponent implements OnInit {
         "mixName": this.registartionForm.value.mixName,
         "materialId": this.registartionForm.value.materialId,
         "proportion": this.registartionForm.value.proportion,
-        // "consumption_work_ctr": this.registartionForm.value.consumption_work_ctr,
-        // "booking_work_ctr": this.registartionForm.value.booking_work_ctr,
+        "consumption_work_ctr": this.registartionForm.value.consumption_work_ctr,
+        "booking_work_ctr": this.registartionForm.value.booking_work_ctr,
       }
 
       this.materialMixAPI.updateMaterialMix(payload).subscribe({
