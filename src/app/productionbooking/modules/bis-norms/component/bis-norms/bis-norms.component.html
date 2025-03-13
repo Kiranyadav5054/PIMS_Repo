@@ -136,7 +136,7 @@
     <div class="card">
 
         <p-table #dt1 [value]="this.dataSource" dataKey="id" [rows]="10" [resizableColumns]="true" [autoLayout]="true"
-            [loading]="loading" [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
+            [rowHover]="true" styleClass="p-datatable-striped" [paginator]="true"
             [globalFilterFields]="filterColumn" responsiveLayout="scroll" [showCurrentPageReport]="true"
             [rowsPerPageOptions]="[10, 15, 25]">
             <ng-template pTemplate="caption">
@@ -170,17 +170,17 @@
                             <ng-container *ngSwitchCase="'no'">
                                 {{i+1}}
                             </ng-container>
-                            <ng-container *ngSwitchCase="'consumption_material_id'">
-                                {{materialListIdNameMap.get(data.consumption_material_id)}}
+                            <ng-container *ngSwitchCase="'fk_booking_material_id'">
+                                {{materialListIdNameMap.get(data.fk_booking_material_id)}}
                             </ng-container>
-                            <ng-container *ngSwitchCase="'booking_material_id'">
-                                {{materialListIdNameMap.get(data.booking_material_id)}}
+                            <ng-container *ngSwitchCase="'fk_additives_material_id'">
+                                {{materialListIdNameMap.get(data.fk_additives_material_id)}}
                             </ng-container>
-                            <ng-container *ngSwitchCase="'material_id'">
-                                {{materialListIdNameMap.get(data.material_id)}}
+                            <ng-container *ngSwitchCase="'fk_add_material_id'">
+                                {{materialListIdNameMap.get(data.fk_add_material_id)}}
                             </ng-container>
 
-                            <ng-container *ngSwitchCase="'status'">
+                            <ng-container *ngSwitchCase="'is_active'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
                             </ng-container>

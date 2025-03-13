@@ -271,7 +271,7 @@ export class APIConstant {
    public static getSfgMaterial = 'api/v1/bisNorms/getSfgMaterialByPlantId';
    public static getAllBisNorms = 'api/v1/bisNorms/getAllBisNorms';
     public static addBisNorms = 'api/v1/bisNorms/addBisNorms';
-   public static updateBisNorms= 'api/v1/emsTagMaster/updateBisNorms';
-   public static deleteBisNorms= 'api/v1/emsTagMaster/deleteBisNorms';
+   public static updateBisNorms= 'api/v1/bisNorms/updateBisNorms';
+   public static deleteBisNorms= 'api/v1/bisNorms/deleteBisNorms';
  
 } //end of 'api' block
