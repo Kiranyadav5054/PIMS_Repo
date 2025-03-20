@@ -243,8 +243,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async sendToProduction() {
     await this.createBatchWiseSplitComponent(this.dataSource);
 
-    const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
-    const prodcutionFormulaWet = "productionMapWet['CRUSHEDLIMESTONE'] + productionMapWet['DRYFIRECLAY'] + productionMapWet['DRYSLAG'] + productionMapWet['DRYBLUEMETAL'] + productionMapWet['DRYWETFLYASH']+ productionMapWet['DRYLIMESLUGE'] + productionMapWet['DRYGRANITEDUST']";
+    const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST'] + productionMap['DRYLATERITE']";
+    const prodcutionFormulaWet = "productionMapWet['CRUSHEDLIMESTONE'] + productionMapWet['DRYFIRECLAY'] + productionMapWet['DRYSLAG'] + productionMapWet['DRYBLUEMETAL'] + productionMapWet['DRYWETFLYASH']+ productionMapWet['DRYLIMESLUGE'] + productionMapWet['DRYGRANITEDUST'] + productionMap['DRYLATERITE']";
     // const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY']";
 
     const productionMap = this.dataSource.reduce((acc, curr) => {
