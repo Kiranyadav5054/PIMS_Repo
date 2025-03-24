@@ -391,7 +391,6 @@ export class BookingManagementComponent implements OnInit {
 
     this.bookingData = [];
 
-
     this.httpService.getCallByParams(APIConstant.bookingCement, payload).subscribe(res => {
 
       let result = res['result'];
@@ -401,6 +400,8 @@ export class BookingManagementComponent implements OnInit {
       }
       else {
         this.uom = result['baseUom']
+        result['plantId'] = this.selectedPlant
+        result['materialId'] = this.registartionForm.value.materialId?.['material_id']
         this.communicationService.sendbookingDetails(result);
         this.bookingData = result;
 

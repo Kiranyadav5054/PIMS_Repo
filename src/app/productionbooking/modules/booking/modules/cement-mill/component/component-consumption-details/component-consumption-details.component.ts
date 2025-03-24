@@ -3,7 +3,8 @@ import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { MaterialConstant } from '../../../../service/label.constant';
-
+import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { APIConstant } from 'src/app/core/constants/api.constants';
 @Component({
   selector: 'app-component-consumption-details-cement-mill',
   templateUrl: './component-consumption-details.component.html',
@@ -46,15 +47,90 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   backFlush:any;
 
   materialId:any;
-  constructor(private communicationService: CommunicationService) {
+  bisData: any;
+  plantId: any;
+  constructor(private communicationService: CommunicationService,
+     private httpService: HttpServiceService
+  ) {
 
   }
+  getBisNormsData(plantId, materialId){
+    let payload={
+      "plantId":plantId,
+      "materialId":materialId
+    }
+     this.httpService.getCallByParams(APIConstant.getBisDataByPlantAndMaterial, payload).subscribe(res => {
+    
+          let result = res['result'];
+          this.bisData=result
+          // calcualtion of BIS norms
+        if(this.bisData?.length >0){
+          let data =[]
+          for(let i = 0; i < this.bisData?.length; i++){
 
+            let additivesData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_additives_material_id);
+            if(this.bisData[i].min_proportion > additivesData.proportion){
+              let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
+              let totalAdditivesQuantity= parseFloat(additivesData.finalQuantity)
+              let additivesProportion= parseFloat(additivesData.proportion)
+              let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(additivesData.proportion)
+              let oneProportion = totalAdditivesQuantity/ additivesProportion
+              let addQuantity= differenceProportion * oneProportion
+              const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
+              this.dataSource[indexAdditives].proportion= this.bisData[i].min_proportion
+              this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity + addQuantity
+              this.dataSource[indexAdditives].tobeConsumed= totalAdditivesQuantity + addQuantity
+              let addInProportion= parseFloat(addInData.proportion) - differenceProportion
+              let addInQuantity= parseFloat(addInData.finalQuantity) - addQuantity
+              const indexAddIn = this.dataSource.findIndex(obj => obj.material_id === addInData.material_id);
+              this.dataSource[indexAddIn].proportion= addInProportion
+              this.dataSource[indexAddIn].finalQuantity= addInQuantity
+              this.dataSource[indexAddIn].tobeConsumed= addInQuantity
+
+              data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
+              data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
+
+             }
+
+            else if(this.bisData[i].max_proportion < additivesData.proportion){
+              let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
+              let totalAdditivesQuantity= parseFloat(additivesData.finalQuantity)
+              let additivesProportion= parseFloat(additivesData.proportion)
+              let differenceProportion =  parseFloat(additivesData.proportion) - parseFloat(this.bisData[i].max_proportion)
+              let oneProportion = totalAdditivesQuantity/ additivesProportion
+              let addQuantity= differenceProportion * oneProportion
+              const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
+              this.dataSource[indexAdditives].proportion= this.bisData[i].max_proportion
+              this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity - addQuantity
+              this.dataSource[indexAdditives].tobeConsumed= totalAdditivesQuantity - addQuantity
+              let addInProportion= parseFloat(addInData.proportion) + differenceProportion
+              let addInQuantity= parseFloat(addInData.finalQuantity) + addQuantity
+              const indexAddIn = this.dataSource.findIndex(obj => obj.material_id === addInData.material_id);
+              this.dataSource[indexAddIn].proportion= addInProportion
+              this.dataSource[indexAddIn].finalQuantity= addInQuantity
+              this.dataSource[indexAddIn].tobeConsumed= addInQuantity
+           
+              data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
+              data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
+
+            }
+          }
+
+          this.communicationService.sendElogData(data);
+        }
+    
+        }, err => {
+          console.log("Error", err);
+    
+        })
+  }
 
   ngOnInit() {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
-      .subscribe((bookingDetails: any) => {
-
+      .subscribe(async (bookingDetails: any) => {
+        this.plantId=bookingDetails['plantId'];
+       // this.materialId=bookingDetails['materialId'];
+        // await this.getBisNormsData(bookingDetails['plantId'], bookingDetails['materialId'])
         const componentDatawithStorageLocation = bookingDetails['componentDetails'];
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
@@ -167,6 +243,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           qtytobebooked >= 0 ? Number((((item['proportion'] * qtytobebooked) / 100).toFixed(3))) : 0;
         });
 
+        console.log(this.dataSource)
+
+        await this.getBisNormsData(this.plantId, this.materialId)
         const finalQuanity = {
           dry: finaProductionQuantity,
           wet: finaProductionQuantitywet,
