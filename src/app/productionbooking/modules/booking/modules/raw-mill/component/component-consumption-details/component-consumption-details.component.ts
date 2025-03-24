@@ -38,6 +38,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   bomAndMaterialMatch: boolean = false;
   eLogData: any;
+  
 
   isMixVaildated = true;
 
@@ -243,43 +244,49 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async sendToProduction() {
     await this.createBatchWiseSplitComponent(this.dataSource);
 
-    const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST']";
-    const prodcutionFormulaWet = "productionMapWet['CRUSHEDLIMESTONE'] + productionMapWet['DRYFIRECLAY'] + productionMapWet['DRYSLAG'] + productionMapWet['DRYBLUEMETAL'] + productionMapWet['DRYWETFLYASH']+ productionMapWet['DRYLIMESLUGE'] + productionMapWet['DRYGRANITEDUST']";
+    //const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST'] + productionMap['DRYLATERITE'] + productionMap['DRYALLTR']";
+    //const prodcutionFormulaWet = "productionMapWet['CRUSHEDLIMESTONE'] + productionMapWet['DRYFIRECLAY'] + productionMapWet['DRYSLAG'] + productionMapWet['DRYBLUEMETAL'] + productionMapWet['DRYWETFLYASH']+ productionMapWet['DRYLIMESLUGE'] + productionMapWet['DRYGRANITEDUST'] + productionMap['DRYLATERITE'] + productionMap['DRYALLTR']";
     // const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY']";
 
-    const productionMap = this.dataSource.reduce((acc, curr) => {
-      if (acc[curr.material]) {
-        acc[curr.material] += curr.finalQuantity;
-      }
-      else {
-        acc[curr.material] = curr.finalQuantity;
-      }
-      return acc;
-    }, {});
+    const componentSum = this.materialSum(this.dataSource);
+    const componentSumWet = this.materialSumWet(this.dataSource);
+
+    const finaProductionQuantity = await this.sumObject(componentSum);
+    const finaProductionQuantitywet = await this.sumObject(componentSumWet);
+
+    // const productionMap = this.dataSource.reduce((acc, curr) => {
+    //   if (acc[curr.material]) {
+    //     acc[curr.material] += curr.finalQuantity;
+    //   }
+    //   else {
+    //     acc[curr.material] = curr.finalQuantity;
+    //   }
+    //   return acc;
+    // }, {});
 
 
-    const productionMapWet = this.dataSource.reduce((acc, curr) => {
-      if (acc[curr.material]) {
-        acc[curr.material] += curr.quantity;
-      }
-      else {
-        acc[curr.material] = curr.quantity;
-      }
-      return acc;
-    }, {});
+    // const productionMapWet = this.dataSource.reduce((acc, curr) => {
+    //   if (acc[curr.material]) {
+    //     acc[curr.material] += curr.quantity;
+    //   }
+    //   else {
+    //     acc[curr.material] = curr.quantity;
+    //   }
+    //   return acc;
+    // }, {});
 
-    console.log("productionCalculation", productionMap);
-    const evaluateFormula = prodcutionFormula.replace(/productionMap\['(.*?)'\]/g, (match, p1) => productionMap[p1] || 0);
-    const evaluateFormulaWet = prodcutionFormulaWet.replace(/productionMapWet\['(.*?)'\]/g, (match, p1) => productionMapWet[p1] || 0);
+    // console.log("productionCalculation", productionMap);
+    //const evaluateFormula = prodcutionFormula.replace(/productionMap\['(.*?)'\]/g, (match, p1) => productionMap[p1] || 0);
+    // const evaluateFormulaWet = prodcutionFormulaWet.replace(/productionMapWet\['(.*?)'\]/g, (match, p1) => productionMapWet[p1] || 0);
 
-    console.log("evaluateFormula", evaluateFormula);
-    console.log("prodcutionFormula", prodcutionFormula);
+    // console.log("evaluateFormulaWet", evaluateFormulaWet);
+    // console.log("evaluateFormulaWet", prodcutionFormulaWet);
 
-    console.log("EVAL", eval(evaluateFormula));
+    // console.log("EVAL", eval(evaluateFormula));
 
 
-    const finaProductionQuantity = eval(evaluateFormula);
-    const finaProductionQuantityWet = eval(evaluateFormulaWet);
+    // const finaProductionQuantity = eval(evaluateFormula);
+    // const finaProductionQuantityWet = eval(evaluateFormulaWet);
 
 
     console.log("finaProductionQuantity", finaProductionQuantity);
@@ -294,9 +301,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
     await this.dataSource.map(item => {
-      // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-      // item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
-      //   quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
 
       item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
       item['tobeConsumed'] = quantityToBeBooked == finaProductionQuantity ? (item?.finalQuantity) :
@@ -305,10 +309,116 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const finalQuanity = {
       dry: finaProductionQuantity,
-      wet: finaProductionQuantityWet,
-      powerCommon: productionMap?.[MaterialConstant.POWER_COMMON]
+      wet: finaProductionQuantitywet,
+      powerCommon: componentSum?.[MaterialConstant.POWER_COMMON]
     }
+
+    console.log("finalQuanity" , finalQuanity);
+    
     this.communicationService.sendProductionQuantity(finalQuanity);
+  }
+
+  materialSum(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      const materialCode = curr.material;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
+      if (!hasAIDInResourceName) {
+        console.log("I am not having AID as resource", curr.material);
+        if (acc[curr.material]) {
+          acc[curr.material] += curr.finalQuantity;
+        }
+        else {
+          acc[curr.material] = curr.finalQuantity;
+        }
+      }
+      else {
+        console.log("I am Having AID as resource", curr.material);
+      }
+
+
+      return acc;
+    }, {});
+
+    return materialFeederSumation;
+  }
+
+  materialSumWet(feedingData) {
+    const materialFeederSumation = feedingData.reduce((acc, curr) => {
+      const materialCode = curr.material;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
+      if (!hasAIDInResourceName) {
+        if (acc[curr.material]) {
+          acc[curr.material] += curr.quantity;
+        }
+        else {
+          acc[curr.material] = curr.quantity;
+        }
+      }
+      else {
+        console.log("hasAIDInResourceName I am Having AID as resource", curr.material);
+      }
+
+      return acc;
+
+    }, {});
+
+    return materialFeederSumation;
+  }
+
+  hasAIDInResourceName(materialCode: string, feedingData): boolean {
+    const material = this.eLogData.find(m => m.materialCode === materialCode);
+    const mixData = this.mixData;
+    // console.log("hasAIDInResourceName mixData", mixData, "feedingData", this.elogData);
+
+    const aid = 'AID';
+    const fbc = 'FBC';
+    if (material?.resourceName.toLowerCase().includes(aid.toLowerCase()) || material?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+      return true;
+    }
+    else {
+      let materialwithAIXDMix = Array();
+      const componentMix = mixData?.reduce((acc, curr) => {
+        const mix = this.eLogData.find(m => m.materialCode === curr.mix_name);
+        const aid = 'AID';
+        const fbc = 'FBC';
+        if (mix) {
+          if (mix?.resourceName.toLowerCase().includes(aid.toLowerCase()) || mix?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
+            // console.log("hasAIDInResourceName mix", mix, curr.mix_name);
+            materialwithAIXDMix.push(curr.material_code)
+            console.log("hasAIDInResourceName curr.material_code == materialCode", curr.material_code, materialCode);
+
+            // return true;
+          }
+        }
+        return acc;
+      }, {});
+
+      console.log("hasAIDInResourceName materialwithAIXDMix", materialwithAIXDMix);
+
+      if (materialwithAIXDMix.includes(materialCode)) {
+        return true;
+      }
+      else {
+        return false;
+      }
+      // return false;
+    }
+  }
+
+  async sumObject(data) {
+
+    console.log("sumObject", data);
+
+    let summation = 0;
+    Object?.keys(data)?.reduce((acc, curr) => {
+      // if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON' && !curr.includes('AID') && !curr.includes('FBC')) {
+      if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+        summation += data[curr];
+      }
+      return 0;
+    }, 0);
+
+    return summation;
   }
 
   selectStorage(index, data) {
