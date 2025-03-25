@@ -135,7 +135,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
         this.elogData = bookingDetails['eLog'];
-        this.backFlush = bookingDetails?.['advancedBookFlush']?.[0];
+        this.backFlush = bookingDetails?.['advancedBookFlush'];
         this.materialId = bookingDetails?.['materialId'];
         this.mixData = bookingDetails?.['mixData'];
 
@@ -268,20 +268,29 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async calculateBackFlush(qtyTobebooked) {
     console.log("this.backFlush?.length" , this.backFlush?.length);
     
-    if (this.backFlush) {
-      if (this.backFlush?.from_material_id == this.materialId) {
-        // return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
-        return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0);
+    let finalqty = 0;
+    for(let i=0 ; i < this.backFlush?.length;i++){
+      let backFlush = this.backFlush?.[i];
+      if (backFlush) {
+        if (backFlush?.from_material_id == this.materialId) {
+          // return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0);
+          // finalqty += qtyTobebooked + (backFlush?.flushing_qty ?? 0);
+          qtyTobebooked += (backFlush?.flushing_qty ?? 0);
+        }
+  
+        if (backFlush?.to_material_id == this.materialId) {
+          // return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
+          // finalqty += qtyTobebooked - (backFlush?.flushing_qty ?? 0)
+          qtyTobebooked -= (backFlush?.flushing_qty ?? 0)
+        }
       }
+      // else {
+      //   return qtyTobebooked;
+      // }
+    }
 
-      if (this.backFlush?.to_material_id == this.materialId) {
-        // return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
-        return qtyTobebooked - (this.backFlush?.flushing_qty ?? 0)
-      }
-    }
-    else {
-      return qtyTobebooked;
-    }
+    return qtyTobebooked;
+    
   }
 
   async checkWeighingDataPresentInComponent(data) {
