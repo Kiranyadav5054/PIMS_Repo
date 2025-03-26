@@ -72,7 +72,7 @@ export class AdvancedBookingDetails implements OnInit {
     async executeMethods(){
       const resplant = await this.getAssignedPlantList();
       if(resplant){
-        this.getData();
+       // this.getData();
       }
     
     }
@@ -84,7 +84,7 @@ export class AdvancedBookingDetails implements OnInit {
             console.log('all',this.allPlants)
             const selected = await this.allPlants.filter(item => item.is_selected == 1);
             // this.selectedPlant = selected?.length <= 0 ? this.allPlants?.[0]?.plant_id:selected?.[0]?.plant_id;
-            this.selectedPlant = selected?.length <= 0 ? this.allPlants[0] : selected[0]?.plant_id;
+            //this.selectedPlant = selected?.length <= 0 ? this.allPlants[0] : selected[0]?.plant_id;
             console.log(this.selectedPlant)
           },
           error: (error) => {
@@ -97,10 +97,9 @@ export class AdvancedBookingDetails implements OnInit {
   getData() {
     try {
       console.log('form value',this.registartionFormAdvanced.value,this.selectedPlant)
-      let plantCode = 1302;
-      if(this.selectedPlant.length>0){
-        plantCode= this.selectedPlant?.plant_code;
-      }
+     
+      let  plantCode= this.selectedPlant?.plant_code;
+     
       let payload = {
         advanceBookingDate:moment(new Date(this.advanceBookingDate)).format('YYYY-MM-DD'),
         plantCode:plantCode,//this.registartionFormAdvanced.value.plantId.plant_id,
