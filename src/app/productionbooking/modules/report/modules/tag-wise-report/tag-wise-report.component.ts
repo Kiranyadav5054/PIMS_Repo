@@ -123,8 +123,8 @@ export class TagWiseReportComponent implements OnInit {
       this.registartionForm.markAllAsTouched();
       if (this.registartionForm.valid) {
         if(this.registartionForm.value.source?.label==="PROD") {
-          fromDate = moment(this.registartionForm.value.fromDate).format('YYYY-MM-DD HH:mm:ss');
-          toDate =moment(this.registartionForm.value.toDate).format('YYYY-MM-DD HH:mm:ss');
+          fromDate = moment(this.registartionForm.value.fromDate).format('DD-MM-YYYY HH:mm:ss');
+          toDate =moment(this.registartionForm.value.toDate).format('DD-MM-YYYY HH:mm:ss');
 
           fromDateTimestamp = new Date(fromDate);
           toDateTimestamp = new Date(toDate);
@@ -137,7 +137,7 @@ export class TagWiseReportComponent implements OnInit {
          
           fromDateTimestamp = new Date(moment(this.registartionForm.value.fromDate).format("YYYY-MM-DD HH:mm:ss"));
           toDateTimestamp = new Date(moment(this.registartionForm.value.toDate).format("YYYY-MM-DD HH:mm:ss"));
-          
+
           dateDiff = this.calculateDifference(toDateTimestamp,fromDateTimestamp)
           console.log(dateDiff);
          
