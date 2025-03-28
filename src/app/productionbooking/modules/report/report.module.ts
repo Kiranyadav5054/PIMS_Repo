@@ -12,6 +12,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ToastModule } from 'primeng/toast';
 import { InputTextModule } from 'primeng/inputtext';
+import { DialogModule } from 'primeng/dialog';
 
 
 @NgModule({
@@ -30,7 +31,8 @@ import { InputTextModule } from 'primeng/inputtext';
     DropdownModule,
     TranslateModule,
     ToastModule,
-    InputTextModule
+    InputTextModule,
+    DialogModule
   ]
 })
 export class ReportModule { }
