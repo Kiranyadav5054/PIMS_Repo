@@ -26,4 +26,8 @@ export class MaterialMappingApiService {
   deleteMaterialMapping<T>(payload: DeleteMapping): Observable<T> {
     return this.http.deleteMethod(APIConstant.deleteMaterialMapping, payload);
   }
+
+  getAllMaterialMappingByParams<T>(payload){
+    return this.http.getCallByParams(APIConstant.getAllMaterialMapping,payload);
+  }
 }

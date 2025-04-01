@@ -11,6 +11,7 @@ import { SectionApiService } from '../../../section/service/section-api.service'
 import { ResourceApiService } from '../../../resource/service/resource-api.service';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import * as moment from 'moment';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-material-mapping',
@@ -74,6 +75,7 @@ export class MaterialMappingComponent implements OnInit {
     private sectionApi: SectionApiService,
     private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
+    private globalService : GlobalSharedService
 
   ) {
     console.log("defaultToDateMoment", this.defaultToDateMoment);
@@ -237,7 +239,7 @@ export class MaterialMappingComponent implements OnInit {
 
   getData() {
     try {
-      this.materialMappingAPI.getAllMaterialMapping().subscribe({
+      this.materialMappingAPI.getAllMaterialMappingByParams({ allAssigned:1, userId:this.globalService.getLoggedInUser()?.user_id}).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           resultData.map(item => {
