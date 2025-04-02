@@ -23,6 +23,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     { label: 'Qty', def: 'quantity' },
     { label: 'Moisture %', def: 'moisture' },
     { label: 'Final Qty', def: 'finalQuantity' },
+    //{ label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
     { label: 'Proportion', def: 'proportion' },
     { label: 'Qty to be consume', def: 'tobeConsumed' }
   ];
@@ -49,66 +50,135 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   materialId:any;
   bisData: any;
   plantId: any;
+  finaProductionQuantity: number;
+  qtytobebooked: any;
   constructor(private communicationService: CommunicationService,
      private httpService: HttpServiceService
   ) {
 
   }
-  getBisNormsData(plantId, materialId){
+
+  displayNewList(){
+    this.displayedColumns = [
+      // { label: 'Item No', def: 'itemNo' },
+      { label: 'Material', def: 'material' },
+      { label: 'Storage Location', def: 'storageLocation' },
+      { label: 'Batch', def: 'batch' },
+      { label: 'UOM', def: 'baseUom' },
+      { label: 'Qty', def: 'quantity' },
+      { label: 'Moisture %', def: 'moisture' },
+      { label: 'Actual Final Qty', def: 'finalQuantity' },
+      { label: 'Actual Proportion', def: 'proportion' },
+      { label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
+      { label: 'Received Final Qty', def: 'calculation_qty' },
+      { label: 'Received Proportion', def: 'received_proportion' },
+      { label: 'Qty to be consume', def: 'tobeConsumed' }
+    ];
+  }
+  displayOldList(){
+    this.displayedColumns = [
+      // { label: 'Item No', def: 'itemNo' },
+      { label: 'Material', def: 'material' },
+      { label: 'Storage Location', def: 'storageLocation' },
+      { label: 'Batch', def: 'batch' },
+      { label: 'UOM', def: 'baseUom' },
+      { label: 'Qty', def: 'quantity' },
+      { label: 'Moisture %', def: 'moisture' },
+      { label: 'Final Qty', def: 'finalQuantity' },
+      //{ label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
+      { label: 'Proportion', def: 'proportion' },
+      { label: 'Qty to be consume', def: 'tobeConsumed' }
+    ];
+  }
+ async getBisNormsData(plantId, materialId){
     let payload={
       "plantId":plantId,
       "materialId":materialId
     }
-     this.httpService.getCallByParams(APIConstant.getBisDataByPlantAndMaterial, payload).subscribe(res => {
+  
+
+     this.httpService.getCallByParams(APIConstant.getBisDataByPlantAndMaterial, payload).subscribe(async res => {
     
           let result = res['result'];
           this.bisData=result
           // calcualtion of BIS norms
         if(this.bisData?.length >0){
           let data =[]
+
           for(let i = 0; i < this.bisData?.length; i++){
 
             let additivesData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_additives_material_id);
-            if(this.bisData[i].min_proportion > additivesData.proportion){
+            if(this.bisData[i].min_proportion > additivesData.received_proportion){
               let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
-              let totalAdditivesQuantity= parseFloat(additivesData.finalQuantity)
-              let additivesProportion= parseFloat(additivesData.proportion)
-              let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(additivesData.proportion)
+              let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+              let additivesProportion= parseFloat(additivesData.received_proportion)
+              let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(additivesData.received_proportion)
               let oneProportion = totalAdditivesQuantity/ additivesProportion
               let addQuantity= differenceProportion * oneProportion
               const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
-              this.dataSource[indexAdditives].proportion= this.bisData[i].min_proportion
-              this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity + addQuantity
-              this.dataSource[indexAdditives].tobeConsumed= totalAdditivesQuantity + addQuantity
-              let addInProportion= parseFloat(addInData.proportion) - differenceProportion
-              let addInQuantity= parseFloat(addInData.finalQuantity) - addQuantity
+              let qty = this.dataSource[indexAdditives].bis_added_qty +addQuantity
+              this.dataSource[indexAdditives].bis_added_qty= qty
+              this.dataSource[indexAdditives].received_proportion= this.bisData[i].min_proportion 
+              // this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity + addQuantity
+              this.dataSource[indexAdditives].calculation_qty= totalAdditivesQuantity + addQuantity
+              this.dataSource[indexAdditives].bis_adjusted_qty= '+'+ qty.toFixed(3)
+              this.dataSource[indexAdditives].received_finalQuantity= totalAdditivesQuantity + addQuantity
+             
+              let addInProportion= parseFloat(addInData.received_proportion) - differenceProportion
+              let addInQuantity= parseFloat(addInData.calculation_qty) - addQuantity
               const indexAddIn = this.dataSource.findIndex(obj => obj.material_id === addInData.material_id);
-              this.dataSource[indexAddIn].proportion= addInProportion
-              this.dataSource[indexAddIn].finalQuantity= addInQuantity
-              this.dataSource[indexAddIn].tobeConsumed= addInQuantity
+             // let qty1 =addQuantity - this.dataSource[indexAddIn].bis_added_qty 
+              let qty1=0;
+              if(addQuantity > this.dataSource[indexAddIn].bis_added_qty ){
+                 qty1 = addQuantity - this.dataSource[indexAddIn].bis_added_qty 
+               }
+               else{
+                qty1 = this.dataSource[indexAddIn].bis_added_qty - addQuantity 
+               }
+              this.dataSource[indexAddIn].bis_added_qty= qty1
+              this.dataSource[indexAddIn].received_proportion= addInProportion
+              //this.dataSource[indexAddIn].finalQuantity= addInQuantity
+              this.dataSource[indexAddIn].calculation_qty= addInQuantity
+              this.dataSource[indexAddIn].bis_adjusted_qty= '-' + qty1.toFixed(3)
+              this.dataSource[indexAddIn].received_finalQuantity= addInQuantity
 
               data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
               data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
 
              }
 
-            else if(this.bisData[i].max_proportion < additivesData.proportion){
+            else if(this.bisData[i].max_proportion < additivesData.received_proportion){
               let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
-              let totalAdditivesQuantity= parseFloat(additivesData.finalQuantity)
-              let additivesProportion= parseFloat(additivesData.proportion)
-              let differenceProportion =  parseFloat(additivesData.proportion) - parseFloat(this.bisData[i].max_proportion)
+              let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+              let additivesProportion= parseFloat(additivesData.received_proportion)
+              let differenceProportion =  parseFloat(additivesData.received_proportion) - parseFloat(this.bisData[i].max_proportion)
               let oneProportion = totalAdditivesQuantity/ additivesProportion
               let addQuantity= differenceProportion * oneProportion
               const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
-              this.dataSource[indexAdditives].proportion= this.bisData[i].max_proportion
-              this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity - addQuantity
-              this.dataSource[indexAdditives].tobeConsumed= totalAdditivesQuantity - addQuantity
-              let addInProportion= parseFloat(addInData.proportion) + differenceProportion
-              let addInQuantity= parseFloat(addInData.finalQuantity) + addQuantity
+              let qty = addQuantity - this.dataSource[indexAdditives].bis_added_qty 
+              this.dataSource[indexAdditives].bis_added_qty= qty
+              this.dataSource[indexAdditives].received_proportion= this.bisData[i].max_proportion
+              //this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity - addQuantity
+              this.dataSource[indexAdditives].calculation_qty= totalAdditivesQuantity - addQuantity
+              this.dataSource[indexAdditives].bis_adjusted_qty=  '-'+qty.toFixed(3)
+              this.dataSource[indexAdditives].received_finalQuantity= totalAdditivesQuantity - addQuantity
+              let addInProportion= parseFloat(addInData.received_proportion) + differenceProportion
+              let addInQuantity= parseFloat(addInData.calculation_qty) + addQuantity
               const indexAddIn = this.dataSource.findIndex(obj => obj.material_id === addInData.material_id);
-              this.dataSource[indexAddIn].proportion= addInProportion
-              this.dataSource[indexAddIn].finalQuantity= addInQuantity
-              this.dataSource[indexAddIn].tobeConsumed= addInQuantity
+               let qty1=0;
+              if(addQuantity >this.dataSource[indexAddIn].bis_added_qty ){
+                 qty1 = addQuantity - this.dataSource[indexAddIn].bis_added_qty 
+               }
+               else{
+                qty1 = this.dataSource[indexAddIn].bis_added_qty - addQuantity 
+               }
+             
+               this.dataSource[indexAddIn].bis_added_qty= qty1
+              this.dataSource[indexAddIn].received_proportion= addInProportion
+              //this.dataSource[indexAddIn].finalQuantity= addInQuantity
+              this.dataSource[indexAddIn].calculation_qty= addInQuantity
+              this.dataSource[indexAddIn].bis_adjusted_qty= '+'+qty1.toFixed(3)
+              this.dataSource[indexAddIn].received_finalQuantity= addInQuantity
            
               data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
               data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
@@ -116,7 +186,18 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             }
           }
 
-          this.communicationService.sendElogData(data);
+           //Calculate consume qty
+        await this.dataSource.map(item => {
+          item['tobeConsumed'] = this.qtytobebooked == this.finaProductionQuantity ? (item?.calculation_qty) :
+          this.qtytobebooked >= 0 ? Number((((item['received_proportion'] * this.qtytobebooked) / 100).toFixed(3))) : 0;
+        });
+
+          this.displayNewList();
+          //send to material weighing details
+        //  this.communicationService.sendElogData(data);
+        }
+        else{
+          this.displayOldList();
         }
     
         }, err => {
@@ -154,9 +235,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //!Add Data in Table
         this.dataSource = componentDatawithStorageLocation;
+
         //!Add Data in Table
 
 
+           //for demo
+           let arr=this.dataSource
+           const arr1=this.dataSource
+           for(let k=0;k<arr1?.length; k++){
+             arr.push(arr1[k])
+             if(arr.length ==25)
+               break
+           }
+           this.dataSource=arr
+           
         //!Calculate the Power 
         let powerComponent = bookingDetails['powerComponent'];
         let powerQuantity = powerComponent.reduce((acc, curr, index) => {
@@ -234,11 +326,18 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
-
+        
+        //setting dynamic data
+        this.finaProductionQuantity = finaProductionQuantity
+        this.qtytobebooked = qtytobebooked
         //Calculate Proportion
         await this.dataSource.map(item => {
-
+          item['bis_adjusted_qty']= 0;
+          item['calculation_qty']= item?.finalQuantity;
+          item['bis_added_qty'] =0
+         // item['bis_added_qty'] =item?.finalQuantity
           item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+          item['received_proportion']  = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
           item['tobeConsumed'] = qtytobebooked == finaProductionQuantity ? (item?.finalQuantity) :
           qtytobebooked >= 0 ? Number((((item['proportion'] * qtytobebooked) / 100).toFixed(3))) : 0;
         });
