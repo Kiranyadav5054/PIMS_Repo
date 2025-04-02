@@ -26,4 +26,8 @@ export class MaterialMixApiService {
   deleteMaterialMix<T>(payload: DeleteMix): Observable<T> {
     return this.http.deleteMethod(APIConstant.deleteMaterialMix, payload);
   }
+
+  getAllMaterialMixByParam<T>(payload){
+    return this.http.getCallByParams(APIConstant.getAllMaterialMix,payload)
+  }
 }
