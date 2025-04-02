@@ -9,7 +9,9 @@ const routes: Routes = [
     children:[
       { path: 'cpp', loadChildren: () => import('./modules/cpp/cpp.module').then(m => m.CppModule)},
       { path: 'solar', loadChildren: () => import('./modules/solar/solar.module').then(m => m.SolarModule)},
-      { path: 'whrs', loadChildren: () => import('./modules/whrs/whrs.module').then(m => m.WhrsModule)}
+      { path: 'whrs', loadChildren: () => import('./modules/whrs/whrs.module').then(m => m.WhrsModule)},
+      { path: 'digi-power', loadChildren: () => import('./modules/digi-power/digi-power.module').then(m => m.DigiPowerModule)},
+      
     ]
   }
 ];

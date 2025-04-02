@@ -130,6 +130,8 @@ export class APIConstant {
 
   //Booking
   public static powerBooking= 'api/v1/power/booking';
+  public static powerBookingDg = 'api/v1/power/booking/dg';
+  
 
 
   //Silo Level Elog
@@ -188,6 +190,9 @@ export class APIConstant {
   //SEND TO SAP Power booking
   public static sendtoSAPPower = 'api/v1/power/booking/save';
   public static sendtoSAPPowerSolar = 'api/v1/power/booking/solar';
+
+  //DG POWER SEND TO SAP
+  public static powerBookingDgToSAP = 'api/v1/power/booking/savepowerdg'
 
   //GET DATA FOR FROM MATERIAL
   public static getDataFromMaterial = 'api/v1/cement/getCementFlushing';
