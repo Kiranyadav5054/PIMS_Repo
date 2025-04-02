@@ -10,6 +10,7 @@ import { MaterialApiService } from '../../../material/service/material-api.servi
 import * as moment from 'moment';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-material-mix',
@@ -66,7 +67,8 @@ export class MaterialMixComponent implements OnInit {
     private plantAPI: PlantApiService,
     private lineAPI: LineApiService,
     private materialAPI: MaterialApiService,
-       private httpService: HttpServiceService,
+    private httpService: HttpServiceService,
+     private globalService : GlobalSharedService
 
   ) {
 
@@ -226,7 +228,7 @@ export class MaterialMixComponent implements OnInit {
 
   getData() {
     try {
-      this.materialMixAPI.getAllMaterialMix().subscribe({
+      this.materialMixAPI.getAllMaterialMixByParam({ allAssigned:1, userId:this.globalService.getLoggedInUser()?.user_id}).subscribe({
         next: (res) => {
           let resultData = res['result']['rows'];
           resultData.map(item => {
