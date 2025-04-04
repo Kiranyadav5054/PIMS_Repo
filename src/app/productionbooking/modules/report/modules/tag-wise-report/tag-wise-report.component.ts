@@ -156,23 +156,23 @@ export class TagWiseReportComponent implements OnInit {
         }else{
           this.displayDialog= false;
           this.networkService.getCallByParams(APIConstant.tagWiseReport, payload).subscribe(res => {
-            console.log("AN :: res.result PROD", res);
-            if (res?.result?.[0]?.length != 0) {
-              this.dataSource = res.result?.[0];
-  
-              console.log("AN :: res.result", res.result);
-              
-              
-              this.dataSource.map(item => {
-                item['date'] = moment(item['tagTimestamp']).format("DD-MM-YYYY HH:mm:ss")
-              })
-              this.EnableButton=true;
-            }
-            else{
-              this.dialog.warningDialog("Oops! no data found.")
-              this.EnableButton=false;
-            }
-  
+            //console.log("AN :: res.result PROD", res);
+              if (res?.result?.[0]?.length != 0) {
+                this.dataSource = res.result?.[0];
+    
+                console.log("AN :: res.result", res.result);
+                
+                
+                this.dataSource.map(item => {
+                  item['date'] = moment(item['tagTimestamp']).format("DD-MM-YYYY HH:mm:ss")
+                })
+                this.EnableButton=true;
+              }
+              else{
+                this.dialog.warningDialog("Oops! no data found.")
+                this.EnableButton=false;
+              }
+            
           }, err => {
             console.log("Error", err);
   
