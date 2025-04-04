@@ -103,7 +103,7 @@
                                 {{i+1}}
                             </ng-container>
                             <ng-container *ngSwitchCase="'checkbox'">
-                            <input type="checkbox" [value]="i" (change)="onStatusChange(i)" [checked]="data.checkbox"/>
+                            <input type="checkbox" [value]="i" (change)="onStatusChange(data.transcation_id)" [checked]="data.checkbox"/>
                             </ng-container>
                             
                             <ng-container *ngSwitchDefault>

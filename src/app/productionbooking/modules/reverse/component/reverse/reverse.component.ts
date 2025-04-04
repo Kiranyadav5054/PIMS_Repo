@@ -147,8 +147,14 @@ export class ReverseComponent implements OnInit {
     catch (err) {
     }
   }
-  onStatusChange(i){
-    this.dataSource[i]['checkbox']=!this.dataSource[i]['checkbox'];
+  onStatusChange(transcation_id){
+    
+    const transactionIndex = this.dataSource.findIndex(transaction => transaction.transcation_id === transcation_id);
+    
+    console.log("transactionIndex", transactionIndex);
+    console.log("transcation_id", transcation_id);
+
+    this.dataSource[transactionIndex]['checkbox']=!this.dataSource[transactionIndex]['checkbox'];
     console.log('checked',this.dataSource)
   }
 
