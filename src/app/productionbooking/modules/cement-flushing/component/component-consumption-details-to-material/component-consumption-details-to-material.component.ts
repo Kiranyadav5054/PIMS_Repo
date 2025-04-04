@@ -493,7 +493,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
               newItem.quantity = batchQuantity;
               newItem.selectedStorage = stockBatchArray[j];
               newItem.batch = stockBatchArray?.[j]?.charg;
-              newItem.finalQuantity = Number((batchQuantity * (1 - (moisture / 100))).toFixed);
+              newItem.finalQuantity = Number((batchQuantity * (1 - (moisture / 100))).toFixed(3));
               newStock.push(newItem);
               console.log("Split batchSumation", j, batchSumation);
               console.log("Split batchConsumed", j, batchConsumed);
