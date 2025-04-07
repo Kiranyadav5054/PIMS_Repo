@@ -18,6 +18,7 @@ export class TabComponent implements OnInit {
     '/home/power-booking/manage/cpp',
     '/home/power-booking/manage/solar',
     '/home/power-booking/manage/whrs',
+    '/home/power-booking/manage/digi-power',
   ];
 
   constructor(public router: Router, private route: ActivatedRoute,public permissionService: NgxPermissionsService) {
@@ -40,6 +41,11 @@ export class TabComponent implements OnInit {
       {
         label: 'WHRS',visible: await this.permissionService.hasPermission('POWER_WHRS'), command: () => {
           this.router.navigate(['/home/power-booking/manage/whrs'])
+        }
+      },
+      {
+        label: 'DG-POWER',visible: await this.permissionService.hasPermission('POWER_WHRS'), command: () => {
+          this.router.navigate(['/home/power-booking/manage/digi-power'])
         }
       },
     ];
@@ -67,7 +73,9 @@ export class TabComponent implements OnInit {
       if (currentPage.includes('/home/power-booking/manage/whrs')) {
         this.activeItem = this.tabs[2]
       }
-
+      if (currentPage.includes('/home/power-booking/manage/digi-power')) {
+        this.activeItem = this.tabs[3]
+      }
       
 
     })

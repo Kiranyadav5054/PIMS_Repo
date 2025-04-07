@@ -167,7 +167,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         let resultData = res['result']['rows'];
         // this.sectionMasterList = resultData;
         this.sectionMasterList = resultData.filter(function (el) {
-          return el.section_id >= 1 && el.section_id <= 6
+          return (el.section_id >= 1 && el.section_id <= 6 || el.section_id == 18)
         });
       },
       error: (error) => {
