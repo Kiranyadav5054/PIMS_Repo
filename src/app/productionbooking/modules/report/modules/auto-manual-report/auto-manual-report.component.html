@@ -1,0 +1,112 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-2">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3> Auto Manual Report</h3>
+            <div >
+                <button
+                    pButton
+                    pRipple
+                    type="button"
+                    label="Generate report"
+                    icon="pi pi-download"
+                    (click)="downloadReport()"
+                    class="p-button-primary"
+                   
+                ></button>
+            </div>
+        </div>
+        <div class="row ml-1">
+            <div class="col-12 ml-1">
+                <label for="">From Date</label>
+                <p-calendar
+                    id="FromDate"
+                    placeholder="From Date"
+                    (onSelect)="loadHeaderText()"
+                    appendTo="body"
+                    [(ngModel)]="fromDate"
+                    [maxDate]="maxDate"
+                    dateFormat="dd/mm/yy"
+                    
+                />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label htmlFor="plantId">Select Plant<span class="text-red"> *</span></label>
+                <p-dropdown
+                [options]="plantList"
+                optionLabel="plant_code"
+                placeholder="Click to view"
+                [filter]="true"
+                [filterFields]="['plant_code', 'plant_name']"
+                filterPlaceholder="Search"
+                optionValue="plant_code"
+                [(ngModel)]="selectedPlant"
+                    (onChange)="getResource();getDataForReport()"
+                appendTo="body">
+
+                    <ng-template let-item pTemplate="item">
+                        {{ item.plant_code }} - {{ item.plant_name }}
+                    </ng-template>
+                    </p-dropdown> 
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary" (click)="getDataForReport()" ></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table id="table-data">
+    <thead>
+        <tr>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"></th>
+        </tr>
+        <tr>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"   style="border: transparent;"></th>
+        </tr>
+        <tr>
+              
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"  style="border: transparent;"> Date:</th>
+            <th colspan="4"  style="border: transparent;"></th>
+            <th colspan="4"   style="border: transparent;"></th>
+        </tr>
+        
+    </thead>
+    <thead>
+        <tr >
+            <th rowspan="2" >Section</th>
+            <th rowspan="2" >Work Center Name</th>
+            <th rowspan="2">Work Center</th>
+            <th rowspan="2">Booking Material Name</th>
+            <th rowspan="2">Component</th>
+            <th colspan="4" >On Date</th>
+            <th colspan="4" >Month To Date</th>
+            <th colspan="4">Year To Date</th>
+        </tr>
+        <tr >
+            <th>Manual_Adj</th>
+            <th >DCS_qty</th>
+            <th >Manual_elog</th>
+            <th >Manual_Contri_Percent</th>
+            <th>Manual_Adj</th>
+            <th >DCS_qty</th>
+            <th >Manual_elog</th>
+            <th >Manual_Contri_Percent</th>
+            <th>Manual_Adj</th>
+            <th >DCS_qty</th>
+            <th >Manual_elog</th>
+            <th >Manual_Contri_Percent</th>
+        </tr>
+    </thead>
+</table>
+
+

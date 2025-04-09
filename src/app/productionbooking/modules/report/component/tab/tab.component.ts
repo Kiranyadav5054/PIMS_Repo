@@ -33,6 +33,11 @@ export class TabComponent {
         label: 'Tag Report', command:()=>{
            this.router.navigate(['/home/report/view/tag-wise-report']);
         }
+      },
+      {
+        label: 'Auto Manual Report', command:()=>{
+           this.router.navigate(['/home/report/view/auto-manual-report']);
+        }
       }
     ]
     this.activeItem = this.tabs[0];
@@ -46,6 +51,10 @@ export class TabComponent {
       }
       if(currentPage.includes('/home/report/view/tag-wise-report')){
         this.activeItem = this.tabs[2]
+      }
+
+      if(currentPage.includes('/home/report/view/auto-manual-report')){
+        this.activeItem = this.tabs[3]
       }
     })
   }
