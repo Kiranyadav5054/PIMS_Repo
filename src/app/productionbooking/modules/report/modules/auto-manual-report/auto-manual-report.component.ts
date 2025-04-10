@@ -25,6 +25,10 @@ export class AutoManualReportComponent{
   EnableButton: boolean=false;
   maxDate: any;
   plantId: any;
+  dailyReport:any[];
+  yearlyReport: any;
+  monthlyReport: any;
+  reportDate: string;
 
        constructor(
             private plantAPI: PlantApiService, 
@@ -74,12 +78,47 @@ export class AutoManualReportComponent{
                   plantCode:this.selectedPlant,
                   plantId:this.plantId,
               };
+              this.reportDate= moment(this.fromDate).format('YYYY-MM-DD'),
               this.httpService.getCallByParams(APIConstant.autoManualReport, payload).subscribe(res=>{
                 let result = res['result'];
+                if (result?.data?.length == 0) {
+                  this.dialog.warningDialog(result?.message);
+                }else{
+                  
+                  this.dailyReport = result['dailyReport'];
+                  this.monthlyReport = result['monthlyReport'];
+                  this.yearlyReport = result['yearlyReport'];
+
+                  for(let i=0;i<=this.yearlyReport.length;i++){
+                    if(this.yearlyReport[i]){
+                      const user = this.dailyReport.find(user => (user.section_id === this.yearlyReport[i].section_id) && (user.work_center === this.yearlyReport[i].work_center) && (user.booking_material_name === this.yearlyReport[i].booking_material_name))
+                         this.yearlyReport[i].daily_Manual_Adj = user?.Manual_Adj;
+                         this.yearlyReport[i].daily_DCS_qty = user?.DCS_qty;
+                         this.yearlyReport[i].daily_Manual_elog = user?.Manual_elog;
+                         this.yearlyReport[i].daily_Manual_Contri_Percent = user?.Manual_Contri_Percent;
+                         this.yearlyReport[i].daily_component = user?.component;
+                         this.yearlyReport[i].daily_booking_material_name = user?.booking_material_name
+                    }
+                  }
+                  console.log(this.yearlyReport);
+                  for(let i=0;i<=this.yearlyReport.length;i++){
+                    if(this.yearlyReport[i]){
+                      const user = this.monthlyReport.find(user => (user.section_id === this.yearlyReport[i].section_id) && (user.work_center === this.yearlyReport[i].work_center) && (user.booking_material_name === this.yearlyReport[i].booking_material_name))
+                         this.yearlyReport[i].monthly_Manual_Adj = user?.Manual_Adj;
+                         this.yearlyReport[i].monthly_DCS_qty = user?.DCS_qty;
+                         this.yearlyReport[i].monthly_Manual_elog = user?.Manual_elog;
+                         this.yearlyReport[i].monthly_Manual_Contri_Percent = user?.Manual_Contri_Percent;
+                         this.yearlyReport[i].monthly_component = user?.component;
+                         this.yearlyReport[i].monthly_booking_material_name = user?.booking_material_name;
+                    }
+                  }
+                  console.log(this.yearlyReport);
+
+                }
               })
     };
    downloadReport() {
-        this.fileName = 'Production_Consumption_'+moment(this.fromDate).format('YYYY-MM-DD')+'_'+this.selectedPlant+'.xlsx'
+        this.fileName = 'Auto_Manual_Report'+moment(this.fromDate).format('YYYY-MM-DD')+'_'+this.selectedPlant+'.xlsx'
         let element = document.getElementById('table-data');
       const ws: XLSX.WorkSheet =XLSX.utils.table_to_sheet(element);
    
