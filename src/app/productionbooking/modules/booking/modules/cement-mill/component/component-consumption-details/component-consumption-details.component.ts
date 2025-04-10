@@ -43,9 +43,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   elogData: any;
 
   moistureData: any;
-  backFlush:any;
+  backFlush: any;
 
-  materialId:any;
+  materialId: any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -105,7 +105,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
-       
+
 
         await this.dataSource.map(async componentData => {
           const material = componentData['material']
@@ -127,33 +127,37 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           if (material == 'CLINKER') {
-            
-            await this.calculationClinker(feederData,componentMix);
+
+            await this.calculationClinker(feederData, componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
             componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
             console.log("componentData['finalQuantity']", Number(componentData['finalQuantity'].toFixed(3)));
-
           }
+
+         
+           
         });
 
+        console.log("New Test",this.dataSource);
+        
 
         await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialSumWet(this.dataSource);
-      
-        console.log("componentSumWet" , componentSumWet);
-        
 
-        const finaProductionQuantity = await this.sumObject(componentSum);
-        const finaProductionQuantitywet = await this.sumObject(componentSumWet);
+        console.log("componentSumWet", componentSumWet);
 
-        console.log("finaProductionQuantitywet",finaProductionQuantitywet);
-        
 
-        const quantityToBeBooked = Number(finaProductionQuantity.toFixed(3)) - (this.advanceBookedQty ?? 0);
+        const finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+        const finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
 
-        const qtytobebooked = await this.calculateBackFlush(quantityToBeBooked);
+        console.log("finaProductionQuantitywet", finaProductionQuantitywet);
+
+
+        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+
+        const qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
         console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
@@ -162,9 +166,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //Calculate Proportion
         await this.dataSource.map(item => {
 
-          item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-          item['tobeConsumed'] = qtytobebooked == finaProductionQuantity ? (item?.finalQuantity) :
-          qtytobebooked >= 0 ? Number((((item['proportion'] * qtytobebooked) / 100).toFixed(3))) : 0;
+          const step1 = (item?.finalQuantity / finaProductionQuantity) * 100;
+          const step2 = this.roundDownToThreeDecimals(step1);
+          item['proportion'] = step2;
+          // item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+
+          item['tobeConsumed'] = Number(qtytobebooked.toFixed(3)) == Number(finaProductionQuantity.toFixed(3)) ? (item?.finalQuantity) :
+            qtytobebooked >= 0 ? this.roundDownToThreeDecimals((item['proportion'] * qtytobebooked) / 100) : 0;
         });
 
         const finalQuanity = {
@@ -175,8 +183,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("finalQuanityfinalQuanity,finalQuanity", finalQuanity);
 
-         //!This function check all the Material Present in BOM available in Component and Mix.
-         await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
+        //!This function check all the Material Present in BOM available in Component and Mix.
+        await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
 
         this.communicationService.sendProductionQuantity(finalQuanity);
 
@@ -186,11 +194,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
+  roundDownToThreeDecimals(num) {
+    const factor = Math.pow(10, 3);
+    return Math.round((num) * factor) / factor;
+  }
+
   async calculateBackFlush(qtyTobebooked) {
-    console.log("this.backFlush?.length" , this.backFlush?.length);
-    
+    console.log("this.backFlush?.length", this.backFlush?.length);
+
     let finalqty = 0;
-    for(let i=0 ; i < this.backFlush?.length;i++){
+    for (let i = 0; i < this.backFlush?.length; i++) {
       let backFlush = this.backFlush?.[i];
       if (backFlush) {
         if (backFlush?.from_material_id == this.materialId) {
@@ -198,7 +211,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           // finalqty += qtyTobebooked + (backFlush?.flushing_qty ?? 0);
           qtyTobebooked += (backFlush?.flushing_qty ?? 0);
         }
-  
+
         if (backFlush?.to_material_id == this.materialId) {
           // return qtyTobebooked + (this.backFlush?.flushing_qty ?? 0)
           // finalqty += qtyTobebooked - (backFlush?.flushing_qty ?? 0)
@@ -211,7 +224,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }
 
     return qtyTobebooked;
-    
+
   }
 
   async checkWeighingDataPresentInComponent(data) {
@@ -220,22 +233,21 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
 
-    console.log("Bom Mix" , mix);
-    
+    console.log("Bom Mix", mix);
+
     for (let feederMaterial of Object.keys(feeder)) {
       if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-        if (Object.keys(mix).length != 0) 
-        {
-          if(mix[feederMaterial]){
+        if (Object.keys(mix).length != 0) {
+          if (mix[feederMaterial]) {
             feeder[feederMaterial] = (mix[feederMaterial]);
           }
         }
         componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
 
-        console.log("BOM", feederMaterial , feeder[feederMaterial]);
-        console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
+        console.log("BOM", feederMaterial, feeder[feederMaterial]);
+        console.log(`Material Status ${feederMaterial}`, checkMaterial, feeder[feederMaterial]);
       }
     }
 
@@ -256,7 +268,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     let mixProptionTotal = await this.checkProportion(mixData);
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
-        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        const calculation = Number(((feederData[curr.mix_name] * curr.proportion) / 100).toFixed(3));
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
         }
@@ -391,7 +403,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return summation;
   }
 
-  async calculationClinker(feederData,mix) {
+  async calculationClinker(feederData, mix) {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
@@ -404,13 +416,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     if (mix.hasOwnProperty(MaterialConstant.CLINKER)) {
       clinker = mix[MaterialConstant.CLINKER];
     }
-    else{
+    else {
       clinker = feederData?.CLINKER;
     }
 
-    console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
-      "crushedLimeStone with moisture", crushedLimeStone , 
-      "moisture" , moisture , "getCrushedLineStoneData" , getCrushedLineStoneData ,"moistureData" , this.moistureData);
+    console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE,
+      "crushedLimeStone with moisture", crushedLimeStone,
+      "moisture", moisture, "getCrushedLineStoneData", getCrushedLineStoneData, "moistureData", this.moistureData);
 
 
     if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
@@ -494,10 +506,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         for (let j = 0; j < stockBatchArray.length; j++) {
 
+          const batchQuantity = stockBatchArray?.[j].clabs;
+          const indexZeroQty = stockBatchArray?.[0].clabs;
           if (stockBatchArray?.[j]?.charg) {
 
-            const batchQuantity = stockBatchArray?.[j].clabs;
-            const indexZeroQty = stockBatchArray?.[0].clabs;
+
 
             console.log("batchSumation > batchConsumed", batchSumation, " ", batchConsumed);
 
@@ -547,7 +560,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             console.log("Split batchConsumed", batchConsumed);
 
           }
+
+          const isLastIndex = stockBatchArray.length - 1;
+            if (isLastIndex == j && batchQuantity < batchConsumed){
+              console.log(material, "Last remaning batchConsumed" , batchConsumed);
+              let newItem = { ...componentData[i] };
+              newItem.quantity = batchConsumed;
+              newItem.selectedStorage = stockBatchArray[j];
+              newItem.batch = stockBatchArray?.[j]?.charg;
+              newItem.finalQuantity = Number((batchConsumed * (1 - (moisture / 100))).toFixed(3));
+              newStock.push(newItem);
+            }
         }
+
+        
       }
       else {
         const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
@@ -555,8 +581,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = Number(((newItem?.quantity) * (1 - (moisture / 100))).toFixed(3));
-        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
-        stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
+        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] :
+          stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
     }
 
