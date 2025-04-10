@@ -13,12 +13,14 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ToastModule } from 'primeng/toast';
 import { InputTextModule } from 'primeng/inputtext';
 import { DialogModule } from 'primeng/dialog';
+import { AutoManualReportComponent } from './modules/auto-manual-report/auto-manual-report.component';
 
 
 @NgModule({
   declarations: [
     TabComponent,
-    TagWiseReportComponent
+    TagWiseReportComponent,
+    AutoManualReportComponent
   ],
   imports: [
     CommonModule,
