@@ -140,8 +140,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentSum = this.materialSum(this.dataSource);
         const componentWetSum = this.materialSumWet(this.dataSource);
 
-        const finaProductionQuantity = await this.sumObject(componentSum);
-        const finaProductionQuantitywet = await this.sumObject(componentWetSum);
+        const finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+        const finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentWetSum));
 
         //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
        // console.log("quantityToBeBooked", quantityToBeBooked);
@@ -155,8 +155,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
             // item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
 
-            item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-            item['tobeConsumed'] = Number(((item?.proportion * this.advanceBookedQty) / 100).toFixed(3)); 
+            item['proportion'] = this.roundDownToThreeDecimals((item?.finalQuantity / finaProductionQuantity) * 100);
+            item['tobeConsumed'] = this.roundDownToThreeDecimals((item?.proportion * this.advanceBookedQty) / 100); 
           // }else{
           //   item['proportion'] = 0.000;
           //   item['tobeConsumed'] = item?.finalQuantity; 
@@ -185,42 +185,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
-  // async checkWeighingDataPresentInComponent(data) {
-  //   const feeder = data?.feeder;
-  //   const mix = data?.mix;
-
-  //   let componentPresent = {};
-  //   for (let feederMaterial of Object.keys(feeder)) {
-  //     if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
-  //       const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
-
-  //       componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
-
-  //       // console.log("BOM",feederMaterial);
-
-  //       if (Object.keys(mix).length != 0) {
-  //         console.log("BOM mix", mix);
-  //         for (let mixMaterial of Object.keys(mix)) {
-  //           const checkMaterial = this.dataSource?.some(item => item.material === mixMaterial);
-  //           const findmaterial = this.dataSource.find(m => m.material === mixMaterial);
-  //           if (findmaterial?.finalQuantity > 1) {
-  //             componentPresent[mixMaterial] = checkMaterial;
-  //           }
-  //         }
-  //       }
-  //       console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
-  //     }
-  //   }
-
-  //   const values = await Object.values(componentPresent);
-
-  //   this.bomAndMaterialMatch = values.length > 0 && values.every(value => value === true);
-
-  //   console.log("Final BOM Status", componentPresent);
-  //   console.log("Can we send to SAP", await Object.values(componentPresent).every(value => value === true));
-
-
-  // }
+  roundDownToThreeDecimals(num) {
+    const factor = Math.pow(10, 3);
+    return Math.round((num) * factor) / factor;
+  }
 
   async checkWeighingDataPresentInComponent(data) {
     const feeder = data?.feeder;
@@ -264,7 +232,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     let mixProptionTotal = await this.checkProportion(mixData);
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
-        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        const calculation = Number(((feederData[curr.mix_name] * curr.proportion) / 100).toFixed(3));;
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
         }

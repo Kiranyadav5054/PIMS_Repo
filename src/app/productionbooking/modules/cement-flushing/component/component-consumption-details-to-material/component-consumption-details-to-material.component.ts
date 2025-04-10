@@ -141,8 +141,8 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialWetSum(this.dataSource);
 
-        const finaProductionQuantity = await this.sumObject(componentSum);
-        const finalProductionWetQuantity = await this.sumObject(componentSumWet);
+        const finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+        const finalProductionWetQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
 
        
         console.log("finaProductionQuantity", finaProductionQuantity);
@@ -155,8 +155,8 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         let powerToConsume = 0;
         await this.dataSource.map(item => {
          
-          item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
-          item['tobeConsumed'] = Number((((item['proportion'] * productionQtyPostFlushing) / 100).toFixed(3)));
+          item['proportion'] = this.roundDownToThreeDecimals((item?.finalQuantity / finaProductionQuantity) * 100);
+          item['tobeConsumed'] = this.roundDownToThreeDecimals((item['proportion'] * productionQtyPostFlushing) / 100);
 
           if(item['material'] == MaterialConstant.POWER_COMMON){
             // const toPowerCalculation = item['tobeConsumed'] == 0 ? 0 : item?.finalQuantity - item['tobeConsumed'];
@@ -188,6 +188,10 @@ export class ComponentConsumptionDetailsToMaterialComponent {
       });
   }
 
+  roundDownToThreeDecimals(num) {
+    const factor = Math.pow(10, 3);
+    return Math.round((num) * factor) / factor;
+  }
 
   async checkWeighingDataPresentInComponent(data) {
     const feeder = data?.feeder;
@@ -230,7 +234,9 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
     const componentMix = mixData?.reduce((acc, curr) => {
       if (feederData.hasOwnProperty(curr.mix_name)) {
-        const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        // const calculation = (feederData[curr.mix_name] * curr.proportion) / 100;
+        const calculation = Number(((feederData[curr.mix_name] * curr.proportion) / 100).toFixed(3));
+
         if (acc[curr.material_code]) {
           acc[curr.material_code] += calculation;
         }
