@@ -142,8 +142,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialSumWet(this.dataSource);
 
-        const finaProductionQuantity = await this.sumObject(componentSum);
-        const finaProductionQuantitywet = await this.sumObject(componentSumWet);
+        const finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+        const finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
 
         
         console.log("finaProductionQuantity", finaProductionQuantity);
@@ -537,8 +537,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = Number(((newItem?.quantity) * (1 - (moisture / 100))).toFixed(3));
-        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] :
-          stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
+        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
+        stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
     }
 
@@ -553,4 +553,5 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async getGreaterBatch(stock, finalQty) {
     return stock.findIndex(item => item?.clabs >= finalQty);
   }
+
 }

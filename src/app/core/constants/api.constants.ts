@@ -229,6 +229,7 @@ export class APIConstant {
   public static downloadDriveWiseReport = 'api/v1/report/driveWiseReport';
 
   public static tagWiseReport = 'api/v1/report/tagWiseReport';
+  public static autoManualReport = 'api/v1/report/autoManualReport'
 
   //EMS GET API
   public static emsGetData = 'api/v1/emsMeter';
