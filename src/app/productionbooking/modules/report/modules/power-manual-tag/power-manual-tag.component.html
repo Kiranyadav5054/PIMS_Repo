@@ -46,7 +46,7 @@
                   
                 >
                     <ng-template let-item pTemplate="item">
-                        {{ item.plant_code }} - {{ item.plant_name }}
+                        {{ item.plant_code }} - {{ item.display_name }}
                     </ng-template>
                 </p-dropdown>
 
@@ -61,44 +61,107 @@
 </div>
 
 
-
+<!-- 
     <table id="table-data">
         <thead>
-            <tr  >
-                
-                <th colspan="2"  style="border: transparent;"></th>
-                <th colspan="2"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
-                <th colspan="2"  style="border: transparent;"></th>
-                <th colspan="2"  style="border: transparent;"></th>
-                <th colspan="2"  style="border: transparent;"></th>
+            <tr>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
             </tr>
-         
+            <tr>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"   style="border: transparent;"></th>
+            </tr>
             <tr>
               
-                <th colspan="2"  style="border: transparent;"></th>
-                <th colspan="2"  style="border: transparent;"> Date:</th>
-                <th colspan="2"  style="border: transparent;"></th>
-                <th colspan="2"   style="border: transparent;"></th>
-                <th colspan="2"   style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"> Date:  {{reportDate}}</th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"   style="border: transparent;"></th>
             </tr>
         </thead>
         <thead>
-            <tr >
-                <th rowspan="2">Posting Date</th>
-                <th rowspan="2">Plant Name </th>
-                <th rowspan="2">Tag Id</th>
+            <tr>
+               
+                <th colspan="2" >Posting Dat</th>
+                <th colspan="2" >Plant Name </th>
+                <th colspan="2">Tag Id</th>
                 <th colspan="2">Tag Description</th>
+               
+                <th colspan="2">Manual EMS Value</th>
                 <th colspan="2">Manual Entry</th>
                 <th colspan="2">Manual Entry Adjustment</th>
+                <th colspan="2">Manual Entry Contribution</th>
             </tr>
            
         </thead>
         <tbody>
-            <tr >
-                
+            <tr *ngFor="let item of dailyReport">
+                <td>{{item.posting_date}}</td>>
+                <td>{{item.plant_name}}</td>>
+                <td>{{item.ems_tag_name}}</td>>
+                <td>{{item.ems_tag_description}}</td>>
+                <td>{{item.ems_value}}</td>>
+                <td>{{item.manual_entry}}</td>>
+                <td>{{item.manual_adj}}</td>>
+                <td>{{item.manual_contri_percent}}</td>>
             </tr>
         </tbody>       
-    </table>
+    </table> -->
+
+    <table id="table-data">
+        <thead>
+            <tr>
+                <!-- <th colspan="4"  style="border: transparent;"></th> -->
+                <!-- <th colspan="4"  style="border: transparent;"></th> -->
+                <th colspan="8"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
+                 <!-- <th colspan="8"  style="border: transparent;"></th> -->
+                <!-- <th colspan="4"  style="border: transparent;"></th> -->
+            </tr>
+            <!-- <tr>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"  style="border: transparent;"></th>
+                <th colspan="4"   style="border: transparent;"></th>
+            </tr> -->
+            <tr>
+              
+                <!-- <th colspan="4"  style="border: transparent;"></th> -->
+                <!-- <th colspan="4"  style="border: transparent;"></th> -->
+                <th colspan="8"  style="border: transparent;"> Date:  {{reportDate}}</th>
+                <!-- <th colspan="8"  style="border: transparent;"></th> -->
+                <!-- <th colspan="4"   style="border: transparent;"></th> -->
+            </tr>
+        </thead>
+        <tr>
+          <th>Posting Date</th>
+          <th>Plant Name</th>
+          <th>Tag Id</th>
+          <th>Tag Description</th>
+          <th>Manual EMS Value</th>
+          <th>Manual Entry</th>
+          <th>Manual Entry Adjustment</th>
+          <th>Manual Entry Contribution</th>
+        </tr>
+        <tr *ngFor="let item of dailyReport">
+          <td>{{ (item.posting_date === null || item.posting_date === undefined) ? '-' : item.posting_date | date:'yyyy-MM-dd' }}</td>
+          <td>{{ (item.plant_name === null || item.plant_name === undefined ) ? '-' : item.plant_name }}</td>
+          <td>{{ (item.ems_tag_name === null || item.ems_tag_name === undefined ) ? '-' : item.ems_tag_name }}</td>
+          <td>{{ (item.ems_tag_description === null || item.ems_tag_description === undefined ) ? '-' : item.ems_tag_description }}</td>
+          <td>{{ (item.ems_value === null  || item.ems_value === undefined ) ? 0 : item.ems_value  }}</td>
+          <td>{{ (item.manual_entry === null || item.manual_entry === undefined ) ? 0 : item.manual_entry }}</td>
+          <td>{{ (item.manual_adj === null || item.manual_adj === undefined ) ? 0 : item.manual_adj }}</td>
+          <td>{{ (item.manual_contri_percent === null || item.manual_contri_percent === undefined ) ? 0 : item.manual_contri_percent  }}</td>
+        </tr>
+      </table>
   
 
  

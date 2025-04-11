@@ -87,15 +87,15 @@ export class PowerManualTagComponent {
                   }else{
                     
                     this.dailyReport = result['dailyReport'];
-                    this.monthlyReport = result['monthlyReport'];
-                    this.yearlyReport = result['yearlyReport'];
+                    // this.monthlyReport = result['monthlyReport'];
+                    // this.yearlyReport = result['yearlyReport'];
   
   
                   }
                 })
       };
      downloadReport() {
-          this.fileName = 'Auto_Manual_Report'+moment(this.fromDate).format('YYYY-MM-DD')+'_'+this.selectedPlant+'.xlsx'
+          this.fileName = 'Power_Manual_Tag_Report'+moment(this.fromDate).format('YYYY-MM-DD')+'_'+this.selectedPlant+'.xlsx'
           let element = document.getElementById('table-data');
         const ws: XLSX.WorkSheet =XLSX.utils.table_to_sheet(element);
      
