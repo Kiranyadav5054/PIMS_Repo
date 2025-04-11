@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { TabComponent } from './component/tab/tab.component';
 import { TagWiseReportComponent } from './modules/tag-wise-report/tag-wise-report.component';
 import { AutoManualReportComponent } from './modules/auto-manual-report/auto-manual-report.component';
+import { PowerManualTagComponent } from './modules/power-manual-tag/power-manual-tag.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'view', pathMatch: "full" },
@@ -17,6 +18,7 @@ const routes: Routes = [
       { path: 'power-report', loadChildren: () => import('./modules/power-excel/power-excel.module').then(m => m.PowerExcelModule)},
       { path: 'tag-wise-report', component:TagWiseReportComponent},
       { path: 'auto-manual-report', component:AutoManualReportComponent},
+      { path: 'power-manual-tag', component:PowerManualTagComponent},
       
 
       // { path: 'cement-flushing', loadChildren: () => import('./modules/cement-flushing/cement-flushing.module').then(m => m.CementFlushingModule)},

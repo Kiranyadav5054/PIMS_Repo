@@ -1,0 +1,107 @@
+<p-toast></p-toast>
+<div class="col-12 pt-0 mt-2">
+    <div class="card">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <h3> Daily & Production Report</h3>
+            <div >
+                <button
+                    pButton
+                    pRipple
+                    type="button"
+                    label="Generate report"
+                    icon="pi pi-download"
+                    (click)="downloadReport()"
+                    class="p-button-primary"
+                    [disabled]="!EnableButton"
+                ></button>
+            </div>
+        </div>
+        <div class="row ml-1">
+            <div class="col-12 ml-1">
+                <label for="">From Date</label>
+                <p-calendar
+                    id="FromDate"
+                    placeholder="From Date"
+                    (onSelect)="loadHeaderText()"
+                    appendTo="body"
+                    [(ngModel)]="fromDate"
+                    [maxDate]="maxDate"
+                    dateFormat="dd/mm/yy"
+                />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label htmlFor="plantId"
+                    >Select Plant<span class="text-red"> *</span></label
+                >
+                <p-dropdown
+                    [options]="plantList"
+                    optionLabel="plant_code"
+                    placeholder="Click to view"
+                    [filter]="true"
+                    [filterFields]="['plant_code', 'plant_name']"
+                    filterPlaceholder="Search"
+                    optionValue="plant_code"
+                    appendTo="body"
+                    [(ngModel)]="selectedPlant"
+                    (onChange)="getResource();getDataForReport()"
+                  
+                >
+                    <ng-template let-item pTemplate="item">
+                        {{ item.plant_code }} - {{ item.plant_name }}
+                    </ng-template>
+                </p-dropdown>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary"
+             (click)="getDataForReport()"  >
+            </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <table id="table-data">
+        <thead>
+            <tr  >
+                
+                <th colspan="2"  style="border: transparent;"></th>
+                <th colspan="2"  style="border: transparent;">Dalmia Cement (Bharat) Limited</th>
+                <th colspan="2"  style="border: transparent;"></th>
+                <th colspan="2"  style="border: transparent;"></th>
+                <th colspan="2"  style="border: transparent;"></th>
+            </tr>
+         
+            <tr>
+              
+                <th colspan="2"  style="border: transparent;"></th>
+                <th colspan="2"  style="border: transparent;"> Date:</th>
+                <th colspan="2"  style="border: transparent;"></th>
+                <th colspan="2"   style="border: transparent;"></th>
+                <th colspan="2"   style="border: transparent;"></th>
+            </tr>
+        </thead>
+        <thead>
+            <tr >
+                <th rowspan="2">Posting Date</th>
+                <th rowspan="2">Plant Name </th>
+                <th rowspan="2">Tag Id</th>
+                <th colspan="2">Tag Description</th>
+                <th colspan="2">Manual Entry</th>
+                <th colspan="2">Manual Entry Adjustment</th>
+            </tr>
+           
+        </thead>
+        <tbody>
+            <tr >
+                
+            </tr>
+        </tbody>       
+    </table>
+  
+
+ 
+
+
+
