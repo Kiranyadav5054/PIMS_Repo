@@ -155,8 +155,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("finaProductionQuantitywet", finaProductionQuantitywet);
 
 
-        // const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
-        const quantityToBeBooked = 119.87;
+        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
 
         const qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
         console.log("quantityToBeBooked", quantityToBeBooked);
