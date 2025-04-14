@@ -120,11 +120,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const finalProd = await this.materialSum(this.dataSource);
         const finalProdWet = await this.materialSumWet(this.dataSource);
+
+        const finaProductionQuantity = await this.sumObject(finalProd);
+        const finaProductionQuantityWet = await this.sumObject(finalProdWet);
         console.log("finalProd", finalProd);
 
         //! --------------------------------Advance Quantity & Consume Code ----------------
-        const finaProductionQuantity = finalProd?.DRYLIMESTONERAW ?? 0;
-        const finaProductionQuantityWet = finalProdWet?.DRYLIMESTONERAW ?? 0;
+        // const finaProductionQuantity = finalProd?.DRYLIMESTONERAW ?? 0;
+        // const finaProductionQuantityWet = finalProdWet?.DRYLIMESTONERAW ?? 0;
 
         const quantityToBeBooked = (finaProductionQuantity) - (this.advanceBookedQty ?? 0);
 
@@ -158,6 +161,22 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         }
         this.communicationService.sendProductionQuantity(finalQuanity);
       });
+  }
+
+  async sumObject(data) {
+  
+      console.log("sumObject", data);
+  
+      let summation = 0;
+      Object?.keys(data)?.reduce((acc, curr) => {
+        // if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON' && !curr.includes('AID') && !curr.includes('FBC')) {
+        if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+          summation += data[curr];
+        }
+        return 0;
+      }, 0);
+  
+      return summation;
   }
 
   async checkWeighingDataPresentInComponent(data) {
