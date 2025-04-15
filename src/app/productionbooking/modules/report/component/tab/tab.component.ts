@@ -38,6 +38,11 @@ export class TabComponent {
         label: 'Auto Manual Report', command:()=>{
            this.router.navigate(['/home/report/view/auto-manual-report']);
         }
+      },
+      {
+        label: 'Power Manual Tag', command:()=>{
+           this.router.navigate(['/home/report/view/power-manual-tag']);
+        }
       }
     ]
     this.activeItem = this.tabs[0];
@@ -55,6 +60,9 @@ export class TabComponent {
 
       if(currentPage.includes('/home/report/view/auto-manual-report')){
         this.activeItem = this.tabs[3]
+      }
+      if(currentPage.includes('/home/report/view/power-manual-tag')){
+        this.activeItem = this.tabs[4]
       }
     })
   }

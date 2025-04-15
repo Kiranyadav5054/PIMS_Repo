@@ -14,13 +14,15 @@ import { ToastModule } from 'primeng/toast';
 import { InputTextModule } from 'primeng/inputtext';
 import { DialogModule } from 'primeng/dialog';
 import { AutoManualReportComponent } from './modules/auto-manual-report/auto-manual-report.component';
+import { PowerManualTagComponent } from './modules/power-manual-tag/power-manual-tag.component';
 
 
 @NgModule({
   declarations: [
     TabComponent,
     TagWiseReportComponent,
-    AutoManualReportComponent
+    AutoManualReportComponent,
+    PowerManualTagComponent
   ],
   imports: [
     CommonModule,
