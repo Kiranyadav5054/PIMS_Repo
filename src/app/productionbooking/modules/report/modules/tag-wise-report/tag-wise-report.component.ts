@@ -157,8 +157,8 @@ export class TagWiseReportComponent implements OnInit {
           this.displayDialog= false;
           this.networkService.getCallByParams(APIConstant.tagWiseReport, payload).subscribe(res => {
             //console.log("AN :: res.result PROD", res);
-              if (res?.result?.length != 0) {
-                this.dataSource = res.result;
+              if (res?.result?.[0].length != 0) {
+                this.dataSource = res.result?.[0];
     
                 console.log("AN :: res.result", res.result);
                 
