@@ -69,6 +69,7 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-folder-open',
                         items: [
                             { label: 'Booking', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-book', routerLink: ['/home/booking/manage'] },
+                            { label: 'Clinker', visible: await this.permissionService.hasPermission('BOOKING'), icon: 'pi pi-book', routerLink: ['/home/booking/clinker'] },
                             { label: 'Cement', visible: await this.permissionService.hasPermission('CEMENT_BOOKING'), icon: 'pi pi-shopping-cart', routerLink: ['/home/cement-booking/manage'] },
                             { label: 'Flushing', visible: await this.permissionService.hasPermission('CEMENT_FLUSHING'), icon: 'pi pi-exclamation-circle', routerLink: ['/home/cement-flushing/manage'] },
                             // { label: 'Silo Level Elog', visible: await this.permissionService.hasPermission('SILO_LEVEL_ELOG'), icon: 'pi pi-discord', routerLink: ['/home/silo-level-elog/silo-level-elog'] },
