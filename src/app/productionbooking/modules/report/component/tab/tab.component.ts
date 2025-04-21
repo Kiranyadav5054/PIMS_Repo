@@ -39,11 +39,11 @@ export class TabComponent {
            this.router.navigate(['/home/report/view/auto-manual-report']);
         }
       },
-      // {
-      //   label: 'Power Manual Tag', command:()=>{
-      //      this.router.navigate(['/home/report/view/power-manual-tag']);
-      //   }
-      // }
+      {
+        label: 'Power Manual Tag', command:()=>{
+           this.router.navigate(['/home/report/view/power-manual-tag']);
+        }
+      }
     ]
     this.activeItem = this.tabs[0];
     this.route.url.subscribe(urlSegment => {
