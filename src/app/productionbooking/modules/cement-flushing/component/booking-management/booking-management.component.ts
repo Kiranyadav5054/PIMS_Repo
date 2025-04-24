@@ -526,7 +526,7 @@ export class BookingManagementComponent implements OnInit {
   }
 
 
-  getBookingDetails() {
+  async getBookingDetails() {
 
     let payload = {
       plantId: this.selectedPlant,
@@ -538,12 +538,12 @@ export class BookingManagementComponent implements OnInit {
       postingDate: moment(this.registartionForm.value.currentDate).format('YYYY-MM-DD'),
     }
 
-    this.isAllFormSelected()
-    this.isSelectedTo()
+    await this.isAllFormSelected(1)
+    // await this.isSelectedTo()
   }
 
 
-  isAllFormSelected() {
+  async isAllFormSelected(isReset) {
     // let materialData = [];
     // materialData.push(this.registartionForm.value.materialId?.['material_id']);
     // materialData.push(this.registartionForm.value.materialToId?.['material_id']);
@@ -561,20 +561,25 @@ export class BookingManagementComponent implements OnInit {
     //if(this.registartionForm.controls['materialId'].valid && this.registartionForm.controls['materialToId'].valid){
 
     if (this.registartionForm.controls['materialId'].valid && this.registartionForm.controls['flushingQty'].valid && this.registartionForm.controls['productionVersion'].valid) {
-      this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payload).subscribe(res => {
+      await this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payload).subscribe(res => {
         let result = res['result'];
         if (result?.data?.length == 0) {
           this.dialog.warningDialog(result?.message);
         } else {
           //this.communicationService.sendbookingDetails(result);
           this.communicationService.sendbookingDetailsFromMaterial(result);
+          if(isReset==1){
+            setTimeout(()=>{
+              this.isSelectedTo();
+            },2000)
+          }
           //sendBookingDetailsToMaterial
         }
       })
     }
   }
 
-  isSelectedTo() {
+  async isSelectedTo() {
     let payload = {
       plantId: this.selectedPlant,
       materialId: this.registartionForm.value.materialToId?.['material_id'],
@@ -588,7 +593,7 @@ export class BookingManagementComponent implements OnInit {
 
     if (this.registartionForm.controls['materialToId'].valid && this.registartionForm.controls['flushingQty'].valid && this.registartionForm.controls['productionVersionToMaterial'].valid) {
       if (this.registartionForm.value.materialId?.['material_code'] != this.registartionForm.value.materialToId?.['material_code']) {
-        this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payload).subscribe(res => {
+        await this.httpService.getCallByParams(APIConstant.getDataFromMaterial, payload).subscribe(res => {
           let result = res['result'];
           if (result?.data?.length == 0) {
             this.dialog.warningDialog(result?.message);
@@ -626,7 +631,7 @@ export class BookingManagementComponent implements OnInit {
 
     if (this.isActive == 'ACTIVITY_BLACKFLUSH') {
 
-      this.isAllFormSelected();
+      this.isAllFormSelected(0);
 
     }
   }
