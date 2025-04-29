@@ -155,12 +155,12 @@ export class TagWiseReportComponent implements OnInit {
           this.dialog.errorDialog('The difference between toDate and fromDate is more than 7');
         }else{
           this.displayDialog= false;
-          this.networkService.getCallByParams(APIConstant.tagWiseReport, payload).subscribe(res => {
+          this.networkService.getCallByParamsTimeout(APIConstant.tagWiseReport, payload).subscribe(res => {
             //console.log("AN :: res.result PROD", res);
-              if (res?.result?.length != 0) {
-                this.dataSource = res.result;
+              if (res?.result?.[0].length != 0) { 
+                this.dataSource = res.result?.[0];
     
-                console.log("AN :: res.result", res.result);
+                //console.log("AN :: res.result", res.result);
                 
                 
                 this.dataSource.map(item => {
