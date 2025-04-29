@@ -390,7 +390,7 @@ export class BookingManagementComponent implements OnInit {
     this.bookingData = [];
 
     if (this.registartionForm.value.materialId?.['material_id'] && this.selectedPlant) {
-      this.httpService.getCallByParams(APIConstant.booking, payload).subscribe(res => {
+      this.httpService.getCallByParams(APIConstant.bookingClinker, payload).subscribe(res => {
 
         let result = res['result'];
 
