@@ -4,6 +4,7 @@ import { TabComponent } from './component/tab/tab.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'manage', pathMatch: "full" },
+  {path: 'clinker', loadChildren: () => import('./modules/clinker-grade/clinker.module').then(m => m.ClinkerModule)},
   {
     path: 'manage', component: TabComponent,
     children:[

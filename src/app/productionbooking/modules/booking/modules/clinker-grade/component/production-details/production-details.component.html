@@ -1,0 +1,96 @@
+<div class="d-flex w-100 flex-column p-2">
+    <span><b>Production Details</b></span>
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Production Qty
+        </div>
+        <div class="w-100 border p-2">
+            {{calculatedProduction | number:'1.3-3'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Already Booked Qty
+        </div>
+        <div class="w-100 border p-2">
+            {{advanceBookedQty | number:'1.3-3'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Qty to be Booked
+        </div>
+        <div class="w-100 border p-2">
+            {{qtytobebooked | number:'1.3-3'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Run Hr.
+        </div>
+        <div class="w-100 border p-2">
+            <input pInputText [(ngModel)]="runHr" type="text"  pSize="small" placeholder="Run Hours"
+            pattern="^\d*\.?\d*$"
+            maxlength="6"
+                [disabled]="runHrManual == 1 ? false:true" (change)="calculateRunHrs()" (input)="validateValue($event)" />
+            <div *ngIf="runHr < 0" style="color: red;">Negative values are not allowed</div>
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Run Hr to be Booked.
+        </div>
+        <div class="w-100 border p-2">
+            {{runHrtobebooked > 23.97 && runHrtobebooked <= 24 ? 24 : runHrtobebooked | number:'1.2-2'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Work Center
+        </div>
+        <div class="w-100 border p-2">
+            {{workCenter}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            TPH
+        </div>
+        <div class="w-100 border p-2">
+            {{tph}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Specific Power
+        </div>
+        <div class="w-100 border p-2">
+            {{specificPower}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Total Specific Heat
+        </div>
+        <div class="w-100 border p-2">
+            {{totalSpecificHeat | number:'1.3-3'}}
+        </div>
+    </div>
+
+    <div class="d-flex w-100 border">
+        <div class="w-100 border p-2">
+            Thermal Subsitution Rate
+        </div>
+        <div class="w-100 border p-2">
+            {{thermalSubsitutionRate | number:'1.3-3'}}
+        </div>
+    </div>
+</div>

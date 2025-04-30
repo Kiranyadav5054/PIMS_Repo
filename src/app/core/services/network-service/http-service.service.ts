@@ -214,6 +214,34 @@ export class HttpServiceService {
         retry(1) // Adding retry mechanism
       );
   }
+  getCallByParamsTimeout(endPoint: string, params: any): Observable<any> {
+    // Creating HTTP parameters with the correct format
+
+    // Retrieving the bearer token dynamically
+    const token = this.globalService.getJwtToken();
+
+    // Creating headers with Authorization header containing Bearer token
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    });
+
+    // Appending query parameters to the URL
+    let queryParams = '';
+    if (params) {
+      queryParams = Object.keys(params).map(key => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`).join('&');
+    }
+
+    // Constructing the complete URL with query parameters
+    const url = this.baseUrl + endPoint + (queryParams ? `?${queryParams}` : '');
+
+    // Making the HTTP request with headers and parameters
+    return this.httpService.get<any>(url, { headers: headers })
+      .pipe(
+        timeout(300000), // Adding timeout
+        retry(1) // Adding retry mechanism
+      );
+  }
 
 
 
