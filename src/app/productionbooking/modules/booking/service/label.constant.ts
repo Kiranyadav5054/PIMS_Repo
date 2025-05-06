@@ -12,5 +12,5 @@ export enum MaterialConstant{
     RAWMEAL="RAWMEAL",
     FINECOAL="FINECOAL",
     CLINKER = "CLINKER",
-    POWER_COMMON="POWER-COMMON"
+    POWER_COMMON="POWER_COMMON"
 }

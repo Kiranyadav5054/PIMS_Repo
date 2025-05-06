@@ -41,6 +41,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   
 
   isMixVaildated = true;
+  material_constant_db:any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -55,6 +56,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.mixData = bookingDetails?.['mixData'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -81,7 +83,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const finalPower = powerQuantity;
 
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
+        let getIndex = this.dataSource.findIndex(element => element.material == this.material_constant_db[MaterialConstant.POWER_COMMON]);
 
         this.dataSource[getIndex]['quantity'] = powerQuantity;
         this.dataSource[getIndex]['finalQuantity'] = finalPower;
@@ -150,7 +152,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
     for (let feederMaterial of Object.keys(feeder)) {
-      if (feederMaterial != MaterialConstant.RAWMEAL) {
+      if (feederMaterial != this.material_constant_db[MaterialConstant.RAWMEAL]) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
         componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;
@@ -310,7 +312,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const finalQuanity = {
       dry: finaProductionQuantity,
       wet: finaProductionQuantitywet,
-      powerCommon: componentSum?.[MaterialConstant.POWER_COMMON]
+      powerCommon: componentSum?.[this.material_constant_db[MaterialConstant.POWER_COMMON]]
     }
 
     console.log("finalQuanity" , finalQuanity);
@@ -411,8 +413,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let summation = 0;
     Object?.keys(data)?.reduce((acc, curr) => {
-      // if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON' && !curr.includes('AID') && !curr.includes('FBC')) {
-      if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+      if (curr !== this.material_constant_db[MaterialConstant.FINECOAL] && curr !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
         summation += data[curr];
       }
       return 0;
