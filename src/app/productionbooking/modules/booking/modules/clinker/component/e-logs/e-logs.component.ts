@@ -3,6 +3,7 @@ import { Table } from 'primeng/table';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import {convertDataMap}  from '../../../../service/section.constant';
+import { MaterialConstant } from 'src/app/productionbooking/modules/cement-mill/service/label.constant';
 
 @Component({
   selector: 'app-e-logs-clinker',
@@ -33,6 +34,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   powerData:any;
 
+  material_constant_db:any;
+
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -45,6 +48,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let silo = bookingDetails?.['silo'];
         const clinkerSilo = bookingDetails?.['siloClinker'];
 
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
         this.powerData = bookingDetails['powerComponent'];
 
         this.dataSource = feederData;
@@ -52,7 +56,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
           // item['nvc'] = item['nvc']
-          if (item.materialCode == 'FINECOAL') {
+          if (item.materialCode == this.material_constant_db[MaterialConstant.FINECOAL]) {
             // item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
             // const fineCoalCalc = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
             // console.log("fineCoalCalc",fineCoalCalc);
@@ -92,7 +96,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   async production(feeeder, factor) {
     const materialSum = this.materialSum(feeeder);
 
-    const rawMillSum = materialSum?.RAWMEAL ? materialSum?.RAWMEAL : 0;
+    const rawMillSum = materialSum?.[this.material_constant_db[MaterialConstant.RAWMEAL]] ? materialSum?.[this.material_constant_db[MaterialConstant.RAWMEAL]] : 0;
 
     let getIndex = factor?.findIndex(element => element.factor_name == 'Clinker Factor');
 
@@ -131,7 +135,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   reconcilition(feedingData, mb, silo, clinkerSilo,factorData) {
     const materialSumation = this.materialSum(feedingData);
-    const clinkerSummation = materialSumation?.CLINKER ? materialSumation?.CLINKER : 0;
+    const clinkerSummation = materialSumation?.[this.material_constant_db[MaterialConstant.CLINKER]] ? materialSumation?.[this.material_constant_db[MaterialConstant.CLINKER]] : 0;
     const mb51Data = mb;
     const valuesOf641 = mb51Data?.findIndex(item => 
       item.bwart == '641'
@@ -191,7 +195,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
     let clinkerFactore = factorData?.[getIndexClinkerFactor]?.['factor_value'] ? factorData?.[getIndexClinkerFactor]?.['factor_value'] : 0;
     let rawmillFactore = factorData?.[getIndexRawMillFactor]?.['factor_value'] ? factorData?.[getIndexRawMillFactor]?.['factor_value'] : 0;
 
-    finalQuantity['RAWMEAL'] = finalQuantity['RAWMEAL'] * rawmillFactore / clinkerFactore;
+    const RAWMEAL = this.material_constant_db[MaterialConstant.RAWMEAL]
+    finalQuantity[RAWMEAL] = finalQuantity?.[RAWMEAL] * rawmillFactore / clinkerFactore;
 
 
 

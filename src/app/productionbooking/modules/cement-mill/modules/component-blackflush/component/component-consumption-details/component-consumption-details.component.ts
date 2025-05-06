@@ -29,20 +29,21 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
-  @Input() dataFromBooking : any
+  @Input() dataFromBooking: any
 
   advanceBookedQty: any;
 
   private destroy$ = new Subject<void>();
 
-  elogData:any;
+  elogData: any;
   mixData: any;
 
-  isMixVaildated:any;
+  isMixVaildated: any;
 
   moistureData: any;
 
   bomAndMaterialMatch: boolean = false;
+  material_constant_db: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -51,7 +52,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-    console.log('data from get api of consumption',this.dataFromBooking);
+    console.log('data from get api of consumption', this.dataFromBooking);
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
@@ -63,6 +64,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.elogData = bookingDetails['eLog'];
 
         this.moistureData = bookingDetails?.['moisture'];
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -89,7 +91,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const finalPower = powerQuantity;
 
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
+        let getIndex = this.dataSource.findIndex(element => element.material == this.material_constant_db[MaterialConstant.POWER_COMMON]);
 
         this.dataSource[getIndex]['quantity'] = Number(powerQuantity.toFixed(3));
         this.dataSource[getIndex]['finalQuantity'] = Number(finalPower.toFixed(3));
@@ -126,7 +128,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           if (material == 'CLINKER') {
-            await this.calculationClinker(feederData,componentMix);
+            await this.calculationClinker(feederData, componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
             componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
             console.log("componentData['finalQuantity']", Number(componentData['quantity'].toFixed(3)));
@@ -144,7 +146,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentWetSum));
 
         //const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
-       // console.log("quantityToBeBooked", quantityToBeBooked);
+        // console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
         console.log("finaProductionQuantity - (this.advanceBookedQty ?? 0);", finaProductionQuantity - (this.advanceBookedQty ?? 0));
@@ -152,24 +154,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         //Calculate Proportion
         await this.dataSource.map(item => {
           // if(item['material']!=MaterialConstant.POWER_COMMON){
-            // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-            // item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
+          // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
+          // item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
 
-            item['proportion'] = this.roundDownToThreeDecimals((item?.finalQuantity / finaProductionQuantity) * 100);
-            item['tobeConsumed'] = this.roundDownToThreeDecimals((item?.proportion * this.advanceBookedQty) / 100); 
+          item['proportion'] = this.roundDownToThreeDecimals((item?.finalQuantity / finaProductionQuantity) * 100);
+          item['tobeConsumed'] = this.roundDownToThreeDecimals((item?.proportion * this.advanceBookedQty) / 100);
           // }else{
           //   item['proportion'] = 0.000;
           //   item['tobeConsumed'] = item?.finalQuantity; 
           // }
-         
+
           // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
         });
 
 
         const finalQuanity = {
-          dry:finaProductionQuantity,
-          wet:finaProductionQuantitywet,
-          powerCommon:componentSum?.[MaterialConstant.POWER_COMMON]
+          dry: finaProductionQuantity,
+          wet: finaProductionQuantitywet,
+          powerCommon: componentSum?.[this.material_constant_db[MaterialConstant.POWER_COMMON]]
         }
 
 
@@ -180,12 +182,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
 
-         //!This function check all the Material Present in BOM available in Component and Mix.
-         await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
+        //!This function check all the Material Present in BOM available in Component and Mix.
+        await this.checkWeighingDataPresentInComponent({ feeder: feeder, mix: componentMix });
         // this.communicationService.sendProductionQuantity(finaProductionQuantity);
         this.communicationService.sendProductionQuantity(finalQuanity);
 
-       
+
 
 
       });
@@ -197,51 +199,51 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
   async adjustQuantities(qtyToBeConsume: number, dataSet) {
-      // Filter out items where material is "power" or "fineCoal"
-      const filteredQtyToBeConsume = dataSet.filter((item) => {
+    // Filter out items where material is "power" or "fineCoal"
+    const filteredQtyToBeConsume = dataSet.filter((item) => {
+      const materialCode = item.material;
+      const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, dataSet);
+      if (!hasAIDInResourceName && materialCode !== this.material_constant_db[MaterialConstant.FINECOAL] && materialCode !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
+        return item;
+      }
+      else {
+        // console.log("Material Not Consider" , materialCode);
+
+      }
+    });
+
+    // Calculate the total quantity for filtered items
+    const totalQty = this.roundDownToThreeDecimals(await filteredQtyToBeConsume.reduce((sum, item) => sum + item.tobeConsumed, 0));
+
+    // Find the index of the object with the maximum `qty` among filtered items
+    const maxIndex = dataSet.findIndex(
+      (item) => {
         const materialCode = item.material;
         const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, dataSet);
-        if(!hasAIDInResourceName && materialCode !== MaterialConstant.FINECOAL && materialCode !== MaterialConstant.POWER_COMMON){
-          return item;
+        if (!hasAIDInResourceName && materialCode !== this.material_constant_db[MaterialConstant.FINECOAL] && materialCode !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
+          return item.tobeConsumed === Math.max(...filteredQtyToBeConsume.map(obj => obj.tobeConsumed))
         }
-        else{
+        else {
           // console.log("Material Not Consider" , materialCode);
-          
         }
-      });
-    
-      // Calculate the total quantity for filtered items
-      const totalQty = this.roundDownToThreeDecimals(await filteredQtyToBeConsume.reduce((sum, item) => sum + item.tobeConsumed, 0));
-    
-      // Find the index of the object with the maximum `qty` among filtered items
-      const maxIndex = dataSet.findIndex(
-        (item) => {
-          const materialCode = item.material;
-          const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, dataSet);
-          if(!hasAIDInResourceName && materialCode !== MaterialConstant.FINECOAL && materialCode !== MaterialConstant.POWER_COMMON){
-            return item.tobeConsumed === Math.max(...filteredQtyToBeConsume.map(obj => obj.tobeConsumed))
-          }
-          else{
-            // console.log("Material Not Consider" , materialCode);
-          }
       }
-      );
-    
-      // Calculate the difference
-      const difference = this.roundDownToThreeDecimals(qtyToBeConsume - totalQty);
-  
-      console.log("adjust Material difference" , qtyToBeConsume , "totalQty" , totalQty ,"maxIndex" ,maxIndex);
-      
-    
-      // Adjust the `qty` of the object with the maximum value
-      if (maxIndex !== -1) {
-        dataSet[maxIndex].tobeConsumed += difference;
-        console.log("Material adjust is" , dataSet[maxIndex]['material'] , "qty Adjsuted" , difference);
-        
-      }
-    
-      return dataSet;
+    );
+
+    // Calculate the difference
+    const difference = this.roundDownToThreeDecimals(qtyToBeConsume - totalQty);
+
+    console.log("adjust Material difference", qtyToBeConsume, "totalQty", totalQty, "maxIndex", maxIndex);
+
+
+    // Adjust the `qty` of the object with the maximum value
+    if (maxIndex !== -1) {
+      dataSet[maxIndex].tobeConsumed += difference;
+      console.log("Material adjust is", dataSet[maxIndex]['material'], "qty Adjsuted", difference);
+
     }
+
+    return dataSet;
+  }
 
   async checkWeighingDataPresentInComponent(data) {
     const feeder = data?.feeder;
@@ -249,22 +251,21 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
 
-    console.log("Bom Mix" , mix);
-    
+    console.log("Bom Mix", mix);
+
     for (let feederMaterial of Object.keys(feeder)) {
-      if (feederMaterial != MaterialConstant.CRUSHEDLIMESTONE && feederMaterial != MaterialConstant.RAWMEAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
+      if (feederMaterial != this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE] && feederMaterial != this.material_constant_db[MaterialConstant.RAWMEAL] && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
-        if (Object.keys(mix).length != 0) 
-        {
-          if(mix[feederMaterial]){
+        if (Object.keys(mix).length != 0) {
+          if (mix[feederMaterial]) {
             feeder[feederMaterial] = (mix[feederMaterial]);
           }
         }
         componentPresent[feederMaterial] = feeder[feederMaterial] <= 1 ? true : checkMaterial;
 
-        console.log("BOM", feederMaterial , feeder[feederMaterial]);
-        console.log(`Material Status ${feederMaterial}`, checkMaterial , feeder[feederMaterial]);
+        console.log("BOM", feederMaterial, feeder[feederMaterial]);
+        console.log(`Material Status ${feederMaterial}`, checkMaterial, feeder[feederMaterial]);
       }
     }
 
@@ -332,13 +333,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("I am Having AID as resource", curr.material);
       }
       return acc;
-    }, {});    
+    }, {});
 
     return materialFeederSumation;
   }
 
   materialSum(feedingData) {
-    
+
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const materialCode = curr.material;
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, feedingData);
@@ -365,7 +366,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let summation = 0;
     Object?.keys(data)?.reduce((acc, curr) => {
-      if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+      if (curr !== this.material_constant_db[MaterialConstant.FINECOAL] && curr !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
         summation += data[curr];
       }
       return 0;
@@ -394,8 +395,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           if (mix?.resourceName.toLowerCase().includes(aid.toLowerCase()) || mix?.resourceName.toLowerCase().includes(fbc.toLowerCase())) {
             // console.log("hasAIDInResourceName mix", mix, curr.mix_name);
             materialwithAIXDMix.push(curr.material_code)
-            console.log("hasAIDInResourceName curr.material_code == materialCode" , curr.material_code , materialCode);
-          
+            console.log("hasAIDInResourceName curr.material_code == materialCode", curr.material_code, materialCode);
+
             // return true;
           }
         }
@@ -404,43 +405,44 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       console.log("hasAIDInResourceName materialwithAIXDMix", materialwithAIXDMix);
 
-      if(materialwithAIXDMix.includes(materialCode)){
+      if (materialwithAIXDMix.includes(materialCode)) {
         return true;
       }
-      else{
+      else {
         return false;
       }
       // return false;
     }
   }
 
-  async calculationClinker(feederData,mix) {
+  async calculationClinker(feederData, mix) {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
     const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
-    const crushedLimeStone = feederData?.CRUSHEDLIMESTONE * (1 - (moisture / 100));
+    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
+    const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
 
     let clinker = 0;
-    if (mix.hasOwnProperty(MaterialConstant.CLINKER)) {
-      clinker = mix[MaterialConstant.CLINKER];
+    if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
+      clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
     }
-    else{
+    else {
       clinker = feederData?.CLINKER;
     }
 
-    console.log("crushedLimeStone without moisture", feederData?.CRUSHEDLIMESTONE, 
-      "crushedLimeStone with moisture", crushedLimeStone , 
-      "moisture" , moisture , "getCrushedLineStoneData" , getCrushedLineStoneData ,"moistureData" , this.moistureData);
+    console.log("crushedLimeStone without moisture", feederData?.[limeStoneConstant],
+      "crushedLimeStone with moisture", crushedLimeStone,
+      "moisture", moisture, "getCrushedLineStoneData", getCrushedLineStoneData, "moistureData", this.moistureData);
 
 
-    if (this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && this.isMaterialCodeAvailable('RAWMEAL')) {
+    if (this.isMaterialCodeAvailable(limeStoneConstant) && this.isMaterialCodeAvailable(this.material_constant_db[MaterialConstant.RAWMEAL])) {
 
     }
-    else if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE') && !this.isMaterialCodeAvailable('RAWMEAL')) {
-      const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.RAWMEAL ?? 0);
+    else if (!this.isMaterialCodeAvailable(limeStoneConstant) && !this.isMaterialCodeAvailable(this.material_constant_db[MaterialConstant.RAWMEAL])) {
+      const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.[this.material_constant_db[MaterialConstant.RAWMEAL]] ?? 0);
       const toBeFixed = Number(qty.toFixed(3))
       console.log("qty", qty);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
@@ -448,15 +450,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       await this.updateQuantity('CLINKER', toBeFixed);
     }
     else {
-      if (!this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')) {
+      if (!this.isMaterialCodeAvailable(limeStoneConstant)) {
 
         const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0;
         const toBeFixed = Number(qty.toFixed(3))
         await this.updateQuantity('CLINKER', toBeFixed);
       }
 
-      if (!this.isMaterialCodeAvailable('RAWMEAL')) {
-        const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.RAWMEAL ?? 0;
+      if (!this.isMaterialCodeAvailable(this.material_constant_db[MaterialConstant.RAWMEAL])) {
+        const qty = clinker ?? 0 + crushedLimeStone ?? 0 + feederData?.MEGAMIX ?? 0 + feederData?.[this.material_constant_db[MaterialConstant.RAWMEAL]] ?? 0;
         const toBeFixed = Number(qty.toFixed(3))
         await this.updateQuantity('CLINKER', toBeFixed);
       }
@@ -464,7 +466,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
   }
-
 
   isMaterialCodeAvailable(value) {
     return this.dataSource?.some(item => item.material === value);
@@ -497,7 +498,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
- 
+
 
   async createBatchWiseSplitComponent(componentData) {
     // let remainingQty = data.qty;
@@ -581,15 +582,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         let newItem = { ...componentData[i] };
         newStock.push(newItem);
         newItem.finalQuantity = Number(((newItem?.quantity) * (1 - (moisture / 100))).toFixed(3));
-        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] : 
-        stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
+        newItem.selectedStorage = stockBatchArray[getBatchIndex] ? stockBatchArray[getBatchIndex] :
+          stockBatchArray?.[0] ? stockBatchArray?.[0] : [];
       }
     }
 
     this.dataSource = newStock;
     console.log("New Stock---------------", newStock);
   }
- 
+
 
   hasBatchWithValue(dataArray) {
     return dataArray.some(stockItem => stockItem.charg.trim() !== "");

@@ -24,6 +24,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  material_constant_db:any;
 
   private destroy$ = new Subject<void>();
 
@@ -37,6 +38,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let silo = bookingDetails['silo'];
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
         const cementSilo = bookingDetails?.['siloCement'];
+
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
@@ -136,18 +139,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
 
   materialSum(feedingData) {
-    // const materialFeederSumation = feedingData.reduce((acc, curr) => {
-    //   if (acc[curr.materialCode]) {
-    //     acc[curr.materialCode] += curr.finalQuantity;
-    //   }
-    //   else {
-    //     acc[curr.materialCode] = curr.finalQuantity;
-    //   }
-    //   return acc;
-    // }, {});
-
-    // return materialFeederSumation;
-
+   
     const materialFeederSumation = feedingData.reduce((acc, curr) => {
       const aid = 'AID';
       const fbc = 'FBC';
