@@ -2,6 +2,7 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/co
 import { Table } from 'primeng/table';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
+import { MaterialConstant } from '../../../../service/label.constant';
 
 @Component({
   selector: 'app-e-logs-crusher',
@@ -23,6 +24,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   dataSource: any
   loading = false;
+  material_constant_db:any;
   @ViewChild('filter') filter!: ElementRef;
 
   private destroy$ = new Subject<void>();
@@ -36,6 +38,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
+
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
             item['isDisabled'] = false;
@@ -87,9 +91,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
     console.log("crushedLimeStoneQTY", "feeding");
 
     const crushedLimeStone = this.dataSource.filter(item => {
-      return item.materialCode == 'CRUSHEDLIMESTONE';
+      return item.materialCode == this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
     })?.[0];
-    let crushedLimeStoneQTY = feeding?.['CRUSHEDLIMESTONE'] ?? 0; //crushedLimeStone?.['quantity'];
+    let crushedLimeStoneQTY = feeding?.[this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE]] ?? 0; //crushedLimeStone?.['quantity'];
 
     let addadtiveData = this.dataSource.filter(item => {
       if (item['resourceName'].includes('Additive')) {

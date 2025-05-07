@@ -44,6 +44,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   dataSourceCoal: any;
   moistureData: any;
+  material_constant_db:any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -55,6 +56,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
         const cementSilo = bookingDetails?.['siloCement'];
         this.moistureData = bookingDetails?.['moisture'];
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
@@ -88,7 +90,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         this.dataSource.map(item => {
           const resource = item['resourceName'].toLowerCase();
-          if (item['materialCode'] == MaterialConstant.FINECOAL) {
+          if (item['materialCode'] == this.material_constant_db[MaterialConstant.FINECOAL]) {
             
             const removeMoistureQty = (1 - item['coalMoisture'] / 100) * item['quantity'];
             const finalAfterDustRemovalQty = (1 - item['dustDilution'] / 100) * removeMoistureQty;

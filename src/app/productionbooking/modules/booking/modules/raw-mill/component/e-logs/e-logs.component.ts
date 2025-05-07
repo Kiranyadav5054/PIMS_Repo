@@ -27,6 +27,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
   @ViewChild('filter') filter!: ElementRef;
 
   private destroy$ = new Subject<void>();
+  material_constant_db:any;
+
 
   constructor(private communicationService: CommunicationService) {
 
@@ -36,6 +38,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
       .subscribe((bookingDetails: any) => {
         let feederData = bookingDetails['eLog'];
         let silo = bookingDetails['silo'];
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
+
         feederData.map(item => {
           if (item['resourceName'].includes('Manual')) {
             item['isDisabled'] = false;
@@ -77,14 +81,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     console.log("DistinctMaterialCOde", distinctMaterialCodes);
 
-    const formulas: any = {
-      'CRUSHEDLIMESTONE': "(materialFeederCalculation['CRUSHEDLIMESTONE']) - (materialFeederCalculation['DRYFIRECLAY']) - (materialFeederCalculation['DRYLIMESLUGE'])", // Example: double the quantity
-    };
-
     const materialFeederCalculation = this.materialSum(feedingData);
 
     const finalQuantity = Object.keys(materialFeederCalculation).reduce((acc, materialCode) => {
-      if(materialCode == MaterialConstant.CRUSHEDLIMESTONE){
+      if(materialCode == this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE]){
         let addadtiveData = this.dataSource.filter(item => {
           if (item['resourceName'].includes('Additive')) {
             return item;
@@ -101,7 +101,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
           return acc + (curr?.quantity ?? 0)
         }, 0)
     
-        acc[materialCode] = materialFeederCalculation['CRUSHEDLIMESTONE'] - totalAddadtive;
+        acc[materialCode] = materialFeederCalculation[this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE]] - totalAddadtive;
       }
       else{
         acc[materialCode] = materialFeederCalculation[materialCode];

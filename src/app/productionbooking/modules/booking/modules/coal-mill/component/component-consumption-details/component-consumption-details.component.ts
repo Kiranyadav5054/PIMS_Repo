@@ -29,6 +29,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  material_constant_db:any;
 
   private destroy$ = new Subject<void>();
 
@@ -50,6 +51,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         const storageLocationData = bookingDetails?.['sap_storage_location']?.['mstock'];
         this.mixData = bookingDetails?.['mixData'];
         this.advanceBookedQty = bookingDetails?.advancedBookQty;
+
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
         //!This Function bind the existing Storage Location in SAP Array();
         componentDatawithStorageLocation.map(item => {
@@ -77,7 +80,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         const finalPower = powerQuantity;
 
-        let getIndex = this.dataSource.findIndex(element => element.material == 'POWER-COMMON');
+        let getIndex = this.dataSource.findIndex(element => element.material == this.material_constant_db[MaterialConstant.POWER_COMMON]);
 
         this.dataSource[getIndex]['quantity'] = powerQuantity;
         this.dataSource[getIndex]['finalQuantity'] = finalPower;
@@ -151,7 +154,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     let componentPresent = {};
     for (let feederMaterial of Object.keys(feeder)) {
-      if (feederMaterial != MaterialConstant.FINECOAL && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
+      if (feederMaterial != this.material_constant_db[MaterialConstant.FINECOAL] && !feederMaterial.includes('MIX') && !feederMaterial.includes('Mix')) {
         const checkMaterial = this.dataSource?.some(item => item.material === feederMaterial);
 
         componentPresent[feederMaterial] = feeder[feederMaterial] == 0 ? true : checkMaterial;

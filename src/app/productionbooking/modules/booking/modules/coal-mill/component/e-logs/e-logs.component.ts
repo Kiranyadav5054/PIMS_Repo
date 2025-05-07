@@ -47,6 +47,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   moisture: any;
 
   reconsilationDRYQty = 0;
+  material_constant_db:any;
 
 
   constructor(private communicationService: CommunicationService) {
@@ -63,6 +64,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         this.powerData = bookingDetails['powerComponent'];
 
         this.dataSource = feederData;
+        this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
@@ -111,7 +113,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   getCalculation(data) {
 
     console.log("Data", data);
-    if (data.materialCode == 'DRYLIMESTONERAW') {
+    if (data.materialCode == this.material_constant_db[MaterialConstant.DRYLIMESTONERAW]) {
       const qty = data.quantity - data.moisture;
       console.log("Qty", qty);
 
@@ -160,7 +162,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     let summationValue = 0;
     const test = Object.keys(materialSumation).reduce((acc, curr) => {
       console.log("Object.keys(materialSumation)", acc, curr);
-      if (curr !== 'FINECOAL') {
+      if (curr !== this.material_constant_db[MaterialConstant.FINECOAL]) {
         summationValue += materialSumation[curr];
       }
       return 0;
@@ -179,9 +181,10 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
   async production(feedingData, silo) {
     const materialSum = await this.materialSum(feedingData);
-    const finaProductionQuantity = materialSum?.FINECOAL ? (materialSum?.FINECOAL + silo) : 0;
+    const finaProductionQuantity = materialSum?.[this.material_constant_db[MaterialConstant.FINECOAL]] ? (materialSum?.[this.material_constant_db[MaterialConstant.FINECOAL]] + silo) : 0;
 
-    console.log("production materialSum?.FINECOAL" , materialSum?.FINECOAL);
+
+    console.log("production materialSum?.FINECOAL" , materialSum?.[this.material_constant_db[MaterialConstant.FINECOAL]], this.material_constant_db[MaterialConstant.FINECOAL]);
     console.log("production silo" , silo);
     
 
@@ -334,7 +337,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     let summation = 0;
     Object?.keys(feederData)?.reduce((acc, curr) => {
-      if (curr !== MaterialConstant.FINECOAL && curr !== 'POWER-COMMON') {
+      if (curr !== this.material_constant_db[MaterialConstant.FINECOAL] && curr !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
         summation += feederData[curr];
       }
       return 0;
