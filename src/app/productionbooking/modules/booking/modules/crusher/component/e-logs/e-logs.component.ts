@@ -65,15 +65,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
 
   async reconcilition(feederData) {
-    // let data = this.dataSource.filter(item => {
-    //   return item.materialCode == "DRYLIMESTONERAW"
-    // })?.[0];
 
     const materialSum = await this.materialSum(feederData);
 
     console.log("materialSum", materialSum);
 
-    const dry = materialSum?.['DRYLIMESTONERAW'];
+    const dry = materialSum?.[this.material_constant_db[MaterialConstant.DRYLIMESTONERAW]];
 
     console.log("reconcilition data", dry);
 
@@ -119,12 +116,9 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     
 
-    feeding['DRYLIMESTONERAW'] = componentConsuptionDryLimeStone;
+    feeding[this.material_constant_db[MaterialConstant.DRYLIMESTONERAW]] = componentConsuptionDryLimeStone;
 
-    // let feedingData = {
-    //   feeder: await this.materialSum(feederData),
-    //   componentConsuptionDryLimeStone:componentConsuptionDryLimeStone,
-    // }
+
     this.communicationService.sendToComponentTable(feeding);
 
   }
