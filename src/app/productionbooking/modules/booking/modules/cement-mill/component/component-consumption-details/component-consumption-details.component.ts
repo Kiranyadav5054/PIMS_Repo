@@ -180,7 +180,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //!Adjsut Qty If sum of QtyBooked and QtyConsume is not same.
         if(qtytobebooked > 0){
-          this.dataSource =  await this.adjustQuantities(quantityToBeBooked,this.dataSource);
+          this.dataSource =  await this.adjustQuantities(qtytobebooked,this.dataSource);
         }
 
         const finalQuanity = {
