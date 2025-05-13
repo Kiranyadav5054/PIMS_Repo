@@ -90,6 +90,7 @@
             <th rowspan="2">Work Center</th>
             <th rowspan="2">Booking Material Name</th>
             <!-- <th rowspan="2">Component</th> -->
+            <!-- <th rowspan="2">Component</th> -->
             <th colspan="5" >On Date</th>
             <th colspan="5" >Month To Date</th>
             <th colspan="5">Year To Date</th>
@@ -98,19 +99,19 @@
            
             <th>Component</th>
             <th >DCS Qty</th>
-            <th>Manual Adj</th>
+            <th >Manual Adj</th>
             <th >Manual Elog</th>
             <th >Manual Contribution Per</th>
             
             <th>Component</th>
             <th >DCS Qty</th>
-            <th>Manual Adj</th>
+            <th >Manual Adj</th>
             <th >Manual Elog</th>
             <th >Manual Contribution Per</th>
 
             <th>Component</th>
             <th >DCS Qty</th>
-            <th>Manual Adj</th>
+            <th >Manual Adj</th>
             <th >Manual Elog</th>
             <th >Manual Contribution Per</th>
         </tr>
@@ -123,6 +124,7 @@
             <td>{{item.workcenter_name}}</td>
             <td>{{item.work_center}}</td>
             <td>{{item.booking_material_name}}</td>
+            <!-- <td>{{(item.component === null || item.component === undefined ) ? '-' : item.component}}</td> -->
             
             <!-- <td>{{item.daily_Manual_Adj}}</td> -->
             <!-- <td>{{(item.Manual_Adj===null || item.Manual_Adj===undefined ) ? 0 : item.Manual_Adj | number:'1.3-3'}}</td> -->
