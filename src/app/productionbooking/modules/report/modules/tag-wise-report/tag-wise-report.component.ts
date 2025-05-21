@@ -174,6 +174,7 @@ export class TagWiseReportComponent implements OnInit {
               }
             
           }, err => {
+            this.dialog.warningDialog("Oops! Something went wrong!!.")
             console.log("Error", err);
   
           })
