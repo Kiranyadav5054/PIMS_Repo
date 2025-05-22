@@ -71,8 +71,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       { label: 'Actual Final Qty', def: 'finalQuantity' },
       { label: 'Actual Proportion', def: 'proportion' },
       { label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
-      { label: 'Received Final Qty', def: 'calculation_qty' },
-      { label: 'Received Proportion', def: 'received_proportion' },
+      { label: 'Revised Final Qty', def: 'calculation_qty' },
+      { label: 'Revised Proportion', def: 'received_proportion' },
       { label: 'Qty to be consume', def: 'tobeConsumed' }
     ];
   }

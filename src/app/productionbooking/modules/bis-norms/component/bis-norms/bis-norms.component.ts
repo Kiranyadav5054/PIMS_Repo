@@ -35,8 +35,8 @@ export class BisNormsComponent {
     { label: 'Plant  Name', def: 'plant_name' },
     { label: 'Booking Material', def: 'fk_booking_material_id' },
     { label: 'Additives', def: 'fk_additives_material_id' },
-    { label: 'Min Proportion', def: 'min_proportion' },
-    { label: 'More Proportion', def: 'max_proportion' },
+    { label: 'Min %', def: 'min_proportion' },
+    { label: 'Max %', def: 'max_proportion' },
     { label: 'Add In Component', def: 'fk_add_material_id' },
     { label: 'Status', def: 'is_active' },
     { label: 'Action', def: 'action' }
