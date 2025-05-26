@@ -149,7 +149,7 @@
           <th>Manual EMS Value</th>
           <th>Manual Entry</th>
           <th>Manual Entry Adjustment</th>
-          <th>Manual Entry Contribution</th>
+          <!-- <th>Manual Entry Contribution</th> -->
         </tr>
         <tr *ngFor="let item of dailyReport">
           <td>{{ (item.posting_date === null || item.posting_date === undefined) ? '-' : item.posting_date | date:'yyyy-MM-dd' }}</td>
@@ -159,7 +159,7 @@
           <td>{{ (item.ems_value === null  || item.ems_value === undefined ) ? 0 : item.ems_value  }}</td>
           <td>{{ (item.manual_entry === null || item.manual_entry === undefined ) ? 0 : item.manual_entry }}</td>
           <td>{{ (item.manual_adj === null || item.manual_adj === undefined ) ? 0 : item.manual_adj }}</td>
-          <td>{{ (item.manual_contri_percent === null || item.manual_contri_percent === undefined ) ? 0 : item.manual_contri_percent  }}</td>
+          <!-- <td>{{ (item.manual_contri_percent === null || item.manual_contri_percent === undefined ) ? 0 : item.manual_contri_percent  }}</td> -->
         </tr>
       </table>
   
