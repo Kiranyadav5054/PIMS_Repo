@@ -346,12 +346,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             console.log("componentData['finalQuantity']", Number(componentData['finalQuantity'].toFixed(3)));
           }
 
-         
-           
+
+
         });
 
-        console.log("New Test",this.dataSource);
-        
+        console.log("New Test", this.dataSource);
+
 
         await this.createBatchWiseSplitComponent(this.dataSource);
 
@@ -396,8 +396,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         });
 
         //!Adjsut Qty If sum of QtyBooked and QtyConsume is not same.
-        if(qtytobebooked > 0){
-          this.dataSource =  await this.adjustQuantities(qtytobebooked,this.dataSource);
+        if (qtytobebooked > 0) {
+          this.dataSource = await this.adjustQuantities(qtytobebooked, this.dataSource);
         }
 
         console.log(this.dataSource)
@@ -427,45 +427,45 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const filteredQtyToBeConsume = dataSet.filter((item) => {
       const materialCode = item.material;
       const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, dataSet);
-      if(!hasAIDInResourceName && materialCode !== this.material_constant_db[MaterialConstant.FINECOAL] && materialCode !== this.material_constant_db[MaterialConstant.POWER_COMMON]){
+      if (!hasAIDInResourceName && materialCode !== this.material_constant_db[MaterialConstant.FINECOAL] && materialCode !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
         return item;
       }
-      else{
+      else {
         // console.log("Material Not Consider" , materialCode);
-        
+
       }
     });
-  
+
     // Calculate the total quantity for filtered items
     const totalQty = this.roundDownToThreeDecimals(await filteredQtyToBeConsume.reduce((sum, item) => sum + item.tobeConsumed, 0));
-  
+
     // Find the index of the object with the maximum `qty` among filtered items
     const maxIndex = dataSet.findIndex(
       (item) => {
         const materialCode = item.material;
         const hasAIDInResourceName = this.hasAIDInResourceName(materialCode, dataSet);
-        if(!hasAIDInResourceName && materialCode !== this.material_constant_db[MaterialConstant.FINECOAL] && materialCode !== this.material_constant_db[MaterialConstant.POWER_COMMON]){
+        if (!hasAIDInResourceName && materialCode !== this.material_constant_db[MaterialConstant.FINECOAL] && materialCode !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
           return item.tobeConsumed === Math.max(...filteredQtyToBeConsume.map(obj => obj.tobeConsumed))
         }
-        else{
+        else {
           // console.log("Material Not Consider" , materialCode);
         }
-    }
+      }
     );
-  
+
     // Calculate the difference
     const difference = this.roundDownToThreeDecimals(qtyToBeConsume - totalQty);
 
-    console.log("adjust Material difference" , qtyToBeConsume , "totalQty" , totalQty ,"maxIndex" ,maxIndex);
-    
-  
+    console.log("adjust Material difference", qtyToBeConsume, "totalQty", totalQty, "maxIndex", maxIndex);
+
+
     // Adjust the `qty` of the object with the maximum value
     if (maxIndex !== -1) {
       dataSet[maxIndex].tobeConsumed += difference;
-      console.log("Material adjust is" , dataSet[maxIndex]['material'] , "qty Adjsuted" , difference);
-      
+      console.log("Material adjust is", dataSet[maxIndex]['material'], "qty Adjsuted", difference);
+
     }
-  
+
     return dataSet;
   }
 
@@ -738,9 +738,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async updateQuantity(materialCode, newQty) {
     this.dataSource.forEach(item => {
 
-      if (item.material === materialCode) {
+      if (item.material.includes(materialCode)) {
         item.quantity = newQty;
       }
+      // if (item.material === materialCode) {
+      //   item.quantity = newQty;
+      // }
     });
   }
 
@@ -800,6 +803,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               // newItem.finalQuantity = batchQuantity;
               newItem.finalQuantity = Number((finalQuantity * (1 - (moisture / 100))).toFixed(3));
               newStock.push(newItem);
+
+              if (stockBatchArray.length == 1 && batchQuantity < batchConsumed) {
+                console.log(material, "Last remaning batchConsumed", batchConsumed);
+                let newItem = { ...componentData[i] };
+                newItem.quantity = batchConsumed;
+                newItem.selectedStorage = stockBatchArray[j];
+                newItem.batch = stockBatchArray?.[j]?.charg;
+                newItem.finalQuantity = Number((batchConsumed * (1 - (moisture / 100))).toFixed(3));
+                newStock.push(newItem);
+              }
               break;
             }
 
@@ -839,18 +852,18 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           const isLastIndex = stockBatchArray.length - 1;
-            if (isLastIndex == j && batchQuantity < batchConsumed){
-              console.log(material, "Last remaning batchConsumed" , batchConsumed);
-              let newItem = { ...componentData[i] };
-              newItem.quantity = batchConsumed;
-              newItem.selectedStorage = stockBatchArray[j];
-              newItem.batch = stockBatchArray?.[j]?.charg;
-              newItem.finalQuantity = Number((batchConsumed * (1 - (moisture / 100))).toFixed(3));
-              newStock.push(newItem);
-            }
+          if (isLastIndex == j && batchQuantity < batchConsumed) {
+            console.log(material, "Last remaning batchConsumed", batchConsumed);
+            let newItem = { ...componentData[i] };
+            newItem.quantity = batchConsumed;
+            newItem.selectedStorage = stockBatchArray[j];
+            newItem.batch = stockBatchArray?.[j]?.charg;
+            newItem.finalQuantity = Number((batchConsumed * (1 - (moisture / 100))).toFixed(3));
+            newStock.push(newItem);
+          }
         }
 
-        
+
       }
       else {
         const getBatchIndex = await this.getGreaterBatch(stockBatchArray, finalQuantity);
