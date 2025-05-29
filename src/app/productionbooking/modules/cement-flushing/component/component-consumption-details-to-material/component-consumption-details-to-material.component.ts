@@ -415,7 +415,8 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
-    const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
+    // const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
+    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)): 0; 
 
     let clinker = 0;
     if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
