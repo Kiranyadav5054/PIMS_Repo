@@ -423,7 +423,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
-    const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
+    // const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
+    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)): 0; 
 
     let clinker = 0;
     if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
@@ -471,13 +472,23 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     return this.dataSource?.some(item => item.material === value);
   }
 
-  async updateQuantity(materialCode, newQty) {
-    this.dataSource.forEach(item => {
+  // async updateQuantity(materialCode, newQty) {
+  //   this.dataSource.forEach(item => {
 
-      if (item.material === materialCode) {
-        item.quantity = newQty;
+  //     if (item.material === materialCode) {
+  //       item.quantity = newQty;
+  //     }
+  //   });
+  // }
+
+  async updateQuantity(materialCode, newQty) {
+
+    for (let i = 0; i < this.dataSource.length; i++) {
+      if (this.dataSource[i].material.includes(materialCode)) {
+        this.dataSource[i].quantity = newQty;
+        break;
       }
-    });
+    }
   }
 
   selectStorage(index, data) {
