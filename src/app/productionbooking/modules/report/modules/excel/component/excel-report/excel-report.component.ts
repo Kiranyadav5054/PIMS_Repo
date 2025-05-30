@@ -113,7 +113,7 @@ export class ExcelReportComponent {
                    this.dailyReport[i].monthly_kwh = user.kwh;
               }
             }
-
+            
             for(let i=0;i<=this.dailyReport.length;i++){
               if(this.dailyReport[i]){
                 const user = this.yearlyReport.find(user => user.material_code === this.dailyReport[i].material_code && user.work_center === this.dailyReport[i].work_center)
@@ -139,26 +139,28 @@ export class ExcelReportComponent {
             this.monthlyConsumptionReport = result['monthlyReport'];
             this.yearlyConsumptionReport = result['yearlyReport'];
 
-            for(let i=0;i<=this.dailyConsumptionReport.length;i++){
-              if(this.dailyConsumptionReport[i]){
-                const user = this.monthlyConsumptionReport.find(user => (user.material_code === this.dailyConsumptionReport[i].material_code)&&(user.section_name === this.dailyConsumptionReport[i].section_name) &&(user.work_center === this.dailyConsumptionReport[i].work_center) && (user.component === this.dailyConsumptionReport[i].component))
-                   this.dailyConsumptionReport[i].monthly_mtons = user.mtons;
-                   this.dailyConsumptionReport[i].monthly_pecentage = user.pecentage;
+            for(let i=0;i<=this.yearlyConsumptionReport.length;i++){
+              if(this.yearlyConsumptionReport[i]){
+                const user = this.dailyConsumptionReport.find(user => (user.material_code === this.yearlyConsumptionReport[i].material_code)&&(user.section_name === this.yearlyConsumptionReport[i].section_name) &&(user.work_center === this.yearlyConsumptionReport[i].work_center) && (user.component_material === this.yearlyConsumptionReport[i].component_material))
+                   this.yearlyConsumptionReport[i].daily_mtons = user?.mtons;
+                   this.yearlyConsumptionReport[i].dialy_pecentage = user?.pecentage;
+                   this.yearlyConsumptionReport[i].daily_component_material = user?.component_material;
                     
               }
             }
-            //console.log(this.dailyConsumptionReport,"daily consumption report");
+            console.log(this.yearlyConsumptionReport,"yearly consumption report");
           }
 
-          for(let i=0;i<=this.dailyConsumptionReport.length;i++){
-            if(this.dailyConsumptionReport[i]){
-              const user = this.yearlyConsumptionReport.find(user => (user.material_code === this.dailyConsumptionReport[i].material_code)&&(user.section_name === this.dailyConsumptionReport[i].section_name) &&(user.work_center === this.dailyConsumptionReport[i].work_center) && (user.component === this.dailyConsumptionReport[i].component))
-                 this.dailyConsumptionReport[i].yearly_mtons = user.mtons;
-                 this.dailyConsumptionReport[i].yearly_pecentage = user.pecentage;
+          for(let i=0;i<=this.yearlyConsumptionReport.length;i++){
+            if(this.yearlyConsumptionReport[i]){
+              const user = this.monthlyConsumptionReport.find(user => (user.material_code === this.yearlyConsumptionReport[i].material_code)&&(user.section_name === this.yearlyConsumptionReport[i].section_name) &&(user.work_center === this.yearlyConsumptionReport[i].work_center) && (user.component_material === this.yearlyConsumptionReport[i].component_material))
+                 this.yearlyConsumptionReport[i].monthly_mtons = user?.mtons;
+                 this.yearlyConsumptionReport[i].monthly_pecentage = user?.pecentage;
+                 this.yearlyConsumptionReport[i].monthly_component_material = user?.component_material;
                   
             }
           }
-          console.log(this.dailyConsumptionReport,"daily consumption report");
+          console.log(this.yearlyConsumptionReport,"yearly combined consumption report");
           
         })
     }

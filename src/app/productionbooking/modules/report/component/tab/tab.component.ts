@@ -25,7 +25,7 @@ export class TabComponent {
         }
       },
       {
-        label: 'Driver & Power Report', command:()=>{
+        label: 'Drive wise & Power Report', command:()=>{
            this.router.navigate(['/home/report/view/power-report']);
         }
       },

@@ -29,6 +29,8 @@ export class AutoManualReportComponent{
   yearlyReport: any;
   monthlyReport: any;
   reportDate: string;
+  filterDayList: any;
+selectedFilterDay: any;
 
        constructor(
             private plantAPI: PlantApiService, 
@@ -91,25 +93,45 @@ export class AutoManualReportComponent{
 
                   for(let i=0;i<=this.yearlyReport.length;i++){
                     if(this.yearlyReport[i]){
-                      const user = this.dailyReport.find(user => (user.section_id === this.yearlyReport[i].section_id) && (user.work_center === this.yearlyReport[i].work_center) && (user.booking_material_name === this.yearlyReport[i].booking_material_name))
-                         this.yearlyReport[i].daily_Manual_Adj = user?.Manual_Adj;
+                      const user = this.dailyReport.find(user => (user.section_id === this.yearlyReport[i].section_id) && (user.work_center === this.yearlyReport[i].work_center) && (user.booking_material_name === this.yearlyReport[i].booking_material_name)&& (user.component === this.yearlyReport[i].component))
+                      if(user){
+                        this.yearlyReport[i].daily_Manual_Adj = user?.Manual_Adj;
                          this.yearlyReport[i].daily_DCS_qty = user?.DCS_qty;
                          this.yearlyReport[i].daily_Manual_elog = user?.Manual_elog;
                          this.yearlyReport[i].daily_Manual_Contri_Percent = user?.Manual_Contri_Percent;
                          this.yearlyReport[i].daily_component = user?.component;
                          this.yearlyReport[i].daily_booking_material_name = user?.booking_material_name
+                      }else{
+                        this.yearlyReport[i].daily_Manual_Adj = 0;
+                        this.yearlyReport[i].daily_DCS_qty = 0;
+                        this.yearlyReport[i].daily_Manual_elog = 0;
+                        this.yearlyReport[i].daily_Manual_Contri_Percent = 0;
+                        this.yearlyReport[i].daily_component =  user?.component ? user?.component : '-';
+                        this.yearlyReport[i].daily_booking_material_name =  user?.booking_material_name ? user?.booking_material_name : '-';
+                      }
+                         
                     }
                   }
                   console.log(this.yearlyReport);
                   for(let i=0;i<=this.yearlyReport.length;i++){
                     if(this.yearlyReport[i]){
-                      const user = this.monthlyReport.find(user => (user.section_id === this.yearlyReport[i].section_id) && (user.work_center === this.yearlyReport[i].work_center) && (user.booking_material_name === this.yearlyReport[i].booking_material_name))
-                         this.yearlyReport[i].monthly_Manual_Adj = user?.Manual_Adj;
-                         this.yearlyReport[i].monthly_DCS_qty = user?.DCS_qty;
-                         this.yearlyReport[i].monthly_Manual_elog = user?.Manual_elog;
-                         this.yearlyReport[i].monthly_Manual_Contri_Percent = user?.Manual_Contri_Percent;
-                         this.yearlyReport[i].monthly_component = user?.component;
-                         this.yearlyReport[i].monthly_booking_material_name = user?.booking_material_name;
+                      const user = this.monthlyReport.find(user => (user.section_id === this.yearlyReport[i].section_id) && (user.work_center === this.yearlyReport[i].work_center) && (user.booking_material_name === this.yearlyReport[i].booking_material_name) && (user.component === this.yearlyReport[i].component))
+                        if(user){
+                          this.yearlyReport[i].monthly_Manual_Adj = user?.Manual_Adj;
+                          this.yearlyReport[i].monthly_DCS_qty = user?.DCS_qty;
+                          this.yearlyReport[i].monthly_Manual_elog = user?.Manual_elog;
+                          this.yearlyReport[i].monthly_Manual_Contri_Percent = user?.Manual_Contri_Percent;
+                          this.yearlyReport[i].monthly_component = user?.component;
+                          this.yearlyReport[i].monthly_booking_material_name = user?.booking_material_name;
+                        }else{
+                          this.yearlyReport[i].monthly_Manual_Adj = 0;
+                          this.yearlyReport[i].monthly_DCS_qty = 0;
+                          this.yearlyReport[i].monthly_Manual_elog =0;
+                          this.yearlyReport[i].monthly_Manual_Contri_Percent = 0;
+                          this.yearlyReport[i].monthly_component = user?.component ? user?.component : '-';
+                          this.yearlyReport[i].monthly_booking_material_name =  user?.booking_material_name ? user?.booking_material_name : '-';
+                        }
+                        
                     }
                   }
                   console.log(this.yearlyReport);
