@@ -127,7 +127,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             }
           }
 
-          if (material == 'CLINKER') {
+          if (material.includes(this.material_constant_db[MaterialConstant.CLINKER])) {
             await this.calculationClinker(feederData, componentMix);
             // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
             componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
@@ -427,8 +427,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)): 0; 
 
     let clinker = 0;
-    if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
-      clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
+    if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER]) || mix.hasOwnProperty(MaterialConstant.CLINKERSRPC)) {
+      // clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
+      clinker = mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER]) 
+      ? mix[this.material_constant_db[MaterialConstant.CLINKER]]
+      : mix.hasOwnProperty(MaterialConstant.CLINKERSRPC) ? mix[MaterialConstant.CLINKERSRPC] : 0;
     }
     else {
       clinker = feederData?.CLINKER;
@@ -484,7 +487,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   async updateQuantity(materialCode, newQty) {
 
     for (let i = 0; i < this.dataSource.length; i++) {
+      console.log("this.dataSource[i].material" , this.dataSource[i].material);
+      
       if (this.dataSource[i].material.includes(materialCode)) {
+        console.log("Updateing Clinker" , materialCode , this.dataSource[i].material);
+        
         this.dataSource[i].quantity = newQty;
         break;
       }
