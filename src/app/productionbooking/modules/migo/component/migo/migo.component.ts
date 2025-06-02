@@ -224,6 +224,14 @@ export class MigoComponent implements OnInit {
         this.updateValidation(['costCenter','glAccount']);
         this.registartionForm.get('glAccount').disable();
         break;
+      case '502':
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);
+        this.registartionForm.get('glAccount').enable();
+        break;
+      case '512':
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);
+        this.registartionForm.get('glAccount').enable();
+        break;
     }
   }
   
