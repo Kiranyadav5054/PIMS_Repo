@@ -95,8 +95,8 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="moveType">Select Movement Type<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="moveType" [options]="moveTypeList" optionLabel="name"
-                        placeholder="Click to view" [filter]="true" filterBy="name" filterFields ="name"
-                            filterPlaceholder="Search"
+                        placeholder="Click to view" [filter]="true" 
+                            filterPlaceholder="Search" (input)="filterMoveType()"
                         optionValue="id" appendTo="body" (onChange)="hideShowField($event.value)">
                         <ng-template let-item pTemplate="item">
                             {{item.name}}
