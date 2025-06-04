@@ -35,8 +35,14 @@ export class MigoApiService {
       case '309': 
         return this.http.postMethod(APIConstant.addMigo309, payload);
         break;
-      case '501': 
+      case '501':
         return this.http.postMethod(APIConstant.addMigo501, payload);
+        break;
+      case '502':
+        return this.http.postMethod(APIConstant.addMigo502, payload);
+        break;
+      case '512':
+        return this.http.postMethod(APIConstant.addMigo512, payload);
         break;
     }
   }

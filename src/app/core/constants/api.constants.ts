@@ -209,6 +209,10 @@ export class APIConstant {
   public static addMigo201 = 'api/v1/sapMigo/sendMigoDataToSap/201';
   public static addMigo309 = 'api/v1/sapMigo/sendMigoDataToSap/309';
   public static addMigo501 = 'api/v1/sapMigo/sendMigoDataToSap/501';
+  public static addMigo502 = 'api/v1/sapMigo/sendMigoDataToSap/502';
+  public static addMigo512 = 'api/v1/sapMigo/sendMigoDataToSap/512';
+
+
   public static updateMigo = 'api/v1/materialWeighingElog/updateMigos';
   public static deleteMigo= 'api/v1/materialWeighingElog/deleteMigos';
 
