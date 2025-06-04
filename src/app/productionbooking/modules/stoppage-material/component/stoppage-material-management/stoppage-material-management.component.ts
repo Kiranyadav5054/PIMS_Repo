@@ -35,7 +35,7 @@ export class StoppageMaterialManagementComponent {
 
   // ---------Table Content---------------
   displayedColumns = [{label:'No',def:'id'},
-    {label:'Plant',def:'plant_code'},
+    {label:'Plant',def:'plant_name'},
     {label:'Material Name',def:'material_name'},
     {label:'Material Value',def:'material_value'}, 
     {label:'Work Center',def:'work_center'},
