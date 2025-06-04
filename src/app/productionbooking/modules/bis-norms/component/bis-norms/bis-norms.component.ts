@@ -142,6 +142,7 @@ export class BisNormsComponent {
       }
       formVisibleState() {
         this.saveFormVisible = this.saveFormVisible == true ? false : true;
+         this.initForm();
       }
 
       handleClose() {
