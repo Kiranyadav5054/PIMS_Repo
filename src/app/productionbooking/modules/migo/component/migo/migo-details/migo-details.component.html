@@ -42,7 +42,7 @@
                             </span>
                             <input *ngIf="data[columnData?.def] <=0" id="quantity" placeholder="Quantity" type="number"
                             (blur)="updateCalculatedQty($event.target.value,i)"
-                            [value]="this.migoDetails[i]['quantity']"
+                            [value]="this.migoDetails[i]['quantity']" disabled
                             />
                             <!-- [(ngModel)]="this.migoDetails[i]['quantity']" -->
                             <!-- [disabled]="migoDetailsQty[i]>0"  -->
