@@ -437,15 +437,29 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
     // const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
-    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)): 0; 
+    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
     let clinker = 0;
-    if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
-      clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
+    let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
+
+    if (mix.hasOwnProperty(availableClinkerCode)) {
+      // clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
+      // clinker = mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER]) 
+      // ? mix[this.material_constant_db[MaterialConstant.CLINKER]]
+      // : mix.hasOwnProperty(MaterialConstant.CLINKERSRPC) ? mix[MaterialConstant.CLINKERSRPC] : 0;
+      clinker = mix?.[availableClinkerCode];
     }
     else {
-      clinker = feederData?.CLINKER;
+      // clinker = feederData?.CLINKER;
+      clinker = feederData?.[availableClinkerCode];
+
     }
+    // if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
+    //   clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
+    // }
+    // else {
+    //   clinker = feederData?.CLINKER;
+    // }
 
     console.log("crushedLimeStone without moisture", feederData?.[limeStoneConstant],
       "crushedLimeStone with moisture", crushedLimeStone,
