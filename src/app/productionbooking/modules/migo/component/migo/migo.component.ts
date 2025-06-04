@@ -121,7 +121,7 @@ export class MigoComponent implements OnInit {
 
   filterMoveType() {
     this.filteredList = this.moveTypeList.filter(item =>
-      item.id.includes(this.searchText) || item.name.includes(this.searchText)
+      item?.id?.includes(this.searchText) || item?.name?.includes(this.searchText)
     );
   }
 
