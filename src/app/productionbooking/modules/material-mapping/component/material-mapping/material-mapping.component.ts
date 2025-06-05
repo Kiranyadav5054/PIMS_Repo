@@ -321,7 +321,7 @@ export class MaterialMappingComponent implements OnInit {
               this.dialog.successDialog(GlobalConstants.addSuccess);
               this.formVisibleState();
               this.getData();
-              location.reload();
+              //location.reload();
             }
           },
           error: (error) => {
@@ -366,7 +366,7 @@ export class MaterialMappingComponent implements OnInit {
           this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess);
           this.formVisibleState();
-          location.reload();
+          //location.reload();
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);
