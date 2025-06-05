@@ -38,6 +38,8 @@ export class MigoComponent implements OnInit {
   fromMaterialMasterList: any;
   destMaterialMasterList: any;
   moveTypeList:any;
+  filteredList:any;
+  searchText: string = '';
   resourceMasterList: any;
   fromStorageLocationList:any;
   destStorageLocationList:any;
@@ -100,11 +102,12 @@ export class MigoComponent implements OnInit {
     console.log(this.moveTypeList)
   }
 
-
+   
   ngOnInit(): void {
     this.uom = 'TO';
     this.moveTypeList = [{id:'201',name:'201'},{id:'309',name:'309'},{id:'501',name:'501'},{id:'502',name:'502'},{id:'512',name:'512'}];
     // this.costCenterList = [{id:'1',name:'1302178300'},{id:'2',name:'1302178311'}]
+    this.filteredList = [...this.moveTypeList];
 
     this.getMaster();
     this.initForm();
@@ -115,6 +118,13 @@ export class MigoComponent implements OnInit {
     });
 
   }
+
+  filterMoveType() {
+    this.filteredList = this.moveTypeList.filter(item =>
+      item?.id?.includes(this.searchText) || item?.name?.includes(this.searchText)
+    );
+  }
+
 
   initForm() {
     this.bookingDate.setDate(this.bookingDate.getDate() - 1);
