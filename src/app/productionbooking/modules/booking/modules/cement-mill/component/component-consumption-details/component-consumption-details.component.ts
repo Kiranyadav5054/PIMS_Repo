@@ -480,8 +480,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       clinker = mix?.[availableClinkerCode];
     }
     else {
-      // clinker = feederData?.CLINKER;
-      clinker = feederData?.[availableClinkerCode];
+      clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
+      // clinker = feederData?.[availableClinkerCode];
 
     }
     // if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
@@ -503,6 +503,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.[this.material_constant_db[MaterialConstant.RAWMEAL]] ?? 0);
       const toBeFixed = Number(qty.toFixed(3))
       console.log("qty", qty);
+      console.log("clinker", clinker);
+      console.log("availableClinkerCode", availableClinkerCode);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
       await this.updateQuantity('CLINKER', toBeFixed);
@@ -541,6 +543,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     // });
 
     for (let i = 0; i < this.dataSource.length; i++) {
+      console.log("this.dataSource[i].material.includes(materialCode)" , this.dataSource[i].material.includes(materialCode) ,"this.dataSource[i].material" , this.dataSource[i].material , newQty);
+      
       if (this.dataSource[i].material.includes(materialCode)) {
         this.dataSource[i].quantity = newQty;
         break;

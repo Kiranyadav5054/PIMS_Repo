@@ -451,7 +451,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     }
     else {
       // clinker = feederData?.CLINKER;
-      clinker = feederData?.[availableClinkerCode];
+      // clinker = feederData?.[availableClinkerCode];
+      clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
 
     }
     // if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
