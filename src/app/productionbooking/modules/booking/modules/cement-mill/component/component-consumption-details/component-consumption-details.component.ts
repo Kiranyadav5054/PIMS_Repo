@@ -47,7 +47,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   materialId: any;
   material_constant_db: any;
-  constructor(private communicationService: CommunicationService,public cdr:ChangeDetectorRef) {
+  constructor(private communicationService: CommunicationService, public cdr: ChangeDetectorRef) {
 
   }
 
@@ -142,9 +142,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("New Test", this.dataSource);
 
-        setTimeout(async ()=>{
-          await this.createBatchWiseSplitComponent(this.dataSource);
-        },100)
+        // setTimeout(async ()=>{
+        //   await this.createBatchWiseSplitComponent(this.dataSource);
+        // },100)
+
+        await this.createBatchWiseSplitComponent(this.dataSource);
 
 
         const componentSum = this.materialSum(this.dataSource);
@@ -469,20 +471,20 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
-    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)): 0; 
+    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
     let clinker = 0;
     let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
 
     if (mix.hasOwnProperty(availableClinkerCode)) {
-      
+
       clinker = mix?.[availableClinkerCode];
     }
     else {
       clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
 
     }
-  
+
 
     console.log("crushedLimeStone without moisture", feederData?.[limeStoneConstant],
       "crushedLimeStone with moisture", crushedLimeStone,
@@ -536,8 +538,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     // });
 
     for (let i = 0; i < this.dataSource.length; i++) {
-      console.log("this.dataSource[i].material.includes(materialCode)" , this.dataSource[i].material.includes(materialCode) ,"this.dataSource[i].material" , this.dataSource[i].material , newQty);
-      
+      console.log("this.dataSource[i].material.includes(materialCode)", this.dataSource[i].material.includes(materialCode), "this.dataSource[i].material", this.dataSource[i].material, newQty);
+
       if (this.dataSource[i].material.includes(materialCode)) {
         this.dataSource[i].quantity = newQty;
         this.cdr.detectChanges();

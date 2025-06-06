@@ -140,11 +140,11 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         });
 
 
-        // await this.createBatchWiseSplitComponent(this.dataSource);
+        await this.createBatchWiseSplitComponent(this.dataSource);
 
-        setTimeout(async ()=>{
-          await this.createBatchWiseSplitComponent(this.dataSource);
-        },100)
+        // setTimeout(async ()=>{
+        //   await this.createBatchWiseSplitComponent(this.dataSource);
+        // },100)
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialWetSum(this.dataSource);
