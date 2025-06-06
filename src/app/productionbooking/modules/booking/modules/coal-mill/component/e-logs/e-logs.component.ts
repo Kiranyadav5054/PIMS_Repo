@@ -299,7 +299,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     for (let material of Object.keys(feederData)) {
       console.log("Fuel feeder", feederData);
 
-      if (material != MaterialConstant.FINECOAL) {
+      if (material != this.material_constant_db[MaterialConstant.FINECOAL]) {
         const getMoisture = this.moisture.find(item => item.material_code === material);
         const moisture = getMoisture?.moisture ?? 0;
         const proportion = Number(((feederData[material] / totalFuelConsume) * 100).toFixed(2))
