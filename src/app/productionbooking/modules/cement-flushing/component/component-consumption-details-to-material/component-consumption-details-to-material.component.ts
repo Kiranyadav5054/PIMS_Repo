@@ -140,7 +140,11 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         });
 
 
-        await this.createBatchWiseSplitComponent(this.dataSource);
+        // await this.createBatchWiseSplitComponent(this.dataSource);
+
+        setTimeout(async ()=>{
+          await this.createBatchWiseSplitComponent(this.dataSource);
+        },100)
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialWetSum(this.dataSource);
@@ -411,33 +415,21 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
-    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
+    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === limeStoneConstant);
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
-    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
     // const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
     const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
     let clinker = 0;
-    // if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
-    //   clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
-    // }
-    // else {
-    //   clinker = feederData?.CLINKER;
-    // }
-
+   
     let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
 
     if (mix.hasOwnProperty(availableClinkerCode)) {
-      // clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
-      // clinker = mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER]) 
-      // ? mix[this.material_constant_db[MaterialConstant.CLINKER]]
-      // : mix.hasOwnProperty(MaterialConstant.CLINKERSRPC) ? mix[MaterialConstant.CLINKERSRPC] : 0;
       clinker = mix?.[availableClinkerCode];
     }
     else {
-      // clinker = feederData?.CLINKER;
-      // clinker = feederData?.[availableClinkerCode];
       clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
 
     }
