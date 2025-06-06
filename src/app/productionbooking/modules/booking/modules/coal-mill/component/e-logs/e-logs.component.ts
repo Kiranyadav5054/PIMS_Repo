@@ -68,7 +68,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
-          if (item.materialCode == 'FINECOAL') {
+          if (item.materialCode == this.material_constant_db[MaterialConstant.FINECOAL]) {
             const removeMoistureQty = (1 - item['coalMoisture'] / 100) * item['quantity'];
             const finalAfterDustRemovalQty = (1 - item['dustDilution'] / 100) * removeMoistureQty;
             item['finalQuanity'] = finalAfterDustRemovalQty.toFixed(3);
