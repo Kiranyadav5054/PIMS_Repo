@@ -111,33 +111,60 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
-        await this.dataSource.map(async componentData => {
+        // await this.dataSource.map(async componentData => {
+        //   const material = componentData['material']
+        //   const feederValue = feederData[componentData?.material];
+        //   const moisture = componentData['moisture']
+
+        //   if (feederValue) {
+        //     componentData['quantity'] = Number(feederValue.toFixed(3));
+        //     componentData['finalQuantity'] = Number(feederValue.toFixed(3));
+        //     // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+        //   }
+
+
+        //   if (Object.keys(componentMix).length != 0) {
+        //     if (componentMix.hasOwnProperty(material)) {
+        //       componentData['quantity'] = Number(componentMix[material].toFixed(3));
+        //       componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
+        //     }
+        //   }
+
+        //   if (material == this.material_constant_db[MaterialConstant.CLINKER]) {
+        //     await this.calculationClinker(feederData, componentMix);
+        //     // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
+        //     componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
+        //     console.log("componentData['finalQuantity']", componentData['finalQuantity']);
+
+        //   }
+        // });
+
+
+        for (let i = 0; i < this.dataSource.length; i++) {
+          const componentData = this.dataSource[i];
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
-          const moisture = componentData['moisture']
+          const moisture = componentData['moisture'];
 
           if (feederValue) {
-            componentData['quantity'] = Number(feederValue.toFixed(3));
-            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
-            // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            this.dataSource[i]['quantity'] = Number(feederValue.toFixed(3));
+            this.dataSource[i]['finalQuantity'] = Number(feederValue.toFixed(3));
           }
 
-
+          // For Mega Mix Calculation
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = Number(componentMix[material].toFixed(3));
-              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
+              this.dataSource[i]['quantity'] = Number(componentMix[material].toFixed(3));
+              this.dataSource[i]['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
           if (material == this.material_constant_db[MaterialConstant.CLINKER]) {
-            await this.calculationClinker(feederData, componentMix);
-            // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
-            console.log("componentData['finalQuantity']", componentData['finalQuantity']);
 
+            await this.calculationClinker(feederData, componentMix);
+            this.dataSource[i]['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
           }
-        });
+        }
 
 
         await this.createBatchWiseSplitComponent(this.dataSource);
@@ -423,7 +450,7 @@ export class ComponentConsumptionDetailsToMaterialComponent {
     const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
     let clinker = 0;
-   
+
     let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
 
     if (mix.hasOwnProperty(availableClinkerCode)) {
