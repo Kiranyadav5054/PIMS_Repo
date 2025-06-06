@@ -137,11 +137,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         });
 
 
-        setTimeout(async ()=>{
-          await this.createBatchWiseSplitComponent(this.dataSource);
-        },100)
+        // setTimeout(async ()=>{
+        //   await this.createBatchWiseSplitComponent(this.dataSource);
+        // },100)
 
-        // await this.createBatchWiseSplitComponent(this.dataSource);
+        await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
         const componentWetSum = this.materialSumWet(this.dataSource);
