@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
@@ -47,7 +47,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   materialId: any;
   material_constant_db: any;
-  constructor(private communicationService: CommunicationService) {
+  constructor(private communicationService: CommunicationService,public cdr:ChangeDetectorRef) {
 
   }
 
@@ -142,8 +142,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("New Test", this.dataSource);
 
+        setTimeout(async ()=>{
+          await this.createBatchWiseSplitComponent(this.dataSource);
+        },100)
 
-        await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialSumWet(this.dataSource);
@@ -463,7 +465,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
-    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE]);
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
@@ -473,23 +475,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
 
     if (mix.hasOwnProperty(availableClinkerCode)) {
-      // clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
-      // clinker = mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER]) 
-      // ? mix[this.material_constant_db[MaterialConstant.CLINKER]]
-      // : mix.hasOwnProperty(MaterialConstant.CLINKERSRPC) ? mix[MaterialConstant.CLINKERSRPC] : 0;
+      
       clinker = mix?.[availableClinkerCode];
     }
     else {
       clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
-      // clinker = feederData?.[availableClinkerCode];
 
     }
-    // if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
-    //   clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
-    // }
-    // else {
-    //   clinker = feederData?.CLINKER;
-    // }
+  
 
     console.log("crushedLimeStone without moisture", feederData?.[limeStoneConstant],
       "crushedLimeStone with moisture", crushedLimeStone,
@@ -547,6 +540,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       
       if (this.dataSource[i].material.includes(materialCode)) {
         this.dataSource[i].quantity = newQty;
+        this.cdr.detectChanges();
         break;
       }
     }

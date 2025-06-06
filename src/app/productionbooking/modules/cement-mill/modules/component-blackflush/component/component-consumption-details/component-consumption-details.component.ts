@@ -137,7 +137,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         });
 
 
-        await this.createBatchWiseSplitComponent(this.dataSource);
+        setTimeout(async ()=>{
+          await this.createBatchWiseSplitComponent(this.dataSource);
+        },100)
+
+        // await this.createBatchWiseSplitComponent(this.dataSource);
 
         const componentSum = this.materialSum(this.dataSource);
         const componentWetSum = this.materialSumWet(this.dataSource);
@@ -419,10 +423,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
-    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
+    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === limeStoneConstant);
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
-    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
     // const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
     const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
