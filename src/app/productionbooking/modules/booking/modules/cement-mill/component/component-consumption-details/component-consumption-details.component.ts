@@ -787,7 +787,6 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
       if (this.dataSource[i].material.includes(materialCode)) {
         this.dataSource[i].quantity = newQty;
-        this.cdr.detectChanges();
         break;
       }
     }
