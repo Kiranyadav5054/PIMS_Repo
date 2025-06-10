@@ -68,7 +68,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
-          if (item.materialCode == 'FINECOAL') {
+          if (item.materialCode == this.material_constant_db[MaterialConstant.FINECOAL]) {
             const removeMoistureQty = (1 - item['coalMoisture'] / 100) * item['quantity'];
             const finalAfterDustRemovalQty = (1 - item['dustDilution'] / 100) * removeMoistureQty;
             item['finalQuanity'] = finalAfterDustRemovalQty.toFixed(3);
@@ -299,7 +299,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     for (let material of Object.keys(feederData)) {
       console.log("Fuel feeder", feederData);
 
-      if (material != MaterialConstant.FINECOAL) {
+      if (material != this.material_constant_db[MaterialConstant.FINECOAL]) {
         const getMoisture = this.moisture.find(item => item.material_code === material);
         const moisture = getMoisture?.moisture ?? 0;
         const proportion = Number(((feederData[material] / totalFuelConsume) * 100).toFixed(2))

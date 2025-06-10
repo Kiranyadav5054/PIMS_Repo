@@ -115,7 +115,8 @@ export class ELogsComponent implements OnInit, OnDestroy {
 
     const sendToCoalHeat= {
       coalSpecificHeat:this.dataSource,
-      productionQty:finaProductionQuantity
+      productionQty:finaProductionQuantity,
+      material_formula_constant:this.material_constant_db
     }
 
     this.communicationService.sendToCoalSpecificHeat(sendToCoalHeat);

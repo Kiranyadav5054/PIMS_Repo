@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
@@ -319,41 +319,70 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
 
 
-        await this.dataSource.map(async componentData => {
+        // await this.dataSource.map(async componentData => {
+        //   const material = componentData['material']
+        //   const feederValue = feederData[componentData?.material];
+        //   const moisture = componentData['moisture']
+
+        //   if (feederValue) {
+        //     componentData['quantity'] = Number(feederValue.toFixed(3));
+        //     componentData['finalQuantity'] = Number(feederValue.toFixed(3));
+        //     // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+        //   }
+
+        //   // For Mega Mix Calculation
+        //   if (Object.keys(componentMix).length != 0) {
+        //     if (componentMix.hasOwnProperty(material)) {
+        //       componentData['quantity'] = Number(componentMix[material].toFixed(3));
+        //       componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
+        //     }
+        //   }
+
+        //   if (material == this.material_constant_db[MaterialConstant.CLINKER]) {
+
+        //     await this.calculationClinker(feederData, componentMix);
+        //     // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
+        //     componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
+        //     console.log("componentData['finalQuantity']", Number(componentData['finalQuantity'].toFixed(3)));
+        //     console.timeLog
+        //   }
+        // });
+
+
+        for (let i = 0; i < this.dataSource.length; i++) {
+          const componentData = this.dataSource[i];
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
-          const moisture = componentData['moisture']
+          const moisture = componentData['moisture'];
 
           if (feederValue) {
-            componentData['quantity'] = Number(feederValue.toFixed(3));
-            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
-            // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            this.dataSource[i]['quantity'] = Number(feederValue.toFixed(3));
+            this.dataSource[i]['finalQuantity'] = Number(feederValue.toFixed(3));
           }
 
           // For Mega Mix Calculation
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = Number(componentMix[material].toFixed(3));
-              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
+              this.dataSource[i]['quantity'] = Number(componentMix[material].toFixed(3));
+              this.dataSource[i]['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
           if (material == this.material_constant_db[MaterialConstant.CLINKER]) {
 
             await this.calculationClinker(feederData, componentMix);
-            // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
-            console.log("componentData['finalQuantity']", Number(componentData['finalQuantity'].toFixed(3)));
+            this.dataSource[i]['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
           }
-
-
-
-        });
+        }
 
         console.log("New Test", this.dataSource);
 
+        // setTimeout(async ()=>{
+        //   await this.createBatchWiseSplitComponent(this.dataSource);
+        // },100)
 
         await this.createBatchWiseSplitComponent(this.dataSource);
+
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialSumWet(this.dataSource);
@@ -683,33 +712,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
-    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE]);
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
     const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
-    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)): 0; 
+    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
     let clinker = 0;
     let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
 
     if (mix.hasOwnProperty(availableClinkerCode)) {
-      // clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
-      // clinker = mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER]) 
-      // ? mix[this.material_constant_db[MaterialConstant.CLINKER]]
-      // : mix.hasOwnProperty(MaterialConstant.CLINKERSRPC) ? mix[MaterialConstant.CLINKERSRPC] : 0;
+
       clinker = mix?.[availableClinkerCode];
     }
     else {
-      // clinker = feederData?.CLINKER;
-      clinker = feederData?.[availableClinkerCode];
+      clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
 
     }
-    // if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
-    //   clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
-    // }
-    // else {
-    //   clinker = feederData?.CLINKER;
-    // }
+
 
     console.log("crushedLimeStone without moisture", feederData?.[limeStoneConstant],
       "crushedLimeStone with moisture", crushedLimeStone,
@@ -723,6 +743,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       const qty = (clinker ?? 0) + (crushedLimeStone ?? 0) + (feederData?.MEGAMIX ?? 0) + (feederData?.[this.material_constant_db[MaterialConstant.RAWMEAL]] ?? 0);
       const toBeFixed = Number(qty.toFixed(3))
       console.log("qty", qty);
+      console.log("clinker", clinker);
+      console.log("availableClinkerCode", availableClinkerCode);
       console.log("qty feederData", feederData, "feederData?.CRUSHEDLIMESTONE", crushedLimeStone ?? 0);
 
       await this.updateQuantity('CLINKER', toBeFixed);
@@ -761,8 +783,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     // });
 
     for (let i = 0; i < this.dataSource.length; i++) {
+      console.log("this.dataSource[i].material.includes(materialCode)", this.dataSource[i].material.includes(materialCode), "this.dataSource[i].material", this.dataSource[i].material, newQty);
+
       if (this.dataSource[i].material.includes(materialCode)) {
         this.dataSource[i].quantity = newQty;
+        this.cdr.detectChanges();
         break;
       }
     }
@@ -786,7 +811,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
 
-  async createBatchWiseSplitComponent(componentData) {
+  async createBatchWiseSplitComponent(componentData: any[]) {
     // let remainingQty = data.qty;
     let newStock = [];
 

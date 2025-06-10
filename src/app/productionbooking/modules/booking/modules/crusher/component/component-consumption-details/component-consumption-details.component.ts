@@ -231,7 +231,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       let summation = 0;
       Object?.keys(data)?.reduce((acc, curr) => {
         // if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON' && !curr.includes('AID') && !curr.includes('FBC')) {
-        if (curr !== 'FINECOAL' && curr !== 'POWER-COMMON') {
+        if (curr !== this.material_constant_db[MaterialConstant.FINECOAL] && curr !== this.material_constant_db[MaterialConstant.POWER_COMMON]) {
           summation += data[curr];
         }
         return 0;

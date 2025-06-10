@@ -29,6 +29,7 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
 
   powerData: any;
 
+  material_constant_db:any;
   constructor(private communicationService: CommunicationService) {
 
   }
@@ -43,13 +44,15 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
 
         let productionQty = data?.['productionQty'];
 
+        this.material_constant_db = data?.['material_formula_constant'];
+
         console.log("Specific Heat", elogData);
 
         console.log("Coal Heat" , data);
         
 
         elogData.map(item => {
-          if (item['materialCode'] == MaterialConstant.FINECOAL) {
+          if (item['materialCode'] == this.material_constant_db[MaterialConstant.FINECOAL]) {
             this.coalData.push({
               materialCode: item['resourceName'],
               finalQuanity: item['finalQuanity'],
