@@ -178,10 +178,21 @@ export class ReverseComponent implements OnInit {
   addEditOperation() {
     console.log('add/edit ',this.dataSource)
     try {
+
+      let filterPlant = this.plantMasterList.filter(item=> item.plant_id == this.registartionForm.value.plantId);
+      
+
       let response = this.dataSource.filter(option=>option.checkbox===true).map((item)=>{
-        return { responseNumber: item.DocumentNumber, 
+        return { 
+          responseNumber: item.DocumentNumber, 
           date: moment(new Date(this.bookingDate)).format('YYYY-MM-DD'),
-          typeOfBooking:item.typeOfBooking
+          typeOfBooking:item.typeOfBooking,
+          material:item.material,
+          productionLine:item.productionLine,
+          transcationId:item.transcation_id,
+          workCenter:item.workCenter,
+          plant:filterPlant?.[0]?.['plant_code'],
+          productionVersion:item.productionVersion
          }
       })
       const payload = Object.keys(response).map(key => response[key]);
