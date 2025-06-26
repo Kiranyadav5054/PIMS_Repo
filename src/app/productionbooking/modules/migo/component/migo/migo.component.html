@@ -233,7 +233,7 @@
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
                         placeholder="Click to view" [filter]="true" [filterBy]="['cost_center','display_name']" [filterFields] ="['cost_center','display_name']"
                             filterPlaceholder="Search"
-                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501' || mtypeId=='502' || mtypeId=='512'"
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='501' || mtypeId=='502'"
                         (onChange)="getMigoQuantity();">
                         <ng-template let-item pTemplate="item">
                             {{item.cost_center}}{{'-'}} {{item.display_name}}
