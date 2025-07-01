@@ -501,12 +501,21 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   }
 
   async updateQuantity(materialCode, newQty) {
-    this.dataSource.forEach(item => {
+    // this.dataSource.forEach(item => {
 
-      if (item.material === materialCode) {
-        item.quantity = newQty;
+    //   if (item.material === materialCode) {
+    //     item.quantity = newQty;
+    //   }
+    // });
+
+    for (let i = 0; i < this.dataSource.length; i++) {
+      console.log("this.dataSource[i].material.includes(materialCode)", this.dataSource[i].material.includes(materialCode), "this.dataSource[i].material", this.dataSource[i].material, newQty);
+
+      if (this.dataSource[i].material.includes(materialCode)) {
+        this.dataSource[i].quantity = newQty;
+        break;
       }
-    });
+    }
   }
 
   selectStorage(index, data) {
