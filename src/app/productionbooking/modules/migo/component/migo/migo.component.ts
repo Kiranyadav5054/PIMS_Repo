@@ -231,7 +231,7 @@ export class MigoComponent implements OnInit {
         this.registartionForm.get('glAccount').enable();
         break;
       case '309':
-        this.updateValidation(['costCenter','glAccount']);
+        this.updateValidation(['glAccount']);
         this.registartionForm.get('glAccount').disable();
         break;
       case '502':
@@ -239,7 +239,7 @@ export class MigoComponent implements OnInit {
         this.registartionForm.get('glAccount').enable();
         break;
       case '512':
-        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation','costCenter']);
+        this.updateValidation(['dPlantId','dMaterialId','dStorageLocation']);
         this.registartionForm.get('glAccount').enable();
         break;
     }
@@ -403,7 +403,7 @@ export class MigoComponent implements OnInit {
         let payload = {
           "bookingDate": bookDate,
           "plantId": this.registartionForm.value.plantId,
-          "cost_center":this.registartionForm.value.moveType=='201'?this.registartionForm.value.costCenter:null,
+          "cost_center":this.registartionForm.value.moveType=='201' || this.registartionForm.value.moveType=='309' || this.registartionForm.value.moveType=='512' ?this.registartionForm.value.costCenter:null,
           "moveType":this.registartionForm.value.moveType,
           "materialId":this.registartionForm.value.materialId,
         }
