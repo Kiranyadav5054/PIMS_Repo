@@ -394,7 +394,7 @@ export class MigoComponent implements OnInit {
   }
   addItem(migoDetailsEvent){
     this.migoQuantity=migoDetailsEvent.reduce((total, obj) => parseFloat(obj.quantity) + parseFloat(total),0.0)
-    this.migoQuantity = Number.parseFloat(this.migoQuantity).toFixed(2);
+    this.migoQuantity = Number.parseFloat(this.migoQuantity).toFixed(3);
   }
   getMigoQuantity(){
     try {
