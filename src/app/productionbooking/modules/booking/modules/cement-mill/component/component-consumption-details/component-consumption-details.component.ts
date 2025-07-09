@@ -3,6 +3,7 @@ import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { MaterialConstant } from '../../../../service/label.constant';
+import { createBatchWiseSplitComponent } from 'src/app/core/utility/material.split.utility';
 
 @Component({
   selector: 'app-component-consumption-details-cement-mill',
@@ -52,7 +53,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
   }
 
 
-  ngOnInit() {
+  async ngOnInit() {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
       .subscribe((bookingDetails: any) => {
 
@@ -167,11 +168,17 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("New Test", this.dataSource);
 
-        // setTimeout(async ()=>{
-        //   await this.createBatchWiseSplitComponent(this.dataSource);
-        // },100)
 
-        await this.createBatchWiseSplitComponent(this.dataSource);
+        // await this.createBatchWiseSplitComponent(this.dataSource);
+
+        await createBatchWiseSplitComponent(this.dataSource).then(data=>
+        {
+          this.dataSource = data;
+        },err=>{
+          console.log("Error in Split Logic", err);
+        });
+
+        console.log("Split", this.dataSource);
 
 
         const componentSum = this.materialSum(this.dataSource);
