@@ -434,6 +434,7 @@ export class BookingManagementComponent implements OnInit {
               this.concatMessage = arr;
             }
             this.showMessageDialog = true;
+             this.getBookingDetails()
           // }
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);
