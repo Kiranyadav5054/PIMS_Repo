@@ -275,6 +275,7 @@ export class BookingManagementComponent implements OnInit {
       //if(this.isActive==='ADVANCE_BOOKING'){
       if (payload.fromWorkCenter === payload.toWorkCenter) {
         this.httpService.postMethod(APIConstant.sendAllDataToSAP, payload).subscribe(res => {
+          this.getBookingDetails()
           this.dialog.successDialog("Data Send.")
           const sapResponse = res?.['result']?.['fromMaterialData']?.['return'];
           console.log('sap response ', sapResponse);

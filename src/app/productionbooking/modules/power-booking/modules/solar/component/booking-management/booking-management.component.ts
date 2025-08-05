@@ -371,6 +371,7 @@ async getSAPDataFromChild() {
           // if(res?.['result']?.['message']){
           //   this.dialog.warningDialog(res?.['result']?.['message']);
           // }else{
+            this.getBookingDetails()
             this.dialog.successDialog("Data Send.")
             const sapResponse = res?.['result']?.['return'];
             // this.concatMessage = sapResponse;
