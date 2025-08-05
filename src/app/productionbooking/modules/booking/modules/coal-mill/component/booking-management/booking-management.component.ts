@@ -215,6 +215,7 @@ export class BookingManagementComponent implements OnInit {
     this.registartionForm.markAllAsTouched();
     if (this.registartionForm.valid) {
       this.httpService.postMethod(APIConstant.sendtoSAP, payload).subscribe(res => {
+        this.getBookingDetails()
         this.dialog.successDialog("Data Send.")
         const sapResponse = res?.['result']?.['return'];
 

@@ -253,6 +253,7 @@ currentDate: any;
     if (this.registartionForm.valid) {
       if(this.isActive==='ADVANCE_BOOKING'){
         this.httpService.postMethod(APIConstant.sendCementToSAP, payload).subscribe(res => {
+          this.getBookingDetails()
           this.dialog.successDialog("Data Send.")
           const sapResponse = res?.['result']?.['return'];
           let arr=[]
@@ -282,6 +283,7 @@ currentDate: any;
           this.dialog.warningDialog("The total running hrs is more than 24");
         }else{
           this.httpService.postMethod(APIConstant.sendActDataToSAP, payload).subscribe(res => {
+            this.getBookingDetails()
             this.dialog.successDialog("Data Send.")
             const sapResponse = res?.['result']?.['return'];
             let arr=[]
@@ -313,6 +315,7 @@ currentDate: any;
           this.dialog.warningDialog("The total running hrs is more than 24");
         }else{
           this.httpService.postMethod(APIConstant.sendCompDataToSAP, payload).subscribe(res => {
+            this.getBookingDetails()
             this.dialog.successDialog("Data Send.")
             const sapResponse = res?.['result']?.['return'];
     
