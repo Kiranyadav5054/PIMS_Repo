@@ -76,7 +76,7 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
 
         this.intervalId = setInterval(() => {
             this.getPlantStatus();
-        }, 1000);
+        }, 30000);
     }
 
     async getPlantStatus() {
