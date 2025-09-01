@@ -74,6 +74,7 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
             { label: 'Remove', icon: 'pi pi-fw pi-minus' }
         ];
 
+        this.getPlantStatus();
         this.intervalId = setInterval(() => {
             this.getPlantStatus();
         }, 30000);
