@@ -48,6 +48,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   materialId: any;
   material_constant_db: any;
+  compoenentDetails:any
   constructor(private communicationService: CommunicationService, public cdr: ChangeDetectorRef) {
 
   }
@@ -81,6 +82,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //!Add Data in Table
         this.dataSource = componentDatawithStorageLocation;
+        this.compoenentDetails= this.dataSource
         //!Add Data in Table
 
 
@@ -181,21 +183,21 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("Split", this.dataSource);
 
 
-        const componentSum = this.materialSum(this.dataSource);
-        const componentSumWet = this.materialSumWet(this.dataSource);
+        let componentSum = this.materialSum(this.dataSource);
+        let componentSumWet = this.materialSumWet(this.dataSource);
 
         console.log("componentSumWet", componentSumWet);
 
 
-        const finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
-        const finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
+        let finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+        let finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
 
         console.log("finaProductionQuantitywet", finaProductionQuantitywet);
 
 
-        const quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+        let quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
 
-        const qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
+        let qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
         console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
@@ -214,7 +216,72 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         });
 
-        //!Adjsut Qty If sum of QtyBooked and QtyConsume is not same.
+        
+        // For double row of power 
+          let quantity=0
+          let count=0
+        await this.dataSource.map(item=>{
+        
+          if(item.material=="SFG-POWER-COMMON"){
+            count ++;
+            quantity += item.tobeConsumed
+          }
+        
+        })
+
+          if(count > 1){
+            this.compoenentDetails.map(item=>{
+              if(item.material=="SFG-POWER-COMMON"){
+                item['tobeConsumed']=quantity
+                 item['quantity']=quantity
+                item['doubleRowflag']=true
+                
+              }
+            })
+          }
+        
+        console.log(  this.compoenentDetails)
+       
+      if(count > 1){
+          this.dataSource=this.compoenentDetails
+           console.log(this.dataSource)
+         await createBatchWiseSplitComponent(this.dataSource).then(data=>
+        {
+          this.dataSource = data;
+        },err=>{
+          console.log("Error in Split Logic", err);
+        });
+
+        console.log("Split", this.dataSource);
+
+        componentSum = this.materialSum(this.dataSource);
+        componentSumWet = this.materialSumWet(this.dataSource);
+
+         finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+         finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
+
+         quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+
+         qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
+       
+        //Calculate Proportion
+        await this.dataSource.map(item => {
+
+          const step1 = (item?.finalQuantity / finaProductionQuantity) * 100;
+          const step2 = this.roundDownToThreeDecimals(step1);
+          item['proportion'] = step2;
+          // item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+
+          item['tobeConsumed'] = Number(qtytobebooked.toFixed(3)) == Number(finaProductionQuantity.toFixed(3)) ? (item?.finalQuantity) :
+            qtytobebooked >= 0 ? this.roundDownToThreeDecimals((item['proportion'] * qtytobebooked) / 100) : 0;
+
+            });
+
+          }
+
+          console.log(this.dataSource)
+
+//!Adjsut Qty If sum of QtyBooked and QtyConsume is not same.
         if (qtytobebooked > 0) {
           this.dataSource = await this.adjustQuantities(qtytobebooked, this.dataSource);
         }
