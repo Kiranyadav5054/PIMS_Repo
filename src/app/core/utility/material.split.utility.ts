@@ -13,9 +13,25 @@ export function createBatchWiseSplitComponent(componentData): Promise<any[]> {
             for (let j = 0; j < stockBatchArray.length && remainingQty > 0; j++) {
 
                 const batchQuantity = stockBatchArray?.[j].clabs;
-                const usedQty = Math.min(batchQuantity, remainingQty);
-
+                let usedQty = Math.min(batchQuantity, remainingQty);
                 let newItem = { ...componentData[i] };
+                if( componentData?.[i]?.material=="SFG-POWER-COMMON" &&componentData?.[i]?.doubleRowflag==true ){
+                    remainingQty = componentData?.[i]?.quantity;
+                    usedQty = Math.min(batchQuantity, remainingQty);
+                    let usedQty1 = Math.max(batchQuantity, componentData?.[i]?.finalQuantity);
+                  
+                newItem.quantity = usedQty1;
+                newItem.selectedStorage = stockBatchArray[j];
+                newItem.batch = stockBatchArray?.[j]?.charg;
+                newItem.finalQuantity = Number((usedQty1 * (1 - (moisture / 100))).toFixed(3));
+                newStock.push(newItem);
+
+                remainingQty -= usedQty;
+                unAvailableBatchIndex = j; //! Store Current Batch Index
+                }
+                else{
+
+             //   let newItem = { ...componentData[i] };
                 newItem.quantity = usedQty;
                 newItem.selectedStorage = stockBatchArray[j];
                 newItem.batch = stockBatchArray?.[j]?.charg;
@@ -24,6 +40,7 @@ export function createBatchWiseSplitComponent(componentData): Promise<any[]> {
 
                 remainingQty -= usedQty;
                 unAvailableBatchIndex = j; //! Store Current Batch Index
+              }
             }
 
             if (remainingQty > 0) {
