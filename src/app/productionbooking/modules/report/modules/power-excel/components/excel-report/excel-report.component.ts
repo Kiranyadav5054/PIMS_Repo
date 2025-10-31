@@ -93,11 +93,11 @@ getDataForReport() {
       for(let i=0;i<=this.dailyReport.length;i++){
         if(this.dailyReport[i]){
           const user = this.monthlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification)&& (user.material_code  === this.dailyReport[i].material_code ))
-             this.dailyReport[i].monthly_KWH = user.KWH;
-             this.dailyReport[i].monthly_KW = user.KW;
-             this.dailyReport[i].monthly_KWHTE = user.KWHTE;
-             this.dailyReport[i].monthly_workCenter = user.work_center;
-             this.dailyReport[i].monthly_running_hours = user.running_hours;
+             this.dailyReport[i].monthly_KWH = (user && user.KWH ? user.KWH : 0);
+             this.dailyReport[i].monthly_KW = ( user && user.KW ?user.KW:0) ;
+             this.dailyReport[i].monthly_KWHTE =  (user && user.KWHTE?user.KWHTE:0);
+             this.dailyReport[i].monthly_workCenter = (user && user.work_center?user.work_center:0);
+             this.dailyReport[i].monthly_running_hours =(user && user.running_hours ?user.running_hours :0);
         }
         
       }
@@ -108,11 +108,11 @@ getDataForReport() {
       for(let i=0;i<=this.dailyReport.length;i++){
         if(this.dailyReport[i]){
           const user = this.yearlyReport.find(user => (user.section_name === this.dailyReport[i].section_name) &&(user.work_center === this.dailyReport[i].work_center) && (user.classification === this.dailyReport[i].classification) && (user.material_code  === this.dailyReport[i].material_code ))
-             this.dailyReport[i].yearly_KWH = user.KWH;
-             this.dailyReport[i].yearly_KW = user.KW;
-             this.dailyReport[i].yearly_KWHTE = user.KWHTE;
-             this.dailyReport[i].yearly_workCenter = user.work_center;
-             this.dailyReport[i].yearly_running_hours = user.running_hours;
+             this.dailyReport[i].yearly_KWH =(user && user.KWH ? user.KWH : 0);
+             this.dailyReport[i].yearly_KW = ( user && user.KW ?user.KW:0) ;
+             this.dailyReport[i].yearly_KWHTE = (user && user.KWHTE?user.KWHTE:0);
+             this.dailyReport[i].yearly_workCenter =(user && user.work_center?user.work_center:0);
+             this.dailyReport[i].yearly_running_hours =(user && user.running_hours ?user.running_hours :0);
         }
       }
      
