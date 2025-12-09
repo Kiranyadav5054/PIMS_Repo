@@ -95,8 +95,8 @@
                 <div class="field col-3 md:col-3">
                     <label htmlFor="moveType">Select Movement Type<span class="text-red"> *</span></label>
                     <p-dropdown formControlName="moveType" [options]="moveTypeList" optionLabel="name"
-                        placeholder="Click to view" [filter]="true" filterBy="name" filterFields ="name"
-                            filterPlaceholder="Search"
+                        placeholder="Click to view" [filter]="true" 
+                            filterPlaceholder="Search" (input)="filterMoveType()"
                         optionValue="id" appendTo="body" (onChange)="hideShowField($event.value)">
                         <ng-template let-item pTemplate="item">
                             {{item.name}}
@@ -174,7 +174,7 @@
                         placeholder="Click to view" [filter]="true" [filterBy]="['plant_name','plant_code']" [filterFields] ="['plant_name','plant_code']"
                             filterPlaceholder="Search"
                         optionValue="plant_id" appendTo="body" (onChange)="getMaterial($event.value,'dest');" 
-                        [disabled]="mtypeId=='201'||mtypeId=='501'">
+                        [disabled]="mtypeId=='201'|| mtypeId=='501' || mtypeId=='502' || mtypeId=='512'">
                         <ng-template let-item pTemplate="item">
                             {{item.plant_code}} - {{item.plant_name}}
                         </ng-template>
@@ -193,7 +193,7 @@
                     <p-dropdown formControlName="dMaterialId" [options]="destMaterialMasterList" optionLabel="material_code"
                         placeholder="Click to view" [filter]="true" [filterBy]="['material_code']" [filterFields] ="['material_code']"
                             filterPlaceholder="Search"
-                        optionValue="material_id" appendTo="body" [disabled]="mtypeId=='201'||mtypeId=='501'"
+                        optionValue="material_id" appendTo="body" [disabled]="mtypeId=='201'||mtypeId=='501' || mtypeId=='502' || mtypeId=='512'"
                         (onChange)="getStorageLocation('dest')">
                         <ng-template let-item pTemplate="item">
                             {{item.material_code}}
@@ -214,7 +214,7 @@
                         placeholder="Click to view" [filter]="true" [filterBy]="['lgort']" [filterFields] ="['lgort']"
                             filterPlaceholder="Search"
                         optionValue="lgort" appendTo="body" 
-                        [disabled]="mtypeId=='201'||mtypeId=='501'">
+                        [disabled]="mtypeId=='201'||mtypeId=='501' || mtypeId=='502' || mtypeId=='512'">
                         <ng-template let-item pTemplate="item">
                             {{item.lgort}}
                         </ng-template>
@@ -233,7 +233,7 @@
                     <p-dropdown formControlName="costCenter" [options]="costCenterList" optionLabel="cost_center"
                         placeholder="Click to view" [filter]="true" [filterBy]="['cost_center','display_name']" [filterFields] ="['cost_center','display_name']"
                             filterPlaceholder="Search"
-                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='309'||mtypeId=='501'"
+                        optionValue="cost_center" appendTo="body"  [disabled]="mtypeId=='501' || mtypeId=='502'"
                         (onChange)="getMigoQuantity();">
                         <ng-template let-item pTemplate="item">
                             {{item.cost_center}}{{'-'}} {{item.display_name}}

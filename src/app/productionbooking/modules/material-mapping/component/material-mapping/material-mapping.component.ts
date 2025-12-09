@@ -58,7 +58,7 @@ export class MaterialMappingComponent implements OnInit {
   addFormVisible = false;
 
   defaultFromDateMoment = moment('01-01-1990 12:00:00').format('DD-MM-YY HH:mm:ss');
-  defaultToDateMoment = moment('2100-12-31 11:59:00').format();
+  defaultToDateMoment = moment('2049-12-31 11:59:00').format();
 
 
   defaultFromDate = new Date(this.defaultFromDateMoment);
@@ -142,6 +142,7 @@ export class MaterialMappingComponent implements OnInit {
   formVisibleState() {
     this.addFormVisible = this.addFormVisible == true ? false : true;
     // this.initForm();
+    this.registartionForm.get("percentageError").setValue(0);
   }
 
   // ----------------------------NetworkCall------------------------
@@ -321,7 +322,7 @@ export class MaterialMappingComponent implements OnInit {
               this.dialog.successDialog(GlobalConstants.addSuccess);
               this.formVisibleState();
               this.getData();
-              location.reload();
+              //location.reload();
             }
           },
           error: (error) => {
@@ -366,7 +367,7 @@ export class MaterialMappingComponent implements OnInit {
           this.getData();
           this.dialog.successDialog(GlobalConstants.editSuccess);
           this.formVisibleState();
-          location.reload();
+          //location.reload();
         },
         error: (error) => {
           console.log(GlobalConstants.apiError, error);

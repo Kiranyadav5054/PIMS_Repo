@@ -421,7 +421,9 @@ export class BookingManagementComponent implements OnInit {
           // if(res?.['result']?.['message']){
           //   this.dialog.warningDialog(res?.['result']?.['message']);
           // }else{
+            this.getBookingDetails()
             this.dialog.successDialog("Data Send.")
+          
             const sapResponse = res?.['result']?.['return'];
             // this.concatMessage = sapResponse;
             let arr=[]
@@ -434,6 +436,7 @@ export class BookingManagementComponent implements OnInit {
               this.concatMessage = arr;
             }
             this.showMessageDialog = true;
+            
           // }
         }, err => {
           this.dialog.warningDialog(GlobalConstants.apiError);

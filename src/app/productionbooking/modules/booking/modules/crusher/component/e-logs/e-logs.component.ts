@@ -90,7 +90,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     const crushedLimeStone = this.dataSource.filter(item => {
       return item.materialCode == this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
     })?.[0];
-    let crushedLimeStoneQTY = feeding?.[this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE]] ?? 0; //crushedLimeStone?.['quantity'];
+    let crushedLimeStoneQTY = feeding?.[this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONEREDUCECRUSHER]] ?? 0; //crushedLimeStone?.['quantity'];
 
     let addadtiveData = this.dataSource.filter(item => {
       if (item['resourceName'].includes('Additive')) {

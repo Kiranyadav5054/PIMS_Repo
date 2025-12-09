@@ -4,11 +4,13 @@ export enum LabelConstant {
     PRODUCTION_NEGATIVE = "Production Quantity should not be negative",
     COMP_LESS_STOARGE = "Available Qty is Less than Required Qty Please select Correct Storage Location",
     RUNNING_HRS_IS_GREATER = "Running Hrs is not valid.",
-    CEMENTMILL = 5
+    CEMENTMILL = 5,
+    QTY_TO_BE_BOOKED= "Quantity to be booked should be greater than 0"
 }
 
 export enum MaterialConstant{
     CRUSHEDLIMESTONE="CRUSHEDLIMESTONE",
+    CRUSHEDLIMESTONEREDUCECRUSHER="CRUSHEDLIMESTONEREDUCECRUSHER",
     RAWMEAL="RAWMEAL",
     FINECOAL="FINECOAL",
     CLINKER = "CLINKER",

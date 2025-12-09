@@ -111,36 +111,67 @@ export class ComponentConsumptionDetailsToMaterialComponent {
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
         //! Add all the Material Quantity and Final quanity reveived from the Elog Component
 
-        await this.dataSource.map(async componentData => {
+        // await this.dataSource.map(async componentData => {
+        //   const material = componentData['material']
+        //   const feederValue = feederData[componentData?.material];
+        //   const moisture = componentData['moisture']
+
+        //   if (feederValue) {
+        //     componentData['quantity'] = Number(feederValue.toFixed(3));
+        //     componentData['finalQuantity'] = Number(feederValue.toFixed(3));
+        //     // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+        //   }
+
+
+        //   if (Object.keys(componentMix).length != 0) {
+        //     if (componentMix.hasOwnProperty(material)) {
+        //       componentData['quantity'] = Number(componentMix[material].toFixed(3));
+        //       componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
+        //     }
+        //   }
+
+        //   if (material == this.material_constant_db[MaterialConstant.CLINKER]) {
+        //     await this.calculationClinker(feederData, componentMix);
+        //     // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
+        //     componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
+        //     console.log("componentData['finalQuantity']", componentData['finalQuantity']);
+
+        //   }
+        // });
+
+
+        for (let i = 0; i < this.dataSource.length; i++) {
+          const componentData = this.dataSource[i];
           const material = componentData['material']
           const feederValue = feederData[componentData?.material];
-          const moisture = componentData['moisture']
+          const moisture = componentData['moisture'];
 
           if (feederValue) {
-            componentData['quantity'] = Number(feederValue.toFixed(3));
-            componentData['finalQuantity'] = Number(feederValue.toFixed(3));
-            // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
+            this.dataSource[i]['quantity'] = Number(feederValue.toFixed(3));
+            this.dataSource[i]['finalQuantity'] = Number(feederValue.toFixed(3));
           }
 
-
+          // For Mega Mix Calculation
           if (Object.keys(componentMix).length != 0) {
             if (componentMix.hasOwnProperty(material)) {
-              componentData['quantity'] = Number(componentMix[material].toFixed(3));
-              componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
+              this.dataSource[i]['quantity'] = Number(componentMix[material].toFixed(3));
+              this.dataSource[i]['finalQuantity'] = Number(componentMix[material].toFixed(3));
             }
           }
 
           if (material == this.material_constant_db[MaterialConstant.CLINKER]) {
-            await this.calculationClinker(feederData, componentMix);
-            // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-            componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
-            console.log("componentData['finalQuantity']", componentData['finalQuantity']);
 
+            await this.calculationClinker(feederData, componentMix);
+            this.dataSource[i]['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
           }
-        });
+        }
 
 
         await this.createBatchWiseSplitComponent(this.dataSource);
+
+        // setTimeout(async ()=>{
+        //   await this.createBatchWiseSplitComponent(this.dataSource);
+        // },100)
 
         const componentSum = this.materialSum(this.dataSource);
         const componentSumWet = this.materialWetSum(this.dataSource);
@@ -411,18 +442,23 @@ export class ComponentConsumptionDetailsToMaterialComponent {
 
     console.log("this.isMaterialCodeAvailable('CRUSHEDLIMESTONE')", this.isMaterialCodeAvailable('CRUSHEDLIMESTONE'));
 
-    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === MaterialConstant.CRUSHEDLIMESTONE);
+    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
+    const getCrushedLineStoneData = this.moistureData.find(item => item.material_code === limeStoneConstant);
 
     const moisture = getCrushedLineStoneData?.moisture ?? 0;
-    const limeStoneConstant = this.material_constant_db[MaterialConstant.CRUSHEDLIMESTONE];
-    const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
+    // const crushedLimeStone = feederData?.[limeStoneConstant] * (1 - (moisture / 100));
+    const crushedLimeStone = feederData?.[limeStoneConstant] ? feederData?.[limeStoneConstant] * (1 - (moisture / 100)) : 0;
 
     let clinker = 0;
-    if (mix.hasOwnProperty(this.material_constant_db[MaterialConstant.CLINKER])) {
-      clinker = mix[this.material_constant_db[MaterialConstant.CLINKER]];
+
+    let availableClinkerCode = Object.keys(mix).find(key => key.includes(this.material_constant_db[MaterialConstant.CLINKER]));
+
+    if (mix.hasOwnProperty(availableClinkerCode)) {
+      clinker = mix?.[availableClinkerCode];
     }
     else {
-      clinker = feederData?.CLINKER;
+      clinker = feederData?.[this.material_constant_db[MaterialConstant.CLINKER]];
+
     }
 
     console.log("crushedLimeStone without moisture", feederData?.[limeStoneConstant],
@@ -465,12 +501,21 @@ export class ComponentConsumptionDetailsToMaterialComponent {
   }
 
   async updateQuantity(materialCode, newQty) {
-    this.dataSource.forEach(item => {
+    // this.dataSource.forEach(item => {
 
-      if (item.material === materialCode) {
-        item.quantity = newQty;
+    //   if (item.material === materialCode) {
+    //     item.quantity = newQty;
+    //   }
+    // });
+
+    for (let i = 0; i < this.dataSource.length; i++) {
+      console.log("this.dataSource[i].material.includes(materialCode)", this.dataSource[i].material.includes(materialCode), "this.dataSource[i].material", this.dataSource[i].material, newQty);
+
+      if (this.dataSource[i].material.includes(materialCode)) {
+        this.dataSource[i].quantity = newQty;
+        break;
       }
-    });
+    }
   }
 
   selectStorage(index, data) {
