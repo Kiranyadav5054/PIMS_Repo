@@ -49,7 +49,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
             item['isDisabled'] = true;
           }
         })
-        this.dataSource = bookingDetails['eLog'];
+        
+        //  this.dataSource = bookingDetails['eLog'];
+          //FOR FBC code
+        const pattern = /f[\s_-]*b[\s_-]*c/i;
+          this.dataSource = bookingDetails['eLog'].map(ele => ({ ...ele, resource_name: ele.resource_name.replace(pattern, "FBC") }));
+          console.log("mdd :: this.dataSource", this.dataSource);
 
 
         //!Send Calculated Data to Component Table
