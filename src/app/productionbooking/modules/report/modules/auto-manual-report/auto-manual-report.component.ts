@@ -7,6 +7,7 @@ import { DialogService } from 'src/app/core/services/dialog/dialog.service';
 import { PlantApiService } from 'src/app/productionbooking/modules/plants/service/plant-api.service';
 import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -30,18 +31,70 @@ export class AutoManualReportComponent{
   monthlyReport: any;
   reportDate: string;
   filterDayList: any;
+  currentMonthDays: number[] = [];
+  formattedDay:string;
+
+  dates: string[]=[];
+
 selectedFilterDay: any;
 
        constructor(
             private plantAPI: PlantApiService, 
             private dialog: DialogService,
-         
+            private datePipe: DatePipe,
             private httpService: HttpServiceService,
             private globalService : GlobalSharedService
           ) {
             this.isActive = "DAILY_REPORT"
+            this.generateDaysForMonth(); 
           }
 
+          generateDaysForMonth(){
+          let dateN = new Date();
+          let date = new Date(dateN.getFullYear(), dateN.getMonth(), 1);
+          const year = date.getFullYear();
+          const month = date.getMonth(); // 0-indexed month
+          
+
+    // Get the number of days in the specified month
+        let daysInMonth = [];
+        let newDates = new Date(year, month - 1, 0).getDate();
+        // daysInMonth.push(newDates);
+        console.log("newDates", newDates);
+
+        for (let index = 0; index < newDates; index++) {
+          // const element = array[index];
+
+          let formatted = this.datePipe.transform(date, 'dd/MM/yyyy')!;
+          this.dates.push(formatted);
+
+          date.setDate(date.getDate() + 1);
+          
+        }
+        
+
+       // if (daysInMonth) {
+      //  daysInMonth.forEach(element => {
+      //   let formatted = this.datePipe.transform(date, 'dd/MM/yyyy')!;
+      //     this.dates.push(formatted);
+
+      //     date.setDate(date.getDate() + 1);
+      //     // console.log('formatted',formatted, this.dates);
+      //  });
+          // let formatted = this.datePipe.transform(date, 'dd/MM/yyyy')!;
+          // this.dates.push(formatted);
+
+          // date.setDate(date.getDate() + 1);
+          // console.log('formatted',formatted, this.dates);
+    
+  //}//
+  
+    // Create an array from 1 to daysInMonth
+    // this.currentMonthDays = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+    // console.log('AN ::  this.currentMonthDays',  this.currentMonthDays);
+    
+    // this.formattedDay = this.datePipe.transform(this.currentMonthDays,'short');
+  }
     ngOnInit() {
             this.getMaster();
     
