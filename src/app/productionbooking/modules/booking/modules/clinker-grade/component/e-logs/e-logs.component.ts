@@ -92,13 +92,13 @@ export class ELogsComponent implements OnInit, OnDestroy {
   async production(feeeder, factor) {
     const materialSum = this.materialSum(feeeder);
 
-    const rawMillSum = materialSum?.RAWMEAL ? materialSum?.RAWMEAL : 0;
-
+    // const rawMillSum = materialSum?.RAWMEAL ? materialSum?.RAWMEAL : 0;
+   const rawMillSum = materialSum["SFG-RAWMEAL"]
     let getIndex = factor?.findIndex(element => element.factor_name == 'Clinker Factor');
 
     const factorValue = factor?.[getIndex]?.['factor_value'] ? factor?.[getIndex]?.['factor_value'] : 0;
 
-    const finaProductionQuantity = rawMillSum / factorValue;
+    const finaProductionQuantity = parseFloat(rawMillSum) / factorValue;
 
     const materialSumPower = await this.materialSumPower();
     const finalQuanity = {
@@ -235,3 +235,4 @@ export class ELogsComponent implements OnInit, OnDestroy {
     table.filterGlobal((event.target as HTMLInputElement).value, 'contains');
   }
 }
+
