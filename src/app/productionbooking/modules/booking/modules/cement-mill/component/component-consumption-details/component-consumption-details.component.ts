@@ -127,8 +127,10 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             
              additivesData=duplicateAdditivesData[duplicateAdditivesData.length - 1]
              let totalAdditivesPropotion=0
+              let totalAdditivesQuantityForBatch=0
               duplicateAdditivesData.forEach(item=>{
               totalAdditivesPropotion += item.proportion
+               totalAdditivesQuantityForBatch +=item.calculation_qty
               })
         
            // if(this.bisData[i].min_proportion > additivesData.received_proportion){
@@ -150,7 +152,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               totalAddInPropotion += item.proportion
               })
 
-              let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+             // let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+              let totalAdditivesQuantity= parseFloat(totalAdditivesQuantityForBatch.toString())
               // let additivesProportion= parseFloat(additivesData.received_proportion)
                let additivesProportion= parseFloat(totalAdditivesPropotion.toString())
               // let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(additivesData.received_proportion)
@@ -212,7 +215,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                }
             }
               addInData=duplicateAddInData[duplicateAddInData.length - 1]
-              let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+             // let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+                let totalAdditivesQuantity= parseFloat(totalAdditivesQuantityForBatch.toString())
               // let additivesProportion= parseFloat(additivesData.received_proportion)
               let additivesProportion= parseFloat(totalAdditivesPropotion.toString())
               // let differenceProportion =  parseFloat(additivesData.received_proportion) - parseFloat(this.bisData[i].max_proportion)
