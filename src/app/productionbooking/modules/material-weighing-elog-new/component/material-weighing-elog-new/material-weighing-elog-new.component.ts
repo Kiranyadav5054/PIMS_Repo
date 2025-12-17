@@ -238,6 +238,10 @@ export class MaterialWeighingElogNewComponent implements OnInit {
   getData() {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
+     //get User details
+   let user= sessionStorage.getItem('localhost:4200_userDetails'); 
+   let userParse = JSON.parse(user)
+   let userId=userParse.user_id
       let payload = {
         "plantId": this.registartionForm.value.plantId,
         "sectionId": this.registartionForm.value.sectionId,
@@ -245,6 +249,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         "bookingMaterial":this.registartionForm.value.materialId,
         "productionVersion":this.registartionForm.value.productionVersion?.production_version_id,
         "workCenter":this.workCenter,
+        "userId":userId
       }
       this.weighingElogAPI.getAllMaterialWeighingElogNew(payload).subscribe({
         next: (res) => {
