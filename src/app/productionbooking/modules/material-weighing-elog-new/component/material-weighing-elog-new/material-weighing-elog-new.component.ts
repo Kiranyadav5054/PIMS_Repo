@@ -250,7 +250,12 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         next: (res) => {
           let resultData = res['result']['rows'];
           let warning = res['message'];
-          this.dataSource = resultData;
+         // this.dataSource = resultData;
+          //FOR FBC code
+         const pattern = /f[\s_-]*b[\s_-]*c/i;
+          this.dataSource = resultData.map(ele => ({ ...ele, resource_name: ele.resource_name.replace(pattern, "FBC") }));
+          console.log("mdd :: this.dataSource", this.dataSource);
+ 
           if(warning && warning!='Success'){
             console.log('warning',res['result'],warning)
             this.dialog.warningDialog(warning);
