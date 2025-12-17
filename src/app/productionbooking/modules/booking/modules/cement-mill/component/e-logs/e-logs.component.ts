@@ -69,7 +69,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
          // this.dataSource = bookingDetails['eLog'];
         //FOR FBC code
         const pattern = /f[\s_-]*b[\s_-]*c/i;
-          this.dataSource = bookingDetails['eLog'].map(ele => ({ ...ele, resource_name: ele.resource_name.replace(pattern, "FBC") }));
+          this.dataSource = bookingDetails['eLog'].map(ele => ({ ...ele, resourceName: ele.resourceName.replace(pattern, "FBC") }));
           console.log("mdd :: this.dataSource", this.dataSource);
  
 
