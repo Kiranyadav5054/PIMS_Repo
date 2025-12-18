@@ -239,7 +239,17 @@ export class MaterialWeighingElogNewComponent implements OnInit {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
      //get User details
-   let user= sessionStorage.getItem('localhost:4200_userDetails'); 
+     let user:any
+   let userLocal= sessionStorage.getItem('localhost:4200_userDetails'); 
+    let userUAT= sessionStorage.getItem('prdbookauto.dalmiabharat.com_userDetails'); 
+     let userPROD= sessionStorage.getItem('pims.dalmiabharat.com_userDetails'); 
+      if(userLocal !=null){
+        user=userLocal
+      }else if(userPROD !=null){
+        user =userPROD
+      }else{
+        user=userUAT
+      }
    let userParse = JSON.parse(user)
    let userId=userParse.user_id
       let payload = {
