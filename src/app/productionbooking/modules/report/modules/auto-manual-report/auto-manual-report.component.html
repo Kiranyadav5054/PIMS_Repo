@@ -12,21 +12,22 @@
                     icon="pi pi-download"
                     (click)="downloadReport()"
                     class="p-button-primary"
-                   
+                    
                 ></button>
             </div>
         </div>
         <div class="row ml-1">
             <div class="col-12 ml-1">
-                <label for="">From Date</label>
+                <label for="">From Month</label>
                 <p-calendar
-                    id="FromDate"
+                    id="FromMonth"
+                    view="month"
                     placeholder="From Date"
-                    (onSelect)="loadHeaderText()"
+                    (onSelect)="loadHeaderText();generateDaysForMonth()"
                     appendTo="body"
-                    [(ngModel)]="fromDate"
+                    [(ngModel)]="fromMonth"
                     [maxDate]="maxDate"
-                    dateFormat="dd/mm/yy"
+                    
                     
                 />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -49,7 +50,7 @@
                     </p-dropdown> 
 
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary" (click)="getDataForReport()" ></button>
+                    <button pButton pRipple type="button" label="Refresh" icon="pi pi-sync" class="p-button-primary" (click)="getDataForReport()"></button>
             </div>
         </div>
     </div>
@@ -64,30 +65,125 @@
                     <th rowspan="2">Work Center</th>
                     <th rowspan="2">Booking Material</th>
                     <th rowspan="2">Component</th>
-                    <th colspan="4" class="date-header" *ngFor="let i of dates">{{ i }}</th>    
+                    <th colspan="4" class="date-header" *ngFor="let i of datesInMonth">{{ i | date:'dd/MM/yyyy'}}</th>    
                 </tr>
                 <tr>
-                <ng-container *ngFor="let i of dates">
+                <ng-container *ngFor="let i of datesInMonth">
                     <th >DCS Qty</th>
-                    <th >Manual Adj</th>
                     <th >Manual Elog</th>
+                    <th >Prod Qty</th>
                     <th >Manual Contrib</th>
                 </ng-container>
-                    
-                   
+                  
                 </tr>
             </thead>
-            <tbody>
-                <!-- Data rows would go here -->
-                 <tr>
-                    <td *ngFor="let i of dates">&nbsp;</td>
-                    
-                </tr>
+            <!-- <tbody>
                 
-            </tbody>
-     
+                    <ng-container *ngFor="let item of finalReport | keyvalue;let i=index">
+                          <tr *ngFor="let dt of item | keyvalue;let in = index">
+                            <td>{{item.value[in]['section_name'] | json}}</td> 
+                            <td>{{item.value[in]['work_center'] | json}}</td> 
+                            <td>{{item.value[in]['booking_material_name'] | json}}</td> 
+                            <td>{{item.value[in]['component'] | json}}</td> 
+                          </tr>
+                    </ng-container>
+                   
+                  
+                 
+                    <ng-container *ngFor="let date of datesInMonth" dt="date | date:'dd/MM/YYYY'">
+                         
+                    </ng-container>
+             
+                
+                
+                
+                
+            </tbody> -->
+            <!-- <tbody>
+ 
+<tr *ngFor="let row of pivotRows">
+ 
+  <td>{{ row.section }}</td>
+<td>{{ row.work_center }}</td>
+<td>{{ row.booking_material_name }}</td>
+<td>{{ row.component }}</td>
+ 
+  <ng-container *ngFor="let date of formattedDates">
+<td>{{ row.values[date]?.DCS_qty || 0 }}</td>
+<td>{{ row.values[date]?.Manual_elog || 0 }}</td>
+<td>{{ row.values[date]?.prod_qty || 0 }}</td>
+<td>{{ row.values[date]?.Manual_Contri_Percent || 0 }}</td>
+</ng-container>
+ 
+</tr>
+ 
+</tbody> -->
+            <!-- <tbody>
+ 
+<tr *ngFor="let row of displayRows">
+ 
+  <td>{{ row.section }}</td>
+<td>{{ row.work_center }}</td>
+<td>{{ row.booking_material_name }}</td>
+<td>{{ row.component }}</td>
+ 
+  <ng-container *ngFor="let date of formattedDates">
+<td>{{ (row.values[date] || []).reduce((s, r) => s + r.DCS_qty, 0) }}</td>
+<td>{{ (row.values[date] || []).reduce((s, r) => s + r.Manual_elog, 0) }}</td>
+<td>{{ (row.values[date] || []).reduce((s, r) => s + r.prod_qty, 0) }}</td>
+<td>{{ (row.values[date] || []).reduce((s, r) => s + r.Manual_Contri_Percent, 0) }}</td>
+</ng-container>
+ 
+</tr>
+ 
+</tbody> -->
+    <!-- <tbody>
+ <ng-container *ngFor="let item of sectionWiseData | keyvalue; let i = index">
+   
+        <tr *ngFor="let row of item | keyvalue;let j = index">
+            <td>{{ item.key | json}}</td>
+            <td>{{ row.dateMap[i][j].work_center | json}}</td>
+            <td>{{ row['value']['booking_material_name'] | json}}</td>
+            <td>{{ row | json}}</td>
+        </tr>
+</ng-container>
+    
+  <ng-container *ngFor="let date of formattedDates">
+ 
+    
+  </ng-container>
+ 
+
+ 
+</tbody> -->
+    <tbody>
+    <tr *ngFor="let row of flattenedRows">
+
+      <td>{{ row.section_name }}</td>
+      <td>{{ row.work_center }}</td>
+      <td>{{ row.booking_material_name }}</td>
+      <td>{{ row.component }}</td>
+
+      <ng-container *ngFor="let date of formattedDates">
+        <td>{{ row.valuesByDate[date]?.DCS_qty || 0 }}</td>
+        <td>{{ row.valuesByDate[date]?.Manual_elog || 0 }}</td>
+        <td>{{ row.valuesByDate[date]?.prod_qty || 0 }}</td>
+        <td>{{ row.valuesByDate[date]?.Manual_Contri_Percent || 0 }}</td>
+      </ng-container>
+
+    </tr>
+  </tbody>
+
+
+ 
+            
 </table>
-<!-- </div> -->
+
+
+
+
+
+
 
 
 
