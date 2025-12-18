@@ -6,6 +6,7 @@ import { MaterialApiService } from '../../../material/service/material-api.servi
 import { GlobalConstants } from 'src/app/core/constants/global.constants';
 import { BisNormsService } from '../../service/bis-norms.service';
 import { Table } from 'primeng/table';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-bis-norms',
@@ -46,7 +47,8 @@ export class BisNormsComponent {
         private dialog: DialogService,
         private plantAPI: PlantApiService,
         private materialAPI: MaterialApiService,
-        private BisNormsService:BisNormsService
+        private BisNormsService:BisNormsService,
+       private globalService : GlobalSharedService
       
       ) {
       }
@@ -113,7 +115,7 @@ export class BisNormsComponent {
       getData(){
         try {
           this.loading = true;
-          this.BisNormsService.getAllBisNorms().subscribe({
+           this.BisNormsService.getAllBisNorms({ allAssigned:1, userId:this.globalService.getLoggedInUser()?.user_id}).subscribe({
             next: (res) => {
               let resultData = res['result']['rows'];
               this.dataSource = resultData;
