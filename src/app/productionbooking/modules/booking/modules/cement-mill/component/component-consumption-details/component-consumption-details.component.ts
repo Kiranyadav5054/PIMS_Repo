@@ -443,6 +443,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         this.finaProductionQuantity = finaProductionQuantity
         this.qtytobebooked = qtytobebooked
         //Calculate Proportion
+        
+       console.log(this.dataSource)
         await this.dataSource.map(item => {
           item['bis_adjusted_qty']= 0;
           item['calculation_qty']= item?.finalQuantity;
@@ -459,7 +461,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         });
 
-        
+          console.log(this.dataSource)
         // For double row of power 
           let quantity=0
           let count=0
@@ -471,7 +473,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         
         })
-
+        
+         this.compoenentDetails= this.dataSource
           if(count > 1){
             this.compoenentDetails.map(item=>{
               if(item.material=="SFG-POWER-COMMON"){
