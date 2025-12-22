@@ -308,6 +308,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //!Add Data in Table
         this.dataSource = componentDatawithStorageLocation;
+         this.compoenentDetails= this.dataSource
         //!Add Data in Table
 
 
