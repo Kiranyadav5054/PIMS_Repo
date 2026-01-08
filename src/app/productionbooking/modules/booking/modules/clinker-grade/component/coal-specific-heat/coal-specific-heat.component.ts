@@ -49,8 +49,7 @@ export class CoalSpecificHeatComponent implements OnInit, OnDestroy {
         
 
         elogData.map(item => {
-          // if (item['materialCode'] == MaterialConstant.FINECOAL) {
-           if (item['materialCode'] == "SFG-FINECOAL") {
+          if (item['materialCode'] == "SFG-FINECOAL") {
             this.coalData.push({
               materialCode: item['resourceName'],
               finalQuanity: item['finalQuanity'],
