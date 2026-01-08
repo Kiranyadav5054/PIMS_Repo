@@ -14,6 +14,7 @@ import * as moment from 'moment';
 import { MaterialApiService } from '../../../material/service/material-api.service';
 import { APIConstant } from 'src/app/core/constants/api.constants';
 import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { GlobalSharedService } from 'src/app/core/services/globalShared.service';
 
 @Component({
   selector: 'app-material-weighing-elog-new',
@@ -76,6 +77,8 @@ export class MaterialWeighingElogNewComponent implements OnInit {
     private sectionApi: SectionApiService,
     private resourceAPI: ResourceApiService,
     private materialAPI: MaterialApiService,
+      private globalService : GlobalSharedService
+    
 
   ) {
   }
@@ -238,10 +241,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
   getData() {
     try {
       let bookDate = moment(new Date(this.registartionForm.value.bookingDate)).format('YYYY-MM-DD')
-     //get User details
-   let user= sessionStorage.getItem('localhost:4200_userDetails'); 
-   let userParse = JSON.parse(user)
-   let userId=userParse.user_id
+    
       let payload = {
         "plantId": this.registartionForm.value.plantId,
         "sectionId": this.registartionForm.value.sectionId,
@@ -249,7 +249,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
         "bookingMaterial":this.registartionForm.value.materialId,
         "productionVersion":this.registartionForm.value.productionVersion?.production_version_id,
         "workCenter":this.workCenter,
-        "userId":userId
+        "userId":this.globalService.getLoggedInUser()?.user_id
       }
       this.weighingElogAPI.getAllMaterialWeighingElogNew(payload).subscribe({
         next: (res) => {
