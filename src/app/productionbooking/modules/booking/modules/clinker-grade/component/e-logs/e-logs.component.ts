@@ -3,6 +3,7 @@ import { Table } from 'primeng/table';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
 import { CommunicationService } from '../../service/communication.service';
 import {convertDataMap}  from '../../../../service/section.constant';
+import { MaterialConstant } from 'src/app/productionbooking/modules/cement-mill/service/label.constant';
 
 @Component({
   selector: 'app-e-logs-clinker',
@@ -32,6 +33,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   powerData:any;
+  material_constant_db: any;
 
   constructor(private communicationService: CommunicationService) {
 
@@ -44,7 +46,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         let mb51 = bookingDetails?.['mb51']?.['mb51'];
         let silo = bookingDetails?.['silo'];
         const clinkerSilo = bookingDetails?.['siloClinker'];
-
+       this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
         this.powerData = bookingDetails['powerComponent'];
 
         this.dataSource = feederData;
@@ -52,7 +54,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
         //!Calculate the Final Quanity for Dust Diluation
         this.dataSource.map(item => {
           // item['nvc'] = item['nvc']
-          if (item.materialCode == 'FINECOAL') {
+          if (item.materialCode == "SFG-FINECOAL") {
             // item['finalQuanity'] = item['quantity'] - (item['coalMoisture'] + item['dustDilution']);
             // const fineCoalCalc = (1 - (item['coalMoisture'] + item['dustDilution']) / 100) * item['quantity'];
             // console.log("fineCoalCalc",fineCoalCalc);
@@ -115,7 +117,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     }
 
     this.communicationService.sendToCoalSpecificHeat(sendToCoalHeat);
-
+ 
 
     return finaProductionQuantity;
   }
