@@ -193,7 +193,7 @@ export class ELogsComponent implements OnInit, OnDestroy {
     let clinkerFactore = factorData?.[getIndexClinkerFactor]?.['factor_value'] ? factorData?.[getIndexClinkerFactor]?.['factor_value'] : 0;
     let rawmillFactore = factorData?.[getIndexRawMillFactor]?.['factor_value'] ? factorData?.[getIndexRawMillFactor]?.['factor_value'] : 0;
 
-    finalQuantity['RAWMEAL'] = finalQuantity['RAWMEAL'] * rawmillFactore / clinkerFactore;
+    finalQuantity['SFG-RAWMEAL'] = finalQuantity['SFG-RAWMEAL'] * rawmillFactore / clinkerFactore;
 
 
 
