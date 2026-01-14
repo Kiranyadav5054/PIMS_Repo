@@ -170,25 +170,40 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                         }
                     }
 
-                let q2=0;
+                let  indexAdditives=additivesData.indexValue
+               let q2=0;
                 let q3=0;
+                if(duplicateAdditivesDataB.length !=1){
                 for(let s=0;s<duplicateAdditivesDataB?.length;s++){
                   q2 += parseFloat(duplicateAdditivesDataB[s].received_proportion)
                   if(s==duplicateAdditivesDataB.length- 1){
                     console.log(this.bisData[i])
                     //let q4=q2-parseFloat(duplicateAdditivesDataB[s].received_proportion)
-                    if(s==duplicateAdditivesDataB.length- 1){
-                         duplicateAdditivesDataB[s].received_proportion=this.bisData[i].min_proportion
-                     }else{
-                        q3=this.bisData[i].min_proportion-q2
-                         duplicateAdditivesDataB[s].received_proportion=q3
+                    console.log(this.bisData[i].min_proportion)
+                    if(this.bisData[i].min_proportion>q2 && parseFloat(duplicateAdditivesDataB[s].received_proportion) >q2 ){
+                      q3=this.bisData[i].min_proportion+q2
+                    }else if(this.bisData[i].min_proportion>q2){
+                       q3=this.bisData[i].min_proportion-q2+ parseFloat(duplicateAdditivesDataB[s].received_proportion)
                     }
-                    
+                    else{
+                      q3=this.bisData[i].min_proportion-q2
+                    }
+                     
+                      if( parseFloat(duplicateAdditivesDataB[s].received_proportion) >q3){
+                         duplicateAdditivesDataB[s].received_proportion=q3 +  parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                      }else{
+                          duplicateAdditivesDataB[s].received_proportion=q3
+                      }
+                        
                   }
               }
+            }
+            else{
+                 this.dataSource[indexAdditives].received_proportion= this.bisData[i].min_proportion
+            }
 
               //const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
-              const indexAdditives=additivesData.indexValue
+               indexAdditives=additivesData.indexValue
               let qty = this.dataSource[indexAdditives].bis_added_qty +addQuantity
               this.dataSource[indexAdditives].bis_added_qty= qty
            //   this.dataSource[indexAdditives].received_proportion= this.bisData[i].min_proportion 
@@ -261,19 +276,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                     
                 let q2=0;
                 let q3=0;
+               if(duplicateAdditivesDataB.length !=1){
                 for(let s=0;s<duplicateAdditivesDataB?.length;s++){
                   q2 += parseFloat(duplicateAdditivesDataB[s].received_proportion)
                   if(s==duplicateAdditivesDataB.length- 1){
                     console.log(this.bisData[i])
-                     if(s==duplicateAdditivesDataB.length- 1){
-                        duplicateAdditivesDataB[s].received_proportion=this.bisData[i].max_proportion
-                     }else{
+                    
                       let q4=q2-parseFloat(duplicateAdditivesDataB[s].received_proportion)
                       q3=this.bisData[i].max_proportion-q4
                       duplicateAdditivesDataB[s].received_proportion=q3
-                     }
-
-                    
+                  }
                   }
               }
              
