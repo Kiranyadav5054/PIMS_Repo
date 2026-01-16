@@ -273,9 +273,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                           duplicateAdditivesDataB.push( this.dataSource[p])
                         }
                     }
-                    
+                  
+                let indexAddIn=addInData.indexValue    
                 let q2=0;
                 let q3=0;
+                let deleteIndex=[]
+                let deleteIndexFlag=false
                if(duplicateAdditivesDataB.length !=1){
                 for(let s=0;s<duplicateAdditivesDataB?.length;s++){
                   q2 += parseFloat(duplicateAdditivesDataB[s].received_proportion)
@@ -285,12 +288,60 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                       let q4=q2-parseFloat(duplicateAdditivesDataB[s].received_proportion)
                       q3=this.bisData[i].max_proportion-q4
                       duplicateAdditivesDataB[s].received_proportion=q3
+                     
+                      //check the propotion in negative
+                      if(( q3.toString()).includes("-")){
+                        const batchIndex=s-1
+                        let originalBatch;
+                        let dpArray=[]
+                 
+                   
+                        for(let sm=0;sm<duplicateAdditivesDataB?.length;sm++){
+                          if(parseFloat(duplicateAdditivesDataB[sm].received_proportion) >this.bisData[i].max_proportion){
+                          originalBatch =duplicateAdditivesDataB[sm];
+                           let pro= parseFloat( duplicateAdditivesDataB[sm].received_proportion )+ 0.492
+                            duplicateAdditivesDataB[sm].received_proportion=pro
+                           for(let sm1=0;sm1<duplicateAdditivesDataB?.length;sm1++){
+                            if(duplicateAdditivesDataB[sm1].indexValue>originalBatch.indexValue){
+                              deleteIndex.push(duplicateAdditivesDataB[sm1].indexValue)
+                              deleteIndexFlag=true
+                               let bisAdjQty=duplicateAdditivesDataB[sm1].bis_adjusted_qty
+                              let revisedFinalqty=duplicateAdditivesDataB[sm1].calculation_qty
+                              let revisedProp=duplicateAdditivesDataB[sm1].received_proportion
+                              let qtyToBeconsume=duplicateAdditivesDataB[sm1].tobeConsumed
+                              if((bisAdjQty.toString()).includes("-"))
+                                {
+                                  bisAdjQty = bisAdjQty.slice(1)
+                                }
+                                if((revisedFinalqty.toString()).includes("-"))
+                                {
+                                  revisedFinalqty = (revisedFinalqty.toString()).slice(1)
+                                }
+                                if((revisedProp.toString()).includes("-"))
+                                {
+                                  revisedProp = (revisedProp.toString()).slice(1)
+                                }
+                                if((qtyToBeconsume.toString()).includes("-"))
+                                {
+                                  qtyToBeconsume = (qtyToBeconsume.toString()).slice(1)
+                                }
+                            
+                              duplicateAdditivesDataB[sm].bis_adjusted_qty -= bisAdjQty
+                              duplicateAdditivesDataB[sm].calculation_qty -= revisedFinalqty
+                              duplicateAdditivesDataB[sm].received_proportion -= revisedProp
+                              duplicateAdditivesDataB[sm].tobeConsumed -= qtyToBeconsume
+                            }
+                          
+                           }
+                          }
+                        }
+                      }
                   }
                   }
               }
              
 
-              const indexAddIn=addInData.indexValue
+
               let qty1=0;
               if(addQuantity >this.dataSource[indexAddIn].bis_added_qty ){
                  qty1 = addQuantity - this.dataSource[indexAddIn].bis_added_qty 
@@ -306,9 +357,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               this.dataSource[indexAddIn].received_finalQuantity= addInQuantity
            
                //checking BIS applied
-              
-
-
+            if(deleteIndexFlag){
+              console.log(  this.dataSource)
+                for(let d=0;d<deleteIndex?.length;d++){
+                  let ind=deleteIndex[d]-d
+                this.dataSource.splice(ind, 1);
+                }
+                console.log(  this.dataSource)
+              // indexAddIn=addInData.indexValue-deleteIndex.length
+                console.log( "hi")
+            }                 
               data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
               data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
 
