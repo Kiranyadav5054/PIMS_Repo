@@ -293,22 +293,27 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                       if(( q3.toString()).includes("-")){
                         const batchIndex=s-1
                         let originalBatch;
-                        let dpArray=[]
-                 
-                   
+                        let duplicateAdditivesDataBProp=0;
+                        let rrBatchPro=0;
+                        let dataFlag=false;
                         for(let sm=0;sm<duplicateAdditivesDataB?.length;sm++){
-                          if(parseFloat(duplicateAdditivesDataB[sm].received_proportion) >this.bisData[i].max_proportion){
-                          originalBatch =duplicateAdditivesDataB[sm];
-                           let pro= parseFloat( duplicateAdditivesDataB[sm].received_proportion )+ 0.492
+                              duplicateAdditivesDataBProp += parseFloat(duplicateAdditivesDataB[sm].received_proportion)
+                              rrBatchPro=duplicateAdditivesDataBProp
+                         // if(parseFloat(duplicateAdditivesDataB[sm].received_proportion) >this.bisData[i].max_proportion){
+                          if(duplicateAdditivesDataBProp >this.bisData[i].max_proportion){
+                           originalBatch =duplicateAdditivesDataB[sm];
+                         //   let pro= parseFloat( duplicateAdditivesDataB[sm].received_proportion )+ 0.492
+                           let pro= duplicateAdditivesDataBProp + 0.492
                             duplicateAdditivesDataB[sm].received_proportion=pro
                            for(let sm1=0;sm1<duplicateAdditivesDataB?.length;sm1++){
-                            if(duplicateAdditivesDataB[sm1].indexValue>originalBatch.indexValue){
+                            if(duplicateAdditivesDataB[sm1].indexValue >  originalBatch.indexValue ){
                               deleteIndex.push(duplicateAdditivesDataB[sm1].indexValue)
                               deleteIndexFlag=true
                                let bisAdjQty=duplicateAdditivesDataB[sm1].bis_adjusted_qty
                               let revisedFinalqty=duplicateAdditivesDataB[sm1].calculation_qty
                               let revisedProp=duplicateAdditivesDataB[sm1].received_proportion
                               let qtyToBeconsume=duplicateAdditivesDataB[sm1].tobeConsumed
+
                               if((bisAdjQty.toString()).includes("-"))
                                 {
                                   bisAdjQty = bisAdjQty.slice(1)
@@ -325,17 +330,42 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                                 {
                                   qtyToBeconsume = (qtyToBeconsume.toString()).slice(1)
                                 }
-                            
-                              duplicateAdditivesDataB[sm].bis_adjusted_qty -= bisAdjQty
-                              duplicateAdditivesDataB[sm].calculation_qty -= revisedFinalqty
-                              duplicateAdditivesDataB[sm].received_proportion -= revisedProp
-                              duplicateAdditivesDataB[sm].tobeConsumed -= qtyToBeconsume
+                                //originalBatch.indexValue == duplicateAdditivesDataB[0].indexValue
+                              if( originalBatch.received_proportion> this.bisData[i].max_proportion && originalBatch.indexValue == duplicateAdditivesDataB[0].indexValue ){
+                               dataFlag=true
+                                duplicateAdditivesDataB[sm].bis_adjusted_qty = '-'+qty.toFixed(3)
+                                duplicateAdditivesDataB[sm].calculation_qty = totalAdditivesQuantityForBatch - (oneProportion *differenceProportion)
+                                duplicateAdditivesDataB[sm].received_proportion = this.bisData[i].max_proportion
+                                duplicateAdditivesDataB[sm].tobeConsumed = totalAdditivesQuantityForBatch - (oneProportion *differenceProportion)
+                             }else{
+                              if(dataFlag==false){
+                             
+                                const rrPro= rrBatchPro- this.bisData[i].max_proportion 
+                                if(rrBatchPro > this.bisData[i].max_proportion ){
+                                   duplicateAdditivesDataB[sm].bis_adjusted_qty -= bisAdjQty
+                                duplicateAdditivesDataB[sm].calculation_qty -= revisedFinalqty
+                                duplicateAdditivesDataB[sm].received_proportion = rrPro
+                                duplicateAdditivesDataB[sm].tobeConsumed -= qtyToBeconsume
+                                
+                                }else{
+                                 console.log("hi")
+                                }
+                               
+                              }
+                             }
+                              console.log( duplicateAdditivesDataB[sm])
+                              console.log(this.dataSource)
                             }
-                          
+                            console.log( duplicateAdditivesDataB)
+                              console.log(this.dataSource)
                            }
+                           console.log("break")
+                           break;
                           }
                         }
                       }
+                  
+
                   }
                   }
               }
@@ -367,8 +397,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               // indexAddIn=addInData.indexValue-deleteIndex.length
                 console.log( "hi")
             }                 
-              data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
-              data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
+              // data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
+              // data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
 
             }
           }
@@ -379,6 +409,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           this.qtytobebooked >= 0 ? Number((((item['received_proportion'] * this.qtytobebooked) / 100).toFixed(3))) : 0;
         });
 
+
+       
           this.displayNewList();
           //send to material weighing details
         //  this.communicationService.sendElogData(data);
@@ -392,6 +424,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
     
         })
   }
+
+  
 
   async ngOnInit() {
     this.communicationService.bookingFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
