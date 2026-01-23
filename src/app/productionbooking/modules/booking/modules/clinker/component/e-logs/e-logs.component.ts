@@ -101,8 +101,14 @@ export class ELogsComponent implements OnInit, OnDestroy {
     let getIndex = factor?.findIndex(element => element.factor_name == 'Clinker Factor');
 
     const factorValue = factor?.[getIndex]?.['factor_value'] ? factor?.[getIndex]?.['factor_value'] : 0;
+    let Slag=0;
+     for (let i = 0; i < feeeder.length; i++) {
+      if((feeeder[i].materialCode).includes("RMDRY- LD SLAG") ||(feeeder[i].materialCode).includes("RMDRY-LD SLAG") || (feeeder[i].materialCode).includes("RMDRY-SLAG") || (feeeder[i].materialCode).includes("RMDRY- SLAG") ){
+           Slag +=feeeder[i].finalQuanity
+      }
 
-    const finaProductionQuantity = rawMillSum / factorValue;
+     }
+    const finaProductionQuantity = (rawMillSum / factorValue) + Slag;
 
     const materialSumPower = await this.materialSumPower();
     const finalQuanity = {
