@@ -214,7 +214,7 @@ selectedFilterDay: any;
                 if (result?.data?.length == 0) {
                   this.dialog.warningDialog(result?.message);
                 }else{
-                  this.monthlyReport = result['dayWiseReport'];
+                  this.monthlyReport = result['monthlyReport'];
                   this.monthlyReport.forEach(item => {
                       item.posting_date = new Date(item.posting_date)
                         .toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata" });
