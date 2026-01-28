@@ -3,7 +3,7 @@ import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
-
+//(window as any).ngDevMode = true;
 if (environment.production) {
   enableProdMode();
   window.console.log = () => {};

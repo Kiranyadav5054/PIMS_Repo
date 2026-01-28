@@ -41,11 +41,22 @@ export class AfrSpecificHeatComponent implements OnInit, OnDestroy {
 
       
       this.dataSource = elogData;
-
+      this.dataSource.forEach(item=>{
+        if(item.ncv==undefined){
+          item.ncv =0
+        }
+        if((Number.isNaN(item.shc )) ){
+        item.shc =0
+      }
+      })
       let summation = await this.materialSum();
+      if((Number.isNaN(summation )) ){
+        summation=0
+      }
       let summationfinalQty = await this.materialSumfinalQuanity();
 
       if (this.dataSource.length > 0) {
+        console.log(this.dataSource)
         this.dataSource.push({
           materialCode: "Total-AFR-SHC",
           finalQuanity: summationfinalQty.toFixed(3),
@@ -82,7 +93,7 @@ export class AfrSpecificHeatComponent implements OnInit, OnDestroy {
   }
 
   materialSum() {
-
+    console.log(this.dataSource)
     let quantity = this.dataSource.reduce((acc, curr, index) => {
       return acc + (curr?.shc ?? 0)
     }, 0)

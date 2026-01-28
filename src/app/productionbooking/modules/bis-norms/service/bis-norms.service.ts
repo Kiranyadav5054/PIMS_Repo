@@ -13,8 +13,8 @@ export class BisNormsService {
           return this.http.getCallByParams(APIConstant.getSfgMaterial,payload);
         }
     
-        getAllBisNorms<T>(): Observable<T> {
-          return this.http.getCall(APIConstant.getAllBisNorms);
+        getAllBisNorms<T>(payload): Observable<T> {
+          return this.http.getCallByParams(APIConstant.getAllBisNorms,payload);
         }
 
         addBisNorms<T>(section: any): Observable<T> {

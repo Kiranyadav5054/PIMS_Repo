@@ -22,6 +22,9 @@ export class CommunicationService {
   public workCenterSubject = new Subject<void>();
   public workCenterFunction = this.workCenterSubject.asObservable();
 
+  public sendToElogSubject = new Subject<void>();
+  public sendToElogFunction = this.sendToElogSubject.asObservable();
+
   constructor() { }
 
   sendbookingDetails(data)
@@ -44,5 +47,9 @@ export class CommunicationService {
 
   sendWorkCenter(data){
     this.workCenterSubject.next(data);
+  }
+
+  sendElogData(data){
+    this.sendToElogSubject.next(data);
   }
 }

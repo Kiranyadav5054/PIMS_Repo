@@ -66,7 +66,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
             item['isDisabled'] = true;
           }
         })
-        this.dataSource = bookingDetails['eLog'];
+         // this.dataSource = bookingDetails['eLog'];
+        //FOR FBC code
+        const pattern = /f[\s_-]*b[\s_-]*c/i;
+          this.dataSource = bookingDetails['eLog'].map(ele => ({ ...ele, resourceName: ele.resourceName.replace(pattern, "FBC") }));
+          console.log("mdd :: this.dataSource", this.dataSource);
+ 
 
 
         //!Send Calculated Data to Component Table
@@ -139,6 +144,23 @@ export class ELogsComponent implements OnInit, OnDestroy {
             coalNCV: ((summation * this.calculatedProduction) / summationfinalQty).toFixed(3),
             shc: summation
           });
+        }
+
+      });
+
+
+      //calling data for bis norms changed data
+      this.communicationService.sendToElogFunction.pipe(takeUntil(this.destroy$), debounceTime(300))
+      .subscribe((data: any) => {
+        console.log(this.dataSource)
+       console.log(data)
+       if(data?.length >0){
+          for(let i = 0; i < data?.length; i++){
+            const index = this.dataSource.findIndex(obj => obj.materialCode === data[i].material);
+            this.dataSource[index].finalQuantity= data[i].finalQuantity
+            this.dataSource[index].quantity= data[i].finalQuantity
+            console.log("HI")
+          }
         }
 
       });
