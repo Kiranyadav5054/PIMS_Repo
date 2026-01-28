@@ -128,11 +128,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
              additivesData=duplicateAdditivesData[duplicateAdditivesData.length - 1]
              let totalAdditivesPropotion=0
               let totalAdditivesQuantityForBatch=0
+                let totalAdditivesFinalQuantityForBatch=0
               duplicateAdditivesData.forEach(item=>{
               totalAdditivesPropotion += item.proportion
                totalAdditivesQuantityForBatch +=item.calculation_qty
+               totalAdditivesFinalQuantityForBatch +=item.finalQuantity
               })
-        
+            totalAdditivesQuantityForBatch=totalAdditivesFinalQuantityForBatch
            // if(this.bisData[i].min_proportion > additivesData.received_proportion){
                if(this.bisData[i].min_proportion > totalAdditivesPropotion){
               let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
