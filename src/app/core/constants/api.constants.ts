@@ -285,5 +285,6 @@ export class APIConstant {
     public static addBisNorms = 'api/v1/bisNorms/addBisNorms';
    public static updateBisNorms= 'api/v1/bisNorms/updateBisNorms';
    public static deleteBisNorms= 'api/v1/bisNorms/deleteBisNorms';
+   public static getBisDataByPlantAndMaterial= 'api/v1/bisNorms/getBisDataByPlantAndMaterial';
  
 } //end of 'api' block

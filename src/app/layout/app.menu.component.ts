@@ -126,7 +126,7 @@ export class AppMenuComponent implements OnInit {
                             { label: 'Cement Grade Details', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-align-justify', routerLink: ['/home/stoppage-material/stoppage-material'] },
                             { label: 'Production Tag Master', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-align-justify', routerLink: ['/home/production-master/production-master'] },
                             { label: 'EMS Tag Master', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-align-justify', routerLink: ['/home/ems-tag-master/ems-tag-master'] },
-                            { label: 'BIS Norms', visible: await this.permissionService.hasPermission('MASTER_SYNC'), icon: 'pi pi-align-justify', routerLink: ['/home/bis-norms/bis-norms'] },
+                            { label: 'BIS Norms', visible: await this.permissionService.hasPermission('BIS_NORM'), icon: 'pi pi-align-justify', routerLink: ['/home/bis-norms/bis-norms'] },
                         ]
                     },
 
