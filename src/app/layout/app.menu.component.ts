@@ -139,7 +139,7 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-file-excel',
                         items:
                             [
-                                { label: 'Daily Reports',visible: await this.permissionService.hasPermission('ONLY_REPORT'),icon: 'pi pi-credit-card', routerLink: ['/home/report/view/daily-report/'] },
+                                { label: 'Daily Reports',visible: await this.permissionService.hasPermission('BOOKING'),icon: 'pi pi-credit-card', routerLink: ['/home/report/view/daily-report/'] },
                                 // { label: 'Migo', visible: await this.permissionService.hasPermission('MIGO'), icon: 'pi pi-discord', routerLink: ['/home/migo/migo'] },
                             ]
                     }

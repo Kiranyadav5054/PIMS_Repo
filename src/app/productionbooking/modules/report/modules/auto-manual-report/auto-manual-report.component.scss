@@ -17,3 +17,7 @@ td {
 tr .text-center{
     justify-content: center;
 }
+
+::ng-deep #table-data{
+    // visibility: hidden;
+}
