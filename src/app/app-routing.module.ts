@@ -199,7 +199,7 @@ import { EmsTagMasterModule } from './productionbooking/modules/ems-tag-master/e
                     {
                         path: 'report', loadChildren: () => import('./productionbooking/modules/report/report.module').then(m => m.ReportModule), canActivate: [AuthGuardService], 
                         data: {
-                            access: 'ONLY_REPORT'
+                            access: 'BOOKING'
                         }
                     },
                     {
