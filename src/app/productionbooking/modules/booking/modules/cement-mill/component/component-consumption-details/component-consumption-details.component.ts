@@ -627,14 +627,33 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         
          this.compoenentDetails= this.dataSource
           if(count > 1){
-            this.compoenentDetails.map(item=>{
-              if(item.material=="SFG-POWER-COMMON"){
-                item['tobeConsumed']=quantity
-                 item['quantity']=quantity
-                item['doubleRowflag']=true
+            // this.compoenentDetails.map(item=>{
+            // //   if(item.material=="SFG-POWER-COMMON"){
+            // //     item['tobeConsumed']=quantity
+            // //      item['quantity']=quantity
+            // //     item['doubleRowflag']=true
                 
-              }
-            })
+            // //   }
+            // // })
+
+               for(let s=0;s<this.compoenentDetails?.length;s++){
+                 if(this.compoenentDetails[s].material=="SFG-POWER-COMMON"){
+                  // console.log(this.compoenentDetails[s].selectedStorage.clabs)
+                  //   console.log(this.compoenentDetails[s].quantity)
+                   if( this.compoenentDetails[s].selectedStorage.clabs  >= this.compoenentDetails[s].quantity){
+                   
+                     this.compoenentDetails[s]['tobeConsumed']=quantity
+                     this.compoenentDetails[s]['quantity']=quantity
+                     this.compoenentDetails[s]['doubleRowflag']=true
+                  }else{
+                     console.log(s)
+                    this.compoenentDetails.splice(s, 1)
+                    console.log(this.compoenentDetails)
+                  }
+              
+                
+                  }
+               }
           }
         
         console.log(  this.compoenentDetails)
