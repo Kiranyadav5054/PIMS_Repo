@@ -627,33 +627,34 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         
          this.compoenentDetails= this.dataSource
           if(count > 1){
-            // this.compoenentDetails.map(item=>{
-            // //   if(item.material=="SFG-POWER-COMMON"){
-            // //     item['tobeConsumed']=quantity
-            // //      item['quantity']=quantity
-            // //     item['doubleRowflag']=true
+            this.compoenentDetails.map(item=>{
+              if(item.material=="SFG-POWER-COMMON"){
+                item['tobeConsumed']=quantity
+                 item['quantity']=quantity
+                item['doubleRowflag']=true
                 
-            // //   }
-            // // })
+              }
+            })
 
-               for(let s=0;s<this.compoenentDetails?.length;s++){
-                 if(this.compoenentDetails[s].material=="SFG-POWER-COMMON"){
-                  // console.log(this.compoenentDetails[s].selectedStorage.clabs)
-                  //   console.log(this.compoenentDetails[s].quantity)
-                   if( this.compoenentDetails[s].selectedStorage.clabs  >= this.compoenentDetails[s].quantity){
+              //  for(let s=0;s<this.compoenentDetails?.length;s++){
+              //    if(this.compoenentDetails[s].material=="SFG-POWER-COMMON"){
+              //     console.log(this.compoenentDetails[s].selectedStorage.clabs)
+              //       console.log(this.compoenentDetails[s].quantity)
+              //      if( this.compoenentDetails[s].selectedStorage.clabs  >= this.compoenentDetails[s].quantity){
                    
-                     this.compoenentDetails[s]['tobeConsumed']=quantity
-                     this.compoenentDetails[s]['quantity']=quantity
-                     this.compoenentDetails[s]['doubleRowflag']=true
-                  }else{
-                     console.log(s)
-                    this.compoenentDetails.splice(s, 1)
-                    console.log(this.compoenentDetails)
-                  }
+              //        this.compoenentDetails[s]['tobeConsumed']=quantity
+              //        this.compoenentDetails[s]['quantity']=quantity
+              //        this.compoenentDetails[s]['doubleRowflag']=true
+              //     }else{
+              //        console.log(s)
+              //       this.compoenentDetails.splice(s, 1)
+              //       console.log(this.compoenentDetails)
+              //     }
               
                 
-                  }
-               }
+              //     }
+              //  }
+
           }
         
         console.log(  this.compoenentDetails)
@@ -696,7 +697,38 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
           console.log(this.dataSource)
+          let  qtyToBeConsumeC=0
+          let index=0
+              for(let s=0;s<this.dataSource?.length;s++){
+              if(this.dataSource[s].material=="SFG-POWER-COMMON"){
+               
+                qtyToBeConsumeC +=this.dataSource[s].tobeConsumed
+              }
+            }
+            
+             for(let m=0;m<this.dataSource?.length;m++){
+               if(this.dataSource[m].material=="SFG-POWER-COMMON"){
+                if( this.dataSource[m].selectedStorage.clabs  >= qtyToBeConsumeC){
+                   index=m
+                   this.dataSource[m]['tobeConsumed']=qtyToBeConsumeC
+                   break;
+                }
+               }
+             }
+             let arr=[]
+               for(let m=0;m<this.dataSource?.length;m++){
+                  if(this.dataSource[m].material=="SFG-POWER-COMMON"){
+                    if(index !=m){
+                      arr.push(m)
+                    }
+                  }
+               }
 
+               console.log(this.dataSource)
+                 for(let l=0;l<arr?.length;l++){
+                  this.dataSource.splice(arr[l], 1)
+                 }
+                console.log(this.dataSource)
 //!Adjsut Qty If sum of QtyBooked and QtyConsume is not same.
         if (qtytobebooked > 0) {
           this.dataSource = await this.adjustQuantities(qtytobebooked, this.dataSource);
