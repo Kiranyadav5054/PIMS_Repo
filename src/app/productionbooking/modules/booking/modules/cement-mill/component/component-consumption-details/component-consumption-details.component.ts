@@ -119,79 +119,79 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             let duplicateAdditivesData=[]
                   let totalAddInPropotion=0
             for(let p = 0; p < this.dataSource?.length; p++){
-              if(this.dataSource[p].material_id == additivesData.material_id){
+              if((this.dataSource[p] && this.dataSource[p].material_id) == (additivesData&& additivesData.material_id)){
                 this.dataSource[p].indexValue=p
                 duplicateAdditivesData.push( this.dataSource[p])
               }
            }
             
-             additivesData=duplicateAdditivesData[duplicateAdditivesData.length - 1]
+             additivesData=duplicateAdditivesData[duplicateAdditivesData?.length - 1]
              let totalAdditivesPropotion=0
               let totalAdditivesQuantityForBatch=0
                 let totalAdditivesFinalQuantityForBatch=0
               duplicateAdditivesData.forEach(item=>{
-              totalAdditivesPropotion += item.proportion
-               totalAdditivesQuantityForBatch +=item.calculation_qty
-               totalAdditivesFinalQuantityForBatch +=item.finalQuantity
+              totalAdditivesPropotion += item?.proportion
+               totalAdditivesQuantityForBatch +=item?.calculation_qty
+               totalAdditivesFinalQuantityForBatch +=item?.finalQuantity
               })
             totalAdditivesQuantityForBatch=totalAdditivesFinalQuantityForBatch
            // if(this.bisData[i].min_proportion > additivesData.received_proportion){
-               if(this.bisData[i].min_proportion > totalAdditivesPropotion){
+               if(this.bisData[i]?.min_proportion > totalAdditivesPropotion){
               let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
             
                //calculate duplicates(batchwise)
               let duplicateAddInData=[]
                  for(let k = 0; k < this.dataSource?.length; k++){
-                   if(this.dataSource[k].material_id == addInData.material_id){
+                   if( (this.dataSource[k] &&this.dataSource[k]?.material_id) ==  (addInData && addInData?.material_id)){
                       this.dataSource[k].indexValue=k
                        duplicateAddInData.push( this.dataSource[k])
                  }
               }
             
-           addInData=duplicateAddInData[duplicateAddInData.length - 1]
+           addInData=duplicateAddInData[duplicateAddInData?.length - 1]
        
               duplicateAddInData.forEach(item=>{
-              totalAddInPropotion += item.proportion
+              totalAddInPropotion += item?.proportion
               })
 
-              let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
+              let totalAdditivesQuantity= parseFloat(additivesData?.calculation_qty)
              // let totalAdditivesQuantity= parseFloat(totalAdditivesQuantityForBatch.toString())
               // let additivesProportion= parseFloat(additivesData.received_proportion)
-               let additivesProportion= parseFloat(totalAdditivesPropotion.toString())
+               let additivesProportion= parseFloat(totalAdditivesPropotion?.toString())
               // let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(additivesData.received_proportion)
-                let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(totalAdditivesPropotion.toString())
+                let differenceProportion = parseFloat(this.bisData[i]?.min_proportion) - parseFloat(totalAdditivesPropotion?.toString())
 
               let oneProportion = totalAdditivesQuantityForBatch/ additivesProportion
               let addQuantity= differenceProportion * oneProportion
 
                 let duplicateAdditivesDataB=[]
                     for(let p = 0; p < this.dataSource?.length; p++){
-                        if(this.dataSource[p].material_id == additivesData.material_id){
+                        if((this.dataSource[p] &&this.dataSource[p].material_id) == (additivesData &&additivesData?.material_id)){
                           this.dataSource[p].indexValue=p
                           duplicateAdditivesDataB.push( this.dataSource[p])
                         }
                     }
 
-                let  indexAdditives=additivesData.indexValue
+                let  indexAdditives=additivesData?.indexValue
                let q2=0;
                 let q3=0;
-                if(duplicateAdditivesDataB.length !=1){
+                if(duplicateAdditivesDataB?.length !=1){
                 for(let s=0;s<duplicateAdditivesDataB?.length;s++){
                   q2 += parseFloat(duplicateAdditivesDataB[s].received_proportion)
                   if(s==duplicateAdditivesDataB.length- 1){
                     console.log(this.bisData[i])
                     //let q4=q2-parseFloat(duplicateAdditivesDataB[s].received_proportion)
-                    console.log(this.bisData[i].min_proportion)
-                    if(this.bisData[i].min_proportion>q2 && parseFloat(duplicateAdditivesDataB[s].received_proportion) >q2 ){
-                      q3=this.bisData[i].min_proportion+q2
-                    }else if(this.bisData[i].min_proportion>q2){
-                       q3=this.bisData[i].min_proportion-q2+ parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                    console.log(this.bisData[i]?.min_proportion)
+                    if(this.bisData[i]?.min_proportion>q2 && parseFloat(duplicateAdditivesDataB[s]?.received_proportion) >q2 ){
+                      q3=this.bisData[i]?.min_proportion+q2
+                    }else if(this.bisData[i]?.min_proportion>q2){
+                       q3=this.bisData[i]?.min_proportion-q2+ parseFloat(duplicateAdditivesDataB[s]?.received_proportion)
                     }
                     else{
-                      q3=this.bisData[i].min_proportion-q2
+                      q3=this.bisData[i]?.min_proportion-q2
                     }
                      
-                      if( parseFloat(duplicateAdditivesDataB[s].received_proportion) >q3){
+                      if( parseFloat(duplicateAdditivesDataB[s]?.received_proportion) >q3){
                          duplicateAdditivesDataB[s].received_proportion=q3 +  parseFloat(duplicateAdditivesDataB[s].received_proportion)
                       }else{
                           duplicateAdditivesDataB[s].received_proportion=q3
@@ -201,12 +201,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               }
             }
             else{
-                 this.dataSource[indexAdditives].received_proportion= this.bisData[i].min_proportion
+                 this.dataSource[indexAdditives].received_proportion= this.bisData[i]?.min_proportion
             }
 
               //const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
-               indexAdditives=additivesData.indexValue
-              let qty = this.dataSource[indexAdditives].bis_added_qty +addQuantity
+               indexAdditives=additivesData?.indexValue
+              let qty = this.dataSource[indexAdditives]?.bis_added_qty +addQuantity
               this.dataSource[indexAdditives].bis_added_qty= qty
            //   this.dataSource[indexAdditives].received_proportion= this.bisData[i].min_proportion 
               // this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity + addQuantity
@@ -214,9 +214,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               this.dataSource[indexAdditives].bis_adjusted_qty= '+'+ qty.toFixed(3)
               this.dataSource[indexAdditives].received_finalQuantity= totalAdditivesQuantity + addQuantity
              
-               let addInProportion= parseFloat(addInData.received_proportion) - differenceProportion
+               let addInProportion= parseFloat(addInData?.received_proportion) - differenceProportion
            //    let addInProportion= parseFloat(totalAddInPropotion.toString()) - differenceProportion
-              let addInQuantity= parseFloat(addInData.calculation_qty) - addQuantity
+              let addInQuantity= parseFloat(addInData?.calculation_qty) - addQuantity
 
               
               
@@ -224,7 +224,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
              // let qty1 =addQuantity - this.dataSource[indexAddIn].bis_added_qty 
              const indexAddIn=addInData.indexValue
               let qty1=0;
-              if(addQuantity > this.dataSource[indexAddIn].bis_added_qty ){
+              if(addQuantity > this.dataSource[indexAddIn]?.bis_added_qty ){
                  qty1 = addQuantity - this.dataSource[indexAddIn].bis_added_qty 
                }
                else{
@@ -242,25 +242,26 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
              }
 
-             else if(this.bisData[i].max_proportion < totalAdditivesPropotion){
+             else if(this.bisData[i]?.max_proportion < totalAdditivesPropotion){
               let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
               let duplicateAddInData=[]
                for(let k = 0; k < this.dataSource?.length; k++){
-                 if(this.dataSource[k].material_id == addInData.material_id){
+                 if(( this.dataSource[k] &&this.dataSource[k].material_id) == (addInData && addInData.material_id)){
                     this.dataSource[k].indexValue=k
                      duplicateAddInData.push( this.dataSource[k])
                }
             }
+              if(addInData){
               addInData=duplicateAddInData[duplicateAddInData.length - 1]
-             let totalAdditivesQuantity= parseFloat(additivesData.calculation_qty)
-              let additivesProportion= parseFloat(totalAdditivesPropotion.toString())
-              let differenceProportion =  parseFloat(totalAdditivesPropotion.toString()) - parseFloat(this.bisData[i].max_proportion)
+             let totalAdditivesQuantity= parseFloat(additivesData?.calculation_qty)
+              let additivesProportion= parseFloat(totalAdditivesPropotion?.toString())
+              let differenceProportion =  parseFloat(totalAdditivesPropotion?.toString()) - parseFloat(this.bisData[i].max_proportion)
               let oneProportion = totalAdditivesQuantityForBatch/ additivesProportion
               let addQuantity= differenceProportion * oneProportion
-              const indexAdditives=additivesData.indexValue
-              let qty = addQuantity - this.dataSource[indexAdditives].bis_added_qty 
+              const indexAdditives=additivesData?.indexValue
+              let qty = addQuantity - this.dataSource[indexAdditives]?.bis_added_qty 
               this.dataSource[indexAdditives].bis_added_qty= qty
-              this.dataSource[indexAdditives].received_proportion= this.bisData[i].max_proportion
+              this.dataSource[indexAdditives].received_proportion= this.bisData[i]?.max_proportion
               this.dataSource[indexAdditives].calculation_qty= totalAdditivesQuantity - addQuantity
               this.dataSource[indexAdditives].bis_adjusted_qty=  '-'+qty.toFixed(3)
               this.dataSource[indexAdditives].received_finalQuantity= totalAdditivesQuantity - addQuantity
@@ -270,7 +271,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                console.log(this.dataSource)
             let duplicateAdditivesDataB=[]
                     for(let p = 0; p < this.dataSource?.length; p++){
-                        if(this.dataSource[p].material_id == additivesData.material_id){
+                        if((this.dataSource[p] && this.dataSource[p].material_id )== (additivesData && additivesData.material_id)){
                           this.dataSource[p].indexValue=p
                           duplicateAdditivesDataB.push( this.dataSource[p])
                         }
@@ -302,19 +303,19 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                               duplicateAdditivesDataBProp += parseFloat(duplicateAdditivesDataB[sm].received_proportion)
                               rrBatchPro=duplicateAdditivesDataBProp
                          // if(parseFloat(duplicateAdditivesDataB[sm].received_proportion) >this.bisData[i].max_proportion){
-                          if(duplicateAdditivesDataBProp >this.bisData[i].max_proportion){
+                          if(duplicateAdditivesDataBProp >this.bisData[i]?.max_proportion){
                            originalBatch =duplicateAdditivesDataB[sm];
                          //   let pro= parseFloat( duplicateAdditivesDataB[sm].received_proportion )+ 0.492
                            let pro= duplicateAdditivesDataBProp + 0.492
                             duplicateAdditivesDataB[sm].received_proportion=pro
                            for(let sm1=0;sm1<duplicateAdditivesDataB?.length;sm1++){
                             if(duplicateAdditivesDataB[sm1].indexValue >  originalBatch.indexValue ){
-                              deleteIndex.push(duplicateAdditivesDataB[sm1].indexValue)
+                              deleteIndex.push(duplicateAdditivesDataB[sm1]?.indexValue)
                               deleteIndexFlag=true
-                               let bisAdjQty=duplicateAdditivesDataB[sm1].bis_adjusted_qty
-                              let revisedFinalqty=duplicateAdditivesDataB[sm1].calculation_qty
-                              let revisedProp=duplicateAdditivesDataB[sm1].received_proportion
-                              let qtyToBeconsume=duplicateAdditivesDataB[sm1].tobeConsumed
+                               let bisAdjQty=duplicateAdditivesDataB[sm1]?.bis_adjusted_qty
+                              let revisedFinalqty=duplicateAdditivesDataB[sm1]?.calculation_qty
+                              let revisedProp=duplicateAdditivesDataB[sm1]?.received_proportion
+                              let qtyToBeconsume=duplicateAdditivesDataB[sm1]?.tobeConsumed
 
                               if((bisAdjQty.toString()).includes("-"))
                                 {
@@ -337,12 +338,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                                dataFlag=true
                                 duplicateAdditivesDataB[sm].bis_adjusted_qty = '-'+qty.toFixed(3)
                                 duplicateAdditivesDataB[sm].calculation_qty = totalAdditivesQuantityForBatch - (oneProportion *differenceProportion)
-                                duplicateAdditivesDataB[sm].received_proportion = this.bisData[i].max_proportion
+                                duplicateAdditivesDataB[sm].received_proportion = this.bisData[i]?.max_proportion
                                 duplicateAdditivesDataB[sm].tobeConsumed = totalAdditivesQuantityForBatch - (oneProportion *differenceProportion)
                              }else{
                               if(dataFlag==false){
                              
-                                const rrPro= rrBatchPro- this.bisData[i].max_proportion 
+                                const rrPro= rrBatchPro- this.bisData[i]?.max_proportion 
                                 if(rrBatchPro > this.bisData[i].max_proportion ){
                                    duplicateAdditivesDataB[sm].bis_adjusted_qty -= bisAdjQty
                                 duplicateAdditivesDataB[sm].calculation_qty -= revisedFinalqty
@@ -376,14 +377,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
               let qty1=0;
               if(addQuantity >this.dataSource[indexAddIn].bis_added_qty ){
-                 qty1 = addQuantity - this.dataSource[indexAddIn].bis_added_qty 
+                 qty1 = addQuantity - this.dataSource[indexAddIn]?.bis_added_qty 
                }
                else{
-                qty1 = this.dataSource[indexAddIn].bis_added_qty - addQuantity 
+                qty1 = this.dataSource[indexAddIn]?.bis_added_qty - addQuantity 
                }
              
                this.dataSource[indexAddIn].bis_added_qty= qty1
-              this.dataSource[indexAddIn].received_proportion= parseFloat(this.dataSource[indexAddIn].received_proportion) + addInProportion 
+              this.dataSource[indexAddIn].received_proportion= parseFloat(this.dataSource[indexAddIn]?.received_proportion) + addInProportion 
               this.dataSource[indexAddIn].calculation_qty= addInQuantity
               this.dataSource[indexAddIn].bis_adjusted_qty= '+'+qty1.toFixed(3)
               this.dataSource[indexAddIn].received_finalQuantity= addInQuantity
@@ -403,6 +404,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               // data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
 
             }
+           }
           }
 
            //Calculate consume qty

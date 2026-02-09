@@ -40,6 +40,7 @@ export class BisNormsComponent {
     { label: 'Max %', def: 'max_proportion' },
     { label: 'Add In Component', def: 'fk_add_material_id' },
     { label: 'Status', def: 'is_active' },
+    { label: 'Consume In BOM', def: 'consumeInBom' },
     { label: 'Action', def: 'action' }
   ];
   materialListIdNameMap=new Map<string, string>();
@@ -75,7 +76,8 @@ export class BisNormsComponent {
           addMaterialId: ['',
             [Validators.required
             ]],
-          isActive: [true, [Validators.nullValidator]]
+          isActive: [true, [Validators.nullValidator]],
+          consumeInBom: [true, [Validators.nullValidator]]
 
         
     
@@ -217,6 +219,7 @@ export class BisNormsComponent {
               "min": this.registartionForm.value.min ,
               "more": this.registartionForm.value.more ,
               "is_active": this.registartionForm.value.isActive ,
+              "consumeInBom": this.registartionForm.value.consumeInBom ,
              
             }
     
@@ -264,6 +267,7 @@ export class BisNormsComponent {
           more: new FormControl({value: editRow.max_proportion, disabled: false}),
           addMaterialId: new FormControl({value: editRow.fk_add_material_id, disabled: false}),
           isActive: new FormControl({value: editRow.is_active == 1 ? true : false, disabled: false}),
+          consumeInBom: new FormControl({value: editRow.consumeInBom == 1 ? true : false, disabled: false}),
             
           });
        
@@ -285,6 +289,7 @@ export class BisNormsComponent {
             "min": this.registartionForm.value.min ,
             "more": this.registartionForm.value.more ,
             "is_active": this.registartionForm.value.isActive ,
+            "consumeInBom": this.registartionForm.value.consumeInBom ,
           }
     
           this.BisNormsService.updateBisNorms(payload).subscribe({
