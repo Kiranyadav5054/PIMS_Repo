@@ -115,6 +115,11 @@
                         <p-checkbox class="mt-2" formControlName="isActive" variant="filled" [binary]="true"
                             inputId="binary" id="isActive" />
                     </div>
+                    <div class="field col-4 md:col-4">
+                        <label htmlFor="consumeInBom">Not to Consume In BOM</label><br>
+                        <p-checkbox class="mt-2" formControlName="consumeInBom" variant="filled" [binary]="true"
+                            inputId="binary" id="consumeInBom" />
+                    </div>
 
                   
                     <div class="field col-4 md:col-4">
@@ -183,6 +188,11 @@
                             <ng-container *ngSwitchCase="'is_active'">
                                 <p-tag [severity]="data.is_active == 1 ? 'success' : 'danger'"
                                     [value]="data.is_active == 1 ? 'Active' : 'In Active'"></p-tag>
+                            </ng-container>
+
+                            <ng-container *ngSwitchCase="'consumeInBom'">
+                                <p-tag [severity]="data.consumeInBom == 0 ? 'success' : 'danger'"
+                                    [value]="data.consumeInBom == 1 ? 'NO' : 'YES'"></p-tag>
                             </ng-container>
 
                             <ng-container *ngSwitchCase="'action'">
