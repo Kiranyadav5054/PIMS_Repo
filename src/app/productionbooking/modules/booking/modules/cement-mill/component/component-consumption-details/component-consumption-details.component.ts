@@ -257,9 +257,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               let additivesProportion= parseFloat(totalAdditivesPropotion?.toString())
               let differenceProportion =  parseFloat(totalAdditivesPropotion?.toString()) - parseFloat(this.bisData[i].max_proportion)
               let oneProportion = totalAdditivesQuantityForBatch/ additivesProportion
-              let addQuantity= differenceProportion * oneProportion
+              let addQuantity= (differenceProportion * oneProportion)
               const indexAdditives=additivesData?.indexValue
+           
               let qty = addQuantity - this.dataSource[indexAdditives]?.bis_added_qty 
+               const result1 = Math.round(totalAdditivesQuantity * 10) / 10;
+               totalAdditivesQuantity=result1
+               const result = Math.round(addQuantity * 10) / 10;
+                addQuantity=result
               this.dataSource[indexAdditives].bis_added_qty= qty
               this.dataSource[indexAdditives].received_proportion= this.bisData[i]?.max_proportion
               this.dataSource[indexAdditives].calculation_qty= totalAdditivesQuantity - addQuantity
