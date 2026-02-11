@@ -570,7 +570,11 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         });
 
         console.log("Split", this.dataSource);
-
+  //REMOVE DUPLICATES FROM BOM
+          const uniqueArray = this.dataSource.filter((item, index, self) =>
+              index === self.findIndex((t) => t.material   === item.material && t.finalQuantity   === item.finalQuantity &&t.tobeConsumed   === item.tobeConsumed ));
+          this.dataSource =uniqueArray
+          console.log(this.dataSource)
 
         let componentSum = this.materialSum(this.dataSource);
         let componentSumWet = this.materialSumWet(this.dataSource);
@@ -626,7 +630,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         
         })
-        
+        count=0
          this.compoenentDetails= this.dataSource
           if(count > 1){
             this.compoenentDetails.map(item=>{
@@ -672,6 +676,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         });
 
         console.log("Split", this.dataSource);
+   
+          //REMOVE DUPLICATES FROM BOM
+          const uniqueArray = this.dataSource.filter((item, index, self) =>
+              index === self.findIndex((t) => t.material   === item.material && t.finalQuantity   === item.finalQuantity &&t.tobeConsumed   === item.tobeConsumed ));
+          this.dataSource =uniqueArray
+          console.log(this.dataSource)
 
         componentSum = this.materialSum(this.dataSource);
         componentSumWet = this.materialSumWet(this.dataSource);
@@ -697,8 +707,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
             });
 
           }
-
-          console.log(this.dataSource)
+        
           let  qtyToBeConsumeC=0
           let index=0
               for(let s=0;s<this.dataSource?.length;s++){

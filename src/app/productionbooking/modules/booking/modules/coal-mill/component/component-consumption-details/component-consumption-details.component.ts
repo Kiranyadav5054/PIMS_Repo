@@ -129,8 +129,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           console.log("Error in Split Logic", err);
         });
 
-        console.log("Split", this.dataSource);
-
+    
+      //REMOVE DUPLICATES FROM BOM
+         console.log(this.dataSource)
+          const uniqueArray = this.dataSource.filter((item, index, self) =>
+              index === self.findIndex((t) => t.material   === item.material && t.finalQuantity   === item.finalQuantity  ));
+          this.dataSource =uniqueArray
+          console.log(this.dataSource)
         // ----------------------Quanity To Be Consume Calculation------------------
         const quantityToBeBooked = finaProductionQuantity?.toFixed(3) - (this.advanceBookedQty ?? 0);
 

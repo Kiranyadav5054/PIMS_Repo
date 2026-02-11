@@ -168,6 +168,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         // },100)
 
         await this.createBatchWiseSplitComponent(this.dataSource);
+            console.log(this.dataSource)
+        //REMOVE DUPLICATES FROM BOM
+          const uniqueArray = this.dataSource.filter((item, index, self) =>
+              index === self.findIndex((t) => t.material   === item.material && t.finalQuantity   === item.finalQuantity  && t.tobeConsumed   === item.tobeConsumed ));
+          this.dataSource =uniqueArray
+          console.log(this.dataSource)
 
         const componentSum = this.materialSum(this.dataSource);
         const componentWetSum = this.materialSumWet(this.dataSource);

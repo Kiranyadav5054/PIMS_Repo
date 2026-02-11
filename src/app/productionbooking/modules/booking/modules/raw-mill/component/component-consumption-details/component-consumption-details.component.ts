@@ -245,7 +245,12 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   async sendToProduction() {
     await this.createBatchWiseSplitComponent(this.dataSource);
-
+ //REMOVE DUPLICATES FROM BOM
+    console.log(this.dataSource)
+    const uniqueArray = this.dataSource.filter((item, index, self) =>
+        index === self.findIndex((t) => t.material   === item.material && t.finalQuantity   === item.finalQuantity ));
+    this.dataSource =uniqueArray
+    console.log(this.dataSource)
     //const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY'] + productionMap['DRYSLAG'] + productionMap['DRYBLUEMETAL'] + productionMap['DRYWETFLYASH']+ productionMap['DRYLIMESLUGE'] + productionMap['DRYGRANITEDUST'] + productionMap['DRYLATERITE'] + productionMap['DRYALLTR']";
     //const prodcutionFormulaWet = "productionMapWet['CRUSHEDLIMESTONE'] + productionMapWet['DRYFIRECLAY'] + productionMapWet['DRYSLAG'] + productionMapWet['DRYBLUEMETAL'] + productionMapWet['DRYWETFLYASH']+ productionMapWet['DRYLIMESLUGE'] + productionMapWet['DRYGRANITEDUST'] + productionMap['DRYLATERITE'] + productionMap['DRYALLTR']";
     // const prodcutionFormula = "productionMap['CRUSHEDLIMESTONE'] + productionMap['DRYFIRECLAY']";
