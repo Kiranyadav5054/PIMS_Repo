@@ -635,7 +635,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
         
         })
-        count=0
+        //count=0
          this.compoenentDetails= this.dataSource
           if(count > 1){
             this.compoenentDetails.map(item=>{
