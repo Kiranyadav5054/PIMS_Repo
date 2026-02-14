@@ -564,9 +564,42 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log("New Test", this.dataSource);
 
+ console.log(this.dataSource)
+        // For double row of power 
+          let quantity=0
+          let count=0
+        await this.dataSource.map(item=>{
+        
+          if(item.material=="SFG-POWER-COMMON"){
+            count ++;
+            quantity += item.tobeConsumed
+          }
+        
+        })
+        //count=0
+         this.compoenentDetails= this.dataSource
+          if(count > 1){
+            this.compoenentDetails.map(item=>{
+              if(item.material=="SFG-POWER-COMMON"){
+                item['tobeConsumed']=quantity
+                 item['quantity']=quantity
+                item['doubleRowflag']=true
+                
+              }
+            })
 
+           
+          }
+        
+        console.log(  this.compoenentDetails)
+        let componentSum ;
+        let componentSumWet;
+        let finaProductionQuantity ;
+        let finaProductionQuantitywet ;
+        let quantityToBeBooked;
+        let qtytobebooked;
         // await this.createBatchWiseSplitComponent(this.dataSource);
-
+      if(count ==0){
         await createBatchWiseSplitComponent(this.dataSource).then(data=>
         {
           this.dataSource = data;
@@ -581,21 +614,21 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           this.dataSource =uniqueArray
           console.log(this.dataSource)
 
-        let componentSum = this.materialSum(this.dataSource);
-        let componentSumWet = this.materialSumWet(this.dataSource);
+         componentSum = this.materialSum(this.dataSource);
+         componentSumWet = this.materialSumWet(this.dataSource);
 
         console.log("componentSumWet", componentSumWet);
 
 
-        let finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
-        let finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
+         finaProductionQuantity = this.roundDownToThreeDecimals(await this.sumObject(componentSum));
+         finaProductionQuantitywet = this.roundDownToThreeDecimals(await this.sumObject(componentSumWet));
 
         console.log("finaProductionQuantitywet", finaProductionQuantitywet);
 
 
-        let quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
+         quantityToBeBooked = finaProductionQuantity - (this.advanceBookedQty ?? 0);
 
-        let qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
+         qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
         console.log("quantityToBeBooked", quantityToBeBooked);
         console.log("finaProductionQuantity", finaProductionQuantity);
         console.log("advanceBookedQty", this.advanceBookedQty);
@@ -623,54 +656,9 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         });
 
-          console.log(this.dataSource)
-        // For double row of power 
-          let quantity=0
-          let count=0
-        await this.dataSource.map(item=>{
-        
-          if(item.material=="SFG-POWER-COMMON"){
-            count ++;
-            quantity += item.tobeConsumed
-          }
-        
-        })
-        //count=0
-         this.compoenentDetails= this.dataSource
-          if(count > 1){
-            this.compoenentDetails.map(item=>{
-              if(item.material=="SFG-POWER-COMMON"){
-                item['tobeConsumed']=quantity
-                 item['quantity']=quantity
-                item['doubleRowflag']=true
-                
-              }
-            })
-
-              //  for(let s=0;s<this.compoenentDetails?.length;s++){
-              //    if(this.compoenentDetails[s].material=="SFG-POWER-COMMON"){
-              //     console.log(this.compoenentDetails[s].selectedStorage.clabs)
-              //       console.log(this.compoenentDetails[s].quantity)
-              //      if( this.compoenentDetails[s].selectedStorage.clabs  >= this.compoenentDetails[s].quantity){
-                   
-              //        this.compoenentDetails[s]['tobeConsumed']=quantity
-              //        this.compoenentDetails[s]['quantity']=quantity
-              //        this.compoenentDetails[s]['doubleRowflag']=true
-              //     }else{
-              //        console.log(s)
-              //       this.compoenentDetails.splice(s, 1)
-              //       console.log(this.compoenentDetails)
-              //     }
-              
-                
-              //     }
-              //  }
-
-          }
-        
-        console.log(  this.compoenentDetails)
+      }    
        
-      if(count > 1){
+      else{
           this.dataSource=this.compoenentDetails
            console.log(this.dataSource)
          await createBatchWiseSplitComponent(this.dataSource).then(data=>
