@@ -37,7 +37,7 @@ export class MaterialWeighingElogNewComponent implements OnInit {
   resourceMasterList: any;
   defaultFromDateMoment = moment().subtract(1, 'days').format();
   bookingDate = new Date(this.defaultFromDateMoment)
-  maxDate = new Date();
+  maxDate : any;
   materialMasterList: any;
   productionList:any;
   workCenter:any;
@@ -66,6 +66,8 @@ export class MaterialWeighingElogNewComponent implements OnInit {
   dataSource: any
   loading = false;
   @ViewChild('filter') filter!: ElementRef;
+  selectedDate: Date | null = null;
+  yesterday: Date;
 
 
   constructor(private fb: FormBuilder,
@@ -81,8 +83,12 @@ export class MaterialWeighingElogNewComponent implements OnInit {
     
 
   ) {
-  }
+    
+   const now = new Date();
+    // Create "yesterday" without mutating now
+    this.yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
 
+  }
 
   ngOnInit(): void {
     this.uom = 'TO';

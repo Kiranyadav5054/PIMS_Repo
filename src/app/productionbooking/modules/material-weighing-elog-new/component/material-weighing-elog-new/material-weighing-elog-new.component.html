@@ -6,9 +6,13 @@
         <form [formGroup]="registartionForm" >
             <div class="p-fluid p-formgrid grid">
                 <div class="field col-4 md:col-4">
-                    <label htmlFor="bookingDate">Date<span class="text-red"> *</span></label>
+                    <!-- <label htmlFor="bookingDate">Date<span class="text-red"> *</span></label>
                     <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
-                    appendTo="body" [(ngModel)]="bookingDate" [maxDate]="maxDate" dateFormat="dd/mm/yy"
+                    appendTo="body" [(ngModel)]="bookingDate"  [maxDate]="maxDate" dateFormat="dd/mm/yy"
+                    [readonlyInput]="true"/> -->
+                     <label htmlFor="bookingDate">Date<span class="text-red"> *</span></label>
+                    <p-calendar formControlName="bookingDate" id="bookingDate" placeholder="Posting Date"
+                    appendTo="body" [(ngModel)]="bookingDate" [maxDate]="yesterday" dateFormat="dd/mm/yy"
                     [readonlyInput]="true"/>
 
                     <!-- Error Code Start -->
