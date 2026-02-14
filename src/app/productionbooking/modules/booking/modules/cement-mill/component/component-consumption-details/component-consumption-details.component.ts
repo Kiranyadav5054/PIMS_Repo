@@ -686,20 +686,24 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
          qtytobebooked = this.roundDownToThreeDecimals(await this.calculateBackFlush(quantityToBeBooked));
        
-        //Calculate Proportion
+        console.log(this.dataSource)
         await this.dataSource.map(item => {
-
+          item['bis_adjusted_qty']= 0;
+          item['calculation_qty']= item?.finalQuantity;
+          item['bis_added_qty'] =0
+         // item['bis_added_qty'] =item?.finalQuantity
           const step1 = (item?.finalQuantity / finaProductionQuantity) * 100;
           const step2 = this.roundDownToThreeDecimals(step1);
           item['proportion'] = step2;
           // item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+          item['received_proportion']  = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
 
           item['tobeConsumed'] = Number(qtytobebooked.toFixed(3)) == Number(finaProductionQuantity.toFixed(3)) ? (item?.finalQuantity) :
             qtytobebooked >= 0 ? this.roundDownToThreeDecimals((item['proportion'] * qtytobebooked) / 100) : 0;
 
-            });
+        });
 
-          }
+        }
         
           let  qtyToBeConsumeC=0
           let index=0
