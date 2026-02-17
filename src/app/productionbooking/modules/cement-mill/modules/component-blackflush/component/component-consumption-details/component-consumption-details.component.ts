@@ -3,6 +3,8 @@ import { Table } from 'primeng/table';
 import { CommunicationService } from '../../service/communication.service';
 import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { MaterialConstant } from '../../../../service/label.constant';
+import { HttpServiceService } from 'src/app/core/services/network-service/http-service.service';
+import { APIConstant } from 'src/app/core/constants/api.constants';
 
 @Component({
   selector: 'app-component-consumption-details-cement-mill',
@@ -13,18 +15,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   filterColumn: any;
 
-  displayedColumns = [
-    { label: 'Item No', def: 'itemNo' },
-    { label: 'Material', def: 'material' },
-    { label: 'Storage Location', def: 'storageLocation' },
-    { label: 'Batch', def: 'batch' },
-    { label: 'UOM', def: 'baseUom' },
-    { label: 'Qty', def: 'quantity' },
-    { label: 'Moisture %', def: 'moisture' },
-    { label: 'Final Qty', def: 'finalQuantity' },
-    { label: 'Proportion', def: 'proportion' },
-    { label: 'Qty to be consume', def: 'tobeConsumed' }
-  ];
+  
 
   dataSource: any
   loading = false;
@@ -44,9 +35,437 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
   bomAndMaterialMatch: boolean = false;
   material_constant_db: any;
+  qtytobebooked: any;
+  finaProductionQuantity: any;
+  bisData: any;
+  displayedColumns = [
+    // { label: 'Item No', def: 'itemNo' },
+    { label: 'Material', def: 'material' },
+    { label: 'Storage Location', def: 'storageLocation' },
+    { label: 'Batch', def: 'batch' },
+    { label: 'UOM', def: 'baseUom' },
+    { label: 'Qty', def: 'quantity' },
+    { label: 'Moisture %', def: 'moisture' },
+    { label: 'Final Qty', def: 'finalQuantity' },
+    //{ label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
+    { label: 'Proportion', def: 'proportion' },
+    { label: 'Qty to be consume', def: 'tobeConsumed' }
+  ];
+  plantId: any;
+  materialId: any;
 
-  constructor(private communicationService: CommunicationService) {
+  constructor(private communicationService: CommunicationService,
+    private httpService: HttpServiceService
+  ) {
 
+  }
+
+
+   displayNewList(){
+      this.displayedColumns = [
+        // { label: 'Item No', def: 'itemNo' },
+        { label: 'Material', def: 'material' },
+        { label: 'Storage Location', def: 'storageLocation' },
+        { label: 'Batch', def: 'batch' },
+        { label: 'UOM', def: 'baseUom' },
+        { label: 'Qty', def: 'quantity' },
+        { label: 'Moisture %', def: 'moisture' },
+        { label: 'Actual Final Qty', def: 'finalQuantity' },
+        { label: 'Actual Proportion', def: 'proportion' },
+        { label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
+        { label: 'Revised Final Qty', def: 'received_finalQuantity' },
+        { label: 'Revised Proportion', def: 'received_proportion' },
+        { label: 'Qty to be consume', def: 'tobeConsumed' }
+      ];
+    }
+    displayOldList(){
+      this.displayedColumns = [
+        // { label: 'Item No', def: 'itemNo' },
+        { label: 'Material', def: 'material' },
+        { label: 'Storage Location', def: 'storageLocation' },
+        { label: 'Batch', def: 'batch' },
+        { label: 'UOM', def: 'baseUom' },
+        { label: 'Qty', def: 'quantity' },
+        { label: 'Moisture %', def: 'moisture' },
+        { label: 'Final Qty', def: 'finalQuantity' },
+        //{ label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
+        { label: 'Proportion', def: 'proportion' },
+        { label: 'Qty to be consume', def: 'tobeConsumed' }
+      ];
+    }
+
+//    async getBisNormsData(plantId, materialId){
+//       let payload={
+//         "plantId":plantId,
+//         "materialId":materialId
+//       }
+    
+   
+//        this.httpService.getCallByParams(APIConstant.getBisDataByPlantAndMaterial, payload).subscribe(async res => {
+      
+//             let result = res['result'];
+//             this.bisData=result
+//             // calcualtion of BIS norms
+//           if(this.bisData?.length >0){
+         
+  
+//             for(let i = 0; i < this.bisData?.length; i++){            
+//              console.log(this.dataSource)
+//              let additivesData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_additives_material_id);
+//               //calculate duplicates(batchwise)
+//               for(let p = 0; p < this.dataSource?.length; p++){
+//                 if((this.dataSource[p] && this.dataSource[p].material_id) == (additivesData&& additivesData.material_id)){
+//                 this.dataSource[p].tobeConsumed=0
+//                 }
+//              }
+//          console.log(this.dataSource)
+//         }
+//     }
+//   })
+// }
+ 
+ async getBisNormsData(plantId, materialId,qtytobebooked){
+    let payload={
+      "plantId":plantId,
+      "materialId":materialId
+    }
+  
+     this.qtytobebooked=qtytobebooked
+     this.httpService.getCallByParams(APIConstant.getBisDataByPlantAndMaterial, payload).subscribe(async res => {
+    
+          let result = res['result'];
+          this.bisData=result
+          // calcualtion of BIS norms
+        if(this.bisData?.length >0){
+          let data =[]
+
+    
+
+          for(let i = 0; i < this.bisData?.length; i++){             
+           console.log(this.dataSource)
+
+        
+            let additivesData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_additives_material_id);
+            //calculate duplicates(batchwise)
+            let duplicateAdditivesData=[]
+                  let totalAddInPropotion=0
+            for(let p = 0; p < this.dataSource?.length; p++){
+              if((this.dataSource[p] && this.dataSource[p].material_id) == (additivesData&& additivesData.material_id)){
+                this.dataSource[p].indexValue=p
+                duplicateAdditivesData.push( this.dataSource[p])
+              }
+           }
+            
+             additivesData=duplicateAdditivesData[duplicateAdditivesData?.length - 1]
+             let totalAdditivesPropotion=0
+              let totalAdditivesQuantityForBatch=0
+                let totalAdditivesFinalQuantityForBatch=0
+              duplicateAdditivesData.forEach(item=>{
+              totalAdditivesPropotion += item?.proportion
+               totalAdditivesQuantityForBatch +=item?.tobeConsumed
+               totalAdditivesFinalQuantityForBatch +=item?.tobeConsumed
+              })
+            totalAdditivesQuantityForBatch=totalAdditivesFinalQuantityForBatch
+           // if(this.bisData[i].min_proportion > additivesData.received_proportion){
+               if(this.bisData[i]?.min_proportion > totalAdditivesPropotion){
+              let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
+            
+               //calculate duplicates(batchwise)
+              let duplicateAddInData=[]
+                 for(let k = 0; k < this.dataSource?.length; k++){
+                   if( (this.dataSource[k] &&this.dataSource[k]?.material_id) ==  (addInData && addInData?.material_id)){
+                      this.dataSource[k].indexValue=k
+                       duplicateAddInData.push( this.dataSource[k])
+                 }
+              }
+            
+           addInData=duplicateAddInData[duplicateAddInData?.length - 1]
+       
+              duplicateAddInData.forEach(item=>{
+              totalAddInPropotion += item?.proportion
+              })
+
+              let totalAdditivesQuantity= parseFloat(additivesData?.tobeConsumed)
+             // let totalAdditivesQuantity= parseFloat(totalAdditivesQuantityForBatch.toString())
+              // let additivesProportion= parseFloat(additivesData.received_proportion)
+               let additivesProportion= parseFloat(totalAdditivesPropotion?.toString())
+              // let differenceProportion = parseFloat(this.bisData[i].min_proportion) - parseFloat(additivesData.received_proportion)
+                let differenceProportion = parseFloat(this.bisData[i]?.min_proportion) - parseFloat(totalAdditivesPropotion?.toString())
+
+              let oneProportion = totalAdditivesQuantityForBatch/ additivesProportion
+              let addQuantity= differenceProportion * oneProportion
+
+                let duplicateAdditivesDataB=[]
+                    for(let p = 0; p < this.dataSource?.length; p++){
+                        if((this.dataSource[p] &&this.dataSource[p].material_id) == (additivesData &&additivesData?.material_id)){
+                          this.dataSource[p].indexValue=p
+                          duplicateAdditivesDataB.push( this.dataSource[p])
+                        }
+                    }
+
+                let  indexAdditives=additivesData?.indexValue
+               let q2=0;
+                let q3=0;
+                if(duplicateAdditivesDataB?.length !=1){
+                for(let s=0;s<duplicateAdditivesDataB?.length;s++){
+                  q2 += parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                  if(s==duplicateAdditivesDataB.length- 1){
+                    console.log(this.bisData[i])
+                    //let q4=q2-parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                    console.log(this.bisData[i]?.min_proportion)
+                    if(this.bisData[i]?.min_proportion>q2 && parseFloat(duplicateAdditivesDataB[s]?.received_proportion) >q2 ){
+                      q3=this.bisData[i]?.min_proportion+q2
+                    }else if(this.bisData[i]?.min_proportion>q2){
+                       q3=this.bisData[i]?.min_proportion-q2+ parseFloat(duplicateAdditivesDataB[s]?.received_proportion)
+                    }
+                    else{
+                      q3=this.bisData[i]?.min_proportion-q2
+                    }
+                     
+                      if( parseFloat(duplicateAdditivesDataB[s]?.received_proportion) >q3){
+                         duplicateAdditivesDataB[s].received_proportion=q3 +  parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                      }else{
+                          duplicateAdditivesDataB[s].received_proportion=q3
+                      }
+                        
+                  }
+              }
+            }
+            else{
+                 this.dataSource[indexAdditives].received_proportion= this.bisData[i]?.min_proportion
+            }
+
+              //const indexAdditives = this.dataSource.findIndex(obj => obj.material_id === additivesData.material_id);
+               indexAdditives=additivesData?.indexValue
+              let qty = this.dataSource[indexAdditives]?.bis_added_qty +addQuantity
+              this.dataSource[indexAdditives].bis_added_qty= qty
+           //   this.dataSource[indexAdditives].received_proportion= this.bisData[i].min_proportion 
+              // this.dataSource[indexAdditives].finalQuantity= totalAdditivesQuantity + addQuantity
+              this.dataSource[indexAdditives].calculation_qty= totalAdditivesQuantity + addQuantity
+              this.dataSource[indexAdditives].bis_adjusted_qty= '+'+ qty.toFixed(3)
+              this.dataSource[indexAdditives].received_finalQuantity= totalAdditivesQuantity + addQuantity
+             
+               let addInProportion= parseFloat(addInData?.received_proportion) - differenceProportion
+           //    let addInProportion= parseFloat(totalAddInPropotion.toString()) - differenceProportion
+              let addInQuantity= parseFloat(addInData?.calculation_qty) - addQuantity
+
+              
+              
+              //const indexAddIn = this.dataSource.findIndex(obj => obj.material_id === addInData.material_id);
+             // let qty1 =addQuantity - this.dataSource[indexAddIn].bis_added_qty 
+             const indexAddIn=addInData.indexValue
+              let qty1=0;
+              if(addQuantity > this.dataSource[indexAddIn]?.bis_added_qty ){
+                 qty1 = addQuantity - this.dataSource[indexAddIn].bis_added_qty 
+               }
+               else{
+                qty1 = this.dataSource[indexAddIn].bis_added_qty - addQuantity 
+               }
+              this.dataSource[indexAddIn].bis_added_qty= qty1
+              this.dataSource[indexAddIn].received_proportion= addInProportion
+              //this.dataSource[indexAddIn].finalQuantity= addInQuantity
+              this.dataSource[indexAddIn].calculation_qty= addInQuantity
+              this.dataSource[indexAddIn].bis_adjusted_qty= '-' + qty1.toFixed(3)
+              this.dataSource[indexAddIn].received_finalQuantity= addInQuantity
+
+              data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
+              data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
+
+             }
+
+             else if(this.bisData[i]?.max_proportion < totalAdditivesPropotion){
+              let addInData = this.dataSource.find((element) => element.material_id === this.bisData[i].fk_add_material_id);
+              let duplicateAddInData=[]
+               for(let k = 0; k < this.dataSource?.length; k++){
+                 if(( this.dataSource[k] &&this.dataSource[k].material_id) == (addInData && addInData.material_id)){
+                    this.dataSource[k].indexValue=k
+                     duplicateAddInData.push( this.dataSource[k])
+               }
+            }
+              if(addInData){
+              addInData=duplicateAddInData[duplicateAddInData.length - 1]
+             let totalAdditivesQuantity= parseFloat(additivesData?.calculation_qty)
+              let additivesProportion= parseFloat(totalAdditivesPropotion?.toString())
+              let differenceProportion =  parseFloat(totalAdditivesPropotion?.toString()) - parseFloat(this.bisData[i].max_proportion)
+              let oneProportion = totalAdditivesQuantityForBatch/ additivesProportion
+              let addQuantity= (differenceProportion * oneProportion)
+              const indexAdditives=additivesData?.indexValue
+           
+              let qty = addQuantity - this.dataSource[indexAdditives]?.bis_added_qty 
+               const result1 = Math.round(totalAdditivesQuantity * 10) / 10;
+               totalAdditivesQuantity=result1
+               const result = Math.round(addQuantity * 10) / 10;
+                addQuantity=result
+              this.dataSource[indexAdditives].bis_added_qty= qty
+              this.dataSource[indexAdditives].received_proportion= this.bisData[i]?.max_proportion
+              this.dataSource[indexAdditives].calculation_qty= totalAdditivesQuantity - addQuantity
+              this.dataSource[indexAdditives].bis_adjusted_qty=  '-'+qty.toFixed(3)
+              this.dataSource[indexAdditives].received_finalQuantity= totalAdditivesQuantity - addQuantity
+              let addInProportion= parseFloat(totalAddInPropotion.toString()) + differenceProportion
+              let addInQuantity= parseFloat(addInData.calculation_qty) + addQuantity
+
+               console.log(this.dataSource)
+            let duplicateAdditivesDataB=[]
+                    for(let p = 0; p < this.dataSource?.length; p++){
+                        if((this.dataSource[p] && this.dataSource[p].material_id )== (additivesData && additivesData.material_id)){
+                          this.dataSource[p].indexValue=p
+                          duplicateAdditivesDataB.push( this.dataSource[p])
+                        }
+                    }
+                  
+                let indexAddIn=addInData.indexValue    
+                let q2=0;
+                let q3=0;
+                let deleteIndex=[]
+                let deleteIndexFlag=false
+               if(duplicateAdditivesDataB.length !=1){
+                for(let s=0;s<duplicateAdditivesDataB?.length;s++){
+                  q2 += parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                  if(s==duplicateAdditivesDataB.length- 1){
+                    console.log(this.bisData[i])
+                    
+                      let q4=q2-parseFloat(duplicateAdditivesDataB[s].received_proportion)
+                      q3=this.bisData[i].max_proportion-q4
+                      duplicateAdditivesDataB[s].received_proportion=q3
+                     
+                      //check the propotion in negative
+                      if(( q3.toString()).includes("-")){
+                        const batchIndex=s-1
+                        let originalBatch;
+                        let duplicateAdditivesDataBProp=0;
+                        let rrBatchPro=0;
+                        let dataFlag=false;
+                        for(let sm=0;sm<duplicateAdditivesDataB?.length;sm++){
+                              duplicateAdditivesDataBProp += parseFloat(duplicateAdditivesDataB[sm].received_proportion)
+                              rrBatchPro=duplicateAdditivesDataBProp
+                         // if(parseFloat(duplicateAdditivesDataB[sm].received_proportion) >this.bisData[i].max_proportion){
+                          if(duplicateAdditivesDataBProp >this.bisData[i]?.max_proportion){
+                           originalBatch =duplicateAdditivesDataB[sm];
+                         //   let pro= parseFloat( duplicateAdditivesDataB[sm].received_proportion )+ 0.492
+                           let pro= duplicateAdditivesDataBProp + 0.492
+                            duplicateAdditivesDataB[sm].received_proportion=pro
+                           for(let sm1=0;sm1<duplicateAdditivesDataB?.length;sm1++){
+                            if(duplicateAdditivesDataB[sm1].indexValue >  originalBatch.indexValue ){
+                              deleteIndex.push(duplicateAdditivesDataB[sm1]?.indexValue)
+                              deleteIndexFlag=true
+                               let bisAdjQty=duplicateAdditivesDataB[sm1]?.bis_adjusted_qty
+                              let revisedFinalqty=duplicateAdditivesDataB[sm1]?.calculation_qty
+                              let revisedProp=duplicateAdditivesDataB[sm1]?.received_proportion
+                              let qtyToBeconsume=duplicateAdditivesDataB[sm1]?.tobeConsumed
+
+                              if((bisAdjQty.toString()).includes("-"))
+                                {
+                                  bisAdjQty = bisAdjQty.slice(1)
+                                }
+                                if((revisedFinalqty.toString()).includes("-"))
+                                {
+                                  revisedFinalqty = (revisedFinalqty.toString()).slice(1)
+                                }
+                                if((revisedProp.toString()).includes("-"))
+                                {
+                                  revisedProp = (revisedProp.toString()).slice(1)
+                                }
+                                if((qtyToBeconsume.toString()).includes("-"))
+                                {
+                                  qtyToBeconsume = (qtyToBeconsume.toString()).slice(1)
+                                }
+                                //originalBatch.indexValue == duplicateAdditivesDataB[0].indexValue
+                              if( originalBatch.received_proportion> this.bisData[i].max_proportion && originalBatch.indexValue == duplicateAdditivesDataB[0].indexValue ){
+                               dataFlag=true
+                                duplicateAdditivesDataB[sm].bis_adjusted_qty = '-'+qty.toFixed(3)
+                                duplicateAdditivesDataB[sm].calculation_qty = totalAdditivesQuantityForBatch - (oneProportion *differenceProportion)
+                                duplicateAdditivesDataB[sm].received_proportion = this.bisData[i]?.max_proportion
+                                duplicateAdditivesDataB[sm].tobeConsumed = totalAdditivesQuantityForBatch - (oneProportion *differenceProportion)
+                             }else{
+                              if(dataFlag==false){
+                             
+                                const rrPro= rrBatchPro- this.bisData[i]?.max_proportion 
+                                if(rrBatchPro > this.bisData[i].max_proportion ){
+                                   duplicateAdditivesDataB[sm].bis_adjusted_qty -= bisAdjQty
+                                duplicateAdditivesDataB[sm].calculation_qty -= revisedFinalqty
+                                duplicateAdditivesDataB[sm].received_proportion = rrPro
+                                duplicateAdditivesDataB[sm].tobeConsumed -= qtyToBeconsume
+                                
+                                }else{
+                                 console.log("hi")
+                                }
+                               
+                              }
+                             }
+                              console.log( duplicateAdditivesDataB[sm])
+                              console.log(this.dataSource)
+                            }
+                            console.log( duplicateAdditivesDataB)
+                              console.log(this.dataSource)
+                           }
+                           console.log("break")
+                           break;
+                          }
+                        }
+                      }
+                  
+
+                  }
+                  }
+              }
+             
+
+
+              let qty1=0;
+              if(addQuantity >this.dataSource[indexAddIn].bis_added_qty ){
+                 qty1 = addQuantity - this.dataSource[indexAddIn]?.bis_added_qty 
+               }
+               else{
+                qty1 = this.dataSource[indexAddIn]?.bis_added_qty - addQuantity 
+               }
+             
+               this.dataSource[indexAddIn].bis_added_qty= qty1
+              this.dataSource[indexAddIn].received_proportion= parseFloat(this.dataSource[indexAddIn]?.received_proportion) + addInProportion 
+              this.dataSource[indexAddIn].calculation_qty= addInQuantity
+              this.dataSource[indexAddIn].bis_adjusted_qty= '+'+qty1.toFixed(3)
+              this.dataSource[indexAddIn].received_finalQuantity= addInQuantity
+           
+               //checking BIS applied
+            if(deleteIndexFlag){
+              console.log(  this.dataSource)
+                for(let d=0;d<deleteIndex?.length;d++){
+                  let ind=deleteIndex[d]-d
+                this.dataSource.splice(ind, 1);
+                }
+                console.log(  this.dataSource)
+              // indexAddIn=addInData.indexValue-deleteIndex.length
+                console.log( "hi")
+            }                 
+              // data.push({"material": this.dataSource[indexAdditives].material,"finalQuantity":this.dataSource[indexAdditives].finalQuantity})
+              // data.push({"material": this.dataSource[indexAddIn].material,"finalQuantity":this.dataSource[indexAddIn].finalQuantity})
+
+            }
+           }
+          }
+
+           //Calculate consume qty
+           
+        await this.dataSource.map(item => {
+       
+          item['tobeConsumed'] = this.qtytobebooked == this.finaProductionQuantity ? (item?.calculation_qty) :
+          this.qtytobebooked >= 0 ? Number((((item['received_proportion'] * this.qtytobebooked) / 100).toFixed(3))) : 0;
+         item['received_finalQuantity']= item['tobeConsumed']
+        });
+      console.log(this.dataSource)
+
+       
+          this.displayNewList();
+          //send to material weighing details
+        //  this.communicationService.sendElogData(data);
+        }
+        else{
+          this.displayOldList();
+        }
+    
+        }, err => {
+          console.log("Error", err);
+    
+        })
   }
 
 
@@ -62,7 +481,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         this.mixData = bookingDetails?.['mixData'];
         this.elogData = bookingDetails['eLog'];
-
+       this.plantId=bookingDetails['plantId'];
+       this.materialId = bookingDetails?.['materialId'];
         this.moistureData = bookingDetails?.['moisture'];
         this.material_constant_db = bookingDetails['material_formula_constant']?.['material'];
 
@@ -105,37 +525,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         console.log("Feeder Data", feederData);
         const feeder = feederData;
         const componentMix = await this.checkMaterialWeigingDataHaveMix(feeder);
-        //! Add all the Material Quantity and Final quanity reveived from the Elog Component
-        //! Add all the Material Quantity and Final quanity reveived from the Elog Component
-
-        // await this.dataSource.map(async componentData => {
-        //   const material = componentData['material']
-        //   const feederValue = feederData[componentData?.material];
-        //   const moisture = componentData['moisture']
-
-        //   if (feederValue) {
-        //     componentData['quantity'] = Number(feederValue.toFixed(3));
-        //     componentData['finalQuantity'] = Number(feederValue.toFixed(3));
-        //     // componentData['finalQuantity'] = feederValue * (1 - (moisture / 100));
-        //   }
-
-        //   // For Mega Mix Calculation
-        //   if (Object.keys(componentMix).length != 0) {
-        //     if (componentMix.hasOwnProperty(material)) {
-        //       componentData['quantity'] = Number(componentMix[material].toFixed(3));
-        //       componentData['finalQuantity'] = Number(componentMix[material].toFixed(3));
-        //     }
-        //   }
-
-        //   if (material.includes(this.material_constant_db[MaterialConstant.CLINKER])) {
-        //     await this.calculationClinker(feederData, componentMix);
-        //     // componentData['finalQuantity'] = componentData['quantity'] * (1 - (moisture / 100));
-        //     componentData['finalQuantity'] = Number(componentData['quantity'].toFixed(3));
-        //     console.log("componentData['finalQuantity']", Number(componentData['quantity'].toFixed(3)));
-
-        //   }
-        // });
-
+       
         for (let i = 0; i < this.dataSource.length; i++) {
           const componentData = this.dataSource[i];
           const material = componentData['material']
@@ -189,21 +579,22 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         //Calculate Proportion
         await this.dataSource.map(item => {
-          // if(item['material']!=MaterialConstant.POWER_COMMON){
-          // item['proportion'] = (item?.finalQuantity / finaProductionQuantity).toFixed(3);
-          // item['tobeConsumed'] = (item?.proportion * this.advanceBookedQty); 
-
-          item['proportion'] = this.roundDownToThreeDecimals((item?.finalQuantity / finaProductionQuantity) * 100);
-          item['tobeConsumed'] = this.roundDownToThreeDecimals((item?.proportion * this.advanceBookedQty) / 100);
-          // }else{
-          //   item['proportion'] = 0.000;
-          //   item['tobeConsumed'] = item?.finalQuantity; 
-          // }
-
-          // quantityToBeBooked >= 0 ? (item['proportion'] * quantityToBeBooked) : 0;
+        
+          //item['proportion'] = this.roundDownToThreeDecimals((item?.finalQuantity / finaProductionQuantity) * 100);
+        
+          item['calculation_qty']= item?.finalQuantity;
+          item['bis_added_qty'] =0
+         // item['bis_added_qty'] =item?.finalQuantity
+          const step1 = (item?.finalQuantity / finaProductionQuantity) * 100;
+          const step2 = this.roundDownToThreeDecimals(step1);
+          item['proportion'] = step2;
+          // item['proportion'] = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+          item['received_proportion']  = ((item?.finalQuantity / finaProductionQuantity) * 100).toFixed(3);
+         item['tobeConsumed'] = this.roundDownToThreeDecimals((item?.proportion * this.advanceBookedQty) / 100);
+        item['received_finalQuantity']= item['tobeConsumed']
         });
 
-
+        await this.getBisNormsData(this.plantId, this.materialId,this.advanceBookedQty)
         const finalQuanity = {
           dry: finaProductionQuantity,
           wet: finaProductionQuantitywet,
