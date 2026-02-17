@@ -518,6 +518,8 @@ currentDate: any;
       }
       else {
         //this.uom = result['baseUom']
+         result['plantId'] = this.selectedPlant
+        result['materialId'] = this.registartionForm.value.materialId?.['material_id']
         this.communicationService.sendbookingDetails(result);
         console.log(result);
       }
@@ -587,6 +589,8 @@ currentDate: any;
             }else{
               let hrs = moment.duration(result?.productionDetails[0]?.itemValue).asHours().toFixed(2);
               this.componentFlush.runHrs = hrs;
+                 result['plantId'] = this.selectedPlant
+              result['materialId'] = this.registartionForm.value.materialId?.['material_id']
               this.communicationService.sendbookingDetails(result);
               // let dataForBooking =  this.dataFromComponentConsuption.map(data => data.returnDataToBooking());
               // let data = dataForBooking?.[0];

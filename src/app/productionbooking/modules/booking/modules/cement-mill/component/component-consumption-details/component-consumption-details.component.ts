@@ -73,7 +73,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       { label: 'Actual Final Qty', def: 'finalQuantity' },
       { label: 'Actual Proportion', def: 'proportion' },
       { label: 'BIS Adjusted Qty', def: 'bis_adjusted_qty' },
-      { label: 'Revised Final Qty', def: 'calculation_qty' },
+      { label: 'Revised Final Qty', def: 'received_finalQuantity' },
       { label: 'Revised Proportion', def: 'received_proportion' },
       { label: 'Qty to be consume', def: 'tobeConsumed' }
     ];
@@ -93,13 +93,13 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
       { label: 'Qty to be consume', def: 'tobeConsumed' }
     ];
   }
- async getBisNormsData(plantId, materialId){
+ async getBisNormsData(plantId, materialId,qtytobebooked){
     let payload={
       "plantId":plantId,
       "materialId":materialId
     }
   
-
+     this.qtytobebooked=qtytobebooked
      this.httpService.getCallByParams(APIConstant.getBisDataByPlantAndMaterial, payload).subscribe(async res => {
     
           let result = res['result'];
@@ -131,8 +131,8 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
                 let totalAdditivesFinalQuantityForBatch=0
               duplicateAdditivesData.forEach(item=>{
               totalAdditivesPropotion += item?.proportion
-               totalAdditivesQuantityForBatch +=item?.calculation_qty
-               totalAdditivesFinalQuantityForBatch +=item?.finalQuantity
+               totalAdditivesQuantityForBatch +=item?.tobeConsumed
+               totalAdditivesFinalQuantityForBatch +=item?.tobeConsumed
               })
             totalAdditivesQuantityForBatch=totalAdditivesFinalQuantityForBatch
            // if(this.bisData[i].min_proportion > additivesData.received_proportion){
@@ -154,7 +154,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
               totalAddInPropotion += item?.proportion
               })
 
-              let totalAdditivesQuantity= parseFloat(additivesData?.calculation_qty)
+              let totalAdditivesQuantity= parseFloat(additivesData?.tobeConsumed)
              // let totalAdditivesQuantity= parseFloat(totalAdditivesQuantityForBatch.toString())
               // let additivesProportion= parseFloat(additivesData.received_proportion)
                let additivesProportion= parseFloat(totalAdditivesPropotion?.toString())
@@ -413,11 +413,14 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
           }
 
            //Calculate consume qty
+      
         await this.dataSource.map(item => {
+       
           item['tobeConsumed'] = this.qtytobebooked == this.finaProductionQuantity ? (item?.calculation_qty) :
           this.qtytobebooked >= 0 ? Number((((item['received_proportion'] * this.qtytobebooked) / 100).toFixed(3))) : 0;
+          item['received_finalQuantity']= item['tobeConsumed']
         });
-
+      console.log(this.dataSource)
 
        
           this.displayNewList();
@@ -653,7 +656,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
           item['tobeConsumed'] = Number(qtytobebooked.toFixed(3)) == Number(finaProductionQuantity.toFixed(3)) ? (item?.finalQuantity) :
             qtytobebooked >= 0 ? this.roundDownToThreeDecimals((item['proportion'] * qtytobebooked) / 100) : 0;
-
+          item['received_finalQuantity']= item['tobeConsumed']
         });
 
       }    
@@ -700,7 +703,7 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
           item['tobeConsumed'] = Number(qtytobebooked.toFixed(3)) == Number(finaProductionQuantity.toFixed(3)) ? (item?.finalQuantity) :
             qtytobebooked >= 0 ? this.roundDownToThreeDecimals((item['proportion'] * qtytobebooked) / 100) : 0;
-
+         item['received_finalQuantity']= item['tobeConsumed']
         });
 
         }
@@ -744,13 +747,16 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
 
         console.log(this.dataSource)
 
-        await this.getBisNormsData(this.plantId, this.materialId)
+        await this.getBisNormsData(this.plantId, this.materialId,qtytobebooked)
         const finalQuanity = {
           dry: finaProductionQuantity,
           wet: finaProductionQuantitywet,
           powerCommon: componentSum?.[this.material_constant_db[MaterialConstant.POWER_COMMON]]
         }
 
+         await this.dataSource.map(item => {
+           item['received_finalQuantity']= item['tobeConsumed']
+        });
         console.log("finalQuanityfinalQuanity,finalQuanity", finalQuanity);
 
         //!This function check all the Material Present in BOM available in Component and Mix.

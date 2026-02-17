@@ -247,11 +247,12 @@ export class ELogsComponent implements OnInit, OnDestroy {
   }
 
   async materialSumFuelCalculation(prductionQuantity) {
+    console.log(this.fuelDataSource)
     const materialFeederSumation = this.fuelDataSource.reduce((acc, curr) => {
       console.log("materialCalculation finalProductionQty" , prductionQuantity);
       console.log("materialCalculation" , curr.proportion);
       console.log("materialCalculation" , curr.moisture);
-      
+     //  curr.proportion=(curr.inputdryqty/prductionQuantity) *100
       if (acc[curr.fuel]) {
         acc[curr.fuel] += curr.inputwetQty;
       }
