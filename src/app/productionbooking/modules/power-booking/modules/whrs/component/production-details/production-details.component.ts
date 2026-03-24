@@ -97,7 +97,7 @@ export class ProductionDetailsComponent implements OnInit, OnDestroy {
         'workCenter': this.workCenter,'runHrValidate': this.runHr ? true : false };
     }
   
-    calculateRunHrs() {
+    calculateRunHrs(event:any) {
       this.runHr = this.runHr > 23.97 && this.runHr <= 24 ? 24 : this.runHr > 24 ? 24 : this.runHr;
       this.runHrtobebooked = (this.qtytobebooked / this.calculatedProduction) * this.runHr;
   
