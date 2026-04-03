@@ -571,15 +571,15 @@ export class ComponentConsumptionDetailsComponent implements OnInit, OnDestroy {
         // For double row of power 
           let quantity=0
           let count=0
-        await this.dataSource.map(item=>{
+        // await this.dataSource.map(item=>{
         
-          if(item.material=="SFG-POWER-COMMON"){
-            count ++;
-            quantity += item.tobeConsumed
-          }
+        //   if(item.material=="SFG-POWER-COMMON"){
+        //     count ++;
+        //     quantity += item.tobeConsumed
+        //   }
         
-        })
-        //count=0
+        // })
+       // count=0
          this.compoenentDetails= this.dataSource
           if(count > 1){
             this.compoenentDetails.map(item=>{
