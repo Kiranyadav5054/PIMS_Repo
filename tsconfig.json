@@ -24,6 +24,9 @@
         "dom"
       ],
       "resolveJsonModule": true,
+        "noImplicitAny": false,
+        "useUnknownInCatchVariables": false,
+      
     },
     "exclude": ["node_modules", "**/node_modules/*"],
     "angularCompilerOptions": {
@@ -32,5 +35,6 @@
       "strictInputAccessModifiers": false,
       "fullTemplateTypeCheck": true, 
     }
+  
   }
   
