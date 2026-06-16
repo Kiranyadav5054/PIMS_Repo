@@ -39,6 +39,7 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
         { label: 'Plant Code', def: 'plantCode' },
         { label: 'Plant Name', def: 'plantName' },
         { label: 'Plant Display Name', def: 'plantDisplayName' },
+        { label: 'Line', def: 'Line' },
         { label: 'Source', def: 'plantSource' },
         { label: 'Date', def: 'Timestamp' },
         { label: 'Status', def: 'commsStatus' },
@@ -85,7 +86,12 @@ export class SuperadmindashboardComponent implements OnInit, OnDestroy {
         this.plantAPI.getPlantStatusByParams({}).subscribe({
             next: async (res) => {
                 this.plantOnlineOffline = res['result'];
+                const currentDate = moment();
                 this.plantOnlineOffline.map(item => {
+                    const diffInMinutes= currentDate.diff(moment(item['Timestamp']), 'minutes' );
+                    if(diffInMinutes > 15) {
+                        item['commsStatus'] = 'False';
+                    }
                     item['Timestamp'] = moment(item['Timestamp']).format("DD-MM-YYYY HH:mm")
                     item['plantSource'] = item['plantSource'] == 'PROD' ? 'OPC' : item['plantSource'];
                 })
